@@ -11,4 +11,12 @@ public class UserTests
         var user = new User("Felipe");
         Assert.AreEqual("Felipe", user.Name);
     }
+
+    
+    [TestMethod]
+    public void NotAnEmptyName()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new User(""));
+    }
+    
 }
