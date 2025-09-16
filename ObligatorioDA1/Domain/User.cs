@@ -1,5 +1,5 @@
 ﻿namespace Domain;
 
-public class Users
+public class User
 {
 }
