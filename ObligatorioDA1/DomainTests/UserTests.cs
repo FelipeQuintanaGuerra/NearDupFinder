@@ -24,5 +24,12 @@ public class UserTests
     }
 
     //Tests apellido
+    [TestMethod]
+    public void UserStoresAndReturnsSurname()
+    {
+        var user = new User("Felipe", "Quintana");
+        Assert.AreEqual("Quintana", user.Surname);
+    }
+
     
 }
