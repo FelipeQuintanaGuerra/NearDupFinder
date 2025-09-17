@@ -9,7 +9,7 @@ public class CatalogTests
     [TestMethod]
     public void CatalogStoresAndReturnsTitle()
     {
-        var item = new Catalog("Catalogo");
+        var catalog = new Catalog("Catalogo");
         Assert.AreEqual("Catalogo", catalog.Title);
     }
     
