@@ -17,5 +17,10 @@ public class CatalogTests
     {
         Assert.ThrowsException<ArgumentException>(() => new Catalog(""));
     }
+    [TestMethod]
+    public void TitleCantBeOver120()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new Catalog("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
+    }
     
 }
