@@ -1,6 +1,16 @@
+using Domain;
+
 namespace DomainTests;
 
+[TestClass]
 public class CatalogTests
 {
+    //Tests titulo
+    [TestMethod]
+    public void CatalogStoresAndReturnsTitle()
+    {
+        var item = new Catalog("Catalogo");
+        Assert.AreEqual("Catalogo", catalog.Title);
+    }
     
 }
