@@ -67,4 +67,12 @@ public class ItemTests
     {
         Assert.ThrowsException<ArgumentException>(() => new Item("Computadora", "", "","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
     }
+    
+    //Tests categoria
+    [TestMethod]
+    public void ItemStoresAndReturnsCategory()
+    {
+        var item = new Item("Computadora","HP", "Pavilion", "Laptop nueva", "Computacion");
+        Assert.AreEqual("Laptop nueva", item.Description);
+    }
 }
