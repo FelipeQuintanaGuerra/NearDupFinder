@@ -12,6 +12,9 @@ public class User
         if (!name.All(char.IsLetter))
             throw new ArgumentException("El nombre solo puede contener letras.");
         
+        if (surname == "")
+            throw new ArgumentException("El apellido no puede estar vacío.");
+        
         Name = name;
         Surname = surname;
     }
