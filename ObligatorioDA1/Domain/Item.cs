@@ -22,7 +22,10 @@ public class Item
         //Validadores modelo
         if (model.Length > 60)
             throw new ArgumentException("El modelo es mas largo de lo permitido (60)");
-        
+       
+        //Validadores descripcion
+        if (description == "")
+            throw new ArgumentException("La descripcion no puede estar vacía.");
         
         Title = title;
         Brand = brand;
