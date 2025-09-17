@@ -3,7 +3,8 @@
 public class User
 {
     public string Name { get;}
-    public User(string name)
+    public string Surname { get;}
+    public User(string name, string surname)
     {
         if (name == "")
             throw new ArgumentException("El nombre no puede estar vacío.");
@@ -12,5 +13,6 @@ public class User
             throw new ArgumentException("El nombre solo puede contener letras.");
         
         Name = name;
+        Surname = surname;
     }
 }
