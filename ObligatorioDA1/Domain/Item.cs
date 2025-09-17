@@ -2,13 +2,13 @@ namespace Domain;
 
 public class Item
 {
-    public string Name { get;}
+    public string Title { get;}
 
-    public Item(string name)
+    public Item(string title)
     {
-        if (name == "")
-            throw new ArgumentException("El nombre no puede estar vacío.");
+        if (title == "")
+            throw new ArgumentException("El titulo no puede estar vacío.");
 
-        Name = name;
+        Title = title;
     }
 }

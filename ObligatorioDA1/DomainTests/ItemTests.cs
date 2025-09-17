@@ -8,13 +8,13 @@ public class ItemTests
 {
     //Tests nombre
     [TestMethod]
-    public void ItemStoresAndReturnsName()
+    public void ItemStoresAndReturnsTitle()
     {
         var item = new Item("Computadora");
-        Assert.AreEqual("Computadora", item.Name);
+        Assert.AreEqual("Computadora", item.Title);
     }
     [TestMethod]
-    public void NameCantBeEmpty()
+    public void TitleCantBeEmpty()
     {
         Assert.ThrowsException<ArgumentException>(() => new Item(""));
     }
