@@ -19,4 +19,11 @@ public class UserTests
         Assert.ThrowsException<ArgumentException>(() => new User(""));
     }
     
+    [TestMethod]
+    public void CreateUser_WithNumbersInName_ShouldThrowException()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe123"));
+    }
+
+    
 }
