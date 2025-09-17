@@ -23,4 +23,12 @@ public class CatalogTests
         Assert.ThrowsException<ArgumentException>(() => new Catalog("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
     }
     
+    //Tests descripcion
+    [TestMethod]
+    public void CatalogStoresAndReturnsDescription()
+    {
+        var catalog = new Catalog("Catalogo","Catalogo de electrodomesticos");
+        Assert.AreEqual("Catalogo de electrodomesticos", catalog.Description);
+    }
+    
 }
