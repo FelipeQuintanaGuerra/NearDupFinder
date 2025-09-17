@@ -16,6 +16,8 @@ public class Catalog
         //Validadores descripcion
         if (description == "")
             throw new ArgumentException("La descripcion no puede estar vacía.");
+        if (description.Length > 400)
+            throw new ArgumentException("La marca es mas larga de lo permitido (400)");
 
         
         Title = title;
