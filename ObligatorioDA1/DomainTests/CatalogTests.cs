@@ -30,5 +30,9 @@ public class CatalogTests
         var catalog = new Catalog("Catalogo","Catalogo de electrodomesticos");
         Assert.AreEqual("Catalogo de electrodomesticos", catalog.Description);
     }
-    
+    [TestMethod]
+    public void DescriptionCantBeEmpty()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new Catalog("Catalogo", ""));
+    }
 }
