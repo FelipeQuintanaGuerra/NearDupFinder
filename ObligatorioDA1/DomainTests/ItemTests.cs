@@ -10,44 +10,44 @@ public class ItemTests
     [TestMethod]
     public void ItemStoresAndReturnsTitle()
     {
-        var item = new Item("Computadora", "", "");
+        var item = new Item("Computadora", "", "", "a");
         Assert.AreEqual("Computadora", item.Title);
     }
     [TestMethod]
     public void TitleCantBeEmpty()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Item("", "", ""));
+        Assert.ThrowsException<ArgumentException>(() => new Item("", "", "","a"));
     }
     [TestMethod]
     public void TitleCantBeOver120()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Item("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "", ""));
+        Assert.ThrowsException<ArgumentException>(() => new Item("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "", "", "a"));
     }
     
     //Tests marca
     [TestMethod]
     public void ItemStoresAndReturnsBrand()
     {
-        var item = new Item("Computadora","HP", "");
+        var item = new Item("Computadora","HP", "", "a");
         Assert.AreEqual("HP", item.Brand);
     }
     [TestMethod]
     public void BrandCantBeOver60()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", ""));
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "", "a"));
     }
     
     //Tests modelo
     [TestMethod]
     public void ItemStoresAndReturnsModel()
     {
-        var item = new Item("Computadora","HP", "Pavilion");
+        var item = new Item("Computadora","HP", "Pavilion", "a");
         Assert.AreEqual("Pavilion", item.Model);
     }
     [TestMethod] 
     public void ModelCantBeOver60()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "a"));
     }
     
     //Tests descripcion
