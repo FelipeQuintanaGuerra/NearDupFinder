@@ -35,6 +35,11 @@ public class UserTests
     {
         Assert.ThrowsException<ArgumentException>(() => new User("Felipe", ""));
     }
+    [TestMethod]
+    public void SurnameCantHaveNumbers()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana123"));
+    }
 
     
 }
