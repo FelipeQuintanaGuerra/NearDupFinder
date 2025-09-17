@@ -4,8 +4,9 @@ public class Item
 {
     public string Title { get;}
     public string Brand { get;}
+    public string Model { get;}
 
-    public Item(string title, string brand)
+    public Item(string title, string brand, string model)
     {
         //Validadores titulo
         if (title == "")
@@ -19,5 +20,6 @@ public class Item
         
         Title = title;
         Brand = brand;
+        Model = model;
     }
 }
