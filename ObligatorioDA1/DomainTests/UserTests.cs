@@ -42,4 +42,9 @@ public class UserTests
     }
 
     
+    //Tests email
+    
+    //Tests fecha de nacimiento
+    
+    //Tests contrasena
 }
