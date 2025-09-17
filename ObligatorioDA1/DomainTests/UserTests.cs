@@ -13,7 +13,7 @@ public class UserTests
         Assert.AreEqual("Felipe", user.Name);
     }
     [TestMethod]
-    public void NotAnEmptyName()
+    public void NameCantBeEmpty()
     {
         Assert.ThrowsException<ArgumentException>(() => new User("", "Quintana"));
     }
@@ -29,6 +29,11 @@ public class UserTests
     {
         var user = new User("Felipe", "Quintana");
         Assert.AreEqual("Quintana", user.Surname);
+    }
+    [TestMethod]
+    public void SurnameCantBeEmpty()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", ""));
     }
 
     
