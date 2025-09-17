@@ -26,9 +26,9 @@ public class ItemTests
     
     //Tests marca
     [TestMethod]
-    public void ItemStoresAndReturnsTitle()
+    public void ItemStoresAndReturnsBrand()
     {
-        var item = new Item("Computadora, ""HP");
+        var item = new Item("Computadora","HP");
         Assert.AreEqual("HP", item.Brand);
     }
 }

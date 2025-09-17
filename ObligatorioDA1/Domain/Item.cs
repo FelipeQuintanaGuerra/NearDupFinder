@@ -3,8 +3,9 @@ namespace Domain;
 public class Item
 {
     public string Title { get;}
+    public string Brand { get;}
 
-    public Item(string title)
+    public Item(string title, string brand)
     {
         //Validadores titulo
         if (title == "")
@@ -14,5 +15,6 @@ public class Item
         
         
         Title = title;
+        Brand = brand;
     }
 }
