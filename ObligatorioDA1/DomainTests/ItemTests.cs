@@ -13,5 +13,11 @@ public class ItemTests
         var item = new Item("Computadora");
         Assert.AreEqual("Computadora", item.Name);
     }
+    [TestMethod]
+    public void NameCantBeEmpty()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new Item(""));
+    }
+
     
 }
