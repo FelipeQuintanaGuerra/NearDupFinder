@@ -18,6 +18,10 @@ public class ItemTests
     {
         Assert.ThrowsException<ArgumentException>(() => new Item(""));
     }
-
+    [TestMethod]
+    public void TitleCantBeOver120()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new Item("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
+    }
     
 }
