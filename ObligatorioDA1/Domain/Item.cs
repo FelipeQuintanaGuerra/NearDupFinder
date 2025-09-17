@@ -23,6 +23,7 @@ public class Item
         if (model.Length > 60)
             throw new ArgumentException("El modelo es mas largo de lo permitido (60)");
         
+        
         Title = title;
         Brand = brand;
         Model = model;

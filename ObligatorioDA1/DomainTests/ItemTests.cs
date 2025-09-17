@@ -57,5 +57,10 @@ public class ItemTests
         var item = new Item("Computadora","HP", "Pavilion", "Laptop nueva");
         Assert.AreEqual("Laptop nueva", item.Description);
     }
+    [TestMethod]
+    public void DescriptionCantBeEmpty()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora", "", "",""));
+    }
 
 }
