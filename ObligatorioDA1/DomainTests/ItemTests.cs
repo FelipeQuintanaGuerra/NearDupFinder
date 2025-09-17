@@ -44,4 +44,9 @@ public class ItemTests
         var item = new Item("Computadora","HP", "Pavilion");
         Assert.AreEqual("Pavilion", item.Model);
     }
+    [TestMethod] 
+    public void ModelCantBeOver60()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
+    }
 }
