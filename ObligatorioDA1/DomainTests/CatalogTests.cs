@@ -9,18 +9,18 @@ public class CatalogTests
     [TestMethod]
     public void CatalogStoresAndReturnsTitle()
     {
-        var catalog = new Catalog("Catalogo");
+        var catalog = new Catalog("Catalogo", "a");
         Assert.AreEqual("Catalogo", catalog.Title);
     }
     [TestMethod]
     public void TitleCantBeEmpty()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Catalog(""));
+        Assert.ThrowsException<ArgumentException>(() => new Catalog("", "a"));
     }
     [TestMethod]
     public void TitleCantBeOver120()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Catalog("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
+        Assert.ThrowsException<ArgumentException>(() => new Catalog("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "a"));
     }
     
     //Tests descripcion

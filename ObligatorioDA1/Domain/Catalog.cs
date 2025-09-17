@@ -3,8 +3,9 @@ namespace Domain;
 public class Catalog
 {
     public string Title { get;}
+    public string Description { get;}
 
-    public Catalog(string title)
+    public Catalog(string title, string desctiption)
     {
         //Validadores titulo
         if (title == "")
@@ -14,5 +15,6 @@ public class Catalog
 
         
         Title = title;
+        Description = desctiption;
     }
 }
