@@ -30,6 +30,10 @@ public class Item
         if (description.Length > 400)
             throw new ArgumentException("La marca es mas larga de lo permitido (400)");
 
+        //Validadores categoria
+        if (category.Length > 60)
+            throw new ArgumentException("La categoria es mas larga de lo permitido (60)");
+        
         Title = title;
         Brand = brand;
         Model = model;
