@@ -5,25 +5,24 @@ namespace DomainTests;
 [TestClass]
 public class UserTests
 {
+    //Tests nombre
     [TestMethod]
-    public void CreateUser_WithValidName_ShouldStoreName()
+    public void UserStoresAndReturnsName()
     {
         var user = new User("Felipe");
         Assert.AreEqual("Felipe", user.Name);
     }
-
-    
     [TestMethod]
     public void NotAnEmptyName()
     {
         Assert.ThrowsException<ArgumentException>(() => new User(""));
     }
-    
     [TestMethod]
-    public void CreateUser_WithNumbersInName_ShouldThrowException()
+    public void NameWithoutNumbers()
     {
         Assert.ThrowsException<ArgumentException>(() => new User("Felipe123"));
     }
 
+    //Tests apellido
     
 }
