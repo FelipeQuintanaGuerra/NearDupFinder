@@ -12,5 +12,10 @@ public class CatalogTests
         var catalog = new Catalog("Catalogo");
         Assert.AreEqual("Catalogo", catalog.Title);
     }
+    [TestMethod]
+    public void TitleCantBeEmpty()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new Catalog(""));
+    }
     
 }
