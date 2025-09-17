@@ -9,18 +9,18 @@ public class UserTests
     [TestMethod]
     public void UserStoresAndReturnsName()
     {
-        var user = new User("Felipe");
+        var user = new User("Felipe", "Quintana");
         Assert.AreEqual("Felipe", user.Name);
     }
     [TestMethod]
     public void NotAnEmptyName()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User(""));
+        Assert.ThrowsException<ArgumentException>(() => new User("", "Quintana"));
     }
     [TestMethod]
     public void NameWithoutNumbers()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe123"));
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe123", "Quintana"));
     }
 
     //Tests apellido
