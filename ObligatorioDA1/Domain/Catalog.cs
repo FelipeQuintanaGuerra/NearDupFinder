@@ -5,7 +5,7 @@ public class Catalog
     public string Title { get;}
     public string Description { get;}
 
-    public Catalog(string title, string desctiption)
+    public Catalog(string title, string description)
     {
         //Validadores titulo
         if (title == "")
@@ -13,8 +13,12 @@ public class Catalog
         if (title.Length > 120)
             throw new ArgumentException("El titulo es mas largo de lo permitido (120)");
 
+        //Validadores descripcion
+        if (description == "")
+            throw new ArgumentException("La descripcion no puede estar vacía.");
+
         
         Title = title;
-        Description = desctiption;
+        Description = description;
     }
 }
