@@ -75,4 +75,9 @@ public class ItemTests
         var item = new Item("Computadora","HP", "Pavilion", "Laptop nueva", "Computacion");
         Assert.AreEqual("Laptop nueva", item.Description);
     }
+    [TestMethod]
+    public void CategoryCantBeOver60()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","", "a", "qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
+    }
 }
