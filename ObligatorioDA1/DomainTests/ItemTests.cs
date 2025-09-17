@@ -36,4 +36,12 @@ public class ItemTests
     {
         Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
     }
+    
+    //Tests modelo
+    [TestMethod]
+    public void ItemStoresAndReturnsModel()
+    {
+        var item = new Item("Computadora","HP", "Pavilion");
+        Assert.AreEqual("Pavilion", item.Model);
+    }
 }
