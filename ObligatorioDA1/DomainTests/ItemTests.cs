@@ -31,4 +31,9 @@ public class ItemTests
         var item = new Item("Computadora","HP");
         Assert.AreEqual("HP", item.Brand);
     }
+    [TestMethod]
+    public void BrandCantBeOver60()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new Item("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", ""));
+    }
 }
