@@ -82,4 +82,11 @@ public class UserTests
     
     
     //Tests contrasena
+    [TestMethod]
+    public void UserStoresAndReturnsPassword()
+    {
+        var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1.");
+        Assert.AreEqual("Password1.", user.Password);
+    }
+
 }
