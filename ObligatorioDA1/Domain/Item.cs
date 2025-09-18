@@ -2,6 +2,8 @@ namespace Domain;
 
 public class Item
 {
+    private static int _counter = 0;
+    
     public string Title { get;}
     public string Brand { get;}
     public string Model { get;}
@@ -39,7 +41,8 @@ public class Item
         if (catalog == null)
             throw new ArgumentNullException("El item debe tener un catalogo asignado");
 
-        Id = 1;
+        _counter++;
+        Id = _counter;
         
         Title = title;
         Brand = brand;
