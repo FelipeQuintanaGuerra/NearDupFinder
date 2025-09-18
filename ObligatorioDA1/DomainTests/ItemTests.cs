@@ -101,4 +101,9 @@ public class ItemTests
         var item = new Item("Computadora", "", "", "a", "", catalog);
         Assert.AreEqual(catalog, item.Catalog);
     }
+    [TestMethod]
+    public void CatalogCantBeNull()
+    {
+        Assert.ThrowsException<ArgumentNullException>(() => new Item("ItemTitle", "ItemBrand", "ItemModel","ItemDescription", "ItemCategory",null));
+    }
 }
