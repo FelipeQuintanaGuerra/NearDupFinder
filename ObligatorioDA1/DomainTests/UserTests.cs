@@ -9,36 +9,36 @@ public class UserTests
     [TestMethod]
     public void UserStoresAndReturnsName()
     {
-        var user = new User("Felipe", "Quintana");
+        var user = new User("Felipe", "Quintana", "mail@mail.com");
         Assert.AreEqual("Felipe", user.Name);
     }
     [TestMethod]
     public void NameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new User("", "Quintana"));
+        Assert.ThrowsException<NullReferenceException>(() => new User("", "Quintana", "mail@mail.com"));
     }
     [TestMethod]
     public void NameWithoutNumbers()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe123", "Quintana"));
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe123", "Quintana", "mail@mail.com"));
     }
 
     //Tests apellido
     [TestMethod]
     public void UserStoresAndReturnsSurname()
     {
-        var user = new User("Felipe", "Quintana");
+        var user = new User("Felipe", "Quintana", "mail@mail.com");
         Assert.AreEqual("Quintana", user.Surname);
     }
     [TestMethod]
     public void SurnameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new User("Felipe", ""));
+        Assert.ThrowsException<NullReferenceException>(() => new User("Felipe", "", "mail@mail.com"));
     }
     [TestMethod]
     public void SurnameCantHaveNumbers()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana123"));
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana123", "mail@mail.com"));
     }
 
     

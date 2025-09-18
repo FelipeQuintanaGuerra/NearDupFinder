@@ -4,7 +4,8 @@ public class User
 {
     public string Name { get;}
     public string Surname { get;}
-    public User(string name, string surname)
+    public string Mail { get;}
+    public User(string name, string surname, string mail)
     {
         //Validadores nombre
         if (name == "")
@@ -20,5 +21,6 @@ public class User
         
         Name = name;
         Surname = surname;
+        Mail = mail;
     }
 }
