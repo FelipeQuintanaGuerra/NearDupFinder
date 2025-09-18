@@ -93,7 +93,6 @@ public class ItemTests
         Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","", "a", "qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1",catalog));
     }
     
-    //Tests titulo
     [TestMethod]
     public void ItemStoresAndReturnsCatalog()
     {
