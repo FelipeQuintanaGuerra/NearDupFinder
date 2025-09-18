@@ -43,6 +43,12 @@ public class UserTests
 
     
     //Tests email
+    [TestMethod]
+    public void UserStoresAndReturnsMail()
+    {
+        var user = new User("Felipe", "Quintana", "mail@mail.com");
+        Assert.AreEqual("mail@mail.com", user.Mail);
+    }
     
     //Tests fecha de nacimiento
     
