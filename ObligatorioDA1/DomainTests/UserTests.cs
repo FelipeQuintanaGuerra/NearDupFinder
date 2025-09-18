@@ -49,6 +49,12 @@ public class UserTests
         var user = new User("Felipe", "Quintana", "mail@mail.com");
         Assert.AreEqual("mail@mail.com", user.Mail);
     }
+    [TestMethod]
+    public void MailIsValidFormat()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana", "mail"));
+    }
+
     
     //Tests fecha de nacimiento
     
