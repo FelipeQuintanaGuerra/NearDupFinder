@@ -80,4 +80,13 @@ public class ItemTests
     {
         Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","", "a", "qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
     }
+    
+    //Tests titulo
+    [TestMethod]
+    public void ItemStoresAndReturnsCatalog()
+    {
+        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
+        var item = new Item("Computadora", "", "", "a", "", catalog);
+        Assert.AreEqual(catalog, item.Catalog);
+    }
 }
