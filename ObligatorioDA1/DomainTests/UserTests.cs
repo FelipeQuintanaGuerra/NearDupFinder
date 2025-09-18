@@ -57,6 +57,14 @@ public class UserTests
 
     
     //Tests fecha de nacimiento
+    [TestMethod]
+    public void UserStoresAndReturnsBirthDate()
+    {
+        var birthDate = new DateTime(2000, 1, 1);
+        var user = new User("Felipe", "Quintana", "felipe@mail.com",birthDate);
+        Assert.AreEqual(birthDate, user.BirthDate);
+    }
+
     
     //Tests contrasena
 }
