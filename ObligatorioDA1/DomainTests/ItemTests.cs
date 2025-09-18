@@ -6,99 +6,94 @@ namespace DomainTests;
 [TestClass]
 public class ItemTests
 {
+    private Catalog _catalog;
+    
+    [TestInitialize]
+    public void OnInitialize()
+    {
+        _catalog = new Catalog("CatalogTitle", "CatalogDescription");
+    }
+
     //Tests titulo
     [TestMethod]
     public void ItemStoresAndReturnsTitle()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        var item = new Item("Computadora", "", "", "a", "",catalog);
+        var item = new Item("Computadora", "", "", "a", "",_catalog);
         Assert.AreEqual("Computadora", item.Title);
     }
     [TestMethod]
     public void TitleCantBeEmpty()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Assert.ThrowsException<NullReferenceException>(() => new Item("", "", "","a", "",catalog));
+        Assert.ThrowsException<NullReferenceException>(() => new Item("", "", "","a", "",_catalog));
     }
     [TestMethod]
     public void TitleCantBeOver120()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Assert.ThrowsException<ArgumentException>(() => new Item("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "", "", "a", "",catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item("qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "", "", "a", "",_catalog));
     }
     
     //Tests marca
     [TestMethod]
     public void ItemStoresAndReturnsBrand()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        var item = new Item("Computadora","HP", "", "a", "",catalog);
+        var item = new Item("Computadora","HP", "", "a", "",_catalog);
         Assert.AreEqual("HP", item.Brand);
     }
     [TestMethod]
     public void BrandCantBeOver60()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "", "a", "",catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "", "a", "",_catalog));
     }
     
     //Tests modelo
     [TestMethod]
     public void ItemStoresAndReturnsModel()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        var item = new Item("Computadora","HP", "Pavilion", "a", "",catalog);
+        var item = new Item("Computadora","HP", "Pavilion", "a", "",_catalog);
         Assert.AreEqual("Pavilion", item.Model);
     }
     [TestMethod] 
     public void ModelCantBeOver60()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "a", "",catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "a", "",_catalog));
     }
     
     //Tests descripcion
     [TestMethod]
     public void ItemStoresAndReturnsDescription()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        var item = new Item("Computadora","HP", "Pavilion", "Laptop nueva", "Computacion",catalog);
+        var item = new Item("Computadora","HP", "Pavilion", "Laptop nueva", "Computacion",_catalog);
         Assert.AreEqual("Laptop nueva", item.Description);
     }
     [TestMethod]
     public void DescriptionCantBeEmpty()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Assert.ThrowsException<NullReferenceException>(() => new Item("Computadora", "", "","", "",catalog));
+        Assert.ThrowsException<NullReferenceException>(() => new Item("Computadora", "", "","", "",_catalog));
     }
     [TestMethod]
     public void DescriptionCantBeOver400()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora", "", "","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "",catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora", "", "","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "",_catalog));
     }
     
     //Tests categoria
     [TestMethod]
     public void ItemStoresAndReturnsCategory()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        var item = new Item("Computadora","HP", "Pavilion", "Laptop nueva", "Computacion",catalog);
+        var item = new Item("Computadora","HP", "Pavilion", "Laptop nueva", "Computacion",_catalog);
         Assert.AreEqual("Laptop nueva", item.Description);
     }
     [TestMethod]
     public void CategoryCantBeOver40()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","", "a", "qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1",catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","", "a", "qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1",_catalog));
     }
     
     [TestMethod]
     public void ItemStoresAndReturnsCatalog()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        var item = new Item("Computadora", "", "", "a", "", catalog);
-        Assert.AreEqual(catalog, item.Catalog);
+        var item = new Item("Computadora", "", "", "a", "",_catalog);
+        Assert.AreEqual(_catalog, item.Catalog);
     }
     [TestMethod]
     public void CatalogCantBeNull()
@@ -109,17 +104,15 @@ public class ItemTests
     [TestMethod]
     public void ItemIdMustBeGreaterThan0()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Item item = new Item("ItemTitle", "ItemBrand", "ItemModel","ItemDescription", "ItemCategory",catalog);
+        Item item = new Item("ItemTitle", "ItemBrand", "ItemModel","ItemDescription", "ItemCategory",_catalog);
         Assert.IsTrue(item.Id>0);
     }
     
     [TestMethod]
     public void DifferentItemsMustHaveDifferentId()
     {
-        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Item item1 = new Item("Item1Title", "Item1Brand", "Item1Model","Item1Description", "Item1Category",catalog);
-        Item item2 = new Item("Item2Title", "Item2Brand", "Item2Model","Item2Description", "Item2Category",catalog);
+        Item item1 = new Item("Item1Title", "Item1Brand", "Item1Model","Item1Description", "Item1Category",_catalog);
+        Item item2 = new Item("Item2Title", "Item2Brand", "Item2Model","Item2Description", "Item2Category",_catalog);
         Assert.IsTrue(item1.Id != item2.Id);
     }
 }
