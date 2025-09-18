@@ -28,7 +28,8 @@ public class User
             throw new ArgumentException("El mail tiene que ser del formato _@_.com.");
         
         //Validadores fecha de nacimiento
-        
+        if (birthDate > DateTime.Now)
+            throw new ArgumentException("La fecha no puede ser posterior a la actual");
         
         Name = name;
         Surname = surname;
