@@ -36,8 +36,11 @@ public class User
             throw new ArgumentException("La fecha no puede ser menor al 1/1/1900.");
 
         //Validadores contrasena
-        if(IsValidPassword(password))
-
+        if(!IsValidPassword(password))
+            throw new ArgumentException("La contraseña no cumple todos los requisitos");
+        //REVISAR ESTO
+        //FALTA PASARLA A HASH
+            
         
         Name = name;
         Surname = surname;
