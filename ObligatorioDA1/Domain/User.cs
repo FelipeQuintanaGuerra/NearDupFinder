@@ -44,6 +44,8 @@ public class User
             throw new ArgumentException("La contraseña debe tener al menos una minuscula.");
         if (!password.Any(char.IsDigit))
             throw new ArgumentException("La contraseña debe contener al menos un número.");
+        if (!password.Any(c => !char.IsLetterOrDigit(c)))
+            throw new ArgumentException("La contraseña debe contener al menos un carácter especial.");
 
 
         
