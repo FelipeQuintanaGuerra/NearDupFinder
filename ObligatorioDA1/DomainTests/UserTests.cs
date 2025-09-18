@@ -107,4 +107,10 @@ public class UserTests
         Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Pass1."));
     }
+    [TestMethod]
+    public void PasswordHasUpper()
+    {
+        Assert.ThrowsException<ArgumentException>(() =>
+            new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "password1."));
+    }
 }
