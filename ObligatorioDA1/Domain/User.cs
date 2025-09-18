@@ -40,7 +40,9 @@ public class User
             throw new ArgumentException("La contraseña debe tener al menos 8 caracteres.");
         if (!password.Any(char.IsUpper))
             throw new ArgumentException("La contraseña debe tener al menos una mayúscula.");
-            
+        if (!password.Any(char.IsLower))
+            throw new ArgumentException("La contraseña debe tener al menos una minuscula.");
+
         
         Name = name;
         Surname = surname;
