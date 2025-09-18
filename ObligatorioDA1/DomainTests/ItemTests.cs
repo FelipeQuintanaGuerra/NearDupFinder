@@ -16,7 +16,7 @@ public class ItemTests
     [TestMethod]
     public void TitleCantBeEmpty()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Item("", "", "","a", ""));
+        Assert.ThrowsException<NullReferenceException>(() => new Item("", "", "","a", ""));
     }
     [TestMethod]
     public void TitleCantBeOver120()
@@ -60,7 +60,7 @@ public class ItemTests
     [TestMethod]
     public void DescriptionCantBeEmpty()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora", "", "","", ""));
+        Assert.ThrowsException<NullReferenceException>(() => new Item("Computadora", "", "","", ""));
     }
     [TestMethod]
     public void DescriptionCantBeOver400()

@@ -15,7 +15,7 @@ public class CatalogTests
     [TestMethod]
     public void TitleCantBeEmpty()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Catalog("", "a"));
+        Assert.ThrowsException<NullReferenceException>(() => new Catalog("", "a"));
     }
     [TestMethod]
     public void TitleCantBeOver120()
@@ -33,7 +33,7 @@ public class CatalogTests
     [TestMethod]
     public void DescriptionCantBeEmpty()
     {
-        Assert.ThrowsException<ArgumentException>(() => new Catalog("Catalogo", ""));
+        Assert.ThrowsException<NullReferenceException>(() => new Catalog("Catalogo", ""));
     }
     [TestMethod]
     public void DescriptionCantBeOver400()

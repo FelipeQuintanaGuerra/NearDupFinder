@@ -9,13 +9,13 @@ public class Catalog
     {
         //Validadores titulo
         if (title == "")
-            throw new ArgumentException("El titulo no puede estar vacío.");
+            throw new NullReferenceException("El titulo no puede estar vacío.");
         if (title.Length > 120)
             throw new ArgumentException("El titulo es mas largo de lo permitido (120)");
 
         //Validadores descripcion
         if (description == "")
-            throw new ArgumentException("La descripcion no puede estar vacía.");
+            throw new NullReferenceException("La descripcion no puede estar vacía.");
         if (description.Length > 400)
             throw new ArgumentException("La marca es mas larga de lo permitido (400)");
 

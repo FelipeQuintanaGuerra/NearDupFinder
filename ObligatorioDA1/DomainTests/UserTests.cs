@@ -15,7 +15,7 @@ public class UserTests
     [TestMethod]
     public void NameCantBeEmpty()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("", "Quintana"));
+        Assert.ThrowsException<NullReferenceException>(() => new User("", "Quintana"));
     }
     [TestMethod]
     public void NameWithoutNumbers()
@@ -33,7 +33,7 @@ public class UserTests
     [TestMethod]
     public void SurnameCantBeEmpty()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", ""));
+        Assert.ThrowsException<NullReferenceException>(() => new User("Felipe", ""));
     }
     [TestMethod]
     public void SurnameCantHaveNumbers()
