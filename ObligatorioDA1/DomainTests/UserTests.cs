@@ -12,15 +12,19 @@ public class UserTests
         var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1.");
         Assert.AreEqual("Felipe", user.Name);
     }
+
     [TestMethod]
     public void NameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new User("", "Quintana", "mail@mail.com", DateTime.Today, "Password1."));
+        Assert.ThrowsException<NullReferenceException>(() =>
+            new User("", "Quintana", "mail@mail.com", DateTime.Today, "Password1."));
     }
+
     [TestMethod]
     public void NameWithoutNumbers()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe123", "Quintana", "mail@mail.com", DateTime.Today, "Password1."));
+        Assert.ThrowsException<ArgumentException>(() =>
+            new User("Felipe123", "Quintana", "mail@mail.com", DateTime.Today, "Password1."));
     }
 
     //Tests apellido
@@ -30,18 +34,22 @@ public class UserTests
         var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1.");
         Assert.AreEqual("Quintana", user.Surname);
     }
+
     [TestMethod]
     public void SurnameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new User("Felipe", "", "mail@mail.com", DateTime.Today, "Password1."));
+        Assert.ThrowsException<NullReferenceException>(() =>
+            new User("Felipe", "", "mail@mail.com", DateTime.Today, "Password1."));
     }
+
     [TestMethod]
     public void SurnameCantHaveNumbers()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana123", "mail@mail.com", DateTime.Today, "Password1."));
+        Assert.ThrowsException<ArgumentException>(() =>
+            new User("Felipe", "Quintana123", "mail@mail.com", DateTime.Today, "Password1."));
     }
 
-    
+
     //Tests email
     [TestMethod]
     public void UserStoresAndReturnsMail()
@@ -49,21 +57,24 @@ public class UserTests
         var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1.");
         Assert.AreEqual("mail@mail.com", user.Mail);
     }
+
     [TestMethod]
     public void MailIsValidFormat()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana", "mail", DateTime.Today, "Password1."));
+        Assert.ThrowsException<ArgumentException>(() =>
+            new User("Felipe", "Quintana", "mail", DateTime.Today, "Password1."));
     }
 
-    
+
     //Tests fecha de nacimiento
     [TestMethod]
     public void UserStoresAndReturnsBirthDate()
     {
         var birthDate = new DateTime(2000, 1, 1);
-        var user = new User("Felipe", "Quintana", "felipe@mail.com",birthDate, "Password1.");
+        var user = new User("Felipe", "Quintana", "felipe@mail.com", birthDate, "Password1.");
         Assert.AreEqual(birthDate, user.BirthDate);
     }
+
     [TestMethod]
     public void BirthDateCantBeFuture()
     {
@@ -71,6 +82,7 @@ public class UserTests
         Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "Quintana", "mail@mail.com", futureDate, "Password1."));
     }
+
     [TestMethod]
     public void BirthDateCantBeTooOld()
     {
@@ -79,8 +91,8 @@ public class UserTests
             new User("Felipe", "Quintana", "mail@mail.com", oldestDate, "Password1."));
     }
     //Tests para corregir el formato del cumpleanos
-    
-    
+
+
     //Tests contrasena
     [TestMethod]
     public void UserStoresAndReturnsPassword()
@@ -89,4 +101,10 @@ public class UserTests
         Assert.AreEqual("Password1.", user.Password);
     }
 
+    [TestMethod]
+    public void PasswordLongerThan8()
+    {
+        Assert.ThrowsException<ArgumentException>(() =>
+            new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Pass1."));
+    }
 }
