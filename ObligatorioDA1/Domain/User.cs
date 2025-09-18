@@ -33,8 +33,14 @@ public class User
             throw new ArgumentException("La fecha no puede ser posterior a la actual");
         var oldestDate = new DateTime(1900, 1, 1);
         if(birthDate < oldestDate)
-            throw new ArgumentException("La fecha no puede ser menor al 1/1/1900");
+            throw new ArgumentException("La fecha no puede ser menor al 1/1/1900.");
 
+        //Validadores contrasena
+        if(password.Length < 8)
+            throw new ArgumentException("La contraseña debe tener al menos 8 caracteres.");
+
+            
+        
         Name = name;
         Surname = surname;
         Mail = mail;
