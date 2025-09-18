@@ -78,6 +78,8 @@ public class UserTests
         Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "Quintana", "mail@mail.com", oldestDate ));
     }
+    //Tests para corregir el formato del cumpleanos
+    
     
     //Tests contrasena
 }
