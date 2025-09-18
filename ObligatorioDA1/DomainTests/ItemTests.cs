@@ -113,4 +113,13 @@ public class ItemTests
         Item item = new Item("ItemTitle", "ItemBrand", "ItemModel","ItemDescription", "ItemCategory",catalog);
         Assert.IsTrue(item.Id>0);
     }
+    
+    [TestMethod]
+    public void DifferentItemsMustHaveDifferentId()
+    {
+        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
+        Item item1 = new Item("Item1Title", "Item1Brand", "Item1Model","Item1Description", "Item1Category",catalog);
+        Item item2 = new Item("Item2Title", "Item2Brand", "Item2Model","Item2Description", "Item2Category",catalog);
+        Assert.IsTrue(item1.Id != item2.Id);
+    }
 }
