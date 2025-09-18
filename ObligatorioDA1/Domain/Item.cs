@@ -7,8 +7,9 @@ public class Item
     public string Model { get;}
     public string Description { get;}
     public string Category { get;}
-    
-    public Item(string title, string brand, string model, string description, string category)
+    public Catalog Catalog { get; }
+
+    public Item(string title, string brand, string model, string description, string category, Catalog catalog)
     {
         //Validadores titulo
         if (title == "")
@@ -39,5 +40,6 @@ public class Item
         Model = model;
         Description = description;
         Category = category;
+        Catalog = catalog;
     }
 }
