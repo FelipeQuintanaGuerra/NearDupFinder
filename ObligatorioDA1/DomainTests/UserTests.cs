@@ -125,4 +125,10 @@ public class UserTests
         Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password."));
     }
+    [TestMethod]
+    public void PasswordHasSpecial()
+    {
+        Assert.ThrowsException<ArgumentException>(() =>
+            new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1"));
+    }
 }
