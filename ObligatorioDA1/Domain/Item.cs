@@ -32,8 +32,8 @@ public class Item
             throw new ArgumentException("La marca es mas larga de lo permitido (400)");
 
         //Validadores categoria
-        if (category.Length > 60)
-            throw new ArgumentException("La categoria es mas larga de lo permitido (60)");
+        if (category.Length > 40)
+            throw new ArgumentException("La categoria es mas larga de lo permitido (40)");
 
         if (catalog == null)
             throw new ArgumentNullException("El item debe tener un catalogo asignado");

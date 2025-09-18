@@ -87,10 +87,10 @@ public class ItemTests
         Assert.AreEqual("Laptop nueva", item.Description);
     }
     [TestMethod]
-    public void CategoryCantBeOver60()
+    public void CategoryCantBeOver40()
     {
         Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
-        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","", "a", "qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1",catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item("Computadora","","", "a", "qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1",catalog));
     }
     
     [TestMethod]
