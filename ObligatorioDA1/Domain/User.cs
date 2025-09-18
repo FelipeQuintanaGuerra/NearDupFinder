@@ -38,7 +38,8 @@ public class User
         //Validadores contrasena
         if(password.Length < 8)
             throw new ArgumentException("La contraseña debe tener al menos 8 caracteres.");
-
+        if (!password.Any(char.IsUpper))
+            throw new ArgumentException("La contraseña debe tener al menos una mayúscula.");
             
         
         Name = name;
