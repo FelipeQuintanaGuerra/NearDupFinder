@@ -8,7 +8,8 @@ public class User
     public string Surname { get;}
     public string Mail { get;}
     public DateTime  BirthDate { get;}
-    public User(string name, string surname, string mail, DateTime birthDate)
+    public string Password { get;}
+    public User(string name, string surname, string mail, DateTime birthDate, string password)
     {
         //Validadores nombre
         if (name == "")
@@ -38,5 +39,6 @@ public class User
         Surname = surname;
         Mail = mail;
         BirthDate = birthDate;
+        Password = password;
     }
 }
