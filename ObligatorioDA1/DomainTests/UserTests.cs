@@ -113,4 +113,10 @@ public class UserTests
         Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "password1."));
     }
+    [TestMethod]
+    public void PasswordHasLower()
+    {
+        Assert.ThrowsException<ArgumentException>(() =>
+            new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "PASSWORD1."));
+    }
 }
