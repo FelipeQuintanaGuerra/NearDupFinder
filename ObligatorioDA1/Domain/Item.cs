@@ -8,6 +8,7 @@ public class Item
     public string Description { get;}
     public string Category { get;}
     public Catalog Catalog { get; }
+    public int Id { get; }
 
     public Item(string title, string brand, string model, string description, string category, Catalog catalog)
     {
@@ -37,6 +38,8 @@ public class Item
 
         if (catalog == null)
             throw new ArgumentNullException("El item debe tener un catalogo asignado");
+
+        Id = 1;
         
         Title = title;
         Brand = brand;
