@@ -74,7 +74,7 @@ public class UserTests
     [TestMethod]
     public void BirthDateCantBeTooOld()
     {
-        var oldestDate = new DateTime(1900, 1, 1);
+        var oldestDate = new DateTime(1899, 12, 31);
         Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "Quintana", "mail@mail.com", oldestDate ));
     }

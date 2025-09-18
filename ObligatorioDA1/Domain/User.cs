@@ -30,7 +30,10 @@ public class User
         //Validadores fecha de nacimiento
         if (birthDate > DateTime.Now)
             throw new ArgumentException("La fecha no puede ser posterior a la actual");
-        
+        var oldestDate = new DateTime(1900, 1, 1);
+        if(birthDate < oldestDate)
+            throw new ArgumentException("La fecha no puede ser menor al 1/1/1900");
+
         Name = name;
         Surname = surname;
         Mail = mail;
