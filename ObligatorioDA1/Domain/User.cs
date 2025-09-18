@@ -36,7 +36,20 @@ public class User
             throw new ArgumentException("La fecha no puede ser menor al 1/1/1900.");
 
         //Validadores contrasena
-        if(password.Length < 8)
+        if(IsValidPassword(password))
+
+        
+        Name = name;
+        Surname = surname;
+        Mail = mail;
+        BirthDate = birthDate;
+        Password = password;
+    }
+
+    public bool IsValidPassword(string password)
+    {
+        bool isValid = false;
+        if (password.Length < 8)
             throw new ArgumentException("La contraseña debe tener al menos 8 caracteres.");
         if (!password.Any(char.IsUpper))
             throw new ArgumentException("La contraseña debe tener al menos una mayúscula.");
@@ -46,13 +59,7 @@ public class User
             throw new ArgumentException("La contraseña debe contener al menos un número.");
         if (!password.Any(c => !char.IsLetterOrDigit(c)))
             throw new ArgumentException("La contraseña debe contener al menos un carácter especial.");
-
-
-        
-        Name = name;
-        Surname = surname;
-        Mail = mail;
-        BirthDate = birthDate;
-        Password = password;
+        isValid = true;
+        return isValid;
     }
 }
