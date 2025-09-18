@@ -7,7 +7,8 @@ public class User
     public string Name { get;}
     public string Surname { get;}
     public string Mail { get;}
-    public User(string name, string surname, string mail)
+    public DateTime  BirthDate { get;}
+    public User(string name, string surname, string mail, DateTime birthDate)
     {
         //Validadores nombre
         if (name == "")
@@ -26,8 +27,12 @@ public class User
         if (!Regex.IsMatch(mail, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.com$", RegexOptions.IgnoreCase))
             throw new ArgumentException("El mail tiene que ser del formato _@_.com.");
         
+        //Validadores fecha de nacimiento
+        
+        
         Name = name;
         Surname = surname;
         Mail = mail;
+        BirthDate = birthDate;
     }
 }

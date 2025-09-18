@@ -9,36 +9,36 @@ public class UserTests
     [TestMethod]
     public void UserStoresAndReturnsName()
     {
-        var user = new User("Felipe", "Quintana", "mail@mail.com");
+        var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today);
         Assert.AreEqual("Felipe", user.Name);
     }
     [TestMethod]
     public void NameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new User("", "Quintana", "mail@mail.com"));
+        Assert.ThrowsException<NullReferenceException>(() => new User("", "Quintana", "mail@mail.com", DateTime.Today));
     }
     [TestMethod]
     public void NameWithoutNumbers()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe123", "Quintana", "mail@mail.com"));
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe123", "Quintana", "mail@mail.com", DateTime.Today));
     }
 
     //Tests apellido
     [TestMethod]
     public void UserStoresAndReturnsSurname()
     {
-        var user = new User("Felipe", "Quintana", "mail@mail.com");
+        var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today);
         Assert.AreEqual("Quintana", user.Surname);
     }
     [TestMethod]
     public void SurnameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new User("Felipe", "", "mail@mail.com"));
+        Assert.ThrowsException<NullReferenceException>(() => new User("Felipe", "", "mail@mail.com", DateTime.Today));
     }
     [TestMethod]
     public void SurnameCantHaveNumbers()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana123", "mail@mail.com"));
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana123", "mail@mail.com", DateTime.Today));
     }
 
     
@@ -46,13 +46,13 @@ public class UserTests
     [TestMethod]
     public void UserStoresAndReturnsMail()
     {
-        var user = new User("Felipe", "Quintana", "mail@mail.com");
+        var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today);
         Assert.AreEqual("mail@mail.com", user.Mail);
     }
     [TestMethod]
     public void MailIsValidFormat()
     {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana", "mail"));
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana", "mail", DateTime.Today));
     }
 
     
