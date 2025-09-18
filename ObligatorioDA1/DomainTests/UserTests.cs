@@ -64,7 +64,13 @@ public class UserTests
         var user = new User("Felipe", "Quintana", "felipe@mail.com",birthDate);
         Assert.AreEqual(birthDate, user.BirthDate);
     }
-
+    [TestMethod]
+    public void BirthDateCannBeFuture()
+    {
+        var futureDate = DateTime.Today.AddDays(1);
+        Assert.ThrowsException<ArgumentException>(() =>
+            new User("Felipe", "Quintana", "mail@mail.com", futureDate ));
+    }
     
     //Tests contrasena
 }
