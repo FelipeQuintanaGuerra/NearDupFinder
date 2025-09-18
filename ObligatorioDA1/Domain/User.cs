@@ -1,4 +1,6 @@
-﻿namespace Domain;
+﻿using System.Text.RegularExpressions;
+
+namespace Domain;
 
 public class User
 {
@@ -18,6 +20,11 @@ public class User
             throw new NullReferenceException("El apellido no puede estar vacío.");
         if (!surname.All(char.IsLetter))
             throw new ArgumentException("El apellido solo puede contener letras.");
+
+        //Validadores apellido
+
+        if (!Regex.IsMatch(mail, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.com$", RegexOptions.IgnoreCase))
+            throw new ArgumentException("El mail tiene que ser del formato _@_.com.");
         
         Name = name;
         Surname = surname;
