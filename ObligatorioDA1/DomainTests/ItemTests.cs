@@ -105,4 +105,12 @@ public class ItemTests
     {
         Assert.ThrowsException<ArgumentNullException>(() => new Item("ItemTitle", "ItemBrand", "ItemModel","ItemDescription", "ItemCategory",null));
     }
+
+    [TestMethod]
+    public void ItemIdMustBeGreaterThan0()
+    {
+        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
+        Item item = new Item("ItemTitle", "ItemBrand", "ItemModel","ItemDescription", "ItemCategory",catalog);
+        Assert.IsTrue(item.Id>0);
+    }
 }
