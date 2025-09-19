@@ -83,8 +83,6 @@ public class User
         return String.All(char.IsLetter);
     }
     
-    
-    
     //Funciones auxiliares Password
     
     public static string HashPassword(string password, string salt)

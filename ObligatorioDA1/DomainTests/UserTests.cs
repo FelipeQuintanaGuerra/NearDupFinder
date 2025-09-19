@@ -82,6 +82,12 @@ public class UserTests
         Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "Quintana", "mail@mail.com", futureDate, "Password1."));
     }
+    [TestMethod]
+    public void BirthDateShowsCorrectFormat()
+    {
+        var birthDate = new DateTime(2000, 1, 21);
+        var user = new User("Felipe", "Quintana", "felipe@mail.com", birthDate, "Password1.");
+        Assert.AreEqual("1-21-2000", user.BirthDateToString(birthDate));    }
 
     [TestMethod]
     public void BirthDateCantBeTooOld()
@@ -90,14 +96,7 @@ public class UserTests
         Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "Quintana", "mail@mail.com", oldestDate, "Password1."));
     }
-    [TestMethod]
-    public void BirthDateIsCorrectFormat()
-    {
-        var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 21),"Password1.");
-        Assert.AreEqual("1-21-2000", user.BirthDate);
-    }
-    //Tests para corregir el formato del cumpleanos
-
+   
 
     //Tests contrasena
     [TestMethod]
