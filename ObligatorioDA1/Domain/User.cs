@@ -1,4 +1,6 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Domain;
 
@@ -46,7 +48,7 @@ public class User
         Surname = surname;
         Mail = mail;
         BirthDate = birthDate;
-        Password = password;
+        Password = HashPassword(password);
     }
 
     public bool IsValidPassword(string password)
@@ -64,5 +66,12 @@ public class User
             throw new ArgumentException("La contraseña debe contener al menos un carácter especial.");
         isValid = true;
         return isValid;
+    }
+    private static string HashPassword(string password)
+    {
+        using var sha = SHA256.Create();
+        var bytes = Encoding.UTF8.GetBytes(password);
+        var hashBytes = sha.ComputeHash(bytes);
+        return Convert.ToHexString(hashBytes); // .NET 5+ → devuelve string hex
     }
 }
