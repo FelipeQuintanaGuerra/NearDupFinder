@@ -83,4 +83,10 @@ public class User
         rng.GetBytes(saltBytes);
         return Convert.ToBase64String(saltBytes);
     }
+    
+    public bool VerifyPassword(string password)
+    {
+        var hashToCheck = HashPassword(password, Salt);
+        return hashToCheck == Password;
+    }
 }
