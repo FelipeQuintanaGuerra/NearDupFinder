@@ -84,6 +84,7 @@ public class User
     }
     
     
+    
     //Funciones auxiliares Password
     
     public static string HashPassword(string password, string salt)
