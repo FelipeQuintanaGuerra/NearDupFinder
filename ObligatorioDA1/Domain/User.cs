@@ -15,19 +15,19 @@ public class User
     public User(string name, string surname, string mail, DateTime birthDate, string password)
     {
         //Validadores nombre
-        if (name == "")
+        if (IsEmpty(name))
             throw new NullReferenceException("El nombre no puede estar vacío.");
-        if (!name.All(char.IsLetter))
+        if (!IsLetterOnly(name))
             throw new ArgumentException("El nombre solo puede contener letras.");
         
         //Validadores apellido
-        if (surname == "")
+        if (IsEmpty(surname))
             throw new NullReferenceException("El apellido no puede estar vacío.");
-        if (!surname.All(char.IsLetter))
+        if (!IsLetterOnly(surname))
             throw new ArgumentException("El apellido solo puede contener letras.");
 
-        //Validadores apellido
-        if (!Regex.IsMatch(mail, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.com$", RegexOptions.IgnoreCase))
+        //Validadores mail
+        if (!IsValidMail(mail))
             throw new ArgumentException("El mail tiene que ser del formato _@_.com.");
         
         //Validadores fecha de nacimiento
@@ -51,7 +51,24 @@ public class User
         Salt = salt;
         Password = HashPassword(password, salt);
     }
+    //Funciones auxiliares genericas
+    public bool IsEmpty(string String)
+    {
+        return string.IsNullOrEmpty(String);
+    }
 
+    public bool IsLetterOnly(string String)
+    {
+        return String.All(char.IsLetter);
+    }
+    
+    //Funciones auxiliares Mail
+    public bool IsValidMail(string mail)
+    {
+        return Regex.IsMatch(mail, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.com$", RegexOptions.IgnoreCase);
+    }
+    
+    //Funciones auxiliares Password
     public bool IsValidPassword(string password)
     {
         bool isValid = false;
@@ -75,7 +92,6 @@ public class User
         var hash = pbkdf2.GetBytes(32); // 256 bits
         return Convert.ToBase64String(hash);
     }
-
     private static string GenerateSalt()
     {
         var saltBytes = new byte[16];
@@ -83,7 +99,6 @@ public class User
         rng.GetBytes(saltBytes);
         return Convert.ToBase64String(saltBytes);
     }
-    
     public bool VerifyPassword(string password)
     {
         var hashToCheck = HashPassword(password, Salt);

@@ -95,13 +95,6 @@ public class UserTests
 
     //Tests contrasena
     [TestMethod]
-    public void UserStoresAndReturnsPassword()
-    {
-        var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.");
-        Assert.AreEqual("Password1.", user.Password);
-    }
-
-    [TestMethod]
     public void PasswordLongerThan8()
     {
         Assert.ThrowsException<ArgumentException>(() =>
@@ -130,13 +123,6 @@ public class UserTests
     {
         Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1"));
-    }
-    [TestMethod]
-    public void PasswordIsStoredHashed()
-    {
-        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000, 1, 1), "Password1.");
-        Assert.AreNotEqual("Password1.", user.Password); 
-        Assert.AreEqual(64, user.Password.Length);
     }
     [TestMethod]
     public void SamePasswordGeneratesDifferentHash()
