@@ -9,7 +9,7 @@ public class UserTests
     [TestMethod]
     public void UserStoresAndReturnsName()
     {
-        var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1.");
+        var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.");
         Assert.AreEqual("Felipe", user.Name);
     }
 
@@ -17,21 +17,21 @@ public class UserTests
     public void NameCantBeEmpty()
     {
         Assert.ThrowsException<NullReferenceException>(() =>
-            new User("", "Quintana", "mail@mail.com", DateTime.Today, "Password1."));
+            new User("", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1."));
     }
 
     [TestMethod]
     public void NameWithoutNumbers()
     {
         Assert.ThrowsException<ArgumentException>(() =>
-            new User("Felipe123", "Quintana", "mail@mail.com", DateTime.Today, "Password1."));
+            new User("Felipe123", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1."));
     }
 
     //Tests apellido
     [TestMethod]
     public void UserStoresAndReturnsSurname()
     {
-        var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1.");
+        var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.");
         Assert.AreEqual("Quintana", user.Surname);
     }
 
@@ -39,14 +39,14 @@ public class UserTests
     public void SurnameCantBeEmpty()
     {
         Assert.ThrowsException<NullReferenceException>(() =>
-            new User("Felipe", "", "mail@mail.com", DateTime.Today, "Password1."));
+            new User("Felipe", "", "mail@mail.com", new DateTime(2000, 1, 1), "Password1."));
     }
 
     [TestMethod]
     public void SurnameCantHaveNumbers()
     {
         Assert.ThrowsException<ArgumentException>(() =>
-            new User("Felipe", "Quintana123", "mail@mail.com", DateTime.Today, "Password1."));
+            new User("Felipe", "Quintana123", "mail@mail.com", new DateTime(2000, 1, 1), "Password1."));
     }
 
 
@@ -54,7 +54,7 @@ public class UserTests
     [TestMethod]
     public void UserStoresAndReturnsMail()
     {
-        var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1.");
+        var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.");
         Assert.AreEqual("mail@mail.com", user.Mail);
     }
 
@@ -62,7 +62,7 @@ public class UserTests
     public void MailIsValidFormat()
     {
         Assert.ThrowsException<ArgumentException>(() =>
-            new User("Felipe", "Quintana", "mail", DateTime.Today, "Password1."));
+            new User("Felipe", "Quintana", "mail", new DateTime(2000, 1, 1), "Password1."));
     }
 
 
@@ -97,7 +97,7 @@ public class UserTests
     [TestMethod]
     public void UserStoresAndReturnsPassword()
     {
-        var user = new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1.");
+        var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.");
         Assert.AreEqual("Password1.", user.Password);
     }
 
@@ -105,30 +105,37 @@ public class UserTests
     public void PasswordLongerThan8()
     {
         Assert.ThrowsException<ArgumentException>(() =>
-            new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Pass1."));
+            new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Pass1."));
     }
     [TestMethod]
     public void PasswordHasUpper()
     {
         Assert.ThrowsException<ArgumentException>(() =>
-            new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "password1."));
+            new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "password1."));
     }
     [TestMethod]
     public void PasswordHasLower()
     {
         Assert.ThrowsException<ArgumentException>(() =>
-            new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "PASSWORD1."));
+            new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "PASSWORD1."));
     }
     [TestMethod]
     public void PasswordHasNumber()
     {
         Assert.ThrowsException<ArgumentException>(() =>
-            new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password."));
+            new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password."));
     }
     [TestMethod]
     public void PasswordHasSpecial()
     {
         Assert.ThrowsException<ArgumentException>(() =>
-            new User("Felipe", "Quintana", "mail@mail.com", DateTime.Today, "Password1"));
+            new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1"));
+    }
+    [TestMethod]
+    public void PasswordIsStoredHashed()
+    {
+        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000, 1, 1), "Password1.");
+        Assert.AreNotEqual("Password1.", user.Password); 
+        Assert.AreEqual(64, user.Password.Length);
     }
 }
