@@ -11,6 +11,7 @@ public class User
     public string Mail { get;}
     public DateTime  BirthDate { get;}
     public string Password { get;}
+    public string Salt { get; }
     public User(string name, string surname, string mail, DateTime birthDate, string password)
     {
         //Validadores nombre
@@ -42,13 +43,15 @@ public class User
             throw new ArgumentException("La contraseña no cumple todos los requisitos");
         //REVISAR ESTO
         //FALTA PASARLA A HASH
-            
+        string salt = GenerateSalt();    
+        
         
         Name = name;
         Surname = surname;
         Mail = mail;
         BirthDate = birthDate;
-        Password = HashPassword(password);
+        Salt = salt;
+        Password = HashPassword(password, salt);
     }
 
     public bool IsValidPassword(string password)
@@ -67,11 +70,19 @@ public class User
         isValid = true;
         return isValid;
     }
-    private static string HashPassword(string password)
+    public static string HashPassword(string password, string salt)
     {
-        using var sha = SHA256.Create();
-        var bytes = Encoding.UTF8.GetBytes(password);
-        var hashBytes = sha.ComputeHash(bytes);
-        return Convert.ToHexString(hashBytes); // .NET 5+ → devuelve string hex
+        var saltBytes = Convert.FromBase64String(salt);
+        using var pbkdf2 = new Rfc2898DeriveBytes(password, saltBytes, 100_000, HashAlgorithmName.SHA256);
+        var hash = pbkdf2.GetBytes(32); // 256 bits
+        return Convert.ToBase64String(hash);
+    }
+
+    private static string GenerateSalt()
+    {
+        var saltBytes = new byte[16];
+        using var rng = RandomNumberGenerator.Create();
+        rng.GetBytes(saltBytes);
+        return Convert.ToBase64String(saltBytes);
     }
 }
