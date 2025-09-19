@@ -146,4 +146,11 @@ public class UserTests
 
         Assert.AreNotEqual(user.Password, user2.Password); 
     }
+    [TestMethod]
+    public void CanVerifyPassword()
+    {
+        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@");
+        Assert.IsTrue(user.VerifyPassword("Password123@"));
+        Assert.IsFalse(user.VerifyPassword("Wrong123@"));
+    }
 }

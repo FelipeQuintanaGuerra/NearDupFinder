@@ -27,7 +27,6 @@ public class User
             throw new ArgumentException("El apellido solo puede contener letras.");
 
         //Validadores apellido
-
         if (!Regex.IsMatch(mail, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.com$", RegexOptions.IgnoreCase))
             throw new ArgumentException("El mail tiene que ser del formato _@_.com.");
         
@@ -42,7 +41,6 @@ public class User
         if(!IsValidPassword(password))
             throw new ArgumentException("La contraseña no cumple todos los requisitos");
         //REVISAR ESTO
-        //FALTA PASARLA A HASH
         string salt = GenerateSalt();    
         
         
