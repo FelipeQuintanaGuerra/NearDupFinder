@@ -138,4 +138,12 @@ public class UserTests
         Assert.AreNotEqual("Password1.", user.Password); 
         Assert.AreEqual(64, user.Password.Length);
     }
+    [TestMethod]
+    public void SamePasswordGeneratesDifferentHash()
+    {
+        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000, 1, 1), "Password1.");
+        var user2 = new User("Antony", "Correa", "antony@mail.com", new DateTime(2000, 1, 1), "Password1.");
+
+        Assert.AreNotEqual(user.Password, user2.Password); 
+    }
 }
