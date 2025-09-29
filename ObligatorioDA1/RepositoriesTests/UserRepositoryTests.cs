@@ -35,4 +35,12 @@ public class UserRepositoryTests
         var allUsers = _userRepository.GetAll();
         Assert.IsTrue(allUsers.Contains(user1));
     }
+    
+    [TestMethod]
+    public void GetUserByEmailShouldReturnUserWhenUserExists()
+    {
+        _userRepository.Add(user1);
+        var result = _userRepository.GetUserByEmail(user1.Mail);
+        Assert.AreEqual(result?.Mail, user1.Mail);
+    }
 }
