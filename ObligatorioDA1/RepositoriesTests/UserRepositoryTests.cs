@@ -1,0 +1,38 @@
+using Domain;
+using Repositories;
+
+namespace RepositoriesTests;
+
+
+[TestClass]
+public class UserRepositoryTests
+{
+    private UserRepository _userRepository;
+    private User user1;
+    private User user2;
+
+    [TestInitialize]
+    public void Initializer()
+    {
+        _userRepository = new UserRepository();
+        user1 = new User("Felipe", "Quintana", "felipe@gmail.com", new DateTime(2000, 1, 1), "Password1!");
+        user2 = new User("Antony",  "Correa", "antony@gmail.com",new DateTime(2000, 1, 1), "Password1.");
+    }
+    
+    [TestMethod]
+    public void GetAllShouldReturnAllUsers()
+    {
+        _userRepository.Add(user1);
+        _userRepository.Add(user2);
+        var allUsers = _userRepository.GetAll();
+        Assert.AreEqual(2, allUsers.Count);
+    }
+    
+    [TestMethod]
+    public void AddShouldStoreTheUser()
+    {
+        _userRepository.Add(user1);
+        var allUsers = _userRepository.GetAll();
+        Assert.IsTrue(allUsers.Contains(user1));
+    }
+}
