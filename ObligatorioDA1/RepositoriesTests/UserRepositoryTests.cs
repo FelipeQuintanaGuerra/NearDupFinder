@@ -41,6 +41,8 @@ public class UserRepositoryTests
     {
         _userRepository.Add(user1);
         var result = _userRepository.GetUserByEmail(user1.Mail);
+        var result2 = _userRepository.GetUserByEmail(user2.Mail);
         Assert.AreEqual(result?.Mail, user1.Mail);
+        Assert.IsNull(result2?.Mail);
     }
 }

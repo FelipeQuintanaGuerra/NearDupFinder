@@ -21,4 +21,10 @@ public class UserRepository
         _users.Add(user.Mail, user);
     }
     
+    public User? GetUserByEmail(string email)
+    {
+        _users.TryGetValue(email, out var user);
+        return user;
+    }
+    
 }
