@@ -20,9 +20,7 @@ public class User
         ValidateMail(mail);
         ValidateDate(birthDate);
         ValidatePassword(password);
-        
-        if (!Enum.IsDefined(typeof(UserRoles), role))
-            throw new ArgumentException("Invalid role value");
+        ValidateRole(role);
         
 
         
@@ -34,6 +32,12 @@ public class User
         Salt = salt;
         Password = HashPassword(password, salt);
         Role = (UserRoles)role;
+    }
+
+    private static void ValidateRole(int role)
+    {
+        if (!Enum.IsDefined(typeof(UserRoles), role))
+            throw new ArgumentException("Invalid role value");
     }
 
     private static void ValidatePassword(string password)
