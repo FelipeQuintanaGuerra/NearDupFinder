@@ -13,6 +13,13 @@ public class CatalogRepository
 
     public void Add(Catalog catalog)
     {
-        _catalogs.Add(catalog);
+        if (catalog == null)
+        {
+            throw new ArgumentNullException(nameof(catalog),"Catalog must not be null");
+        }
+        else
+        {
+            _catalogs.Add(catalog);
+        }
     }
 }
