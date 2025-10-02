@@ -36,4 +36,13 @@ public class CatalogRepositoryTests
         CatalogRepository catalogRepository = new CatalogRepository();
         catalogRepository.Add(null);
     }
+    
+    [TestMethod]
+    public void CatalogRepository_GetCatalogByTitle_ReturnsCatalogCorrectly()
+    {
+        CatalogRepository catalogRepository = new CatalogRepository();
+        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
+        catalogRepository.Add(catalog);
+        Assert.AreEqual(catalogRepository.GetCatalogByTitle("CatalogTitle"),catalog);
+    }
 }
