@@ -4,7 +4,7 @@ namespace Repositories;
 
 public class UserRepository
 {
-    private readonly Dictionary<string, User> _users = new();
+    private static Dictionary<string, User> _users = new();
 
     public UserRepository()
     {

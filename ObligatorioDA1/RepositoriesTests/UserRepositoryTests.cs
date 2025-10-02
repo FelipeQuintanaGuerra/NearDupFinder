@@ -29,6 +29,13 @@ public class UserRepositoryTests
     }
     
     [TestMethod]
+    public void ClearShouldClearAllUsers()
+    {
+        _userRepository.Clear();
+        Assert.AreEqual(_userRepository.GetAll().Count, 0);
+    }
+    
+    [TestMethod]
     public void AddShouldStoreTheUser()
     {
         _userRepository.Add(user1);
