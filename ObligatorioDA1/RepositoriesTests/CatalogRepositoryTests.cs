@@ -28,4 +28,12 @@ public class CatalogRepositoryTests
         catalogRepository.Add(catalog);
         Assert.IsTrue(catalogRepository.GetAll().Contains(catalog));
     }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void CatalogRepository_Add_NullCatalogThrowsException()
+    {
+        CatalogRepository catalogRepository = new CatalogRepository();
+        catalogRepository.Add(null);
+    }
 }
