@@ -32,6 +32,7 @@ public class UserRepositoryTests
     [TestMethod]
     public void ClearShouldClearAllUsers()
     {
+        _userRepository.Add(user1);
         _userRepository.Clear();
         Assert.AreEqual(_userRepository.GetAll().Count, 0);
     }
@@ -58,5 +59,12 @@ public class UserRepositoryTests
         var result = _userRepository.GetUserByEmail("nope@email.com");
 
         Assert.IsNull(result);
+    }
+    
+    [TestMethod] 
+    public void AddShouldThrowArgumentExceptionWhenUserAlreadyExists()
+    {
+        _userRepository.Add(user2);
+        Assert.ThrowsException<ArgumentException>(() => _userRepository.Add(user2));
     }
 }
