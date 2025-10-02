@@ -8,7 +8,7 @@ public class CatalogRepository
     
     public List<Catalog> GetAll()
     {
-        return _catalogs;
+        return _catalogs.ToList();
     }
 
     public void Add(Catalog catalog)
