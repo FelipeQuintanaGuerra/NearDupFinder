@@ -22,4 +22,9 @@ public class CatalogRepository
             _catalogs.Add(catalog);
         }
     }
+    
+    public Catalog GetCatalogByTitle(string title)
+    {
+        return _catalogs.FirstOrDefault(c => c.Title == title);
+    }
 }
