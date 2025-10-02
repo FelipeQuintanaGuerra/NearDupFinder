@@ -1,3 +1,4 @@
+using Domain;
 using Repositories;
 
 namespace RepositoriesTests;
@@ -10,5 +11,12 @@ public class CatalogRepositoryTests
     {
         CatalogRepository catalogRepository = new CatalogRepository();
         Assert.IsNotNull(catalogRepository);
+    }
+
+    [TestMethod]
+    public void CatalogRepository_GetAll_EmptyListCountIsZero()
+    {
+        CatalogRepository catalogRepository = new CatalogRepository();
+        Assert.AreEqual(catalogRepository.GetAll().Count,0);
     }
 }
