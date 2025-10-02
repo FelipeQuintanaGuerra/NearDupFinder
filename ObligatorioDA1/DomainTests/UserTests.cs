@@ -144,4 +144,13 @@ public class UserTests
         Assert.IsTrue(user.VerifyPassword("Password123@"));
         Assert.IsFalse(user.VerifyPassword("Wrong123@"));
     }
+    
+    //Tests rol
+    [TestMethod]
+    public void UserMustStoreAndReturnARole()
+    {
+        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 1);
+        Assert.AreEqual("Admin", user.Role);
+    }
+
 }
