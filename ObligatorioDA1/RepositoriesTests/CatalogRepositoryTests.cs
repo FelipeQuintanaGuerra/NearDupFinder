@@ -55,4 +55,14 @@ public class CatalogRepositoryTests
         catalogRepository.DeleteCatalogByTitle("CatalogTitle");
         Assert.IsFalse(catalogRepository.GetAll().Contains(catalog));
     }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void CatalogRepository_Add_SameCatalogTwice_ThrowsException()
+    {
+        CatalogRepository catalogRepository = new CatalogRepository();
+        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
+        catalogRepository.Add(catalog);
+        catalogRepository.Add(catalog);
+    }
 }
