@@ -27,4 +27,13 @@ public class CatalogRepository
     {
         return _catalogs.FirstOrDefault(c => c.Title == title);
     }
+    
+    public void DeleteCatalogByTitle(string title)
+    { 
+        int catalogIndex = _catalogs.FindIndex(c => c.Title == title);
+        if (catalogIndex != -1)
+        {
+            _catalogs.RemoveAt(catalogIndex);
+        }
+    }
 }
