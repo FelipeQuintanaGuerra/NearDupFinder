@@ -19,4 +19,13 @@ public class CatalogRepositoryTests
         CatalogRepository catalogRepository = new CatalogRepository();
         Assert.AreEqual(catalogRepository.GetAll().Count,0);
     }
+
+    [TestMethod]
+    public void CatalogRepository_AddCatalog_AddsCorrectly()
+    {
+        CatalogRepository catalogRepository = new CatalogRepository();
+        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
+        catalogRepository.Add(catalog);
+        Assert.IsTrue(catalogRepository.GetAll().Contains(catalog));
+    }
 }
