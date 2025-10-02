@@ -29,7 +29,7 @@ public class CatalogRepositoryTests
     }
 
     [TestMethod]
-    public void CatalogRepository_AddCatalog_AddsCorrectly()
+    public void CatalogRepository_Add_AddsCorrectly()
     {
         catalogRepository.Add(catalog);
         Assert.IsTrue(catalogRepository.GetAll().Contains(catalog));
