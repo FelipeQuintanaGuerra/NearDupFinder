@@ -21,6 +21,11 @@ public class User
         ValidateDate(birthDate);
         ValidatePassword(password);
         
+        if (!Enum.IsDefined(typeof(UserRoles), role))
+            throw new ArgumentException("Invalid role value");
+        
+
+        
         string salt = GenerateSalt();    
         Name = name;
         Surname = surname;
