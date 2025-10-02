@@ -12,7 +12,8 @@ public class User
     public DateTime  BirthDate { get;}
     public string Password { get;}
     public string Salt { get; }
-    public User(string name, string surname, string mail, DateTime birthDate, string password)
+    public UserRoles Role { get; }
+    public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
     {
         ValidateName(name);
         ValidateSurname(surname);
@@ -27,6 +28,7 @@ public class User
         BirthDate = birthDate;
         Salt = salt;
         Password = HashPassword(password, salt);
+        Role = (UserRoles)role;
     }
 
     private static void ValidatePassword(string password)

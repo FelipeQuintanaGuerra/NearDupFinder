@@ -16,8 +16,8 @@ public class UserRepositoryTests
     {
         _userRepository = new UserRepository();
         _userRepository.Clear();
-        user1 = new User("Felipe", "Quintana", "felipe@gmail.com", new DateTime(2000, 1, 1), "Password1!");
-        user2 = new User("Antony",  "Correa", "antony@gmail.com",new DateTime(2000, 1, 1), "Password1.");
+        user1 = new User("Felipe", "Quintana", "felipe@gmail.com", new DateTime(2000, 1, 1), "Password1!", 0);
+        user2 = new User("Antony",  "Correa", "antony@gmail.com",new DateTime(2000, 1, 1), "Password1.", 0);
     }
     
     [TestMethod]
