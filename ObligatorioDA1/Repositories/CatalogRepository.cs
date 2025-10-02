@@ -19,7 +19,14 @@ public class CatalogRepository
         }
         else
         {
-            _catalogs.Add(catalog);
+            if (!_catalogs.Contains(catalog))
+            {
+                _catalogs.Add(catalog);
+            }
+            else
+            {
+                throw new ArgumentException(nameof(catalog),"Catalog already exists");
+            }
         }
     }
     
