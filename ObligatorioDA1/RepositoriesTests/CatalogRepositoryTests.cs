@@ -45,4 +45,14 @@ public class CatalogRepositoryTests
         catalogRepository.Add(catalog);
         Assert.AreEqual(catalogRepository.GetCatalogByTitle("CatalogTitle"),catalog);
     }
+    
+    [TestMethod]
+    public void CatalogRepository_DeleteCatalogByTitle_DeletsCatalogCorrectly()
+    {
+        CatalogRepository catalogRepository = new CatalogRepository();
+        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
+        catalogRepository.Add(catalog);
+        catalogRepository.DeleteCatalogByTitle("CatalogTitle");
+        Assert.IsFalse(catalogRepository.GetAll().Contains(catalog));
+    }
 }
