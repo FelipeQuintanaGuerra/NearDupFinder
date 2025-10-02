@@ -11,7 +11,7 @@ public class CatalogRepository
         return _catalogs.ToList();
     }
 
-    public void Add(Catalog catalog)
+    private bool ValidateCatalog(Catalog catalog)
     {
         if (catalog == null)
         {
@@ -21,12 +21,20 @@ public class CatalogRepository
         {
             if (!_catalogs.Contains(catalog))
             {
-                _catalogs.Add(catalog);
+                return true;
             }
             else
             {
                 throw new ArgumentException(nameof(catalog),"Catalog already exists");
             }
+        }
+    }
+
+    public void Add(Catalog catalog)
+    {
+        if (ValidateCatalog(catalog))
+        {
+            _catalogs.Add(catalog);
         }
     }
     
@@ -38,7 +46,8 @@ public class CatalogRepository
     public void DeleteCatalogByTitle(string title)
     { 
         int catalogIndex = _catalogs.FindIndex(c => c.Title == title);
-        if (catalogIndex != -1)
+        const int _notFoundNumber = -1;
+        if (catalogIndex != _notFoundNumber)
         {
             _catalogs.RemoveAt(catalogIndex);
         }
