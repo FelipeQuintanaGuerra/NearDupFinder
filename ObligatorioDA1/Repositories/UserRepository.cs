@@ -26,5 +26,9 @@ public class UserRepository
         _users.TryGetValue(email, out var user);
         return user;
     }
+    public void Clear()
+    {
+        _users.Clear();
+    }
     
 }
