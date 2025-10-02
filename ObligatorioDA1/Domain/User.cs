@@ -12,13 +12,17 @@ public class User
     public DateTime  BirthDate { get;}
     public string Password { get;}
     public string Salt { get; }
-    public User(string name, string surname, string mail, DateTime birthDate, string password)
+    public UserRoles Role { get; }
+    public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
     {
         ValidateName(name);
         ValidateSurname(surname);
         ValidateMail(mail);
         ValidateDate(birthDate);
         ValidatePassword(password);
+        ValidateRole(role);
+        
+
         
         string salt = GenerateSalt();    
         Name = name;
@@ -27,6 +31,13 @@ public class User
         BirthDate = birthDate;
         Salt = salt;
         Password = HashPassword(password, salt);
+        Role = (UserRoles)role;
+    }
+
+    private static void ValidateRole(int role)
+    {
+        if (!Enum.IsDefined(typeof(UserRoles), role))
+            throw new ArgumentException("Invalid role value");
     }
 
     private static void ValidatePassword(string password)
