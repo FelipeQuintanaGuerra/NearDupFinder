@@ -152,5 +152,11 @@ public class UserTests
         var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 2);
         Assert.AreEqual(UserRoles.Both, user.Role);
     }
+    
+    [TestMethod]
+    public void RoleMustBeValid()
+    {
+        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000, 1, 1), "Password123@", 99));
+    }
 
 }
