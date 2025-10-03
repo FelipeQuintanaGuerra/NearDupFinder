@@ -4,7 +4,11 @@ public class Catalog
 {
     public string Title { get;}
     public string Description { get;}
-
+    
+    private readonly List<Item> _items = new();
+    public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
+    
+    private int _nextItemId = 1;
     public Catalog(string title, string description)
     {
         //Validadores titulo
@@ -23,4 +27,23 @@ public class Catalog
         Title = title;
         Description = description;
     }
+    public Item AddItem(Item item)
+    {
+        if (item is null)
+            throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
+        _items.Add(item);
+        return item;
+    }
+    public void RemoveItem(Item item)
+    {
+        if (item is null)
+            throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
+
+        if (!_items.Contains(item))
+            throw new ArgumentException("El ítem no existe en este catálogo.");
+
+        _items.Remove(item);
+    }
+    
+
 }
