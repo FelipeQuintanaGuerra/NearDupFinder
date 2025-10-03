@@ -15,4 +15,9 @@ public class SessionRepository
     {
         return _currentUser;
     }
+    public void SetCurrentUser(GetUserDTO user)
+    {
+        _currentUser = user;
+    }
+
 }

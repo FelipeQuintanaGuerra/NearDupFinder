@@ -1,4 +1,5 @@
 using Domain;
+using DTOs;
 using Repositories;
 
 namespace RepositoriesTests;
@@ -19,4 +20,20 @@ public class SessionRepositoryTests
     {
         Assert.IsNull(_sessionRepository.GetCurrentSessionUser());
     }
+    
+    [TestMethod]
+    public void SetCurrentUserSetsUserCorrectly()
+    {
+        var user = new GetUserDTO
+        {
+            Mail = "test@test.com",
+        };
+
+        _sessionRepository.SetCurrentUser(user);
+
+        var result = _sessionRepository.GetCurrentSessionUser();
+        Assert.IsNotNull(result);
+        Assert.AreEqual(user.Mail, result!.Mail);
+    }
+
 }
