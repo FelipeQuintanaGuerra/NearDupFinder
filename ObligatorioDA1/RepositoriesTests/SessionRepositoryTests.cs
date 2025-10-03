@@ -8,6 +8,8 @@ namespace RepositoriesTests;
 public class SessionRepositoryTests
 {
     private SessionRepository _sessionRepository;
+    private User user1;
+    private GetUserDTO userDto;
 
     [TestInitialize]
     public void Initializer()
@@ -51,11 +53,30 @@ public class SessionRepositoryTests
             Role = user.Role
         };
         _sessionRepository.SetCurrentUser(userDto);
-
         var result = _sessionRepository.GetCurrentSessionUser();
 
         Assert.IsNotNull(result);
         Assert.AreEqual("mail@mail.com", result!.Mail);
         Assert.AreEqual("Nombre", result.Name);
+    }
+    
+    [TestMethod]
+    public void ClearCurrentUserSetsUserToNull()
+    {
+        var user1 = new User("Nombre", "Apellido", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+        var userDto = new GetUserDTO
+        {
+            Name = user1.Name,
+            Surname = user1.Surname,
+            Mail = user1.Mail,
+            BirthDate = user1.BirthDate,
+            Password = user1.Password,
+            Role = user1.Role
+        };
+        _sessionRepository.SetCurrentUser(userDto);
+
+        _sessionRepository.ClearCurrentUser();
+
+        Assert.IsNull(_sessionRepository.GetCurrentSessionUser());
     }
 }

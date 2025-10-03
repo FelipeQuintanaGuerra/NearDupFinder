@@ -20,4 +20,8 @@ public class SessionRepository
         _currentUser = user;
     }
 
+    public void ClearCurrentUser()
+    {
+        _currentUser = null;
+    }
 }
