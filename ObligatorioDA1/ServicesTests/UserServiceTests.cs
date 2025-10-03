@@ -1,10 +1,47 @@
+using Domain;
+using DTOs;
+using Repositories;
+using Services;
+
 namespace ServicesTests;
 
 [TestClass]
 public class UserServiceTests
 {
-    [TestMethod]
-    public void TestMethod1()
+    private UserRepository _userRepository;
+    private UserService _userService;
+    private User _user;
+
+    [TestInitialize]
+    public void Initialize()
     {
+        _userRepository = new UserRepository();
+        _userService = new UserService(_userRepository);
+
+        _userRepository.Clear();
+        _user = new User(
+            name: "Felipe",
+            surname: "Test",
+            mail: "felipe@test.com",
+            birthDate: new DateTime(2000, 1, 1),
+            password: "Password1.",
+            0
+        );
+
+        _userRepository.Add(_user);
     }
+
+    [TestMethod]
+    public void LoginShouldReturnUserDTO()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Password1."
+        };
+        var result = _userService.Login(dto);
+        Assert.IsNotNull(result);
+        Assert.AreEqual(dto.Mail, result.Mail);
+    }
+    
 }
