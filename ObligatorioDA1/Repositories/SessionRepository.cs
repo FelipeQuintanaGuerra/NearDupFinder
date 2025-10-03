@@ -1,6 +1,18 @@
+using DTOs;
+
 namespace Repositories;
 
 public class SessionRepository
 {
-    
+    private static GetUserDTO? _currentUser = new();
+
+    public SessionRepository()
+    {
+        _currentUser = null;
+    }
+
+    public GetUserDTO? GetCurrentSessionUser()
+    {
+        return _currentUser;
+    }
 }
