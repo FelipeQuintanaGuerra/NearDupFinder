@@ -36,4 +36,26 @@ public class SessionRepositoryTests
         Assert.AreEqual(user.Mail, result!.Mail);
     }
 
+    
+    [TestMethod]
+    public void GetCurrentSessionUserReturnsSetUser()
+    {
+        var user = new User("Nombre", "Apellido", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+        var userDto = new GetUserDTO
+        {
+            Name = user.Name,
+            Surname = user.Surname,
+            Mail = user.Mail,
+            BirthDate = user.BirthDate,
+            Password = user.Password,
+            Role = user.Role
+        };
+        _sessionRepository.SetCurrentUser(userDto);
+
+        var result = _sessionRepository.GetCurrentSessionUser();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual("mail@mail.com", result!.Mail);
+        Assert.AreEqual("Nombre", result.Name);
+    }
 }
