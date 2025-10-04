@@ -40,4 +40,54 @@ public class CatalogTests
     {
         Assert.ThrowsException<ArgumentException>(() => new Catalog("Catalogo","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
     }
+    [TestMethod]
+    public void AddItem_ShouldStoreItemInCatalog()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        var item = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+
+        catalog.AddItem(item);
+
+        Assert.AreEqual(1, catalog.Items.Count); 
+        Assert.AreEqual("Televisor", catalog.Items.First().Title);
+    }
+
+    [TestMethod]
+    public void RemoveItem_ShouldDeleteItemFromCatalog()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        var item = new Item("Televisor","Samsung", "QLED", "Smart TV", "Electro", catalog);
+
+        catalog.AddItem(item);
+        catalog.RemoveItem(item);
+
+        Assert.AreEqual(0, catalog.Items.Count);
+    }
+    
+    [TestMethod]
+    public void RemoveItem_NotInCatalog_ShouldThrow()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        var otroCatalogo = new Catalog("Electro Hogar", "Otro catálogo distinto");
+        var foreignItem = new Item("Plancha", "Philips", "3000", "Plancha a vapor", "Electro", otroCatalogo);
+
+        Assert.ThrowsException<ArgumentException>(() => catalog.RemoveItem(foreignItem));
+    }
+
+    
+    [TestMethod]
+    public void AddItem_NullParams_ShouldThrow()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        Assert.ThrowsException<ArgumentNullException>(() => catalog.RemoveItem(null!));
+    }
+    
+    
+    [TestMethod]
+    public void RemoveItem_Null_ShouldThrow()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        Assert.ThrowsException<ArgumentNullException>(() => catalog.RemoveItem(null!));
+    }
+
 }
