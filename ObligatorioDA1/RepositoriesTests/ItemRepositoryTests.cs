@@ -23,7 +23,7 @@ public class ItemRepositoryTests
     public void Add_ShuldStoreItem()
     {
         _repo.Add(_item);
-        var result = _item.GetAll();
+        var result = _repo.GetAll();
         
         Assert.AreEqual(1,result.Count);
         Assert.AreEqual(_item.Id, result.First().Id);
