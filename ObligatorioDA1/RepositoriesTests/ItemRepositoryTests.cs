@@ -18,5 +18,14 @@ public class ItemRepositoryTests
         _catalog = new Catalog("Electro", "Catálogo de prueba");
         _item = new Item("TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
     }
-    
+
+    [TestMethod]
+    public void Add_ShuldStoreItem()
+    {
+        _repo.Add(_item);
+        var result = _item.GetAll();
+        
+        Assert.AreEqual(1,result.Count);
+        Assert.AreEqual(_item.Id, result.First().Id);
+    }
 }
