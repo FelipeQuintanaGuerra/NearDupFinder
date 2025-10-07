@@ -64,4 +64,11 @@ public class ItemRepositoryTests
         var exists = _repo.Exists(_item.Id);
         Assert.IsTrue(exists);
     }
+    [TestMethod]
+    public void Exists_ShouldReturnFalse_WhenItemDoesNotExist()
+    {
+        var exists = _repo.Exists(999);
+        Assert.IsFalse(exists);
+    }
+
 }
