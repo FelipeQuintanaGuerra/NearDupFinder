@@ -27,10 +27,14 @@ public class ItemRepository
     {
         var item = GetById(id);
         if (item == null)
-        {
             throw new Exception("El item no existe");
-        }
+        
         _items.Remove(item);
+    }
+
+    public bool Exists(int id)
+    {
+        return _items.Any(x => x.Id == id);
     }
 
 }
