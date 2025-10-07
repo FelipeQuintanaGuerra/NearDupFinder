@@ -57,6 +57,11 @@ public class ItemRepositoryTests
     {
         Assert.ThrowsException<ArgumentException>(() => _repo.RemoveById(999));
     }
-
-
+    [TestMethod]
+    public void Exists_ShouldReturnTrue_WhenItemExists()
+    {
+        _repo.Add(_item);
+        var exists = _repo.Exists(_item.Id);
+        Assert.IsTrue(exists);
+    }
 }
