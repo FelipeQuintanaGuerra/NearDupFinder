@@ -27,7 +27,7 @@ public class ItemRepository
     {
         var item = GetById(id);
         if (item == null)
-            throw new Exception("El item no existe");
+            throw new ArgumentException("El item no existe");
         
         _items.Remove(item);
     }
