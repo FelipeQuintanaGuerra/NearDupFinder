@@ -20,11 +20,11 @@ public class UserServiceTests
 
         _userRepository.Clear();
         _user = new User(
-            name: "Felipe",
-            surname: "Test",
-            mail: "felipe@test.com",
-            birthDate: new DateTime(2000, 1, 1),
-            password: "Password1.",
+            "Felipe",
+            "Test",
+            "felipe@test.com",
+            new DateTime(2000, 1, 1),
+            "Password1.",
             0
         );
 
@@ -55,5 +55,16 @@ public class UserServiceTests
 
         Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
     }
+    /*[TestMethod]
+    public void LoginWithIncorrectPasswordThrowsException()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Wrong1."
+        };
+
+        Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
+    }*/
     
 }

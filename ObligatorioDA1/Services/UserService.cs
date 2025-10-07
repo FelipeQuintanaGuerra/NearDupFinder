@@ -1,4 +1,5 @@
-﻿using DTOs;
+﻿using Domain;
+using DTOs;
 using Repositories;
 
 namespace Services;
@@ -14,10 +15,16 @@ public class UserService
     public GetUserDTO Login(LoginDTO dto)
     {
         var user = _userRepository.GetUserByEmail(dto.Mail);
+        //validador mail login
         if (user == null)
         {
             throw new ArgumentException("No hay un usuario con ese email");
         }
+        //validador password login
+        /*dto.Password = User.HashPassword(user.Password, user.Salt);
+        if(dto.Password != user.Password)
+            throw new ArgumentException("La contrasena es incorrecta");*/
+
 
         
         var userDto = new GetUserDTO
