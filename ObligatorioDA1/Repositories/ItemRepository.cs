@@ -23,4 +23,11 @@ public class ItemRepository
     {
        return _items.Find(x => x.Id == id);
     }
+    public void RemoveById(int id)
+    {
+        var item = _items.FirstOrDefault(i => i.Id == id);
+        if (item != null)
+            _items.Remove(item);
+    }
+
 }
