@@ -38,4 +38,11 @@ public class ItemRepositoryTests
         Assert.IsNotNull(res);
         Assert.AreEqual(_item.Id, res.Id);
     }
+    
+    [TestMethod]
+    public void GetById_ShouldReturnNull_WhenItemDoesNotExist()
+    {
+        var result = _repo.GetById(999);
+        Assert.IsNull(result);
+    }
 }
