@@ -28,4 +28,14 @@ public class ItemRepositoryTests
         Assert.AreEqual(1,result.Count);
         Assert.AreEqual(_item.Id, result.First().Id);
     }
+
+    [TestMethod]
+    public void GetById_ShouldReturnItem_WhenExists()
+    {
+        _repo.Add(_item);
+        var res = _repo.GetById(_item.Id);
+        Assert.AreEqual(_item.Id, res);
+        Assert.IsNotNull(res);
+        Assert.AreEqual(_item.Id, res.Id);
+    }
 }
