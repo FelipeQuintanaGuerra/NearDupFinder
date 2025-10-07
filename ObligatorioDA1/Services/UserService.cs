@@ -14,6 +14,11 @@ public class UserService
     public GetUserDTO Login(LoginDTO dto)
     {
         var user = _userRepository.GetUserByEmail(dto.Mail);
+        if (user == null)
+        {
+            throw new ArgumentException("No hay un usuario con ese email");
+        }
+
         
         var userDto = new GetUserDTO
         {

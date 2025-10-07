@@ -44,4 +44,16 @@ public class UserServiceTests
         Assert.AreEqual(dto.Mail, result.Mail);
     }
     
+    [TestMethod]
+    public void LoginWithIncorrectEmailThrowsException()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "wrong@test.com",
+            Password = "123456"
+        };
+
+        Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
+    }
+    
 }
