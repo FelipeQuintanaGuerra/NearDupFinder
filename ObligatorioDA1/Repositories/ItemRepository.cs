@@ -26,8 +26,11 @@ public class ItemRepository
     public void RemoveById(int id)
     {
         var item = _items.FirstOrDefault(i => i.Id == id);
-        if (item != null)
-            _items.Remove(item);
+        if (item == null)
+        {
+            throw new Exception("El item no existe");
+        }
+        _items.Remove(item);
     }
 
 }
