@@ -44,4 +44,13 @@ public class ItemRepositoryTests
         var result = _repo.GetById(999);
         Assert.IsNull(result);
     }
+    [TestMethod]
+    public void RemoveById_ShouldDeleteItem()
+    {
+        _repo.Add(_item);
+        _repo.RemoveById(_item.Id);
+        var result = _repo.GetAll();
+        Assert.AreEqual(0, result.Count);
+    }
+
 }
