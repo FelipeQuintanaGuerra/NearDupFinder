@@ -1,0 +1,70 @@
+using Domain;
+using DTOs;
+using Repositories;
+using Services;
+
+namespace ServicesTests;
+
+[TestClass]
+public class UserServiceTests
+{
+    private UserRepository _userRepository;
+    private UserService _userService;
+    private User _user;
+
+    [TestInitialize]
+    public void Initialize()
+    {
+        _userRepository = new UserRepository();
+        _userService = new UserService(_userRepository);
+
+        _userRepository.Clear();
+        _user = new User(
+            "Felipe",
+            "Test",
+            "felipe@test.com",
+            new DateTime(2000, 1, 1),
+            "Password1.",
+            0
+        );
+
+        _userRepository.Add(_user);
+    }
+
+    [TestMethod]
+    public void LoginShouldReturnUserDTO()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Password1."
+        };
+        var result = _userService.Login(dto);
+        Assert.IsNotNull(result);
+        Assert.AreEqual(dto.Mail, result.Mail);
+    }
+    
+    [TestMethod]
+    public void LoginWithIncorrectEmailThrowsException()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "wrong@test.com",
+            Password = "123456"
+        };
+
+        Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
+    }
+    /*[TestMethod]
+    public void LoginWithIncorrectPasswordThrowsException()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Wrong1."
+        };
+
+        Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
+    }*/
+    
+}
