@@ -52,5 +52,11 @@ public class ItemRepositoryTests
         var result = _repo.GetAll();
         Assert.AreEqual(0, result.Count);
     }
+    [TestMethod]
+    public void RemoveById_ShouldThrow_WhenItemNotFound()
+    {
+        Assert.ThrowsException<ArgumentException>(() => _repo.RemoveById(999));
+    }
+
 
 }
