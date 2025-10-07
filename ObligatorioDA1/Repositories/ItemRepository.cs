@@ -18,4 +18,9 @@ public class ItemRepository
     {
         return _items;
     }
+
+    public Item? GetById(int id)
+    {
+       return _items.Find(x => x.Id == id);
+    }
 }

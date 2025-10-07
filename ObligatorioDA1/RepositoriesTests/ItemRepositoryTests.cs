@@ -34,7 +34,6 @@ public class ItemRepositoryTests
     {
         _repo.Add(_item);
         var res = _repo.GetById(_item.Id);
-        Assert.AreEqual(_item.Id, res);
         Assert.IsNotNull(res);
         Assert.AreEqual(_item.Id, res.Id);
     }
