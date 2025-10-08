@@ -30,17 +30,12 @@ public class CatalogService
         return _catalogRepository.GetAll();
     }
     
-    public void AddCatalog(Catalog catalog)
-    {
-        _catalogRepository.Add(catalog);
-    }
-    
     public void DeleteCatalog(String title)
     {
         _catalogRepository.DeleteCatalogByTitle(title);
     }
 
-    public Catalog ToEntityFromCatalogDTO(CatalogDTO catalogDTO)
+    public static bool ValidateCatalogDTO(CatalogDTO catalogDTO)
     {
         if (catalogDTO == null) 
         {
@@ -50,8 +45,13 @@ public class CatalogService
         {
             throw new ArgumentException(nameof(catalogDTO), "Title is required");
         }
-        
-        return new Catalog(catalogDTO.Title, catalogDTO.Description);            
+        return true;
+    }
+
+    public Catalog ToEntityFromCatalogDTO(CatalogDTO catalogDTO)
+    {
+        ValidateCatalogDTO(catalogDTO);
+        return new Catalog(catalogDTO.Title, catalogDTO.Description);
     }
 
     public void AddCatalog(CatalogDTO catalogDTO)

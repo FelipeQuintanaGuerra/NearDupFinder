@@ -44,8 +44,8 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_DeleteCatalog_DeletesCatalogCorrectly()
     {
-        catalogService.AddCatalog(catalog);
-        catalogService.DeleteCatalog(catalog.Title);
+        catalogService.AddCatalog(catalogDTO);
+        catalogService.DeleteCatalog(catalogDTO.Title);
         Assert.IsFalse(catalogService.GetAllCatalogs().Contains(catalog));
     }
     
