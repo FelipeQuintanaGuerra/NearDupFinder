@@ -90,5 +90,12 @@ public class ItemRepositoryTests
         Assert.IsTrue(result.Contains(item2));
         Assert.IsFalse(result.Contains(item3));
     }
+    
+    [TestMethod]
+    public void Update_ShouldThrow_WhenItemDoesNotExist()
+    {
+        var nonExistingItem = new Item("TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
 
+        Assert.ThrowsException<ArgumentException>(() => _repo.Update(nonExistingItem));
+    }
 }
