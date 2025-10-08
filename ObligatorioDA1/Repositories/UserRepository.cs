@@ -19,7 +19,7 @@ public class UserRepository
 
     public void Add(User user)
     {
-        _users.Add(user._mail, user);
+        _users.Add(user.Mail, user);
     }
     
     public User? GetUserByMail(string mail)

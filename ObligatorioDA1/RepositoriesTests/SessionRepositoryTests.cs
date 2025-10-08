@@ -45,12 +45,12 @@ public class SessionRepositoryTests
         var user = new User("Nombre", "Apellido", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
         var userDto = new GetUserDTO
         {
-            Name = user._name,
-            Surname = user._surname,
-            Mail = user._mail,
-            BirthDate = user._birthDate,
-            Password = user._password,
-            IsAdmin = user._isAdmin
+            Name = user.Name,
+            Surname = user.Surname,
+            Mail = user.Mail,
+            BirthDate = user.BirthDate,
+            Password = user.Password,
+            IsAdmin = user.IsAdmin
         };
         _sessionRepository.SetCurrentUser(userDto);
         var result = _sessionRepository.GetCurrentSessionUser();
@@ -66,12 +66,12 @@ public class SessionRepositoryTests
         var user1 = new User("Nombre", "Apellido", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
         var userDto = new GetUserDTO
         {
-            Name = user1._name,
-            Surname = user1._surname,
-            Mail = user1._mail,
-            BirthDate = user1._birthDate,
-            Password = user1._password,
-            IsAdmin = user1._isAdmin
+            Name = user1.Name,
+            Surname = user1.Surname,
+            Mail = user1.Mail,
+            BirthDate = user1.BirthDate,
+            Password = user1.Password,
+            IsAdmin = user1.IsAdmin
         };
         _sessionRepository.SetCurrentUser(userDto);
 

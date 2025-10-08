@@ -7,14 +7,14 @@ namespace Domain;
 
 public class User
 {
-    public string _name { get; set; }
-    public string _surname { get; set; }
-    public string _mail { get; set; }
-    public DateTime  _birthDate { get; set;}
-    public string _password { get; set;}
-    public string _salt { get;}
-    public UserRoles _role { get; set;}
-    public bool _isAdmin { get; }
+    public string Name { get; set; }
+    public string Surname { get; set; }
+    public string Mail { get; set; }
+    public DateTime  BirthDate { get; set;}
+    public string Password { get; set;}
+    public string Salt { get;}
+    public UserRoles Role { get; set;}
+    public bool IsAdmin { get; }
   
     public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
     {
@@ -28,14 +28,14 @@ public class User
 
         
         string salt = GenerateSalt();    
-        _name = name;
-        _surname = surname;
-        _mail = mail;
-        _birthDate = birthDate;
-        _salt = salt;
-        _password = HashPassword(password, salt);
-        _role = (UserRoles)role;
-        _isAdmin = (role != 1);
+        Name = name;
+        Surname = surname;
+        Mail = mail;
+        BirthDate = birthDate;
+        Salt = salt;
+        Password = HashPassword(password, salt);
+        Role = (UserRoles)role;
+        IsAdmin = (role != 1);
 
     }
 
@@ -122,7 +122,7 @@ public class User
     }
     public bool VerifyPassword(string password)
     {
-        var hashToCheck = HashPassword(password, _salt);
-        return hashToCheck == _password;
+        var hashToCheck = HashPassword(password, Salt);
+        return hashToCheck == Password;
     }
 }
