@@ -23,4 +23,9 @@ public class CatalogService
     {
         return _catalogRepository.GetAll();
     }
+    
+    public void AddCatalog(Catalog catalog)
+    {
+        _catalogRepository.Add(catalog);
+    }
 }
