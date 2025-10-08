@@ -42,14 +42,16 @@ public class CatalogService
 
     public Catalog ToEntityFromCatalogDTO(CatalogDTO catalogDTO)
     {
-        if (catalogDTO != null)
-        {
-            return new Catalog(catalogDTO.Title, catalogDTO.Description);            
-        }
-        else
+        if (catalogDTO == null) 
         {
             throw new ArgumentNullException("CatalogDTO must not be null");
         }
+        if (catalogDTO.Title == null)
+        {
+            throw new ArgumentException(nameof(catalogDTO), "Title is required");
+        }
+        
+        return new Catalog(catalogDTO.Title, catalogDTO.Description);            
     }
 
     public void AddCatalog(CatalogDTO catalogDTO)
