@@ -1,43 +1,45 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">NearDupFinder</a>
+﻿<div class="d-flex flex-column justify-between vh-100" style="background-color: #2c2c2c;">
+    <div class="top-row ps-3 navbar navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="">NearDupFinder</a>
+        </div>
     </div>
-</div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler"/>
+    <input type="checkbox" title="Navigation menu" class="navbar-toggler"/>
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Usuarios
-            </NavLink>
-        </div>
+    <div class="nav-scrollable d-flex flex-column justify-content-between" style="background-color: #333333;" onclick="document.querySelector('.navbar-toggler').click()">
+        <nav class="flex-column">
+            <div class="nav-item px-3">
+                <NavLink class="nav-link text-white" href="/">
+                    <span class="bi bi-person-fill-nav-menu"></span> Usuarios
+                </NavLink>
+            </div>
 
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="catalog">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Catalogos
-            </NavLink>
-        </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link text-white" href="catalog">
+                    <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Catálogos
+                </NavLink>
+            </div>
 
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="duplicate">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Duplicados
-            </NavLink>
-        </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link text-white" href="duplicate">
+                    <span class="bi bi-arrow-repeat-nav-menu" aria-hidden="true"></span> Duplicados
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link text-white" href="cluster">
+                    <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Clusters
+                </NavLink>
+            </div>
+        </nav>
         
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="cluster">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Clusters
+        <div class="nav-item px-3 pb-3 mt-auto">
+            <NavLink class="nav-link d-flex align-items-center gap-2" href="/login">
+                <button class="btn btn-outline-light w-100 d-flex align-items-center">
+                    <span class="bi bi-box-arrow-right" aria-hidden="true"></span> Log Out
+                </button>
             </NavLink>
         </div>
-    </nav>
-
-    <div class="nav-item px-3 pb-3">
-        <NavLink class="nav-link d-flex align-items-center gap-2" href="/login">
-            <button class="btn btn-outline-light w-100 d-flex align-items-center gap-2">
-                <span class="bi bi-box-arrow-right" aria-hidden="true"></span> Log Out
-            </button>
-        </NavLink>
     </div>
-</div>
+</div>    
