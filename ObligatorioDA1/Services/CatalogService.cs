@@ -28,4 +28,9 @@ public class CatalogService
     {
         _catalogRepository.Add(catalog);
     }
+    
+    public void DeleteCatalog(String title)
+    {
+        _catalogRepository.DeleteCatalogByTitle(title);
+    }
 }
