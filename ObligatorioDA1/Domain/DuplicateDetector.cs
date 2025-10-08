@@ -36,4 +36,10 @@ public class DuplicateDetector
         if (input == null) return string.Empty;
         return RemoveAccents(input.ToLower().Trim());
     }
+    
+    public List<string> Tokenize(string text)
+    {
+        List<string> result = new List<string>(text.Split(" "));
+        return result;
+    }
 }

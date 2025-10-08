@@ -35,5 +35,14 @@ public class DuplicateDetectorTests
         var result = _detector.Normalize(input);
         Assert.AreEqual("casa", result);
     }
+    [TestMethod]
+    public void TokenizeReturnsAListOfStrings()
+    {
+        var input = "perro de cuatro patas";
+        List<string> lista = new List<string> { "perro", "de", "cuatro", "patas" };
+        var result = _detector.Tokenize(input);
+        CollectionAssert.AreEqual(lista, result);
+    }
 
+    
 }
