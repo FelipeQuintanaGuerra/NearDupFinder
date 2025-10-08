@@ -33,7 +33,7 @@ public class UserService
     public GetUserDTO GetUserByMail(string mail)
     {
         var user = _userRepository.GetUserByMail(mail);
-        if (user == null) throw new ArgumentNullException("No hay un usuario con ese email");
+        UserNotNull(user); 
         return new GetUserDTO
         {
             Name = user.Name,
@@ -57,12 +57,10 @@ public class UserService
             }).ToList();
     }
     
-    
     public UpdateUserDTO UpdateUser(UpdateUserDTO dto, string mail)
     {
         var user = _userRepository.GetUserByMail(mail);
-        if (user == null)
-            throw new ArgumentNullException("No hay un usuario con ese email");
+        UserNotNull(user);
         
         user.Name = dto.Name;
         user.Surname = dto.Surname;
@@ -83,24 +81,47 @@ public class UserService
         _userRepository.DeleteUserByMail(mail);
     }
 
+    public void ResetPassword(string mail)
+    {
+        var user = _userRepository.GetUserByMail(mail);
+        UserNotNull(user);
+        user.Password = SystemConstants.SystemDefaultPassword;
+    }
+    public void ChangePassword(string password, string newPassword, string mail)
+    {
+        var user = _userRepository.GetUserByMail(mail);
+        UserNotNull(user);
+        if (password != user.Password)
+        {
+            throw new ArgumentException("Contraseña actual incorreta");
+        }
+        Functions.ValidatePassword(newPassword);
+        if (newPassword == user.Password)
+        {
+            throw new ArgumentException("La contraseña debe ser distinta a la anterior");
+        }
+
+        user.Password = newPassword;
+    }
+    
+
+    
+    //Funciones auxiliares
     private static void VerifyLogin(LoginDTO dto, User? user)
     {
         if (user == null)
         {
             throw new ArgumentException("No hay un usuario con ese email");
         }
-
         if(!user.VerifyPassword(dto.Password))
             throw new ArgumentException("La contrasena es incorrecta");
     }
-    public void ResetPassword(string mail)
+    
+    private static void UserNotNull(User? user)
     {
-        var user = _userRepository.GetUserByMail(mail);
         if (user == null)
         {
             throw new ArgumentNullException("No hay un usuario con ese email");
         }
-
-        user.Password = SystemConstants.SystemDefaultPassword;
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using Utils;
 
 namespace Domain;
 
@@ -19,7 +20,7 @@ public class User
         ValidateSurname(surname);
         ValidateMail(mail);
         ValidateDate(birthDate);
-        ValidatePassword(password);
+        Functions.ValidatePassword(password);
         ValidateRole(role);
         
 
@@ -40,7 +41,7 @@ public class User
             throw new ArgumentException("Invalid role value");
     }
 
-    private static void ValidatePassword(string password)
+    public static void ValidatePassword(string password)
     {
         if (password.Length < 8)
             throw new ArgumentException("La contraseña debe tener al menos 8 caracteres.");

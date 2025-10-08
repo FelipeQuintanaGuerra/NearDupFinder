@@ -156,4 +156,37 @@ public class UserServiceTests
         _userService.ResetPassword(_user.Mail);
         Assert.AreEqual(_user.Password, SystemConstants.SystemDefaultPassword);
     }
+    [TestMethod]
+    public void ChangePasswordUpdatesPasswordCorrectly()
+    {
+        var newPassword = "NewPassword1.";
+        _userService.ChangePassword(_user.Password, newPassword, _user.Mail);
+        Assert.AreEqual(_user.Password, newPassword);
+    }
+    [TestMethod]
+    public void ChangePasswordThrowsExceptionWhenNewPasswordIsOldPassword()
+    {
+        var newPassword = _user.Password;
+        Assert.ThrowsException<ArgumentException>(() => _userService.ChangePassword(_user.Password, newPassword, _user.Mail));
+    }
+    [TestMethod]
+    public void ChangePasswordThrowsExceptionWhenPasswordIsWrong()
+    {
+        var newPassword = "NewPassword1.";
+        Assert.ThrowsException<ArgumentException>(() => _userService.ChangePassword("x", newPassword, _user.Mail));
+    }
+    
+    [TestMethod]
+    public void ChangePasswordhrowsExceptionWhenPasswordNotValid()
+    {
+        var newPassword = "newPassword";
+        Assert.ThrowsException<ArgumentException>(() => _userService.ChangePassword(_user.Password, newPassword, _user.Mail));
+    }
+    
+    [TestMethod]
+    public void ChangePasswordThrowsExceptionWhenMailIsWrong()
+    {
+        var newPassword = "newPassword";
+        Assert.ThrowsException<ArgumentNullException>(() => _userService.ChangePassword(_user.Password, newPassword, "wrong@gmail.com"));
+    }
 }
