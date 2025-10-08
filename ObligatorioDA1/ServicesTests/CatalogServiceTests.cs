@@ -70,4 +70,11 @@ public class CatalogServiceTests
         catalogService.AddCatalog(catalogDTO);
         Assert.AreEqual(catalogService.GetAllCatalogs().First().Title, catalogDTO.Title);
     }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void CatalogService_ToEntityFromCatalogDTO_NullCatalogDTOThrowsException()
+    {
+        Catalog entityCatalog = catalogService.ToEntityFromCatalogDTO(null);
+    }
 }
