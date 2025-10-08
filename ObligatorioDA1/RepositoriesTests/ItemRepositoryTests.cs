@@ -70,5 +70,25 @@ public class ItemRepositoryTests
         var exists = _repo.Exists(999);
         Assert.IsFalse(exists);
     }
+    [TestMethod]
+    public void GetItemsByCatalogTitle_ShouldReturnOnlyItemsFromGivenCatalog()
+    {
+        // Catálogo ya creado en el Initializer: "Electro"
+        var otherCatalog = new Catalog("Hogar", "Artículos para el hogar");
+
+        var item2 = new Item("Heladera", "LG", "Frost", "Doble puerta", "Frio", _catalog);
+        var item3 = new Item("Silla", "Ikea", "Basic", "Silla de madera", "Muebles", otherCatalog);
+
+        _repo.Add(_item);//electro
+        _repo.Add(item2);//electro
+        _repo.Add(item3);//hogar
+
+        var result = _repo.GetItemsByCatalogTitle("Electro");
+
+        Assert.AreEqual(2, result.Count);
+        Assert.IsTrue(result.Contains(_item));
+        Assert.IsTrue(result.Contains(item2));
+        Assert.IsFalse(result.Contains(item3));
+    }
 
 }
