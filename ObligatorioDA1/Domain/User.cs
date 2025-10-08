@@ -6,13 +6,14 @@ namespace Domain;
 
 public class User
 {
-    public string Name { get;}
-    public string Surname { get;}
-    public string Mail { get;}
-    public DateTime  BirthDate { get;}
-    public string Password { get;}
-    public string Salt { get; }
-    public UserRoles Role { get; }
+    public string Name {get;}
+    public string Surname {get;}
+    public string Mail {get;}
+    public DateTime  BirthDate {get;}
+    public string Password {get;}
+    public string Salt {get;}
+    public UserRoles Role {get;}
+    public bool IsAdmin {get;}
     public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
     {
         ValidateName(name);
@@ -21,7 +22,7 @@ public class User
         ValidateDate(birthDate);
         ValidatePassword(password);
         ValidateRole(role);
-        
+
 
         
         string salt = GenerateSalt();    
@@ -32,6 +33,8 @@ public class User
         Salt = salt;
         Password = HashPassword(password, salt);
         Role = (UserRoles)role;
+        IsAdmin = (role != 1);
+
     }
 
     private static void ValidateRole(int role)
