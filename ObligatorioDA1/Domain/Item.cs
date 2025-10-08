@@ -71,4 +71,14 @@ public class Item
         if (title.Length > 120)
             throw new ArgumentException("El titulo es mas largo de lo permitido (120)");
     }
+    public void UpdateWith(Item updated)
+    {
+        Title = updated.Title;
+        Brand = updated.Brand;
+        Model = updated.Model;
+        Description = updated.Description;
+        Category = updated.Category;
+        Catalog = updated.Catalog;
+    }
+
 }
