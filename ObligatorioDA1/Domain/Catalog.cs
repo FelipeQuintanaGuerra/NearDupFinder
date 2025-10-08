@@ -11,11 +11,8 @@ public class Catalog
     private int _nextItemId = 1;
     public Catalog(string title, string description)
     {
-        //Validadores titulo
-        if (title == "")
-            throw new NullReferenceException("El titulo no puede estar vacío.");
-        if (title.Length > 120)
-            throw new ArgumentException("El titulo es mas largo de lo permitido (120)");
+        ValidateTitle(title);
+
 
         //Validadores descripcion
         if (description == "")
@@ -44,6 +41,13 @@ public class Catalog
 
         _items.Remove(item);
     }
-    
+    private static void ValidateTitle(string title)
+    {
+        if (string.IsNullOrEmpty(title))
+            throw new NullReferenceException("El título no puede estar vacío.");
+
+        if (title.Length > 120)
+            throw new ArgumentException("El título es más largo de lo permitido (120)");
+    }
 
 }
