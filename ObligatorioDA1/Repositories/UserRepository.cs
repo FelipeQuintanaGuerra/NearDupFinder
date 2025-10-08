@@ -8,7 +8,8 @@ public class UserRepository
 
     public UserRepository()
     {
-        
+     //checkear que siempre haya un admin en el sistema
+     //sino agregar un admin default
     }
 
     public List<User> GetAll()
@@ -21,9 +22,9 @@ public class UserRepository
         _users.Add(user.Mail, user);
     }
     
-    public User? GetUserByEmail(string email)
+    public User? GetUserByMail(string mail)
     {
-        _users.TryGetValue(email, out var user);
+        _users.TryGetValue(mail, out var user);
         return user;
     }
     public void Clear()
@@ -31,4 +32,11 @@ public class UserRepository
         _users.Clear();
     }
     
+    public void DeleteUserByMail(string mail)
+    { 
+        bool removed = _users.Remove(mail);
+        if (!removed)
+            throw new KeyNotFoundException($"No se encontró un usuario con el mail '{mail}'.");
+
+    }
 }

@@ -2,6 +2,7 @@ using Domain;
 using DTOs;
 using Repositories;
 using Services;
+using Utils;
 
 namespace ServicesTests;
 
@@ -21,10 +22,10 @@ public class UserServiceTests
         _userRepository.Clear();
         _user = new User(
             "Felipe",
-            "Test",
+            "Quintana",
             "felipe@test.com",
             new DateTime(2000, 1, 1),
-            "Password1.",
+            "Password2.",
             0
         );
 
@@ -37,13 +38,13 @@ public class UserServiceTests
         var dto = new LoginDTO
         {
             Mail = "felipe@test.com",
-            Password = "Password1."
+            Password = "Password2."
         };
         var result = _userService.Login(dto);
         Assert.IsNotNull(result);
         Assert.AreEqual(dto.Mail, result.Mail);
     }
-    
+
     [TestMethod]
     public void LoginWithIncorrectEmailThrowsException()
     {
@@ -55,7 +56,8 @@ public class UserServiceTests
 
         Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
     }
-    /*[TestMethod]
+
+    [TestMethod]
     public void LoginWithIncorrectPasswordThrowsException()
     {
         var dto = new LoginDTO
@@ -65,6 +67,167 @@ public class UserServiceTests
         };
 
         Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
-    }*/
+    }
+
+    [TestMethod]
+    public void GetUserByMailShouldReturnUserDTO()
+    {
+
+        var dto = _userService.GetUserByMail(_user.Mail);
+
+        Assert.IsNotNull(dto);
+        Assert.AreEqual(dto.Name, _user.Name);
+    }
+
+    [TestMethod]
+    public void GetUserByMailThrowsExceptionIfNotFound()
+    {
+        String errorMail = "error@mail.com";
+        Assert.ThrowsException<ArgumentNullException>(() => _userService.GetUserByMail(errorMail));
+    }
+
+
+    [TestMethod]
+    public void GetAllUsersShouldReturnUserDTOList()
+    {
+        var userList = new List<GetUserDTO>
+        {
+            new GetUserDTO
+            {
+                Name = _user.Name,
+                Surname = _user.Surname,
+                Mail = _user.Mail,
+                BirthDate = _user.BirthDate,
+                IsAdmin = _user.IsAdmin,
+            }
+        };
+        var result = _userService.GetAllUsers();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(userList.Count, result.Count);
+    }
+
+    [TestMethod]
+    public void UpdateUserWithValidDataUpdatesUser()
+    {
+        var dto = new UpdateUserDTO
+        {
+            Name = "Felipe2",
+            Surname = "Quintana2",
+            Mail = "felipe@update.com",
+            BirthDate = new DateTime(1999, 1, 1)
+        };
+
+        var updatedUser = _userService.UpdateUser(dto, _user.Mail);
+
+        Assert.IsNotNull(updatedUser);
+        Assert.AreEqual(dto.Name, updatedUser.Name);
+        Assert.AreEqual(dto.Surname, updatedUser.Surname);
+        Assert.AreEqual(dto.BirthDate, updatedUser.BirthDate);
+        Assert.AreEqual(dto.Mail, updatedUser.Mail);
+    }
+
+    [TestMethod]
+    public void UpdateUserWithNonExistentUserThrowsException()
+    {
+        var dto = new UpdateUserDTO
+        {
+            Name = "Felipe2",
+            Surname = "Quintana2",
+            Mail = "felipe@update.com",
+            BirthDate = new DateTime(1999, 1, 1)
+        };
+
+        string wrongMail = "wrong@mail.com";
+        Assert.ThrowsException<ArgumentNullException>(() => _userService.UpdateUser(dto, wrongMail));
+    }
+
+    [TestMethod]
+    public void CreateUserWithValidDataAddsUserToRepository()
+    {
+        var dto = new CreateUserDTO
+        {
+            Name = "Antony",
+            Surname = "Correa",
+            Mail = "antony@mail.com",
+            BirthDate = new DateTime(2000, 1, 1),
+            Password = "Password1.",
+            Role = 2
+        };
+
+        _userService.CreateUser(dto);
+        var users = _userRepository.GetAll();
+
+        Assert.AreEqual(2, users.Count);
+        var newUser = users.FirstOrDefault(u => u.Mail == dto.Mail);
+        Assert.IsNotNull(newUser);
+        Assert.AreEqual(dto.Name, newUser.Name);
+        Assert.AreEqual(dto.Surname, newUser.Surname);
+        Assert.AreEqual(dto.Mail, newUser.Mail);
+        Assert.AreEqual(dto.BirthDate, newUser.BirthDate);
+    }
+    [TestMethod]
+    public void CreateUserWithDuplicateEmailThrowsException()
+    {
+        var dto = new CreateUserDTO
+        {
+            Name = "Felipe",
+            Surname = "Quintana",
+            Mail = "felipe@test.com",
+            BirthDate = new DateTime(2000, 1, 1),
+            Password = "Password1.",
+            Role = 2
+        };
+
+        Assert.ThrowsException<ArgumentException>(() => _userService.CreateUser(dto));
+    }
+
     
+    [TestMethod]
+    public void DeleteUserDeletesUserCorrectly()
+    {
+        _userService.DeleteUser(_user.Mail);
+        var allUsers = _userService.GetAllUsers();
+        Assert.IsFalse(allUsers.Any(u => u.Mail == _user.Mail));
+    }
+    [TestMethod]
+    public void ResetPasswordSetsDefaultPassword()
+    {
+        Assert.AreNotEqual(_user.Password, SystemConstants.SystemDefaultPassword);
+        _userService.ResetPassword(_user.Mail);
+        Assert.AreEqual(_user.Password, SystemConstants.SystemDefaultPassword);
+    }
+    [TestMethod]
+    public void ChangePasswordUpdatesPasswordCorrectly()
+    {
+        var newPassword = "NewPassword1.";
+        _userService.ChangePassword(_user.Password, newPassword, _user.Mail);
+        Assert.AreEqual(_user.Password, newPassword);
+    }
+    [TestMethod]
+    public void ChangePasswordThrowsExceptionWhenNewPasswordIsOldPassword()
+    {
+        var newPassword = _user.Password;
+        Assert.ThrowsException<ArgumentException>(() => _userService.ChangePassword(_user.Password, newPassword, _user.Mail));
+    }
+    [TestMethod]
+    public void ChangePasswordThrowsExceptionWhenPasswordIsWrong()
+    {
+        var newPassword = "NewPassword1.";
+        Assert.ThrowsException<ArgumentException>(() => _userService.ChangePassword("x", newPassword, _user.Mail));
+    }
+    
+    [TestMethod]
+    public void ChangePasswordhrowsExceptionWhenPasswordNotValid()
+    {
+        var newPassword = "newPassword";
+        Assert.ThrowsException<ArgumentException>(() => _userService.ChangePassword(_user.Password, newPassword, _user.Mail));
+    }
+    
+    [TestMethod]
+    public void ChangePasswordThrowsExceptionWhenMailIsWrong()
+    {
+        var newPassword = "newPassword";
+        Assert.ThrowsException<ArgumentNullException>(() => _userService.ChangePassword(_user.Password, newPassword, "wrong@gmail.com"));
+    }
 }
