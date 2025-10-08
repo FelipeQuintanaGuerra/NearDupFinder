@@ -143,6 +143,31 @@ public class UserServiceTests
     }
 
     [TestMethod]
+    public void CreateUserWithValidDataAddsUserToRepository()
+    {
+        var dto = new CreateUserDTO
+        {
+            Name = "Antony",
+            Surname = "Correa",
+            Mail = "antony@mail.com",
+            BirthDate = new DateTime(2000, 1, 1),
+            Password = "Password1.",
+            Role = 2
+        };
+
+        _userService.CreateUser(dto);
+        var users = _userRepository.GetAll();
+
+        Assert.AreEqual(2, users.Count);
+        var newUser = users.FirstOrDefault(u => u.Mail == dto.Mail);
+        Assert.IsNotNull(newUser);
+        Assert.AreEqual(dto.Name, newUser.Name);
+        Assert.AreEqual(dto.Surname, newUser.Surname);
+        Assert.AreEqual(dto.Mail, newUser.Mail);
+        Assert.AreEqual(dto.BirthDate, newUser.BirthDate);
+    }
+    
+    [TestMethod]
     public void DeleteUserDeletesUserCorrectly()
     {
         _userService.DeleteUser(_user.Mail);

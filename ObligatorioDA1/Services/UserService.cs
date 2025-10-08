@@ -75,6 +75,18 @@ public class UserService
             BirthDate = user.BirthDate
         };
     }
+    public void CreateUser(CreateUserDTO dto)
+    {
+        var newUser = new User(
+            dto.Name,
+            dto.Surname,
+            dto.Mail,
+            dto.BirthDate,
+            dto.Password,
+            dto.Role
+        );
+        _userRepository.Add(newUser);
+    }
     
     public void DeleteUser(String mail)
     {
