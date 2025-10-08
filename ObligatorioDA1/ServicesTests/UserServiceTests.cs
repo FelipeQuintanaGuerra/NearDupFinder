@@ -43,7 +43,7 @@ public class UserServiceTests
         Assert.IsNotNull(result);
         Assert.AreEqual(dto.Mail, result.Mail);
     }
-    
+
     [TestMethod]
     public void LoginWithIncorrectEmailThrowsException()
     {
@@ -66,7 +66,7 @@ public class UserServiceTests
 
         Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
     }*/
-    
+
     [TestMethod]
     public void GetUserByMailShouldReturnUserDTO()
     {
@@ -76,7 +76,15 @@ public class UserServiceTests
         Assert.IsNotNull(dto);
         Assert.AreEqual(dto.Name, _user.Name);
     }
-    
+
+    [TestMethod]
+    public void GetUserByMailThrowsExceptionIfNotFound()
+    {
+        String errorMail = "error@mail.com";
+        Assert.ThrowsException<ArgumentNullException>(() => _userService.GetUserByMail(errorMail));
+    }
+
+
     [TestMethod]
     public void GetAllUsersShouldReturnUserDTOList()
     {

@@ -40,6 +40,7 @@ public class UserService
     public GetUserDTO GetUserByMail(string mail)
     {
         var user = _userRepository.GetUserByMail(mail);
+        if (user == null) throw new ArgumentNullException("No hay un usuario con ese email");
         return new GetUserDTO
         {
             Name = user.Name,
