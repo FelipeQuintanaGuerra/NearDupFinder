@@ -39,4 +39,15 @@ public class CatalogServiceTests
         catalogService.AddCatalog(catalog);
         Assert.IsTrue(catalogService.GetAllCatalogs().Contains(catalog));
     }
+    
+    [TestMethod]
+    public void CatalogService_DeleteCatalog_DeletesCatalogCorrectly()
+    {
+        CatalogRepository catalogRepository = new CatalogRepository();
+        CatalogService catalogService = new CatalogService(catalogRepository);
+        Catalog catalog = new Catalog("CatalogTitle", "CatalogDescription");
+        catalogService.AddCatalog(catalog);
+        catalogService.DeleteCatalog(catalog.Title);
+        Assert.IsFalse(catalogService.GetAllCatalogs().Contains(catalog));
+    }
 }
