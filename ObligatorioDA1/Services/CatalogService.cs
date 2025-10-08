@@ -1,4 +1,5 @@
 using Domain;
+using DTOs;
 using Repositories;
 
 namespace Services;
@@ -37,5 +38,10 @@ public class CatalogService
     public void DeleteCatalog(String title)
     {
         _catalogRepository.DeleteCatalogByTitle(title);
+    }
+
+    public Catalog ToEntityFromCatalogDTO(CatalogDTO catalogDTO)
+    {
+        return new Catalog(catalogDTO.Title, catalogDTO.Description);
     }
 }
