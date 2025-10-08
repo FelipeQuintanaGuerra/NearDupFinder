@@ -1,6 +1,7 @@
 ﻿using Domain;
 using DTOs;
 using Repositories;
+using Utils;
 
 namespace Services;
 
@@ -15,14 +16,8 @@ public class UserService
     public GetUserDTO Login(LoginDTO dto)
     {
         var user = _userRepository.GetUserByMail(dto.Mail);
+        VerifyLogin(dto, user);
 
-        if (user == null)
-        {
-            throw new ArgumentException("No hay un usuario con ese email");
-        }
-        if(!user.VerifyPassword(dto.Password))
-            throw new ArgumentException("La contrasena es incorrecta");
-        
         var userDto = new GetUserDTO
         {
             Name = user.Name,
@@ -88,6 +83,24 @@ public class UserService
         _userRepository.DeleteUserByMail(mail);
     }
 
+    private static void VerifyLogin(LoginDTO dto, User? user)
+    {
+        if (user == null)
+        {
+            throw new ArgumentException("No hay un usuario con ese email");
+        }
 
+        if(!user.VerifyPassword(dto.Password))
+            throw new ArgumentException("La contrasena es incorrecta");
+    }
+    public void ResetPassword(string mail)
+    {
+        var user = _userRepository.GetUserByMail(mail);
+        if (user == null)
+        {
+            throw new ArgumentNullException("No hay un usuario con ese email");
+        }
 
+        user.Password = SystemConstants.SystemDefaultPassword;
+    }
 }

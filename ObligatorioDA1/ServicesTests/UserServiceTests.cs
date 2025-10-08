@@ -2,6 +2,7 @@ using Domain;
 using DTOs;
 using Repositories;
 using Services;
+using Utils;
 
 namespace ServicesTests;
 
@@ -24,7 +25,7 @@ public class UserServiceTests
             "Quintana",
             "felipe@test.com",
             new DateTime(2000, 1, 1),
-            "Password1.",
+            "Password2.",
             0
         );
 
@@ -37,7 +38,7 @@ public class UserServiceTests
         var dto = new LoginDTO
         {
             Mail = "felipe@test.com",
-            Password = "Password1."
+            Password = "Password2."
         };
         var result = _userService.Login(dto);
         Assert.IsNotNull(result);
@@ -55,6 +56,7 @@ public class UserServiceTests
 
         Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
     }
+
     [TestMethod]
     public void LoginWithIncorrectPasswordThrowsException()
     {
@@ -139,11 +141,19 @@ public class UserServiceTests
         string wrongMail = "wrong@mail.com";
         Assert.ThrowsException<ArgumentNullException>(() => _userService.UpdateUser(dto, wrongMail));
     }
+
     [TestMethod]
     public void DeleteUserDeletesUserCorrectly()
     {
         _userService.DeleteUser(_user.Mail);
         var allUsers = _userService.GetAllUsers();
-        Assert.IsFalse(allUsers.Any(u => u.Mail == _user.Mail));    }
-    
+        Assert.IsFalse(allUsers.Any(u => u.Mail == _user.Mail));
+    }
+    [TestMethod]
+    public void ResetPasswordSetsDefaultPassword()
+    {
+        Assert.AreNotEqual(_user.Password, SystemConstants.SystemDefaultPassword);
+        _userService.ResetPassword(_user.Mail);
+        Assert.AreEqual(_user.Password, SystemConstants.SystemDefaultPassword);
+    }
 }
