@@ -4,12 +4,12 @@ public class Item
 {
     private static int _counter = 0;
     
-    public string Title { get;}
-    public string Brand { get;}
-    public string Model { get;}
-    public string Description { get;}
-    public string Category { get;}
-    public Catalog Catalog { get; }
+    public string Title { get; private set; }
+    public string Brand { get; private set; }
+    public string Model { get; private set; }
+    public string Description { get; private set; }
+    public string Category { get; private set; }
+    public Catalog Catalog { get; private set; }
     public int Id { get; }
 
     public Item(string title, string brand, string model, string description, string category, Catalog catalog)
