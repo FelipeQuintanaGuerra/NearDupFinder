@@ -41,5 +41,12 @@ public class ItemRepository
         return _items.Where(x => x.Catalog.Title == catalogTitle).ToList();
     }
 
+    public void Update(Item updatedItem)
+    {
+        var existingItem = GetById(updatedItem.Id);
+
+        if (existingItem == null)
+            throw new ArgumentException("No existe un ítem con ese ID.");
+    }
 
 }
