@@ -12,14 +12,7 @@ public class Catalog
     public Catalog(string title, string description)
     {
         ValidateTitle(title);
-
-
-        //Validadores descripcion
-        if (description == "")
-            throw new NullReferenceException("La descripcion no puede estar vacía.");
-        if (description.Length > 400)
-            throw new ArgumentException("La marca es mas larga de lo permitido (400)");
-
+        ValidateDescription(description);
         
         Title = title;
         Description = description;
@@ -48,6 +41,14 @@ public class Catalog
 
         if (title.Length > 120)
             throw new ArgumentException("El título es más largo de lo permitido (120)");
+    }
+    private static void ValidateDescription(string description)
+    {
+        if (string.IsNullOrEmpty(description))
+            throw new NullReferenceException("La descripción no puede estar vacía.");
+
+        if (description.Length > 400)
+            throw new ArgumentException("La descripción es más larga de lo permitido (400)");
     }
 
 }
