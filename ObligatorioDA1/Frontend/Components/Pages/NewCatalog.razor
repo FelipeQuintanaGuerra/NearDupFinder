@@ -1,0 +1,27 @@
+@page "/catalog/newCatalog"
+@using DTOs
+
+<PageTitle>Registrar Catalogo</PageTitle>
+
+<h1>Nuevo Catalogo</h1>
+
+<EditForm Model="_catalogDTO" OnValidSubmit="ManageSave">
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_catalogDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo" required />
+        <label for="InputTitle">Titulo</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_catalogDTO.Description" class="form-control" placeholder="Descripcion" id="InputDescription"/>
+        <label for="InputDescription">Decripcion</label>
+    </div>
+    <button type="submit" class="btn btn-success">Crear Catalogo</button>
+</EditForm>
+
+@code {
+    private CatalogDTO _catalogDTO = new CatalogDTO();
+
+    public void ManageSave()
+    {
+        
+    }
+}
