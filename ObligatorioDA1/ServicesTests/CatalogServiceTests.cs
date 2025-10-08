@@ -62,4 +62,12 @@ public class CatalogServiceTests
         Assert.AreEqual(catalogDTO.Title, entityCatalog.Title);
         Assert.AreEqual(catalogDTO.Description, entityCatalog.Description);
     }
+    
+    [TestMethod]
+    public void CatalogService_AddCatalog_StoresCatalogCorrectlyFromDTO()
+    {
+        CatalogDTO catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription"};
+        catalogService.AddCatalog(catalogDTO);
+        Assert.AreEqual(catalogService.GetAllCatalogs().First().Title, catalogDTO.Title);
+    }
 }
