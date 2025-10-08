@@ -20,4 +20,12 @@ public class CatalogServiceTests
     {
         CatalogService catalogService = new CatalogService(null);
     }
+    
+    [TestMethod]
+    public void CatalogService_GetAllCatalogs_NoCatalogsInRepositoryReturns0()
+    {
+        CatalogRepository catalogRepository = new CatalogRepository();
+        CatalogService catalogService = new CatalogService(catalogRepository);
+        Assert.AreEqual(catalogService.GetAllCatalogs().Count,0);
+    }
 }
