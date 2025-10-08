@@ -44,4 +44,10 @@ public class CatalogService
     {
         return new Catalog(catalogDTO.Title, catalogDTO.Description);
     }
+
+    public void AddCatalog(CatalogDTO catalogDTO)
+    {
+        Catalog catalog = ToEntityFromCatalogDTO(catalogDTO);
+        _catalogRepository.Add(catalog);
+    }
 }
