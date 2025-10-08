@@ -34,6 +34,6 @@ public class DuplicateDetector
     public string Normalize(string input)
     {
         if (input == null) return string.Empty;
-        return RemoveAccents(input.ToLower());
+        return RemoveAccents(input.ToLower().Trim());
     }
 }

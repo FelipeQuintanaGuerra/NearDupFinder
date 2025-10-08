@@ -28,4 +28,12 @@ public class DuplicateDetectorTests
         Assert.AreEqual("arbol", result);
     }
 
+    [TestMethod]
+    public void NormalizeTrimsExtraSpaces()
+    {
+        var input = "   Casa  ";
+        var result = _detector.Normalize(input);
+        Assert.AreEqual("casa", result);
+    }
+
 }
