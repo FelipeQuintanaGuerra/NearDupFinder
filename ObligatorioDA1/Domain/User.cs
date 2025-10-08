@@ -14,6 +14,7 @@ public class User
     public string Password { get; set;}
     public string Salt { get;}
     public UserRoles Role { get; set;}
+  
     public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
     {
         ValidateName(name);
@@ -22,7 +23,7 @@ public class User
         ValidateDate(birthDate);
         Functions.ValidatePassword(password);
         ValidateRole(role);
-        
+
 
         
         string salt = GenerateSalt();    
@@ -33,6 +34,8 @@ public class User
         Salt = salt;
         Password = HashPassword(password, salt);
         Role = (UserRoles)role;
+        IsAdmin = (role != 1);
+
     }
 
     private static void ValidateRole(int role)

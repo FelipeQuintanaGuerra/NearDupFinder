@@ -50,7 +50,7 @@ public class SessionRepositoryTests
             Mail = user.Mail,
             BirthDate = user.BirthDate,
             Password = user.Password,
-            Role = user.Role
+            IsAdmin = user.IsAdmin
         };
         _sessionRepository.SetCurrentUser(userDto);
         var result = _sessionRepository.GetCurrentSessionUser();
@@ -71,7 +71,7 @@ public class SessionRepositoryTests
             Mail = user1.Mail,
             BirthDate = user1.BirthDate,
             Password = user1.Password,
-            Role = user1.Role
+            IsAdmin = user1.IsAdmin
         };
         _sessionRepository.SetCurrentUser(userDto);
 

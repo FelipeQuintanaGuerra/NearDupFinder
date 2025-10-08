@@ -25,7 +25,7 @@ public class UserService
             Mail = user.Mail,
             BirthDate = user.BirthDate,
             Password = user.Password,
-            Role = user.Role
+            IsAdmin = user.IsAdmin
         };
         return userDto;
     }

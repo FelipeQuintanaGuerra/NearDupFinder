@@ -9,5 +9,5 @@ public class GetUserDTO
     public string Mail {get; set;}
     public DateTime BirthDate {get; set;}
     public string Password {get; set;}
-    public UserRoles Role {get; set;}
+    public bool IsAdmin {get; set;}
 }

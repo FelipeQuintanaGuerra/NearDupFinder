@@ -115,4 +115,28 @@ public class ItemTests
         Item item2 = new Item("Item2Title", "Item2Brand", "Item2Model","Item2Description", "Item2Category",_catalog);
         Assert.IsTrue(item1.Id != item2.Id);
     }
+    [TestMethod]
+    public void UpdateWith_ShouldUpdateAllFields()
+    {
+        var item = new Item("TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
+        var newCatalog = new Catalog("ElectroHogar", "Desc");
+
+        var updatedItem = new Item("Heladera", "LG", "TwinCool", "Con freezer", "Hogar", newCatalog);
+
+        item.UpdateWith(updatedItem);
+
+        Assert.AreEqual("Heladera", item.Title);
+        Assert.AreEqual("LG", item.Brand);
+        Assert.AreEqual("TwinCool", item.Model);
+        Assert.AreEqual("Con freezer", item.Description);
+        Assert.AreEqual("Hogar", item.Category);
+        Assert.AreEqual(newCatalog, item.Catalog);
+    }
+    [TestMethod]
+    public void UpdateWith_ShouldThrow_WhenUpdatedItemIsNull()
+    {
+        var item = new Item("TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
+
+        Assert.ThrowsException<ArgumentNullException>(() => item.UpdateWith(null));
+    }
 }
