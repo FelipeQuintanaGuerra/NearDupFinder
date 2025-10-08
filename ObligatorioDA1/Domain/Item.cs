@@ -31,6 +31,26 @@ public class Item
         Category = category;
         Catalog = catalog;
     }
+    
+    public Item(int id, string title, string brand, string model, string description, string category, Catalog catalog) // Constructor usado para tests o carga manual
+
+    {
+        ValidateTitle(title);
+        ValidateBrand(brand);
+        ValidateModel(model);
+        ValidateDescription(description);
+        ValidateCategory(category);
+        ValidateCatalog(catalog);
+
+        Id = id;
+        Title = title;
+        Brand = brand;
+        Model = model;
+        Description = description;
+        Category = category;
+        Catalog = catalog;
+    }
+
 
     private static void ValidateCatalog(Catalog catalog)
     {
