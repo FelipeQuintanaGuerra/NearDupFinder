@@ -76,6 +76,13 @@ public class Item
         if (updated == null)
             throw new ArgumentNullException(nameof(updated), "El item actualizado no puede ser nulo.");
         
+        ValidateTitle(updated.Title);
+        ValidateBrand(updated.Brand);
+        ValidateModel(updated.Model);
+        ValidateDescription(updated.Description);
+        ValidateCategory(updated.Category);
+        ValidateCatalog(updated.Catalog);
+        
         Title = updated.Title;
         Brand = updated.Brand;
         Model = updated.Model;
