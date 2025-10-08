@@ -166,6 +166,22 @@ public class UserServiceTests
         Assert.AreEqual(dto.Mail, newUser.Mail);
         Assert.AreEqual(dto.BirthDate, newUser.BirthDate);
     }
+    [TestMethod]
+    public void CreateUserWithDuplicateEmailThrowsException()
+    {
+        var dto = new CreateUserDTO
+        {
+            Name = "Felipe",
+            Surname = "Quintana",
+            Mail = "felipe@test.com",
+            BirthDate = new DateTime(2000, 1, 1),
+            Password = "Password1.",
+            Role = 2
+        };
+
+        Assert.ThrowsException<ArgumentException>(() => _userService.CreateUser(dto));
+    }
+
     
     [TestMethod]
     public void DeleteUserDeletesUserCorrectly()
