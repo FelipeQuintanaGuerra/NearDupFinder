@@ -49,8 +49,8 @@ public class UserRepositoryTests
     public void GetUserByEmailShouldReturnUserWhenUserExists()
     {
         _userRepository.Add(user1);
-        var result = _userRepository.GetUserByMail(user1.Mail);
-        Assert.AreEqual(result?.Mail, user1.Mail);
+        var result = _userRepository.GetUserByMail(user1._mail);
+        Assert.AreEqual(result?._mail, user1._mail);
     }
     
     [TestMethod]

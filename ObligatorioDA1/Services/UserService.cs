@@ -22,7 +22,7 @@ public class UserService
         {
             Name = user._name,
             Surname = user._surname,
-            Mail = user.Mail,
+            Mail = user._mail,
             BirthDate = user._birthDate,
             Password = user._password,
             IsAdmin = user._isAdmin
@@ -38,7 +38,7 @@ public class UserService
         {
             Name = user._name,
             Surname = user._surname,
-            Mail = user.Mail,
+            Mail = user._mail,
             BirthDate = user._birthDate,
             Role = user._role
         };
@@ -51,7 +51,7 @@ public class UserService
             {
                 Name = user._name,
                 Surname = user._surname,
-                Mail = user.Mail,
+                Mail = user._mail,
                 Role = user._role,
                 BirthDate = user._birthDate,
             }).ToList();
@@ -64,12 +64,12 @@ public class UserService
         
         user._name = dto.Name;
         user._surname = dto.Surname;
-        user.Mail = dto.Mail;
+        user._mail = dto.Mail;
         user._birthDate = dto.BirthDate;
 
         return new UpdateUserDTO
         {
-            Mail = user.Mail,
+            Mail = user._mail,
             Name = user._name,
             Surname = user._surname,
             BirthDate = user._birthDate

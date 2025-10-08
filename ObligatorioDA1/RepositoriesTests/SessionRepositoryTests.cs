@@ -47,7 +47,7 @@ public class SessionRepositoryTests
         {
             Name = user._name,
             Surname = user._surname,
-            Mail = user.Mail,
+            Mail = user._mail,
             BirthDate = user._birthDate,
             Password = user._password,
             IsAdmin = user._isAdmin
@@ -68,7 +68,7 @@ public class SessionRepositoryTests
         {
             Name = user1._name,
             Surname = user1._surname,
-            Mail = user1.Mail,
+            Mail = user1._mail,
             BirthDate = user1._birthDate,
             Password = user1._password,
             IsAdmin = user1._isAdmin

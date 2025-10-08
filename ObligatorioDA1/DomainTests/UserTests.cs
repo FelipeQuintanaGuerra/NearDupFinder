@@ -55,7 +55,7 @@ public class UserTests
     public void UserStoresAndReturnsMail()
     {
         var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
-        Assert.AreEqual("mail@mail.com", user.Mail);
+        Assert.AreEqual("mail@mail.com", user._mail);
     }
 
     [TestMethod]

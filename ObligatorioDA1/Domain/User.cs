@@ -30,7 +30,7 @@ public class User
         string salt = GenerateSalt();    
         _name = name;
         _surname = surname;
-        Mail = mail;
+        _mail = mail;
         _birthDate = birthDate;
         _salt = salt;
         _password = HashPassword(password, salt);
