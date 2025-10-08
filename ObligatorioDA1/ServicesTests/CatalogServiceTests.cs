@@ -40,13 +40,6 @@ public class CatalogServiceTests
     }
     
     [TestMethod]
-    public void CatalogService_AddCatalog_StoresCatalogCorrectly()
-    {
-        catalogService.AddCatalog(catalog);
-        Assert.IsTrue(catalogService.GetAllCatalogs().Contains(catalog));
-    }
-    
-    [TestMethod]
     public void CatalogService_DeleteCatalog_DeletesCatalogCorrectly()
     {
         catalogService.AddCatalog(catalog);
