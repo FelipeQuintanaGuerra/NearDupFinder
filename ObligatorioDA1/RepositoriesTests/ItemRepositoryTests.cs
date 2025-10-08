@@ -70,5 +70,11 @@ public class ItemRepositoryTests
         var exists = _repo.Exists(999);
         Assert.IsFalse(exists);
     }
+    
+    [TestMethod]
+    public void Update_ShouldThrow_WhenItemIsNull()
+    {
+        Assert.ThrowsException<ArgumentNullException>(() => _repo.Update(null));
+    }
 
 }
