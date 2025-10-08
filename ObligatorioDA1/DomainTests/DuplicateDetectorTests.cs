@@ -43,6 +43,15 @@ public class DuplicateDetectorTests
         var result = _detector.Tokenize(input);
         CollectionAssert.AreEqual(lista, result);
     }
+    
+    [TestMethod]
+    public void TokenizeIgnoresWordsOfLength1()
+    {
+        var input = "Voy a China";
+        List<string> lista = new List<string> { "Voy", "China"};
+        var result = _detector.Tokenize(input);
+        CollectionAssert.AreEqual(lista, result);
+    }
 
     
 }

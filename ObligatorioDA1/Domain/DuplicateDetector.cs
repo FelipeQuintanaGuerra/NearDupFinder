@@ -39,7 +39,8 @@ public class DuplicateDetector
     
     public List<string> Tokenize(string text)
     {
-        List<string> result = new List<string>(text.Split(" "));
-        return result;
+        return text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Where(t => t.Length > 1)
+            .ToList();
     }
 }
