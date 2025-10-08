@@ -125,5 +125,19 @@ public class UserServiceTests
         Assert.AreEqual(dto.Mail, updatedUser.Mail);
     }
 
+    [TestMethod]
+    public void UpdateUserWithNonExistentUserThrowsException()
+    {
+        var dto = new UpdateUserDTO
+        {
+            Name = "Felipe2",
+            Surname = "Quintana2",
+            Mail = "felipe@update.com",
+            BirthDate = new DateTime(1999, 1, 1)
+        };
+
+        string wrongMail = "wrong@mail.com";
+        Assert.ThrowsException<ArgumentNullException>(() => _userService.UpdateUser(dto, wrongMail));
+    }
 
 }
