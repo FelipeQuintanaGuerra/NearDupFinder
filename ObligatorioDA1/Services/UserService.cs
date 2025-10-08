@@ -84,6 +84,11 @@ public class UserService
             BirthDate = user.BirthDate
         };
     }
+    
+    public void DeleteUser(String mail)
+    {
+        _userRepository.DeleteUserByMail(mail);
+    }
 
 
 

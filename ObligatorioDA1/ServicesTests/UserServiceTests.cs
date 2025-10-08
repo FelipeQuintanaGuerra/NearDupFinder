@@ -104,7 +104,7 @@ public class UserServiceTests
         Assert.IsNotNull(result);
         Assert.AreEqual(userList.Count, result.Count);
     }
-    
+
     [TestMethod]
     public void UpdateUserWithValidDataUpdatesUser()
     {
@@ -139,5 +139,11 @@ public class UserServiceTests
         string wrongMail = "wrong@mail.com";
         Assert.ThrowsException<ArgumentNullException>(() => _userService.UpdateUser(dto, wrongMail));
     }
-
+    [TestMethod]
+    public void DeleteUserDeletesUserCorrectly()
+    {
+        _userService.DeleteUser(_user.Mail);
+        var allUsers = _userService.GetAllUsers();
+        Assert.IsFalse(allUsers.Any(u => u.Mail == _user.Mail));    }
+    
 }

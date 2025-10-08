@@ -39,5 +39,4 @@ public class UserRepository
             throw new KeyNotFoundException($"No se encontró un usuario con el mail '{mail}'.");
 
     }
-    
 }
