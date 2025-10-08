@@ -40,7 +40,7 @@ public class UserService
             Surname = user._surname,
             Mail = user._mail,
             BirthDate = user._birthDate,
-            Role = user._role
+            IsAdmin = user._isAdmin
         };
     }
     
@@ -52,7 +52,7 @@ public class UserService
                 Name = user._name,
                 Surname = user._surname,
                 Mail = user._mail,
-                Role = user._role,
+                IsAdmin = user._isAdmin,
                 BirthDate = user._birthDate,
             }).ToList();
     }

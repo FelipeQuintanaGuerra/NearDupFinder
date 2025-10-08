@@ -98,7 +98,7 @@ public class UserServiceTests
                 Surname = _user._surname,
                 Mail = _user._mail,
                 BirthDate = _user._birthDate,
-                Role = _user._role,
+                IsAdmin = _user._isAdmin,
             }
         };
         var result = _userService.GetAllUsers();
