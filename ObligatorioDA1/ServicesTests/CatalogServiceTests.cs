@@ -11,6 +11,7 @@ public class CatalogServiceTests
     CatalogRepository catalogRepository;
     CatalogService catalogService;
     Catalog catalog;
+    CatalogDTO catalogDTO;
     
     [TestInitialize]
     public void OnInitialize()
@@ -18,6 +19,7 @@ public class CatalogServiceTests
         catalogRepository = new CatalogRepository();
         catalogService = new CatalogService(catalogRepository);
         catalog = new Catalog("CatalogTitle","CatalogDescription");
+        catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription"};
     }
 
     [TestMethod]
@@ -50,7 +52,6 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_ToEntityFromCatalogDTO_ReturnsCatalogCorrectly()
     {
-        CatalogDTO catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription"};
         Catalog entityCatalog = catalogService.ToEntityFromCatalogDTO(catalogDTO);
         Assert.AreEqual(catalogDTO.Title, entityCatalog.Title);
         Assert.AreEqual(catalogDTO.Description, entityCatalog.Description);
@@ -59,7 +60,6 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_AddCatalog_StoresCatalogCorrectlyFromDTO()
     {
-        CatalogDTO catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription"};
         catalogService.AddCatalog(catalogDTO);
         Assert.AreEqual(catalogService.GetAllCatalogs().First().Title, catalogDTO.Title);
     }
@@ -75,7 +75,7 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_ToEntityFromCatalogDTO_DefaultDTOThrowsException()
     {
-        CatalogDTO catalogDTO = new CatalogDTO(){};
-        catalogService.ToEntityFromCatalogDTO(catalogDTO);
+        CatalogDTO defaultCatalogDTO = new CatalogDTO(){};
+        catalogService.ToEntityFromCatalogDTO(defaultCatalogDTO);
     }
 }
