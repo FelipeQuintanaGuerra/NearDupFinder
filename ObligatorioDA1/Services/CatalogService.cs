@@ -6,14 +6,19 @@ namespace Services;
 public class CatalogService
 {
     private readonly CatalogRepository _catalogRepository;
-    
+
+    private static bool ValidateRepository(CatalogRepository repository)
+    {
+        if (repository == null)
+        {
+            throw new ArgumentNullException(nameof(repository), "Repository must not be null");
+        }
+        return true;
+    }
+
     public CatalogService(CatalogRepository catalogRepository)
     {
-        if (catalogRepository == null)
-        {
-            throw new ArgumentNullException(nameof(catalogRepository), "Repository must not be null");
-        }
-        else
+        if (ValidateRepository(catalogRepository))
         {
             _catalogRepository = catalogRepository;
         }
