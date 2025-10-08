@@ -4,12 +4,12 @@ public class Item
 {
     private static int _counter = 0;
     
-    public string Title { get;}
-    public string Brand { get;}
-    public string Model { get;}
-    public string Description { get;}
-    public string Category { get;}
-    public Catalog Catalog { get; }
+    public string Title { get; private set; }
+    public string Brand { get; private set; }
+    public string Model { get; private set; }
+    public string Description { get; private set; }
+    public string Category { get; private set; }
+    public Catalog Catalog { get; private set; }
     public int Id { get; }
 
     public Item(string title, string brand, string model, string description, string category, Catalog catalog)
@@ -71,4 +71,24 @@ public class Item
         if (title.Length > 120)
             throw new ArgumentException("El titulo es mas largo de lo permitido (120)");
     }
+    public void UpdateWith(Item updated)
+    {
+        if (updated == null)
+            throw new ArgumentNullException(nameof(updated), "El item actualizado no puede ser nulo.");
+        
+        ValidateTitle(updated.Title);
+        ValidateBrand(updated.Brand);
+        ValidateModel(updated.Model);
+        ValidateDescription(updated.Description);
+        ValidateCategory(updated.Category);
+        ValidateCatalog(updated.Catalog);
+        
+        Title = updated.Title;
+        Brand = updated.Brand;
+        Model = updated.Model;
+        Description = updated.Description;
+        Category = updated.Category;
+        Catalog = updated.Catalog;
+    }
+
 }
