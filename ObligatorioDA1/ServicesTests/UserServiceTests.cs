@@ -55,7 +55,7 @@ public class UserServiceTests
 
         Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
     }
-    /*[TestMethod]
+    [TestMethod]
     public void LoginWithIncorrectPasswordThrowsException()
     {
         var dto = new LoginDTO
@@ -65,7 +65,7 @@ public class UserServiceTests
         };
 
         Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
-    }*/
+    }
 
     [TestMethod]
     public void GetUserByMailShouldReturnUserDTO()
