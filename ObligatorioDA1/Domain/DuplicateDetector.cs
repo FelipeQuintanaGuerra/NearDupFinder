@@ -49,4 +49,14 @@ public class DuplicateDetector
         if (string.IsNullOrWhiteSpace(a) || string.IsNullOrWhiteSpace(b)) return false;
         return Normalize(a) == Normalize(b);
     }
+    public double Jaccard(IEnumerable<string> a, IEnumerable<string> b)
+    {
+        var setA = a.ToHashSet();
+        var setB = b.ToHashSet();
+
+        int inter = setA.Intersect(setB).Count();
+        int union = setA.Union(setB).Count();
+
+        return union == 0 ? 0 : Math.Round(((double)inter / union), 2);
+    }
 }

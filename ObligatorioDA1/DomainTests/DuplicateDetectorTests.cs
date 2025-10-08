@@ -63,5 +63,18 @@ public class DuplicateDetectorTests
         Assert.IsFalse(_detector.AreEqual(a, c));
     }
 
+    [TestMethod]
+    public void JaccardReturnsCorrectValues()
+    {
+        IEnumerable<string> a = new List<string> {"a", "b", "c"};
+        IEnumerable<string> b = new List<string> {"a", "b"};
+        IEnumerable<string> c = new List<string> {"a"};
+        IEnumerable<string> d = new List<string> {"x", "y"};
+
+        Assert.AreEqual(_detector.Jaccard(a, a), 1.00);
+        Assert.AreEqual(_detector.Jaccard(a, b), 0.67);
+        Assert.AreEqual(_detector.Jaccard(a, c), 0.33);
+        Assert.AreEqual(_detector.Jaccard(a, d), 0.00);
+    }
     
 }
