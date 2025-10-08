@@ -76,5 +76,26 @@ public class UserServiceTests
         Assert.IsNotNull(dto);
         Assert.AreEqual(dto.Name, _user.Name);
     }
+    
+    [TestMethod]
+    public void GetAllUsersShouldReturnUserDTOList()
+    {
+        var userList = new List<GetUserDTO>
+        {
+            new GetUserDTO
+            {
+                Name = _user.Name,
+                Surname = _user.Surname,
+                Mail = _user.Mail,
+                BirthDate = _user.BirthDate,
+                Role = _user.Role,
+            }
+        };
+        var result = _userService.GetAllUsers();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(userList.Count, result.Count);
+    }
+
 
 }

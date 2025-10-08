@@ -49,5 +49,19 @@ public class UserService
             Role = user.Role
         };
     }
+    
+    public List<GetUserDTO> GetAllUsers()
+    {
+        return _userRepository.GetAll()
+            .Select(user => new GetUserDTO
+            {
+                Name = user.Name,
+                Surname = user.Surname,
+                Mail = user.Mail,
+                Role = user.Role,
+                BirthDate = user.BirthDate,
+            }).ToList();
+    }
+
 
 }
