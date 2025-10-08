@@ -31,4 +31,9 @@ public class DuplicateDetector
 
         return stringBuilder.ToString().Normalize(NormalizationForm.FormC);
     }
+    public string Normalize(string input)
+    {
+        if (input == null) return string.Empty;
+        return RemoveAccents(input.ToLower());
+    }
 }
