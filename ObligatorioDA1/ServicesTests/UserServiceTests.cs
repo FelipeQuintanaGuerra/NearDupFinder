@@ -21,7 +21,7 @@ public class UserServiceTests
         _userRepository.Clear();
         _user = new User(
             "Felipe",
-            "Test",
+            "Quintana",
             "felipe@test.com",
             new DateTime(2000, 1, 1),
             "Password1.",
@@ -67,4 +67,14 @@ public class UserServiceTests
         Assert.ThrowsException<ArgumentException>(() => _userService.Login(dto));
     }*/
     
+    [TestMethod]
+    public void GetUserByMailShouldReturnUserDTO()
+    {
+
+        var dto = _userService.GetUserByMail(_user.Mail);
+
+        Assert.IsNotNull(dto);
+        Assert.AreEqual(dto.Name, _user.Name);
+    }
+
 }

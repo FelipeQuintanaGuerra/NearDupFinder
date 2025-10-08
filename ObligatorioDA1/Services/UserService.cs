@@ -14,7 +14,7 @@ public class UserService
     
     public GetUserDTO Login(LoginDTO dto)
     {
-        var user = _userRepository.GetUserByEmail(dto.Mail);
+        var user = _userRepository.GetUserByMail(dto.Mail);
         //validador mail login
         if (user == null)
         {
@@ -24,8 +24,6 @@ public class UserService
         /*dto.Password = User.HashPassword(user.Password, user.Salt);
         if(dto.Password != user.Password)
             throw new ArgumentException("La contrasena es incorrecta");*/
-
-
         
         var userDto = new GetUserDTO
         {
@@ -37,6 +35,19 @@ public class UserService
             Role = user.Role
         };
         return userDto;
+    }
+    
+    public GetUserDTO GetUserByMail(string mail)
+    {
+        var user = _userRepository.GetUserByMail(mail);
+        return new GetUserDTO
+        {
+            Name = user.Name,
+            Surname = user.Surname,
+            Mail = user.Mail,
+            BirthDate = user.BirthDate,
+            Role = user.Role
+        };
     }
 
 }
