@@ -132,4 +132,11 @@ public class ItemTests
         Assert.AreEqual("Hogar", item.Category);
         Assert.AreEqual(newCatalog, item.Catalog);
     }
+    [TestMethod]
+    public void UpdateWith_ShouldThrow_WhenUpdatedItemIsNull()
+    {
+        var item = new Item("TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
+
+        Assert.ThrowsException<ArgumentNullException>(() => item.UpdateWith(null));
+    }
 }
