@@ -77,4 +77,12 @@ public class CatalogServiceTests
     {
         Catalog entityCatalog = catalogService.ToEntityFromCatalogDTO(null);
     }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void CatalogService_ToEntityFromCatalogDTO_DefaultDTOThrowsException()
+    {
+        CatalogDTO catalogDTO = new CatalogDTO(){};
+        catalogService.ToEntityFromCatalogDTO(catalogDTO);
+    }
 }
