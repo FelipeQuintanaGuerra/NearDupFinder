@@ -1,4 +1,5 @@
 using Domain;
+using DTOs;
 using Repositories;
 using Services;
 
@@ -51,5 +52,14 @@ public class CatalogServiceTests
         catalogService.AddCatalog(catalog);
         catalogService.DeleteCatalog(catalog.Title);
         Assert.IsFalse(catalogService.GetAllCatalogs().Contains(catalog));
+    }
+    
+    [TestMethod]
+    public void CatalogService_ToEntityFromCatalogDTO_ReturnsCatalogCorrectly()
+    {
+        CatalogDTO catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription"};
+        Catalog entityCatalog = catalogService.ToEntityFromCatalogDTO(catalogDTO);
+        Assert.AreEqual(catalogDTO.Title, entityCatalog.Title);
+        Assert.AreEqual(catalogDTO.Description, entityCatalog.Description);
     }
 }
