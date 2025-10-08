@@ -1,7 +1,7 @@
 namespace DTOs;
 using Domain;
 
-public class ItemDto
+public class CreateItemDto
 {
     public string Title { get; set; }
     
