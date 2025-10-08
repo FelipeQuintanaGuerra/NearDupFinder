@@ -20,12 +20,12 @@ public class UserService
 
         var userDto = new GetUserDTO
         {
-            Name = user.Name,
-            Surname = user.Surname,
+            Name = user._name,
+            Surname = user._surname,
             Mail = user.Mail,
-            BirthDate = user.BirthDate,
-            Password = user.Password,
-            IsAdmin = user.IsAdmin
+            BirthDate = user._birthDate,
+            Password = user._password,
+            IsAdmin = user._isAdmin
         };
         return userDto;
     }
@@ -36,11 +36,11 @@ public class UserService
         UserNotNull(user); 
         return new GetUserDTO
         {
-            Name = user.Name,
-            Surname = user.Surname,
+            Name = user._name,
+            Surname = user._surname,
             Mail = user.Mail,
-            BirthDate = user.BirthDate,
-            Role = user.Role
+            BirthDate = user._birthDate,
+            Role = user._role
         };
     }
     
@@ -49,11 +49,11 @@ public class UserService
         return _userRepository.GetAll()
             .Select(user => new GetUserDTO
             {
-                Name = user.Name,
-                Surname = user.Surname,
+                Name = user._name,
+                Surname = user._surname,
                 Mail = user.Mail,
-                Role = user.Role,
-                BirthDate = user.BirthDate,
+                Role = user._role,
+                BirthDate = user._birthDate,
             }).ToList();
     }
     
@@ -62,17 +62,17 @@ public class UserService
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
         
-        user.Name = dto.Name;
-        user.Surname = dto.Surname;
+        user._name = dto.Name;
+        user._surname = dto.Surname;
         user.Mail = dto.Mail;
-        user.BirthDate = dto.BirthDate;
+        user._birthDate = dto.BirthDate;
 
         return new UpdateUserDTO
         {
             Mail = user.Mail,
-            Name = user.Name,
-            Surname = user.Surname,
-            BirthDate = user.BirthDate
+            Name = user._name,
+            Surname = user._surname,
+            BirthDate = user._birthDate
         };
     }
     public void CreateUser(CreateUserDTO dto)
@@ -97,23 +97,23 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
-        user.Password = SystemConstants.SystemDefaultPassword;
+        user._password = SystemConstants.SystemDefaultPassword;
     }
     public void ChangePassword(string password, string newPassword, string mail)
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
-        if (password != user.Password)
+        if (password != user._password)
         {
             throw new ArgumentException("Contraseña actual incorreta");
         }
         Functions.ValidatePassword(newPassword);
-        if (newPassword == user.Password)
+        if (newPassword == user._password)
         {
             throw new ArgumentException("La contraseña debe ser distinta a la anterior");
         }
 
-        user.Password = newPassword;
+        user._password = newPassword;
     }
     
 

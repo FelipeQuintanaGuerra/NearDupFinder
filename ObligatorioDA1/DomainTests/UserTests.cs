@@ -10,7 +10,7 @@ public class UserTests
     public void UserStoresAndReturnsName()
     {
         var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
-        Assert.AreEqual("Felipe", user.Name);
+        Assert.AreEqual("Felipe", user._name);
     }
 
     [TestMethod]
@@ -32,7 +32,7 @@ public class UserTests
     public void UserStoresAndReturnsSurname()
     {
         var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
-        Assert.AreEqual("Quintana", user.Surname);
+        Assert.AreEqual("Quintana", user._surname);
     }
 
     [TestMethod]
@@ -72,7 +72,7 @@ public class UserTests
     {
         var birthDate = new DateTime(2000, 1, 1);
         var user = new User("Felipe", "Quintana", "felipe@mail.com", birthDate, "Password1.", 0);
-        Assert.AreEqual(birthDate, user.BirthDate);
+        Assert.AreEqual(birthDate, user._birthDate);
     }
 
     [TestMethod]
@@ -135,7 +135,7 @@ public class UserTests
         var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
         var user2 = new User("Antony", "Correa", "antony@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
 
-        Assert.AreNotEqual(user.Password, user2.Password); 
+        Assert.AreNotEqual(user._password, user2._password); 
     }
     [TestMethod]
     public void CanVerifyPassword()
@@ -150,7 +150,7 @@ public class UserTests
     public void UserMustStoreAndReturnARole()
     {
         var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 2);
-        Assert.AreEqual(UserRoles.Both, user.Role);
+        Assert.AreEqual(UserRoles.Both, user._role);
     }
     
     [TestMethod]
@@ -186,9 +186,9 @@ public class UserTests
                 "Password123@",
                 2
             );
-        Assert.IsTrue(userAdmin.IsAdmin);
-        Assert.IsFalse(userNotAdmin.IsAdmin);
-        Assert.IsTrue(userAdmin2.IsAdmin);
+        Assert.IsTrue(userAdmin._isAdmin);
+        Assert.IsFalse(userNotAdmin._isAdmin);
+        Assert.IsTrue(userAdmin2._isAdmin);
     }
 
 }
