@@ -98,4 +98,23 @@ public class ItemRepositoryTests
 
         Assert.ThrowsException<ArgumentException>(() => _repo.Update(nonExistingItem));
     }
+    [TestMethod]
+    public void Update_ShouldModifyExistingItem()
+    {
+        _repo.Add(_item);
+
+        var updatedItem = new Item("Heladera", "LG", "Cool", "Doble puerta", "Hogar", _catalog);
+        typeof(Item).GetProperty("Id")?.SetValue(updatedItem, _item.Id);
+
+        _repo.Update(updatedItem);
+
+        var result = _repo.GetById(_item.Id);
+
+        Assert.AreEqual("Heladera", result.Title);
+        Assert.AreEqual("LG", result.Brand);
+        Assert.AreEqual("Cool", result.Model);
+        Assert.AreEqual("Doble puerta", result.Description);
+        Assert.AreEqual("Hogar", result.Category);
+    }
+
 }
