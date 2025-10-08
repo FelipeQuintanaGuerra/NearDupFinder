@@ -67,4 +67,13 @@ public class UserRepositoryTests
         _userRepository.Add(user2);
         Assert.ThrowsException<ArgumentException>(() => _userRepository.Add(user2));
     }
+    
+    [TestMethod]
+    public void DeleteUserByMailDeletesUserCorrectly()
+    {
+        _userRepository.Add(user1);
+        _userRepository.DeleteUserByMail("felipe@gmail.com");
+        Assert.IsFalse(_userRepository.GetAll().Contains(user1));
+    }
+
 }
