@@ -6,13 +6,13 @@ namespace Domain;
 
 public class User
 {
-    public string Name { get;}
-    public string Surname { get;}
-    public string Mail { get;}
-    public DateTime  BirthDate { get;}
-    public string Password { get;}
-    public string Salt { get; }
-    public UserRoles Role { get; }
+    public string Name { get; set; }
+    public string Surname { get; set; }
+    public string Mail { get; set; }
+    public DateTime  BirthDate { get; set;}
+    public string Password { get; set;}
+    public string Salt { get;}
+    public UserRoles Role { get; set;}
     public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
     {
         ValidateName(name);

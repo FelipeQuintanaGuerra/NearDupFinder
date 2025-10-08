@@ -104,6 +104,26 @@ public class UserServiceTests
         Assert.IsNotNull(result);
         Assert.AreEqual(userList.Count, result.Count);
     }
+    
+    [TestMethod]
+    public void UpdateUserWithValidDataUpdatesUser()
+    {
+        var dto = new UpdateUserDTO
+        {
+            Name = "Felipe2",
+            Surname = "Quintana2",
+            Mail = "felipe@update.com",
+            BirthDate = new DateTime(1999, 1, 1)
+        };
+
+        var updatedUser = _userService.UpdateUser(dto, _user.Mail);
+
+        Assert.IsNotNull(updatedUser);
+        Assert.AreEqual(dto.Name, updatedUser.Name);
+        Assert.AreEqual(dto.Surname, updatedUser.Surname);
+        Assert.AreEqual(dto.BirthDate, updatedUser.BirthDate);
+        Assert.AreEqual(dto.Mail, updatedUser.Mail);
+    }
 
 
 }

@@ -63,6 +63,28 @@ public class UserService
                 BirthDate = user.BirthDate,
             }).ToList();
     }
+    
+    
+    public UpdateUserDTO UpdateUser(UpdateUserDTO dto, string mail)
+    {
+        var user = _userRepository.GetUserByMail(mail);
+        if (user == null)
+            throw new ArgumentNullException("No hay un usuario con ese email");
+        
+        user.Name = dto.Name;
+        user.Surname = dto.Surname;
+        user.Mail = dto.Mail;
+        user.BirthDate = dto.BirthDate;
+
+        return new UpdateUserDTO
+        {
+            Mail = user.Mail,
+            Name = user.Name,
+            Surname = user.Surname,
+            BirthDate = user.BirthDate
+        };
+    }
+
 
 
 }
