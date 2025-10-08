@@ -103,8 +103,7 @@ public class ItemRepositoryTests
     {
         _repo.Add(_item);
 
-        var updatedItem = new Item("Heladera", "LG", "Cool", "Doble puerta", "Hogar", _catalog);
-        typeof(Item).GetProperty("Id")?.SetValue(updatedItem, _item.Id);
+        var updatedItem = new Item(_item.Id, "Heladera", "LG", "Cool", "Doble puerta", "Hogar", _catalog);
 
         _repo.Update(updatedItem);
 

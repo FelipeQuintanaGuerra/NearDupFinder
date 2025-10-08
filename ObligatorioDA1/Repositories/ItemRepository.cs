@@ -47,6 +47,9 @@ public class ItemRepository
 
         if (existingItem == null)
             throw new ArgumentException("No existe un ítem con ese ID.");
+        
+        existingItem.UpdateWith(updatedItem);
+
     }
 
 }
