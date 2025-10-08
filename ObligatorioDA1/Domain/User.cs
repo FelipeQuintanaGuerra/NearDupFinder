@@ -14,6 +14,7 @@ public class User
     public string Password { get; set;}
     public string Salt { get;}
     public UserRoles Role { get; set;}
+    public bool IsAdmin { get; }
   
     public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
     {
