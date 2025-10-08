@@ -1,3 +1,4 @@
+using Domain;
 using Repositories;
 using Services;
 
@@ -27,5 +28,15 @@ public class CatalogServiceTests
         CatalogRepository catalogRepository = new CatalogRepository();
         CatalogService catalogService = new CatalogService(catalogRepository);
         Assert.AreEqual(catalogService.GetAllCatalogs().Count,0);
+    }
+    
+    [TestMethod]
+    public void CatalogService_AddCatalog_StoresCatalogCorrectly()
+    {
+        CatalogRepository catalogRepository = new CatalogRepository();
+        CatalogService catalogService = new CatalogService(catalogRepository);
+        Catalog catalog = new Catalog("CatalogTitle","CatalogDescription");
+        catalogService.AddCatalog(catalog);
+        Assert.IsTrue(catalogService.GetAllCatalogs().Contains(catalog));
     }
 }
