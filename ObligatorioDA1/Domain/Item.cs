@@ -73,6 +73,9 @@ public class Item
     }
     public void UpdateWith(Item updated)
     {
+        if (updated == null)
+            throw new ArgumentNullException(nameof(updated), "El item actualizado no puede ser nulo.");
+        
         Title = updated.Title;
         Brand = updated.Brand;
         Model = updated.Model;
