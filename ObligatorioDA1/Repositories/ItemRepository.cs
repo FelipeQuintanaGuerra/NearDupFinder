@@ -43,6 +43,8 @@ public class ItemRepository
 
     public void Update(Item updatedItem)
     {
+        if (updatedItem == null)
+            throw new ArgumentNullException(nameof(updatedItem), "El ítem actualizado no puede ser nulo.");
         var existingItem = GetById(updatedItem.Id);
 
         if (existingItem == null)
@@ -51,5 +53,4 @@ public class ItemRepository
         existingItem.UpdateWith(updatedItem);
 
     }
-
 }
