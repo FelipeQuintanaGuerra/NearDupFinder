@@ -36,6 +36,11 @@ public class ItemRepository
     {
         return _items.Any(x => x.Id == id);
     }
+    public List<Item> GetItemsByCatalogTitle(string catalogTitle)
+    {
+        return _items.Where(x => x.Catalog.Title == catalogTitle).ToList();
+    }
+
 
     public void Update(Item updatedItem)
     {
