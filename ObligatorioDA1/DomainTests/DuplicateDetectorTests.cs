@@ -53,5 +53,15 @@ public class DuplicateDetectorTests
         CollectionAssert.AreEqual(lista, result);
     }
 
+    [TestMethod]
+    public void AreEqualReturnsCorrectValues()
+    {
+        string a = "hola";
+        string b = "hola";
+        string c = "chau";
+        Assert.IsTrue(_detector.AreEqual(a, b));
+        Assert.IsFalse(_detector.AreEqual(a, c));
+    }
+
     
 }

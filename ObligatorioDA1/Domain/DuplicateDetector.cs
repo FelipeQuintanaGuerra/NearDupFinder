@@ -43,4 +43,10 @@ public class DuplicateDetector
             .Where(t => t.Length > 1)
             .ToList();
     }
+    
+    public bool AreEqual(string? a, string? b)
+    {
+        if (string.IsNullOrWhiteSpace(a) || string.IsNullOrWhiteSpace(b)) return false;
+        return Normalize(a) == Normalize(b);
+    }
 }
