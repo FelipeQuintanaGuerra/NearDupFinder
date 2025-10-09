@@ -110,5 +110,4 @@ public class Item
         Category = updated.Category;
         Catalog = updated.Catalog;
     }
-
 }
