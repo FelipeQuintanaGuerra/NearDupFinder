@@ -1,7 +1,11 @@
 @page "/catalog/newCatalog"
 @using DTOs
+@using Services
 
-<PageTitle>Registrar Catalogo</PageTitle>
+@inject CatalogService CatalogService
+@inject NavigationManager NavigationManager;
+
+<PageTitle>Añadir Catalogo</PageTitle>
 
 <h1>Nuevo Catalogo</h1>
 
@@ -22,6 +26,14 @@
 
     public void ManageSave()
     {
-        
+        try
+        {
+            CatalogService.AddCatalog(_catalogDTO);
+        }
+        catch (Exception exception)
+        {
+            Console.WriteLine(exception.Message);
+        }
+        NavigationManager.NavigateTo("/catalog");
     }
 }
