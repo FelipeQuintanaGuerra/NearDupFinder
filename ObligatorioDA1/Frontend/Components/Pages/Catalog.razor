@@ -1,18 +1,35 @@
 ﻿@page "/catalog"
+@using DTOs
+@using Services
 
+@inject CatalogService CatalogService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Catalogos</PageTitle>
 
 <h1>Items de catalogo</h1>
 
+@if (_catalogs.Count == 0)
+{
+    <h3>No hay catalogos</h3>
+}
+else
+{
+    <h3>Catalogos:@_catalogs.Count</h3>
+}
+
 <button class="btn btn-primary" @onclick="GoToNewCatalog">Agregar Catalogo</button>
 
 @code {
-
+    private List<Domain.Catalog> _catalogs;
+    
+    protected override void OnInitialized()
+    {
+        _catalogs = CatalogService.GetAllCatalogs();
+    }
+    
     public void GoToNewCatalog()
     {
         NavigationManager.NavigateTo("/catalog/newCatalog");
     }
-
 }

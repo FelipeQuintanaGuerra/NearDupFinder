@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-builder.Services.AddScoped<CatalogRepository>();
+builder.Services.AddSingleton<CatalogRepository>();
 builder.Services.AddScoped<CatalogService>();
 
 var app = builder.Build();

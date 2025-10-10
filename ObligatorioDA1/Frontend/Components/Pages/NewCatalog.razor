@@ -9,9 +9,14 @@
 
 <h1>Nuevo Catalogo</h1>
 
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">@_errorMessage</div>
+}
+
 <EditForm Model="_catalogDTO" OnValidSubmit="ManageSave">
     <div class="form-floating mb-3">
-        <InputText @bind-Value="_catalogDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo" required />
+        <InputText @bind-Value="_catalogDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo"  />
         <label for="InputTitle">Titulo</label>
     </div>
     <div class="form-floating mb-3">
@@ -23,17 +28,20 @@
 
 @code {
     private CatalogDTO _catalogDTO = new CatalogDTO();
+    private string? _errorMessage;
 
     public void ManageSave()
     {
         try
         {
             CatalogService.AddCatalog(_catalogDTO);
+            NavigationManager.NavigateTo("/catalog");
         }
         catch (Exception exception)
         {
+            _errorMessage = exception.Message;
             Console.WriteLine(exception.Message);
         }
-        NavigationManager.NavigateTo("/catalog");
+        
     }
 }
