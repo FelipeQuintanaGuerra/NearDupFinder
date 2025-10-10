@@ -1,7 +1,8 @@
 using System.Reflection;
 using Domain;
+using Services;
 
-namespace DomainTests;
+namespace ServicesTests;
 
 [TestClass]
 public class DuplicateDetectorTests

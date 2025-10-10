@@ -1,7 +1,8 @@
 using System.Globalization;
 using System.Text;
+using Domain;
 
-namespace Domain;
+namespace Services;
 
 public class DuplicateDetector
 {
