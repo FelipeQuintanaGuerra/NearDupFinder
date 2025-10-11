@@ -6,62 +6,103 @@ namespace RepositoriesTests;
 [TestClass]
 public class CatalogRepositoryTests
 {
-    CatalogRepository catalogRepository;
+    CatalogRepository _catalogRepository;
     Catalog catalog;
     
     [TestInitialize]
     public void OnInitialize()
     {
-        catalogRepository = new CatalogRepository();
+        _catalogRepository = new CatalogRepository();
         catalog = new Catalog("CatalogTitle", "CatalogDescription");
     }
 
     [TestMethod]
     public void CatalogRepository_GetInitializedCorrectly()
     {
-        Assert.IsNotNull(catalogRepository);
+        Assert.IsNotNull(_catalogRepository);
     }
 
     [TestMethod]
     public void CatalogRepository_GetAll_EmptyListCountIsZero()
     {
-        Assert.AreEqual(catalogRepository.GetAll().Count,0);
+        Assert.AreEqual(_catalogRepository.GetAll().Count,0);
     }
 
     [TestMethod]
     public void CatalogRepository_Add_AddsCorrectly()
     {
-        catalogRepository.Add(catalog);
-        Assert.IsTrue(catalogRepository.GetAll().Contains(catalog));
+        _catalogRepository.Add(catalog);
+        Assert.IsTrue(_catalogRepository.GetAll().Contains(catalog));
     }
     
     [ExpectedException(typeof(ArgumentNullException))]
     [TestMethod]
     public void CatalogRepository_Add_NullCatalogThrowsException()
     {
-        catalogRepository.Add(null);
+        _catalogRepository.Add(null);
     }
     
     [TestMethod]
     public void CatalogRepository_GetCatalogByTitle_ReturnsCatalogCorrectly()
     {
-        catalogRepository.Add(catalog);
-        Assert.AreEqual(catalogRepository.GetCatalogByTitle("CatalogTitle"),catalog);
+        _catalogRepository.Add(catalog);
+        Assert.AreEqual(_catalogRepository.GetCatalogByTitle("CatalogTitle"),catalog);
     }
     
     [TestMethod]
     public void CatalogRepository_DeleteCatalogByTitle_DeletsCatalogCorrectly()
     {
-        catalogRepository.Add(catalog);
-        catalogRepository.DeleteCatalogByTitle("CatalogTitle");
-        Assert.IsFalse(catalogRepository.GetAll().Contains(catalog));
+        _catalogRepository.Add(catalog);
+        _catalogRepository.DeleteCatalogByTitle("CatalogTitle");
+        Assert.IsFalse(_catalogRepository.GetAll().Contains(catalog));
     }
     
     [ExpectedException(typeof(ArgumentException))]
     [TestMethod]
     public void CatalogRepository_Add_SameCatalogTwice_ThrowsException()
     {
-        catalogRepository.Add(catalog);
-        catalogRepository.Add(catalog);
+        _catalogRepository.Add(catalog);
+        _catalogRepository.Add(catalog);
     }
+    [TestMethod]
+    public void ExistsByTitle_ShouldReturnTrue_WhenCatalogExists()
+    {
+        var catalog = new Catalog("Tech", "Catálogo de tecnología");
+        _catalogRepository.Add(catalog);
+        var result = _catalogRepository.ExistsByTitle("Tech");
+        Assert.IsTrue(result);
+    }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ExistsByTitle_ShouldThrow_WhenTitleIsEmpty()
+    {
+        _catalogRepository.ExistsByTitle("");
+    }
+    [TestMethod]
+    public void CountCatalogs_ShouldReturnCorrectNumberOfCatalogs()
+    {
+        var catalog1 = new Catalog("Tech", "Tecnología");
+        var catalog2 = new Catalog("Books", "Libros");
+        _catalogRepository.Add(catalog1);
+        _catalogRepository.Add(catalog2);
+
+        var count = _catalogRepository.CountCatalogs();
+
+        Assert.AreEqual(2, count);
+    }
+    [TestMethod]
+    public void UpdateCatalog_ShouldUpdateTitleAndDescriptionCorrectly()
+    {
+        var catalog = new Catalog("OldTitle", "OldDescription");
+        _catalogRepository.Add(catalog);
+
+        var updatedCatalog = new Catalog("OldTitle", "NewDescription");
+
+        _catalogRepository.UpdateCatalog(updatedCatalog);
+        var result = _catalogRepository.GetCatalogByTitle("OldTitle");
+
+        Assert.AreEqual("OldTitle", result.Title);
+        Assert.AreEqual("NewDescription", result.Description);
+    }
+    
 }
