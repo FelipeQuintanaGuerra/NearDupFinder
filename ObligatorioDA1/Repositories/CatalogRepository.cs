@@ -66,7 +66,11 @@ public class CatalogRepository
     }
     public void UpdateCatalog(Catalog updatedCatalog)
     {
-        var existingCatalog = _catalogs.First(c => c.Title == updatedCatalog.Title);
+        var existingCatalog = _catalogs.FirstOrDefault(c => c.Title == updatedCatalog.Title);
+
+        if (existingCatalog == null)
+            throw new ArgumentException("El catálogo no existe.");
+
         existingCatalog.Update(updatedCatalog.Title, updatedCatalog.Description);
     }
 
