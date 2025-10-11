@@ -38,4 +38,11 @@ public class ItemServiceTests
         Assert.IsNotNull(dto);
         Assert.AreEqual(dto.Title, _item.Title);
     }
+    [TestMethod]
+    public void GetItemByIdShouldThrowExceptionWhenItemIsNull()
+    {
+        Assert.ThrowsException<ArgumentNullException>(() => _itemService.GetItemById(1000000));
+        
+    }
+
 }
