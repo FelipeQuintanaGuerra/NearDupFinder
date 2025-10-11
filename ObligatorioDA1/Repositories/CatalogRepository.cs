@@ -5,7 +5,7 @@ namespace Repositories;
 public class CatalogRepository
 {
     private readonly List<Catalog> _catalogs = new List<Catalog>();
-    
+
     public List<Catalog> GetAll()
     {
         return _catalogs.ToList();
@@ -15,7 +15,7 @@ public class CatalogRepository
     {
         if (catalog == null)
         {
-            throw new ArgumentNullException(nameof(catalog),"Catalog must not be null");
+            throw new ArgumentNullException(nameof(catalog), "Catalog must not be null");
         }
         else
         {
@@ -25,7 +25,7 @@ public class CatalogRepository
             }
             else
             {
-                throw new ArgumentException(nameof(catalog),"Catalog already exists");
+                throw new ArgumentException(nameof(catalog), "Catalog already exists");
             }
         }
     }
@@ -37,14 +37,14 @@ public class CatalogRepository
             _catalogs.Add(catalog);
         }
     }
-    
+
     public Catalog GetCatalogByTitle(string title)
     {
         return _catalogs.FirstOrDefault(c => c.Title == title);
     }
-    
+
     public void DeleteCatalogByTitle(string title)
-    { 
+    {
         int catalogIndex = _catalogs.FindIndex(c => c.Title == title);
         const int _notFoundNumber = -1;
         if (catalogIndex != _notFoundNumber)
@@ -52,4 +52,10 @@ public class CatalogRepository
             _catalogs.RemoveAt(catalogIndex);
         }
     }
+
+    public bool ExistsByTitle(string title)
+    {
+        return _catalogs.Any(c => c.Title.Equals(title, StringComparison.OrdinalIgnoreCase));
+    }
+
 }
