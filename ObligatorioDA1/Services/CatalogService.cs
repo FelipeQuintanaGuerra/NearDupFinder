@@ -25,9 +25,21 @@ public class CatalogService
         }
     }
     
-    public List<Catalog> GetAllCatalogs()
+    public List<CatalogDTO> GetAllCatalogs()
     {
-        return _catalogRepository.GetAll();
+        List<CatalogDTO> catalogDTOs = new List<CatalogDTO>();
+        List<Catalog> catalogs = _catalogRepository.GetAll();
+        foreach (var catalog in catalogs)
+        {
+            CatalogDTO catalogDTO = new CatalogDTO()
+            {
+                Title = catalog.Title,
+                Description = catalog.Description,
+                Items = catalog.Items.ToList()
+            };
+            catalogDTOs.Add(catalogDTO);
+        }
+        return catalogDTOs;
     }
     
     public void DeleteCatalog(String title)

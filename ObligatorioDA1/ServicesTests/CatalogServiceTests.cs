@@ -46,7 +46,7 @@ public class CatalogServiceTests
     {
         catalogService.AddCatalog(catalogDTO);
         catalogService.DeleteCatalog(catalogDTO.Title);
-        Assert.IsFalse(catalogService.GetAllCatalogs().Contains(catalog));
+        Assert.IsFalse(catalogService.GetAllCatalogs().Contains(catalogDTO));
     }
     
     [TestMethod]
