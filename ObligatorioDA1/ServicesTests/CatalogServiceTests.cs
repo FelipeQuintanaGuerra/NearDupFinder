@@ -84,4 +84,14 @@ public class CatalogServiceTests
     {
         Assert.IsInstanceOfType<List<CatalogDTO>>(catalogService.GetAllCatalogs());
     }
+    
+    [TestMethod]
+    public void CatalogService_GetCatalogByTitle_ReturnsCatalogDTOCorrectly()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        CatalogDTO result = catalogService.GetCatalogByTitle(catalogDTO.Title);
+        Assert.AreEqual(catalogDTO.Title, result.Title);
+        Assert.AreEqual(catalogDTO.Description, result.Description);
+        Assert.AreEqual(catalogDTO.Items, result.Items);
+    }
 }

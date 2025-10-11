@@ -1,0 +1,16 @@
+@page "/items/{CatalogTitle}"
+@using Services
+<h1>Items</h1>
+
+@inject NavigationManager NavigationManager
+@inject CatalogService CatalogService;
+
+@code {
+    [Parameter] public string CatalogTitle { get; set; }
+    
+    
+    protected override void OnInitialized()
+    {
+        Catalog catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
+    }
+}
