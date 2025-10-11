@@ -117,4 +117,14 @@ public class CatalogTests
         
     }
 
+    
+    [TestMethod]
+    public void AddNullDuplicateThrowsArgumentNullException()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+
+        Assert.ThrowsException<ArgumentNullException>(() => catalog.AddDuplicate(null!));
+        
+    }
+
 }

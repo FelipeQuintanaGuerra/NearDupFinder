@@ -21,6 +21,8 @@ public class Catalog
 
     public void AddDuplicate(Duplicate duplicate)
     {
+        if (duplicate is null)
+            throw new ArgumentNullException(nameof(duplicate), "El duplicado no puede ser nulo.");
         if (Duplicates.Contains(duplicate))
             throw new ArgumentException("El duplicado ya esta registrado en el catalogo");
         Duplicates.Add(duplicate);
