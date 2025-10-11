@@ -2,8 +2,8 @@ namespace Domain;
 
 public class Catalog
 {
-    public string Title { get;}
-    public string Description { get;}
+    public string Title { get; private set; }
+    public string Description { get; private set; }
     
     private readonly List<Item> _items = new();
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
