@@ -1,16 +1,89 @@
-@page "/items/{CatalogTitle}"
+@page "/items"
+@page "/items/{catalogTitle?}"
+@using DTOs
 @using Services
+
+<PageTitle>Items de Catalogo</PageTitle>
 <h1>Items</h1>
 
 @inject NavigationManager NavigationManager
-@inject CatalogService CatalogService;
+@inject CatalogService CatalogService
+
+@if (string.IsNullOrEmpty(CatalogTitle) || catalog == null)
+{
+    <h3>No hay items</h3>
+}
+else
+{
+    <div>
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th>Titulo</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Descripcion</th>
+                <th>Categoria</th>
+                <th/>
+                <th/>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in catalog.Items)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Brand</td>
+                    <td>@item.Model</td>
+                    <td>@item.Description</td>
+                    <td>@item.Category</td>
+                    <td>@catalog.Items.Count</td>
+                    <td>
+                        <button class="btn btn-success btn-sm" @onclick="GoToModifyItem">
+                            Modificar
+                        </button>
+                        <button class="btn btn-danger btn-sm" @onclick="ManageItemDeletion">
+                            Eliminar
+                        </button>
+                        </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+<button class="btn btn-primary" @onclick="GoToNewItem">Agregar Item</button>
+
 
 @code {
-    [Parameter] public string CatalogTitle { get; set; }
-    
-    
+    [Parameter] public string? CatalogTitle { get; set; } = "";
+    CatalogDTO? catalog;
+
+
     protected override void OnInitialized()
     {
-        Catalog catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
+        try
+        {
+            catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
+        }
+        catch
+        {
+            catalog = null;
+        }
+
     }
+
+    public void GoToNewItem()
+    {
+    }
+
+    public void GoToModifyItem()
+    {
+    }
+
+    public void ManageItemDeletion()
+    {
+    }
+
 }
