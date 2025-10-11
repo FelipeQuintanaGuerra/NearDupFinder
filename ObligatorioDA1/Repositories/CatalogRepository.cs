@@ -64,6 +64,18 @@ public class CatalogRepository
     {
         return _catalogs.Count;
     }
+    public void UpdateCatalog(Catalog updatedCatalog)
+    {
+        if (updatedCatalog == null)
+            throw new ArgumentNullException(nameof(updatedCatalog), "El catálogo no puede ser nulo.");
+
+        var existingCatalog = GetCatalogByTitle(updatedCatalog.Title);
+
+        if (existingCatalog == null)
+            throw new ArgumentException("El catálogo no existe.");
+
+        existingCatalog.Update(updatedCatalog.Title, updatedCatalog.Description);
+    }
 
 
 }
