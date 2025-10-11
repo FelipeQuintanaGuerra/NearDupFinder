@@ -7,8 +7,8 @@ public class Catalog
     
     private readonly List<Item> _items = new();
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
+    public List<Duplicate> Duplicates = new();
     
-    private int _nextItemId = 1;
     public Catalog(string title, string description)
     {
         ValidateTitle(title);
@@ -17,6 +17,26 @@ public class Catalog
         Title = title;
         Description = description;
     }
+
+    public void AddDuplicate(Duplicate duplicate)
+    {
+        if (duplicate is null)
+            throw new ArgumentNullException("El duplicado no puede ser nulo.");
+        if (Duplicates.Contains(duplicate))
+            throw new ArgumentException("El duplicado ya esta registrado en el catalogo");
+        Duplicates.Add(duplicate);
+    }
+
+    public void RemoveDuplicate(Duplicate duplicate)
+    {
+        if (duplicate is null)
+            throw new ArgumentNullException("El duplicado no puede ser nulo.");
+        if (!Duplicates.Contains(duplicate))
+            throw new ArgumentException("El duplicado ya esta registrado en el catalogo");
+        Duplicates.Remove(duplicate);
+    }
+    
+    
     public Item AddItem(Item item)
     {
         if (item is null)
@@ -24,6 +44,7 @@ public class Catalog
         _items.Add(item);
         return item;
     }
+    
     public void RemoveItem(Item item)
     {
         if (item is null)
@@ -44,9 +65,6 @@ public class Catalog
     }
     private static void ValidateDescription(string description)
     {
-        if (string.IsNullOrEmpty(description))
-            throw new NullReferenceException("La descripción no puede estar vacía.");
-
         if (description.Length > 400)
             throw new ArgumentException("La descripción es más larga de lo permitido (400)");
     }

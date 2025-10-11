@@ -1,0 +1,139 @@
+﻿using Domain;
+using DTOs;
+using Repositories;
+using Utils;
+
+namespace Services;
+
+public class UserService
+{
+    private readonly UserRepository _userRepository;
+    public UserService(UserRepository userRepository)
+    {
+        _userRepository = userRepository;
+    }
+    
+    public GetUserDTO Login(LoginDTO dto)
+    {
+        var user = _userRepository.GetUserByMail(dto.Mail);
+        VerifyLogin(dto, user);
+
+        var userDto = new GetUserDTO
+        {
+            Name = user.Name,
+            Surname = user.Surname,
+            Mail = user.Mail,
+            BirthDate = user.BirthDate,
+            Password = user.Password,
+            IsAdmin = user.IsAdmin
+        };
+        return userDto;
+    }
+    
+    public GetUserDTO GetUserByMail(string mail)
+    {
+        var user = _userRepository.GetUserByMail(mail);
+        UserNotNull(user); 
+        return new GetUserDTO
+        {
+            Name = user.Name,
+            Surname = user.Surname,
+            Mail = user.Mail,
+            BirthDate = user.BirthDate,
+            IsAdmin = user.IsAdmin
+        };
+    }
+    
+    public List<GetUserDTO> GetAllUsers()
+    {
+        return _userRepository.GetAll()
+            .Select(user => new GetUserDTO
+            {
+                Name = user.Name,
+                Surname = user.Surname,
+                Mail = user.Mail,
+                IsAdmin = user.IsAdmin,
+                BirthDate = user.BirthDate,
+            }).ToList();
+    }
+    
+    public UpdateUserDTO UpdateUser(UpdateUserDTO dto, string mail)
+    {
+        var user = _userRepository.GetUserByMail(mail);
+        UserNotNull(user);
+        
+        user.Name = dto.Name;
+        user.Surname = dto.Surname;
+        user.Mail = dto.Mail;
+        user.BirthDate = dto.BirthDate;
+
+        return new UpdateUserDTO
+        {
+            Mail = user.Mail,
+            Name = user.Name,
+            Surname = user.Surname,
+            BirthDate = user.BirthDate
+        };
+    }
+    public void CreateUser(CreateUserDTO dto)
+    {
+        var newUser = new User(
+            dto.Name,
+            dto.Surname,
+            dto.Mail,
+            dto.BirthDate,
+            dto.Password,
+            dto.Role
+        );
+        _userRepository.Add(newUser);
+    }
+    
+    public void DeleteUser(String mail)
+    {
+        _userRepository.DeleteUserByMail(mail);
+    }
+
+    public void ResetPassword(string mail)
+    {
+        var user = _userRepository.GetUserByMail(mail);
+        UserNotNull(user);
+        user.Password = SystemConstants.SystemDefaultPassword;
+    }
+    public void ChangePassword(string password, string newPassword, string mail)
+    {
+        var user = _userRepository.GetUserByMail(mail);
+        UserNotNull(user);
+        if (password != user.Password)
+        {
+            throw new ArgumentException("Contraseña actual incorreta");
+        }
+        Functions.ValidatePassword(newPassword);
+        if (newPassword == user.Password)
+        {
+            throw new ArgumentException("La contraseña debe ser distinta a la anterior");
+        }
+
+        user.Password = newPassword;
+    }
+    
+
+    
+    //Funciones auxiliares
+    private static void VerifyLogin(LoginDTO dto, User? user)
+    {
+        if (user == null)
+        {
+            throw new ArgumentException("No hay un usuario con ese email");
+        }
+        if(!user.VerifyPassword(dto.Password))
+            throw new ArgumentException("La contrasena es incorrecta");
+    }
+    
+    private static void UserNotNull(User? user)
+    {
+        if (user == null)
+        {
+            throw new ArgumentNullException("No hay un usuario con ese email");
+        }
+    }
+}

@@ -12,6 +12,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RepositoriesTests", "Reposi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTOs", "DTOs\DTOs.csproj", "{BDC36B3C-6005-4FD7-B328-ACA227724B1E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Services", "Services\Services.csproj", "{C15A87C5-58C9-4D18-8B05-7CFE34186EA1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServicesTests", "ServicesTests\ServicesTests.csproj", "{DFD92187-B6A3-4510-A18C-E8260E3C33A4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utils", "Utils\Utils.csproj", "{FA7420F9-C95A-4495-8E4B-6B7765DEB46E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -42,5 +48,17 @@ Global
 		{BDC36B3C-6005-4FD7-B328-ACA227724B1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BDC36B3C-6005-4FD7-B328-ACA227724B1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BDC36B3C-6005-4FD7-B328-ACA227724B1E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C15A87C5-58C9-4D18-8B05-7CFE34186EA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C15A87C5-58C9-4D18-8B05-7CFE34186EA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C15A87C5-58C9-4D18-8B05-7CFE34186EA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C15A87C5-58C9-4D18-8B05-7CFE34186EA1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DFD92187-B6A3-4510-A18C-E8260E3C33A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DFD92187-B6A3-4510-A18C-E8260E3C33A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DFD92187-B6A3-4510-A18C-E8260E3C33A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DFD92187-B6A3-4510-A18C-E8260E3C33A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA7420F9-C95A-4495-8E4B-6B7765DEB46E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA7420F9-C95A-4495-8E4B-6B7765DEB46E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA7420F9-C95A-4495-8E4B-6B7765DEB46E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA7420F9-C95A-4495-8E4B-6B7765DEB46E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

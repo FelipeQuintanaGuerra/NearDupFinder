@@ -159,4 +159,66 @@ public class UserTests
         Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000, 1, 1), "Password123@", 99));
     }
 
+    [TestMethod]
+    public void IsAdminWorksCorrectly()
+    {
+        var userAdmin = 
+            new User("Felipe",
+            "Quintana",
+            "felipe@mail.com",
+            new DateTime(2000, 1, 1),
+            "Password123@",
+            0
+            );
+        var userNotAdmin = 
+            new User("Antony",
+                "Correa",
+                "antony@mail.com",
+                new DateTime(2000, 1, 1),
+                "Password123@",
+                1
+            );
+        var userAdmin2 = 
+            new User("Juan",
+                "Vieites",
+                "juan@mail.com",
+                new DateTime(2000, 1, 1),
+                "Password123@",
+                2
+            );
+        Assert.IsTrue(userAdmin.IsAdmin);
+        Assert.IsFalse(userNotAdmin.IsAdmin);
+        Assert.IsTrue(userAdmin2.IsAdmin);
+    }
+    [TestMethod]
+    public void IsReviewerWorksCorrectly()
+    {
+        var userReviewer = 
+            new User("Felipe",
+                "Quintana",
+                "felipe@mail.com",
+                new DateTime(2000, 1, 1),
+                "Password123@",
+                1
+            );
+        var userNotReviewer = 
+            new User("Antony",
+                "Correa",
+                "antony@mail.com",
+                new DateTime(2000, 1, 1),
+                "Password123@",
+                0
+            );
+        var userReviewer2 = 
+            new User("Juan",
+                "Vieites",
+                "juan@mail.com",
+                new DateTime(2000, 1, 1),
+                "Password123@",
+                2
+            );
+        Assert.IsTrue(userReviewer.IsReviewer);
+        Assert.IsFalse(userNotReviewer.IsReviewer);
+        Assert.IsTrue(userReviewer2.IsReviewer);
+    }
 }
