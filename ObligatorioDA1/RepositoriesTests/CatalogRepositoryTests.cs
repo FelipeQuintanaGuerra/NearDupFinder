@@ -78,4 +78,17 @@ public class CatalogRepositoryTests
     {
         _catalogRepository.ExistsByTitle("");
     }
+    [TestMethod]
+    public void CountCatalogs_ShouldReturnCorrectNumberOfCatalogs()
+    {
+        var catalog1 = new Catalog("Tech", "Tecnología");
+        var catalog2 = new Catalog("Books", "Libros");
+        _catalogRepository.Add(catalog1);
+        _catalogRepository.Add(catalog2);
+
+        var count = _catalogRepository.CountCatalogs();
+
+        Assert.AreEqual(2, count);
+    }
+    
 }
