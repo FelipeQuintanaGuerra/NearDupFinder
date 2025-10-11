@@ -69,7 +69,7 @@ public class ItemServiceTests
     }
     
     [TestMethod]
-    public void UpdateItemWithValidDataUpdatesUser()
+    public void UpdateItemWithValidDataUpdatesItem()
     {
         var dto = new UpdateItemDTO
         {
@@ -91,4 +91,19 @@ public class ItemServiceTests
         Assert.AreEqual(dto.Category, updatedItem.Category);
     }
 
+    [TestMethod]
+    public void UpdateItemWithNonExistentItemThrowsException()
+    {
+        var dto = new UpdateItemDTO
+        {
+            Id = 1,
+            Title = "TituloUpdateado",
+            Brand = "MarcaUpdateada",
+            Model = "UpdatedModel",
+            Description = "UpdatedDescription",
+            Category = "CategoriaUpdateada",
+            Catalog = _catalog
+        };
+        Assert.ThrowsException<ArgumentNullException>(() => _itemService.UpdateItem(dto, 10000));
+    }
 }

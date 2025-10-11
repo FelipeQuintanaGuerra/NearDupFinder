@@ -53,7 +53,8 @@ public class ItemService
     public UpdateItemDTO UpdateItem(UpdateItemDTO dto, int id)
     {
         var item = _itemRepository.GetById(id);
-
+        ItemNotNull(item);
+        
         item.Id = dto.Id;
         item.Title = dto.Title;
         item.Brand = dto.Brand;
