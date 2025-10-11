@@ -59,6 +59,11 @@ public class CatalogRepository
 
         return _catalogs.Any(c => c.Title.Equals(title, StringComparison.OrdinalIgnoreCase));
     }
+    
+    public int CountCatalogs()
+    {
+        return _catalogs.Count;
+    }
 
 
 }
