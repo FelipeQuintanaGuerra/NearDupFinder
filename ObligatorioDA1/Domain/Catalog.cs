@@ -23,10 +23,10 @@ public class Catalog
     {
         if (Duplicates.Contains(duplicate))
             throw new ArgumentException("El duplicado ya esta registrado en el catalogo");
-        if (duplicate is null)
-            throw new ArgumentNullException(nameof(duplicate), "El duplicado no puede ser nulo.");
         Duplicates.Add(duplicate);
     }
+    
+    
     public Item AddItem(Item item)
     {
         if (item is null)
@@ -34,6 +34,7 @@ public class Catalog
         _items.Add(item);
         return item;
     }
+    
     public void RemoveItem(Item item)
     {
         if (item is null)
