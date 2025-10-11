@@ -53,19 +53,10 @@ public class Catalog
     
     public void Update(string newTitle, string newDescription)
     {
-        if (string.IsNullOrWhiteSpace(newTitle))
-            throw new ArgumentNullException(nameof(newTitle), "El título no puede estar vacío.");
-
-        if (string.IsNullOrWhiteSpace(newDescription))
-            throw new ArgumentNullException(nameof(newDescription), "La descripción no puede estar vacía.");
-
-        if (newTitle.Length > 120)
-            throw new ArgumentException("El título supera los 120 caracteres permitidos.");
-
-        if (newDescription.Length > 400)
-            throw new ArgumentException("La descripción supera los 400 caracteres permitidos.");
-
+        ValidateTitle(newTitle);
+        ValidateDescription(newDescription);
         Title = newTitle;
         Description = newDescription;
     }
+
 }
