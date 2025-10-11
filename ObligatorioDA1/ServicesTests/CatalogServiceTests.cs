@@ -19,7 +19,7 @@ public class CatalogServiceTests
         catalogRepository = new CatalogRepository();
         catalogService = new CatalogService(catalogRepository);
         catalog = new Catalog("CatalogTitle","CatalogDescription");
-        catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription"};
+        catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription", Items = new List<Item>()};
     }
 
     [TestMethod]
@@ -92,6 +92,6 @@ public class CatalogServiceTests
         CatalogDTO result = catalogService.GetCatalogByTitle(catalogDTO.Title);
         Assert.AreEqual(catalogDTO.Title, result.Title);
         Assert.AreEqual(catalogDTO.Description, result.Description);
-        Assert.AreEqual(catalogDTO.Items, result.Items);
+        CollectionAssert.AreEqual(catalogDTO.Items, result.Items);
     }
 }
