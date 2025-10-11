@@ -9,7 +9,6 @@ public class Catalog
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
     public List<Duplicate> Duplicates = new();
     
-    private int _nextItemId = 1;
     public Catalog(string title, string description)
     {
         ValidateTitle(title);
