@@ -16,6 +16,7 @@
 else
 {
     <h3>Catalogos:</h3>
+    <div>
     <table class="table table-hover">
         <thead>
         <tr>
@@ -34,8 +35,8 @@ else
                 <td>@catalog.Description</td>
                 <td>@catalog.Items.Count</td>
                 <td><button class="btn btn-outline-success btn-sm" @onclick="GoToModifyCatalog">
-                        Items
-                    </button></td>
+                    Items
+                </button></td>
                 <td>
                     <button class="btn btn-success btn-sm" @onclick="GoToModifyCatalog">
                         Modificar
@@ -48,12 +49,13 @@ else
         }
         </tbody>
     </table>
+    </div>
 }
 
 <button class="btn btn-primary" @onclick="GoToNewCatalog">Agregar Catalogo</button>
 
 @code {
-    private List<Domain.Catalog> _catalogs;
+    private List<CatalogDTO> _catalogs;
     
     protected override void OnInitialized()
     {
@@ -72,5 +74,4 @@ else
     public void GoToModifyCatalog()
     {
     }
-
 }

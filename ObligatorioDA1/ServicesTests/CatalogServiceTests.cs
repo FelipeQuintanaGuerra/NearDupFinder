@@ -78,4 +78,10 @@ public class CatalogServiceTests
         CatalogDTO defaultCatalogDTO = new CatalogDTO(){};
         catalogService.ToEntityFromCatalogDTO(defaultCatalogDTO);
     }
+    
+    [TestMethod]
+    public void CatalogService_GetAllCatalogs_ReturnsCatalogDTOList()
+    {
+        Assert.IsInstanceOfType<List<CatalogDTO>>(catalogService.GetAllCatalogs());
+    }
 }
