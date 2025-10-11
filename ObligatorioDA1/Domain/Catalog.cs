@@ -30,6 +30,8 @@ public class Catalog
 
     public void RemoveDuplicate(Duplicate duplicate)
     {
+        if (!Duplicates.Contains(duplicate))
+            throw new ArgumentException("El duplicado ya esta registrado en el catalogo");
         Duplicates.Remove(duplicate);
     }
     
