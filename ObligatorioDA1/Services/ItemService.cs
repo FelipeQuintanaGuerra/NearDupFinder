@@ -1,3 +1,4 @@
+using Domain;
 using DTOs;
 using Repositories;
 
@@ -15,8 +16,7 @@ public class ItemService
     public GetItemDTO GetItemById(int id)
     {
         var item = _itemRepository.GetById(id);
-        if (item == null)
-            throw new ArgumentNullException("El item seleccionado no existe");
+        ItemNotNull(item);
         return new GetItemDTO
         
         {
@@ -24,9 +24,16 @@ public class ItemService
             Title = item.Title,
             Brand = item.Brand,
             Model = item.Model,
+            Description = item.Description,
             Category = item.Category,
             Catalog = item.Catalog
         };
+    }
+
+    private static void ItemNotNull(Item? item)
+    {
+        if (item == null)
+            throw new ArgumentNullException("El item seleccionado no existe");
     }
 
     public List<GetItemDTO> GetAllItems()
@@ -38,8 +45,32 @@ public class ItemService
                 Title = item.Title,
                 Brand = item.Brand,
                 Model = item.Model,
+                Description = item.Description,
                 Category = item.Category,
                 Catalog = item.Catalog
             }).ToList();
+    }
+    public UpdateItemDTO UpdateItem(UpdateItemDTO dto, int id)
+    {
+        var item = _itemRepository.GetById(id);
+
+        item.Id = dto.Id;
+        item.Title = dto.Title;
+        item.Brand = dto.Brand;
+        item.Model = dto.Model;
+        item.Description = dto.Description;
+        item.Category = dto.Category;
+        item.Catalog = dto.Catalog;
+        
+        return new UpdateItemDTO
+        {
+            Id = item.Id,
+            Title = item.Title,
+            Brand = item.Brand,
+            Model = item.Model,
+            Description = item.Description,
+            Category = item.Category,
+            Catalog = item.Catalog
+        };
     }
 }

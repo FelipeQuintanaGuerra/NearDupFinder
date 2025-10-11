@@ -57,6 +57,7 @@ public class ItemServiceTests
                 Title = _item.Title,
                 Brand = _item.Brand,
                 Model = _item.Model,
+                Description = _item.Description,
                 Category = _item.Category,
                 Catalog = _item.Catalog
             }
@@ -65,6 +66,29 @@ public class ItemServiceTests
 
         Assert.IsNotNull(result);
         Assert.AreEqual(userList.Count, result.Count);
+    }
+    
+    [TestMethod]
+    public void UpdateItemWithValidDataUpdatesUser()
+    {
+        var dto = new UpdateItemDTO
+        {
+            Id = 1,
+            Title = "TituloUpdateado",
+            Brand = "MarcaUpdateada",
+            Model = "UpdatedModel",
+            Description = "UpdatedDescription",
+            Category = "CategoriaUpdateada",
+            Catalog = _catalog
+        };
+
+        var updatedItem = _itemService.UpdateItem(dto, _item.Id);
+
+        Assert.IsNotNull(updatedItem);
+        Assert.AreEqual(dto.Title, updatedItem.Title);
+        Assert.AreEqual(dto.Brand, updatedItem.Brand);
+        Assert.AreEqual(dto.Model, updatedItem.Model);
+        Assert.AreEqual(dto.Category, updatedItem.Category);
     }
 
 }
