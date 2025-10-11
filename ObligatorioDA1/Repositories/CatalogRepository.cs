@@ -69,7 +69,7 @@ public class CatalogRepository
         if (updatedCatalog == null)
             throw new ArgumentNullException(nameof(updatedCatalog), "El catálogo no puede ser nulo.");
 
-        var existingCatalog = _catalogs.FirstOrDefault(c => c.Title == updatedCatalog.Title);
+        var existingCatalog = GetCatalogByTitle(updatedCatalog.Title);
 
         if (existingCatalog == null)
             throw new ArgumentException("El catálogo no existe.");
