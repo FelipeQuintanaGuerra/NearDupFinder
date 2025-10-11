@@ -1,4 +1,5 @@
 using Domain;
+using DTOs;
 using Repositories;
 
 namespace Services;
@@ -24,18 +25,50 @@ public class CatalogService
         }
     }
     
-    public List<Catalog> GetAllCatalogs()
+    public List<CatalogDTO> GetAllCatalogs()
     {
-        return _catalogRepository.GetAll();
-    }
-    
-    public void AddCatalog(Catalog catalog)
-    {
-        _catalogRepository.Add(catalog);
+        List<CatalogDTO> catalogDTOs = new List<CatalogDTO>();
+        List<Catalog> catalogs = _catalogRepository.GetAll();
+        foreach (var catalog in catalogs)
+        {
+            CatalogDTO catalogDTO = new CatalogDTO()
+            {
+                Title = catalog.Title,
+                Description = catalog.Description,
+                Items = catalog.Items.ToList()
+            };
+            catalogDTOs.Add(catalogDTO);
+        }
+        return catalogDTOs;
     }
     
     public void DeleteCatalog(String title)
     {
         _catalogRepository.DeleteCatalogByTitle(title);
+    }
+
+    public static bool ValidateCatalogDTO(CatalogDTO catalogDTO)
+    {
+        if (catalogDTO == null) 
+        {
+            throw new ArgumentNullException("CatalogDTO must not be null");
+        }
+        if (catalogDTO.Title == null)
+        {
+            throw new ArgumentException(nameof(catalogDTO), "Title is required");
+        }
+        return true;
+    }
+
+    public Catalog ToEntityFromCatalogDTO(CatalogDTO catalogDTO)
+    {
+        ValidateCatalogDTO(catalogDTO);
+        return new Catalog(catalogDTO.Title, catalogDTO.Description);
+    }
+
+    public void AddCatalog(CatalogDTO catalogDTO)
+    {
+        Catalog catalog = ToEntityFromCatalogDTO(catalogDTO);
+        _catalogRepository.Add(catalog);
     }
 }

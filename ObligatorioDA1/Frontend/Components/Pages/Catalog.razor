@@ -1,19 +1,76 @@
 ﻿@page "/catalog"
+@using DTOs
+@using Services
 
-<PageTitle>Catalog</PageTitle>
+@inject CatalogService CatalogService
+@inject NavigationManager NavigationManager
 
-<h1>Counter</h1>
+<PageTitle>Catalogos</PageTitle>
 
-<p role="status">Current count: @currentCount</p>
+<h1>Catalogos</h1>
 
-<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+@if (_catalogs.Count == 0)
+{
+    <h3>No hay catalogos</h3>
+}
+else
+{
+    <div>
+    <table class="table table-hover">
+        <thead>
+        <tr>
+            <th>Titulo</th>
+            <th>Descripción</th>
+            <th>Cantidad de Items</th>
+            <th/>
+            <th/>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var catalog in _catalogs)
+        {
+            <tr>
+                <td>@catalog.Title</td>
+                <td>@catalog.Description</td>
+                <td>@catalog.Items.Count</td>
+                <td><button class="btn btn-outline-success btn-sm" @onclick="GoToModifyCatalog">
+                    Items
+                </button></td>
+                <td>
+                    <button class="btn btn-success btn-sm" @onclick="GoToModifyCatalog">
+                        Modificar
+                    </button>
+                    <button class="btn btn-danger btn-sm" @onclick="ManageCatalogDeletion">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
+
+<button class="btn btn-primary" @onclick="GoToNewCatalog">Agregar Catalogo</button>
 
 @code {
-    private int currentCount = 0;
-
-    private void IncrementCount()
+    private List<CatalogDTO> _catalogs;
+    
+    protected override void OnInitialized()
     {
-        currentCount++;
+        _catalogs = CatalogService.GetAllCatalogs();
+    }
+    
+    public void GoToNewCatalog()
+    {
+        NavigationManager.NavigateTo("/catalog/newCatalog");
     }
 
+    public void ManageCatalogDeletion()
+    {
+    }
+
+    public void GoToModifyCatalog()
+    {
+    }
 }
