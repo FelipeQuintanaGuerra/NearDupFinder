@@ -72,4 +72,10 @@ public class CatalogRepositoryTests
         var result = _catalogRepository.ExistsByTitle("Tech");
         Assert.IsTrue(result);
     }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ExistsByTitle_ShouldThrow_WhenTitleIsEmpty()
+    {
+        _catalogRepository.ExistsByTitle("");
+    }
 }
