@@ -15,6 +15,7 @@ public class User
     public string Salt { get;}
     public UserRoles Role { get; set;}
     public bool IsAdmin { get; }
+    public bool IsReviewer { get; }
   
     public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
     {
@@ -36,7 +37,7 @@ public class User
         Password = HashPassword(password, salt);
         Role = (UserRoles)role;
         IsAdmin = (role != 1);
-
+        IsReviewer = (role != 0);
     }
 
     private static void ValidateRole(int role)
