@@ -50,5 +50,11 @@ public class Catalog
         if (description.Length > 400)
             throw new ArgumentException("La descripción es más larga de lo permitido (400)");
     }
+    
+    public void Update(string newTitle, string newDescription)
+    {
+        Title = newTitle;
+        Description = newDescription;
+    }
 
 }
