@@ -52,10 +52,13 @@ public class CatalogRepository
             _catalogs.RemoveAt(catalogIndex);
         }
     }
-
     public bool ExistsByTitle(string title)
     {
+        if (string.IsNullOrWhiteSpace(title))
+            throw new ArgumentException("El título no puede estar vacío.");
+
         return _catalogs.Any(c => c.Title.Equals(title, StringComparison.OrdinalIgnoreCase));
     }
+
 
 }
