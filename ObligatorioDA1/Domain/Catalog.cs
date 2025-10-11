@@ -7,6 +7,7 @@ public class Catalog
     
     private readonly List<Item> _items = new();
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
+    public List<Duplicate> Duplicates = new();
     
     private int _nextItemId = 1;
     public Catalog(string title, string description)
@@ -16,6 +17,15 @@ public class Catalog
         
         Title = title;
         Description = description;
+    }
+
+    public void AddDuplicate(Duplicate duplicate)
+    {
+        if (Duplicates.Contains(duplicate))
+            throw new ArgumentException("El duplicado ya esta registrado en el catalogo");
+        if (duplicate is null)
+            throw new ArgumentNullException(nameof(duplicate), "El duplicado no puede ser nulo.");
+        Duplicates.Add(duplicate);
     }
     public Item AddItem(Item item)
     {
