@@ -90,5 +90,19 @@ public class CatalogRepositoryTests
 
         Assert.AreEqual(2, count);
     }
+    [TestMethod]
+    public void UpdateCatalog_ShouldUpdateTitleAndDescriptionCorrectly()
+    {
+        var catalog = new Catalog("OldTitle", "OldDescription");
+        _catalogRepository.Add(catalog);
+
+        var updatedCatalog = new Catalog("OldTitle", "NewDescription");
+
+        _catalogRepository.UpdateCatalog(updatedCatalog);
+        var result = _catalogRepository.GetCatalogByTitle("OldTitle");
+
+        Assert.AreEqual("OldTitle", result.Title);
+        Assert.AreEqual("NewDescription", result.Description);
+    }
     
 }
