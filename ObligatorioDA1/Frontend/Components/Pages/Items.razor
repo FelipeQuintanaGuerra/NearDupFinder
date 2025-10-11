@@ -53,7 +53,7 @@ else
     </div>
 }
 
-<button class="btn btn-primary" @onclick="GoToNewItem">Agregar Item</button>
+<button class="btn btn-primary" @onclick="() => GoToNewItem(CatalogTitle)" >Agregar Item</button>
 
 
 @code {
@@ -74,8 +74,9 @@ else
 
     }
 
-    public void GoToNewItem()
+    public void GoToNewItem(string? CatalogTitle)
     {
+        NavigationManager.NavigateTo("/items/newItem/" + CatalogTitle);
     }
 
     public void GoToModifyItem()
