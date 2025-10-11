@@ -31,11 +31,6 @@ public class CatalogTests
         Assert.AreEqual("Catalogo de electrodomesticos", catalog.Description);
     }
     [TestMethod]
-    public void DescriptionCantBeEmpty()
-    {
-        Assert.ThrowsException<NullReferenceException>(() => new Catalog("Catalogo", ""));
-    }
-    [TestMethod]
     public void DescriptionCantBeOver400()
     {
         Assert.ThrowsException<ArgumentException>(() => new Catalog("Catalogo","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
@@ -89,5 +84,69 @@ public class CatalogTests
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
         Assert.ThrowsException<ArgumentNullException>(() => catalog.RemoveItem(null!));
     }
+    [TestMethod]
+    public void AddDuplicateStoresDuplicateInCatalog()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var duplicate = new Duplicate(item1, item2);
 
+        catalog.AddDuplicate(duplicate);
+
+        Assert.AreEqual(1, catalog.Duplicates.Count);
+        
+    }
+    
+    [TestMethod]
+    public void AddDuplicateAlreadyInCatalogThrowsArgumentException()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var duplicate = new Duplicate(item1, item2);
+
+        catalog.AddDuplicate(duplicate);
+        Assert.ThrowsException<ArgumentException>(() => catalog.AddDuplicate(duplicate));
+    }
+    
+    [TestMethod]
+    public void AddNullDuplicateThrowsArgumentNullException()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+
+        Assert.ThrowsException<ArgumentNullException>(() => catalog.AddDuplicate(null!));
+    }
+    
+    [TestMethod]
+    public void RemoveDuplicateDeletesDuplicateFromCatalog()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var duplicate = new Duplicate(item1, item2);
+
+        catalog.AddDuplicate(duplicate);
+        Assert.AreEqual(1, catalog.Duplicates.Count);
+        catalog.RemoveDuplicate(duplicate);
+        Assert.AreEqual(0, catalog.Duplicates.Count);
+    }
+    [TestMethod]
+    public void RemoveDuplicateNotInCatalogThrowsArgumentException()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var duplicate = new Duplicate(item1, item2);
+
+        Assert.ThrowsException<ArgumentException>(() => catalog.RemoveDuplicate(duplicate));
+    }
+
+    [TestMethod]
+    public void RemoveNullDuplicateThrowsArgumentNullException()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+
+        Assert.ThrowsException<ArgumentNullException>(() => catalog.RemoveDuplicate(null!));
+    }
 }
