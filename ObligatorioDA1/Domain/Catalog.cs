@@ -66,9 +66,6 @@ public class Catalog
     }
     private static void ValidateDescription(string description)
     {
-        if (string.IsNullOrEmpty(description))
-            throw new NullReferenceException("La descripción no puede estar vacía.");
-
         if (description.Length > 400)
             throw new ArgumentException("La descripción es más larga de lo permitido (400)");
     }

@@ -31,11 +31,6 @@ public class CatalogTests
         Assert.AreEqual("Catalogo de electrodomesticos", catalog.Description);
     }
     [TestMethod]
-    public void DescriptionCantBeEmpty()
-    {
-        Assert.ThrowsException<NullReferenceException>(() => new Catalog("Catalogo", ""));
-    }
-    [TestMethod]
     public void DescriptionCantBeOver400()
     {
         Assert.ThrowsException<ArgumentException>(() => new Catalog("Catalogo","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1"));
