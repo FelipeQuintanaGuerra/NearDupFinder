@@ -28,4 +28,18 @@ public class ItemService
             Catalog = item.Catalog
         };
     }
+
+    public List<GetItemDTO> GetAllItems()
+    {
+        return _itemRepository.GetAll()
+            .Select(item => new GetItemDTO
+            {
+                Id = item.Id,
+                Title = item.Title,
+                Brand = item.Brand,
+                Model = item.Model,
+                Category = item.Category,
+                Catalog = item.Catalog
+            }).ToList();
+    }
 }

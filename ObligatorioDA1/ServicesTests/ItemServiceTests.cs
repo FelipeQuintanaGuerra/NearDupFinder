@@ -1,4 +1,5 @@
 using Domain;
+using DTOs;
 using Repositories;
 using Services;
 
@@ -30,7 +31,7 @@ public class ItemServiceTests
         _itemRepository.Add(_item);
     }
     [TestMethod]
-    public void GetItemByIdShouldReturnItemDTO()
+    public void GetItemByIdShouldReturnItemDto()
     {
 
         var dto = _itemService.GetItemById(_item.Id);
@@ -43,6 +44,27 @@ public class ItemServiceTests
     {
         Assert.ThrowsException<ArgumentNullException>(() => _itemService.GetItemById(1000000));
         
+    }
+    
+    [TestMethod]
+    public void GetAllItemsShouldReturnItemDTOList()
+    {
+        var userList = new List<GetItemDTO>
+        {
+            new GetItemDTO
+            {
+                Id = _item.Id,
+                Title = _item.Title,
+                Brand = _item.Brand,
+                Model = _item.Model,
+                Category = _item.Category,
+                Catalog = _item.Catalog
+            }
+        };
+        var result = _itemService.GetAllItems();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(userList.Count, result.Count);
     }
 
 }
