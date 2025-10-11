@@ -111,6 +111,16 @@ public class CatalogTests
         var catalog = new Catalog("Title", "Desc");
         catalog.Update("", "Nueva desc");
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Update_ShouldThrow_WhenNewDescriptionTooLong()
+    {
+        var catalog = new Catalog("Title", "Desc");
+        string longDesc = new string('A', 401);
 
+        catalog.Update("Nuevo", longDesc);
+    }
+    
     
 }
