@@ -111,6 +111,14 @@ public class CatalogRepositoryTests
         var nonExistingCatalog = new Catalog("NonExisting", "Descripción cualquiera");
         _catalogRepository.UpdateCatalog(nonExistingCatalog);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void UpdateCatalog_ShouldThrow_WhenUpdatedCatalogIsNull()
+    {
+        _catalogRepository.UpdateCatalog(null);
+    }
+
 
     
 }
