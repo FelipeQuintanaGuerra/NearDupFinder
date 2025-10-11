@@ -2,8 +2,8 @@ namespace Domain;
 
 public class Catalog
 {
-    public string Title { get;}
-    public string Description { get;}
+    public string Title { get; private set; }
+    public string Description { get; private set; }
     
     private readonly List<Item> _items = new();
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
@@ -67,6 +67,14 @@ public class Catalog
     {
         if (description.Length > 400)
             throw new ArgumentException("La descripción es más larga de lo permitido (400)");
+    }
+    
+    public void Update(string newTitle, string newDescription)
+    {
+        ValidateTitle(newTitle);
+        ValidateDescription(newDescription);
+        Title = newTitle;
+        Description = newDescription;
     }
 
 }
