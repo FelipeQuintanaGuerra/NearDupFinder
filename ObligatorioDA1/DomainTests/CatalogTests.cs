@@ -126,5 +126,18 @@ public class CatalogTests
         Assert.ThrowsException<ArgumentNullException>(() => catalog.AddDuplicate(null!));
         
     }
+    [TestMethod]
+    public void RemoveDuplicateDeletesDuplicateFromCatalog()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var duplicate = new Duplicate(item1, item2);
 
+        catalog.AddDuplicate(duplicate);
+        Assert.AreEqual(1, catalog.Duplicates.Count);
+        catalog.RemoveDuplicate(duplicate);
+        Assert.AreEqual(0, catalog.Duplicates.Count);
+
+    }
 }
