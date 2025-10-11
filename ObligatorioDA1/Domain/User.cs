@@ -1,27 +1,30 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using Utils;
 
 namespace Domain;
 
 public class User
 {
-    public string Name { get;}
-    public string Surname { get;}
-    public string Mail { get;}
-    public DateTime  BirthDate { get;}
-    public string Password { get;}
-    public string Salt { get; }
-    public UserRoles Role { get; }
+    public string Name { get; set; }
+    public string Surname { get; set; }
+    public string Mail { get; set; }
+    public DateTime  BirthDate { get; set;}
+    public string Password { get; set;}
+    public string Salt { get;}
+    public UserRoles Role { get; set;}
+    public bool IsAdmin { get; }
+  
     public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
     {
         ValidateName(name);
         ValidateSurname(surname);
         ValidateMail(mail);
         ValidateDate(birthDate);
-        ValidatePassword(password);
+        Functions.ValidatePassword(password);
         ValidateRole(role);
-        
+
 
         
         string salt = GenerateSalt();    
@@ -32,6 +35,8 @@ public class User
         Salt = salt;
         Password = HashPassword(password, salt);
         Role = (UserRoles)role;
+        IsAdmin = (role != 1);
+
     }
 
     private static void ValidateRole(int role)
@@ -40,7 +45,7 @@ public class User
             throw new ArgumentException("Invalid role value");
     }
 
-    private static void ValidatePassword(string password)
+    public static void ValidatePassword(string password)
     {
         if (password.Length < 8)
             throw new ArgumentException("La contraseña debe tener al menos 8 caracteres.");

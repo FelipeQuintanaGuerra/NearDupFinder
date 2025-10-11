@@ -49,14 +49,14 @@ public class UserRepositoryTests
     public void GetUserByEmailShouldReturnUserWhenUserExists()
     {
         _userRepository.Add(user1);
-        var result = _userRepository.GetUserByEmail(user1.Mail);
+        var result = _userRepository.GetUserByMail(user1.Mail);
         Assert.AreEqual(result?.Mail, user1.Mail);
     }
     
     [TestMethod]
     public void GetUserByEmailShouldReturnNullWhenUserDoesNotExist()
     {
-        var result = _userRepository.GetUserByEmail("nope@email.com");
+        var result = _userRepository.GetUserByMail("nope@email.com");
 
         Assert.IsNull(result);
     }
@@ -67,4 +67,13 @@ public class UserRepositoryTests
         _userRepository.Add(user2);
         Assert.ThrowsException<ArgumentException>(() => _userRepository.Add(user2));
     }
+    
+    [TestMethod]
+    public void DeleteUserByMailDeletesUserCorrectly()
+    {
+        _userRepository.Add(user1);
+        _userRepository.DeleteUserByMail("felipe@gmail.com");
+        Assert.IsFalse(_userRepository.GetAll().Contains(user1));
+    }
+
 }

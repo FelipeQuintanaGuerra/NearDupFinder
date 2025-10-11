@@ -7,26 +7,37 @@ public class Catalog
     
     private readonly List<Item> _items = new();
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
+    public List<Duplicate> Duplicates = new();
     
     private int _nextItemId = 1;
     public Catalog(string title, string description)
     {
-        //Validadores titulo
-        if (title == "")
-            throw new NullReferenceException("El titulo no puede estar vacío.");
-        if (title.Length > 120)
-            throw new ArgumentException("El titulo es mas largo de lo permitido (120)");
-
-        //Validadores descripcion
-        if (description == "")
-            throw new NullReferenceException("La descripcion no puede estar vacía.");
-        if (description.Length > 400)
-            throw new ArgumentException("La marca es mas larga de lo permitido (400)");
-
+        ValidateTitle(title);
+        ValidateDescription(description);
         
         Title = title;
         Description = description;
     }
+
+    public void AddDuplicate(Duplicate duplicate)
+    {
+        if (duplicate is null)
+            throw new ArgumentNullException("El duplicado no puede ser nulo.");
+        if (Duplicates.Contains(duplicate))
+            throw new ArgumentException("El duplicado ya esta registrado en el catalogo");
+        Duplicates.Add(duplicate);
+    }
+
+    public void RemoveDuplicate(Duplicate duplicate)
+    {
+        if (duplicate is null)
+            throw new ArgumentNullException("El duplicado no puede ser nulo.");
+        if (!Duplicates.Contains(duplicate))
+            throw new ArgumentException("El duplicado ya esta registrado en el catalogo");
+        Duplicates.Remove(duplicate);
+    }
+    
+    
     public Item AddItem(Item item)
     {
         if (item is null)
@@ -34,6 +45,7 @@ public class Catalog
         _items.Add(item);
         return item;
     }
+    
     public void RemoveItem(Item item)
     {
         if (item is null)
@@ -44,6 +56,21 @@ public class Catalog
 
         _items.Remove(item);
     }
-    
+    private static void ValidateTitle(string title)
+    {
+        if (string.IsNullOrEmpty(title))
+            throw new NullReferenceException("El título no puede estar vacío.");
+
+        if (title.Length > 120)
+            throw new ArgumentException("El título es más largo de lo permitido (120)");
+    }
+    private static void ValidateDescription(string description)
+    {
+        if (string.IsNullOrEmpty(description))
+            throw new NullReferenceException("La descripción no puede estar vacía.");
+
+        if (description.Length > 400)
+            throw new ArgumentException("La descripción es más larga de lo permitido (400)");
+    }
 
 }
