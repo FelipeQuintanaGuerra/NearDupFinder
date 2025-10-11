@@ -53,8 +53,12 @@ public class Catalog
     
     public void Update(string newTitle, string newDescription)
     {
+        if (string.IsNullOrWhiteSpace(newTitle))
+            throw new ArgumentNullException(nameof(newTitle), "El título no puede estar vacío.");
+
         Title = newTitle;
         Description = newDescription;
     }
+
 
 }
