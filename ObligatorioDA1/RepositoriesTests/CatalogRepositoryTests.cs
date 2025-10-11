@@ -104,5 +104,13 @@ public class CatalogRepositoryTests
         Assert.AreEqual("OldTitle", result.Title);
         Assert.AreEqual("NewDescription", result.Description);
     }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void UpdateCatalog_ShouldThrow_WhenCatalogDoesNotExist()
+    {
+        var nonExistingCatalog = new Catalog("NonExisting", "Descripción cualquiera");
+        _catalogRepository.UpdateCatalog(nonExistingCatalog);
+    }
+
     
 }
