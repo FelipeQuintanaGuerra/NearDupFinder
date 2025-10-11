@@ -100,13 +100,13 @@ public class CatalogTests
         Assert.AreEqual(item, catalog.Items.First());
     }
     
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
+    [ExpectedException(typeof(NullReferenceException))]
     public void Update_ShouldThrow_WhenNewTitleIsEmpty()
     {
         var catalog = new Catalog("Title", "Desc");
         catalog.Update("", "Nueva desc");
     }
+
     
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]

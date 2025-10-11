@@ -64,6 +64,11 @@ public class CatalogRepository
     {
         return _catalogs.Count;
     }
+    public void UpdateCatalog(Catalog updatedCatalog)
+    {
+        var existingCatalog = _catalogs.First(c => c.Title == updatedCatalog.Title);
+        existingCatalog.Update(updatedCatalog.Title, updatedCatalog.Description);
+    }
 
 
 }
