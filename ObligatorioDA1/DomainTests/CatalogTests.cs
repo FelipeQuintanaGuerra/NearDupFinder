@@ -121,8 +121,8 @@ public class CatalogTests
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
 
         Assert.ThrowsException<ArgumentNullException>(() => catalog.AddDuplicate(null!));
-        
     }
+    
     [TestMethod]
     public void RemoveDuplicateDeletesDuplicateFromCatalog()
     {
@@ -147,4 +147,11 @@ public class CatalogTests
         Assert.ThrowsException<ArgumentException>(() => catalog.RemoveDuplicate(duplicate));
     }
 
+    [TestMethod]
+    public void RemoveNullDuplicateThrowsArgumentNullException()
+    {
+        var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+
+        Assert.ThrowsException<ArgumentNullException>(() => catalog.RemoveDuplicate(null!));
+    }
 }
