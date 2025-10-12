@@ -33,7 +33,7 @@ else
                 <td>@catalog.Title</td>
                 <td>@catalog.Description</td>
                 <td>@catalog.Items.Count</td>
-                <td><button class="btn btn-outline-success btn-sm" @onclick="GoToModifyCatalog">
+                <td><button class="btn btn-outline-success btn-sm" @onclick="() => GoToCatalogItems(catalog.Title)">
                     Items
                 </button></td>
                 <td>
@@ -73,4 +73,10 @@ else
     public void GoToModifyCatalog()
     {
     }
+
+    public void GoToCatalogItems(string title)
+    {
+        NavigationManager.NavigateTo("items/"+title);
+    }
+
 }

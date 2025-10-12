@@ -1,0 +1,84 @@
+@page "/items/newItem"
+@page "/items/newItem/{catalogTitle?}"
+
+@using DTOs
+@using Services
+
+@inject CatalogService CatalogService
+@inject NavigationManager NavigationManager;
+
+<PageTitle>Añadir Item</PageTitle>
+
+<h1>Nuevo Item</h1>
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">@_errorMessage</div>
+}
+
+<EditForm Model="_itemDTO" OnValidSubmit="ManageSave">
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo" required />
+        <label for="InputTitle">Titulo</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Brand" id="InputMarca" class="form-control" placeholder="Marca"  />
+        <label for="InputMarca">Marca</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Model" id="InputModel" class="form-control" placeholder="Modelo"  />
+        <label for="InputModel">Modelo</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Category" id="InputCategory" class="form-control" placeholder="Categoria"  />
+        <label for="InputCategory">Categoria</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Description" id="InputDescription" class="form-control" placeholder="Descripcion" required />
+        <label for="InputDescription">Descripcion</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputSelect @bind-Value="_itemDTO.CatalogTitle" class="form-control" id="InputCatalog" required>
+            <option value="">--Seleccionar catálogo--</option>
+            @foreach (var catalog in _catalogs)
+            {
+                <option value="@catalog.Title">@catalog.Title (@catalog.Description)</option>
+            }
+        </InputSelect>
+        <label for="InputCatalog">Catálogo</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Crear Item</button>
+</EditForm>
+
+@code {
+    [Parameter] public string? CatalogTitle { get; set; } = "";
+    private CreateItemDto _itemDTO = new CreateItemDto();
+    private List<CatalogDTO> _catalogs;
+    private string? _errorMessage;
+
+    protected override void OnInitialized()
+    {
+        _catalogs = CatalogService.GetAllCatalogs();
+
+        if (!string.IsNullOrEmpty(CatalogTitle))
+        {
+            _itemDTO.CatalogTitle = CatalogTitle;
+        }
+    }
+    
+    public void ManageSave()
+    {
+        try
+        {
+            //CatalogService.AddItemToCatalog(_itemDTO);
+            NavigationManager.NavigateTo("/items");
+        }
+        catch (Exception exception)
+        {
+            _errorMessage = exception.Message;
+            Console.WriteLine(exception.Message);
+        }
+        
+    }
+}
