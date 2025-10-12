@@ -89,6 +89,7 @@ public class CatalogService
     public void UpdateCatalog(string title, CatalogDTO catalogDTO)
     {
         Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
+        ValidateCatalogDTO(catalogDTO);
         if (catalog != null)
         {
             catalog.Update(catalogDTO.Title, catalogDTO.Description);
