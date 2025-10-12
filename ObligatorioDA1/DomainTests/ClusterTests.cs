@@ -68,6 +68,13 @@ public class ClusterTests
 
         _cluster.AddItemCluster(otherItem);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AddItemCluster_ShouldThrow_WhenItemAlreadyInCluster()
+    {
+        _cluster.AddItemCluster(_item1);
+    }
 
 
 
