@@ -144,6 +144,21 @@ namespace DomainTests
             Assert.IsFalse(cluster.Members.Contains(item2), "El ítem eliminado no debería seguir en el clúster.");
             Assert.AreNotEqual(canonicalBefore, cluster.CanonicalItem, "El canónico debería recalcularse después de eliminar el anterior.");
         }
+        
+        [TestMethod]
+        public void IsItemInCluster_ShouldReturnTrue_WhenItemBelongsToCluster()
+        {
+            var catalog = new Catalog("Electrónica", "TVs y Audio");
+            var item1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", catalog);
+            var item2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc", "TV", catalog);
+            var cluster = new Cluster(catalog, item1);
+            cluster.AddItemCluster(item2);
+
+            var result = cluster.IsItemInCluster(item2);
+
+            Assert.IsTrue(result);
+        }
+
 
     }
 }
