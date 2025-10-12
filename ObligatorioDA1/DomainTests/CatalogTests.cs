@@ -183,4 +183,14 @@ public class CatalogTests
 
         Assert.ThrowsException<ArgumentNullException>(() => catalog.RemoveDuplicate(null!));
     }
+    [TestMethod]
+    public void AddCluster_ShouldAddClusterCorrectly()
+    {
+        var catalog = new Catalog("Catálogo A", "Descripción");
+        var item = new Item("Item 1", "Marca", "Modelo", "Desc", "Cat", catalog);
+        var cluster = new Cluster(catalog, item);
+        catalog.AddCluster(cluster);
+        Assert.IsTrue(catalog.Clusters.Contains(cluster));
+    }
+
 }
