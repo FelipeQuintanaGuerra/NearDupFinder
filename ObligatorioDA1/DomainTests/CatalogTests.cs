@@ -192,5 +192,12 @@ public class CatalogTests
         catalog.AddCluster(cluster);
         Assert.IsTrue(catalog.Clusters.Contains(cluster));
     }
-
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void AddCluster_ShouldThrowException_WhenClusterIsNull()
+    {
+        var catalog = new Catalog("Catálogo A", "Descripción");
+        catalog.AddCluster(null);
+    }
 }
