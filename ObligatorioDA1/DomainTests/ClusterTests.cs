@@ -171,6 +171,17 @@ namespace DomainTests
 
             Assert.IsFalse(result);
         }
+        
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void IsItemInCluster_ShouldThrow_WhenItemIsNull()
+        {
+            var catalog = new Catalog("Electrónica", "TVs y Audio");
+            var item1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", catalog);
+            var cluster = new Cluster(catalog, item1);
+
+            cluster.IsItemInCluster(null);
+        }
 
 
     }
