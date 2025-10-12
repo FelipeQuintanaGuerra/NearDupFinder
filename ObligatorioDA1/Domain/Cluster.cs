@@ -10,8 +10,14 @@ public class Cluster
 
     public Cluster(Catalog catalog, Item firstItem)
     {
+        if (catalog == null)
+            throw new ArgumentNullException(nameof(catalog), "El catálogo no puede ser nulo.");
+        if (firstItem == null)
+            throw new ArgumentNullException(nameof(firstItem), "El ítem no puede ser nulo.");
+
         Catalog = catalog;
         CanonicalItem = firstItem;
         _members.Add(firstItem);
     }
+
 }
