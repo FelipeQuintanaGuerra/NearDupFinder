@@ -2,37 +2,38 @@ namespace Domain;
 
 public class Cluster
 {
-    public Catalog Catalog { get; }
-    public Item CanonicalItem { get; private set; }
+    private readonly Catalog _catalog;
+    internal readonly List<Item> _members = new();
 
-    private readonly List<Item> _members = new();
+    public Item CanonicalItem { get; set; }
+    public Catalog Catalog => _catalog;
     public IReadOnlyCollection<Item> Members => _members.AsReadOnly();
 
     public Cluster(Catalog catalog, Item firstItem)
     {
-        if (catalog == null)
-            throw new ArgumentNullException(nameof(catalog), "El catálogo no puede ser nulo.");
+        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         if (firstItem == null)
-            throw new ArgumentNullException(nameof(firstItem), "El ítem no puede ser nulo.");
-        if (firstItem.Catalog != catalog)
+            throw new ArgumentNullException(nameof(firstItem), "El ítem inicial no puede ser nulo.");
+        if (firstItem.Catalog != _catalog)
             throw new ArgumentException("El ítem no pertenece al catálogo del clúster.");
 
-        Catalog = catalog;
-        CanonicalItem = firstItem;
         _members.Add(firstItem);
+        CanonicalItem = firstItem;
     }
+
     public void AddItemCluster(Item item)
     {
         if (item == null)
             throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
-        if (item.Catalog != Catalog)
+        if (item.Catalog != _catalog)
             throw new ArgumentException("El ítem no pertenece al catálogo del clúster.");
         if (_members.Contains(item))
             throw new ArgumentException("El ítem ya está en el clúster.");
 
         _members.Add(item);
+        RecalculateCanonical();
     }
-    
+
     public void RecalculateCanonical()
     {
         CanonicalItem = _members
@@ -41,4 +42,5 @@ public class Cluster
             .ThenBy(i => i.Id)
             .First();
     }
+
 }
