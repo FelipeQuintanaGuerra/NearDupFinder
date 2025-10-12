@@ -25,6 +25,8 @@ public class Cluster
     {
         if (item == null)
             throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
+        if (item.Catalog != Catalog)
+            throw new ArgumentException("El ítem no pertenece al catálogo del clúster.");
 
         _members.Add(item);
     }
