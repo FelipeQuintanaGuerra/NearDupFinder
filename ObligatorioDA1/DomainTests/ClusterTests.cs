@@ -58,6 +58,17 @@ public class ClusterTests
     {
         _cluster.AddItemCluster(null);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AddItemCluster_ShouldThrow_WhenItemBelongsToDifferentCatalog()
+    {
+        var otherCatalog = new Catalog("Otro", "Catálogo distinto");
+        var otherItem = new Item("TV", "Samsung", "Q90", "Smart TV", "Televisores", otherCatalog);
+
+        _cluster.AddItemCluster(otherItem);
+    }
+
 
 
 
