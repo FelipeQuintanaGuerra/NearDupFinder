@@ -142,5 +142,9 @@ public class ItemServiceTests
         var allItems = _itemService.GetAllItems();
         Assert.IsFalse(allItems.Any(u => u.Id == _item.Id));
     }
-
+    [TestMethod]
+    public void DeleteItemWithInvalidIdThrowsException()
+    {
+        Assert.ThrowsException<ArgumentException>(() =>         _itemService.DeleteItem(null));
+    }
 }
