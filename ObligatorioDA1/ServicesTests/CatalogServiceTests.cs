@@ -117,4 +117,12 @@ public class CatalogServiceTests
     {
         catalogService.UpdateCatalog(catalogDTO.Title, catalogDTO);
     }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void CatalogService_UpdateCatalog_NullCatalogDTOThrowsException()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        catalogService.UpdateCatalog(catalogDTO.Title, null);
+    }
 }
