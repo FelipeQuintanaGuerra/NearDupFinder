@@ -4,16 +4,18 @@ public class Item
 {
     private static int _counter = 0;
     
+    public string Id { get; set; }
     public string Title { get; set; }
     public string Brand { get; set; }
     public string Model { get; set; }
     public string Description { get; set; }
     public string Category { get; set; }
     public Catalog Catalog { get; set; }
-    public int Id { get; set; }
 
-    public Item(string title, string brand, string model, string description, string category, Catalog catalog)
+
+    public Item(string id, string title, string brand, string model, string description, string category, Catalog catalog)
     {
+            
         ValidateTitle(title);
         ValidateBrand(brand);
         ValidateModel(model);
@@ -21,9 +23,16 @@ public class Item
         ValidateCategory(category);
         ValidateCatalog(catalog);
 
-        _counter++;
+        if(string.IsNullOrEmpty(id))
+        {
+            Id = _counter.ToString();
+            _counter++;
+        }
 
-        Id = _counter;
+        else
+        {
+            Id = id;
+        }  
         Title = title;
         Brand = brand;
         Model = model;
@@ -32,26 +41,6 @@ public class Item
         Catalog = catalog;
     }
     
-    public Item(int id, string title, string brand, string model, string description, string category, Catalog catalog) // Constructor usado para tests o carga manual
-
-    {
-        ValidateTitle(title);
-        ValidateBrand(brand);
-        ValidateModel(model);
-        ValidateDescription(description);
-        ValidateCategory(category);
-        ValidateCatalog(catalog);
-
-        Id = id;
-        Title = title;
-        Brand = brand;
-        Model = model;
-        Description = description;
-        Category = category;
-        Catalog = catalog;
-    }
-
-
     private static void ValidateCatalog(Catalog catalog)
     {
         if (catalog == null)

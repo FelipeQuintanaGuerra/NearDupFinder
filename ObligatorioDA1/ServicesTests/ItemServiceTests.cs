@@ -21,6 +21,7 @@ public class ItemServiceTests
         _catalog = new Catalog("Titulo", "Descripcion");
         _itemRepository.Clear();
         _item = new Item(
+            "AB100",
             "Titulo",
             "Marca",
             "Modelo",
@@ -42,14 +43,14 @@ public class ItemServiceTests
     [TestMethod]
     public void GetItemByIdShouldThrowExceptionWhenItemIsNull()
     {
-        Assert.ThrowsException<ArgumentNullException>(() => _itemService.GetItemById(1000000));
+        Assert.ThrowsException<ArgumentNullException>(() => _itemService.GetItemById("1000000"));
         
     }
     
     [TestMethod]
     public void GetAllItemsShouldReturnItemDTOList()
     {
-        var userList = new List<GetItemDTO>
+        var ItemList = new List<GetItemDTO>
         {
             new GetItemDTO
             {
@@ -65,7 +66,7 @@ public class ItemServiceTests
         var result = _itemService.GetAllItems();
 
         Assert.IsNotNull(result);
-        Assert.AreEqual(userList.Count, result.Count);
+        Assert.AreEqual(ItemList.Count, result.Count);
     }
     
     [TestMethod]
@@ -73,7 +74,7 @@ public class ItemServiceTests
     {
         var dto = new UpdateItemDTO
         {
-            Id = 1,
+            Id = "1",
             Title = "TituloUpdateado",
             Brand = "MarcaUpdateada",
             Model = "UpdatedModel",
@@ -96,7 +97,7 @@ public class ItemServiceTests
     {
         var dto = new UpdateItemDTO
         {
-            Id = 1,
+            Id = "1",
             Title = "TituloUpdateado",
             Brand = "MarcaUpdateada",
             Model = "UpdatedModel",
@@ -104,7 +105,7 @@ public class ItemServiceTests
             Category = "CategoriaUpdateada",
             Catalog = _catalog
         };
-        Assert.ThrowsException<ArgumentNullException>(() => _itemService.UpdateItem(dto, 10000));
+        Assert.ThrowsException<ArgumentNullException>(() => _itemService.UpdateItem(dto, "10000"));
     }
     
     [TestMethod]
@@ -112,7 +113,7 @@ public class ItemServiceTests
     {
         var dto = new CreateItemDTO
         {
-            Id = 10,
+            Id = "10",
             Title = "Title",
             Brand = "Brand",
             Model = "Model",

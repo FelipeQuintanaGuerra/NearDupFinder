@@ -16,7 +16,7 @@ public class ItemRepositoryTests
         _repo.Clear();
 
         _catalog = new Catalog("Electro", "Catálogo de prueba");
-        _item = new Item("TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
+        _item = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
     }
 
     [TestMethod]
@@ -41,7 +41,7 @@ public class ItemRepositoryTests
     [TestMethod]
     public void GetById_ShouldReturnNull_WhenItemDoesNotExist()
     {
-        var result = _repo.GetById(999);
+        var result = _repo.GetById("999");
         Assert.IsNull(result);
     }
     [TestMethod]
@@ -55,7 +55,7 @@ public class ItemRepositoryTests
     [TestMethod]
     public void RemoveById_ShouldThrow_WhenItemNotFound()
     {
-        Assert.ThrowsException<ArgumentException>(() => _repo.RemoveById(999));
+        Assert.ThrowsException<ArgumentException>(() => _repo.RemoveById("999"));
     }
     [TestMethod]
     public void Exists_ShouldReturnTrue_WhenItemExists()
@@ -67,7 +67,7 @@ public class ItemRepositoryTests
     [TestMethod]
     public void Exists_ShouldReturnFalse_WhenItemDoesNotExist()
     {
-        var exists = _repo.Exists(999);
+        var exists = _repo.Exists("999");
         Assert.IsFalse(exists);
     }
     
@@ -82,8 +82,8 @@ public class ItemRepositoryTests
         // Catálogo ya creado en el Initializer: "Electro"
         var otherCatalog = new Catalog("Hogar", "Artículos para el hogar");
 
-        var item2 = new Item("Heladera", "LG", "Frost", "Doble puerta", "Frio", _catalog);
-        var item3 = new Item("Silla", "Ikea", "Basic", "Silla de madera", "Muebles", otherCatalog);
+        var item2 = new Item(null, "Heladera", "LG", "Frost", "Doble puerta", "Frio", _catalog);
+        var item3 = new Item(null, "Silla", "Ikea", "Basic", "Silla de madera", "Muebles", otherCatalog);
 
         _repo.Add(_item);//electro
         _repo.Add(item2);//electro
@@ -100,7 +100,7 @@ public class ItemRepositoryTests
     [TestMethod]
     public void Update_ShouldThrow_WhenItemDoesNotExist()
     {
-        var nonExistingItem = new Item("TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
+        var nonExistingItem = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
 
         Assert.ThrowsException<ArgumentException>(() => _repo.Update(nonExistingItem));
     }

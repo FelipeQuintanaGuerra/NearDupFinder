@@ -13,7 +13,7 @@ public class ItemService
         _itemRepository = itemRepository;
     }
 
-    public GetItemDTO GetItemById(int id)
+    public GetItemDTO GetItemById(string id)
     {
         var item = _itemRepository.GetById(id);
         ItemNotNull(item);
@@ -50,7 +50,7 @@ public class ItemService
                 Catalog = item.Catalog
             }).ToList();
     }
-    public UpdateItemDTO UpdateItem(UpdateItemDTO dto, int id)
+    public UpdateItemDTO UpdateItem(UpdateItemDTO dto, string id)
     {
         var item = _itemRepository.GetById(id);
         ItemNotNull(item);

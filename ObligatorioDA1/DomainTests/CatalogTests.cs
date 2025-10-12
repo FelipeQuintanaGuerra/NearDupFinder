@@ -39,7 +39,7 @@ public class CatalogTests
     public void AddItem_ShouldStoreItemInCatalog()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item = new Item(null, "Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
 
         catalog.AddItem(item);
 
@@ -51,7 +51,7 @@ public class CatalogTests
     public void RemoveItem_ShouldDeleteItemFromCatalog()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item = new Item("Televisor","Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item = new Item(null, "Televisor","Samsung", "QLED", "Smart TV", "Electro", catalog);
 
         catalog.AddItem(item);
         catalog.RemoveItem(item);
@@ -64,7 +64,7 @@ public class CatalogTests
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
         var otroCatalogo = new Catalog("Electro Hogar", "Otro catálogo distinto");
-        var foreignItem = new Item("Plancha", "Philips", "3000", "Plancha a vapor", "Electro", otroCatalogo);
+        var foreignItem = new Item(null, "Plancha", "Philips", "3000", "Plancha a vapor", "Electro", otroCatalogo);
 
         Assert.ThrowsException<ArgumentException>(() => catalog.RemoveItem(foreignItem));
     }
@@ -88,8 +88,8 @@ public class CatalogTests
     public void AddDuplicateStoresDuplicateInCatalog()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
-        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item1 = new Item(null, "Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item(null, "Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
         var duplicate = new Duplicate(item1, item2);
 
         catalog.AddDuplicate(duplicate);
@@ -102,8 +102,8 @@ public class CatalogTests
     public void AddDuplicateAlreadyInCatalogThrowsArgumentException()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
-        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item1 = new Item(null, "Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item(null, "Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
         var duplicate = new Duplicate(item1, item2);
 
         catalog.AddDuplicate(duplicate);
@@ -122,8 +122,8 @@ public class CatalogTests
     public void RemoveDuplicateDeletesDuplicateFromCatalog()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
-        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item1 = new Item(null, "Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item(null, "Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
         var duplicate = new Duplicate(item1, item2);
 
         catalog.AddDuplicate(duplicate);
@@ -135,8 +135,8 @@ public class CatalogTests
     public void RemoveDuplicateNotInCatalogThrowsArgumentException()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
-        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item1 = new Item(null, "Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item(null, "Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
         var duplicate = new Duplicate(item1, item2);
 
         Assert.ThrowsException<ArgumentException>(() => catalog.RemoveDuplicate(duplicate));
