@@ -14,10 +14,11 @@ public class Cluster
             throw new ArgumentNullException(nameof(catalog), "El catálogo no puede ser nulo.");
         if (firstItem == null)
             throw new ArgumentNullException(nameof(firstItem), "El ítem no puede ser nulo.");
+        if (firstItem.Catalog != catalog)
+            throw new ArgumentException("El ítem no pertenece al catálogo del clúster.");
 
         Catalog = catalog;
         CanonicalItem = firstItem;
         _members.Add(firstItem);
     }
-
 }
