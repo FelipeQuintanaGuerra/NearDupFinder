@@ -9,9 +9,19 @@
 @inject NavigationManager NavigationManager
 @inject CatalogService CatalogService
 
+<div class="d-flex align-items-center mb-3">
+    <label for="InputCatalog" class="me-2 fw-semibold">Catálogo:</label>
+    <InputSelect @bind-Value="selectedCatalogTitle" id="InputCatalog" class="form-select w-auto">
+        <option value="">Todos</option>
+        @foreach (var catalog in _catalogs)
+        {
+            <option value="@catalog.Title">@catalog.Title</option>
+        }
+    </InputSelect>
+</div>
 @if (string.IsNullOrEmpty(CatalogTitle) || catalog == null)
 {
-    <h3>No hay items</h3>
+    
 }
 else
 {
@@ -59,12 +69,14 @@ else
 @code {
     [Parameter] public string? CatalogTitle { get; set; } = "";
     CatalogDTO? catalog;
-
+    List<CatalogDTO> _catalogs;
+    private string? selectedCatalogTitle;
 
     protected override void OnInitialized()
     {
         try
         {
+            _catalogs = CatalogService.GetAllCatalogs();
             catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
         }
         catch
@@ -72,6 +84,12 @@ else
             catalog = null;
         }
 
+    }
+    
+    private void OnCatalogChanged(ChangeEventArgs e)
+    {
+        selectedCatalogTitle = e.Value?.ToString();
+        catalog = _catalogs.FirstOrDefault(c => c.Title == selectedCatalogTitle);
     }
 
     public void GoToNewItem(string? CatalogTitle)
