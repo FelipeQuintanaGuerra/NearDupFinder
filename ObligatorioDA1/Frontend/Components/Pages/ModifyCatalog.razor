@@ -1,0 +1,46 @@
+@page "/modifyCatalog/{catalogTitle}"
+@using DTOs
+@using Services
+@@using Services
+using DTOs
+
+@inject NavigationManager NavigationManager
+@inject CatalogService CatalogService
+
+<h3>Modificar Catalogo</h3>
+
+<p class="text-danger">@error</p>
+
+<EditForm Model="_catalogDTO" OnValidSubmit="ManageUpdate">
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_catalogDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo" required/>
+        <label for="InputTitle">Nuevo Titulo</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_catalogDTO.Description" class="form-control" placeholder="Descripcion" id="InputDescription"/>
+        <label for="InputDescription">Nueva Descripcion</label>
+    </div>
+    <button type="submit" class="btn btn-success">Modificar Catalogo</button>
+</EditForm>
+
+
+@code {
+    [Parameter] public string catalogTitle { get; set; } = "";
+    private string error = "";
+    CatalogDTO _catalogDTO;
+
+    public void ManageUpdate()
+    {
+        try
+        {
+            CatalogService.UpdateCatalog(catalogTitle,_catalogDTO);
+            catalogTitle = _catalogDTO.Title;
+        }
+        catch (Exception exception)
+        {
+            error = exception.Message;
+            Console.WriteLine(exception.Message);
+        }
+    }
+
+}
