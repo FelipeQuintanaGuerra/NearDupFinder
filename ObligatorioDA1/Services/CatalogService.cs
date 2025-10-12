@@ -72,10 +72,23 @@ public class CatalogService
         _catalogRepository.Add(catalog);
     }
 
-    public CatalogDTO GetCatalogByTitle(string title)
+    public CatalogDTO? GetCatalogByTitle(string title)
     {
         Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
-        return new CatalogDTO()
-            { Title = catalog.Title, Description = catalog.Description, Items = catalog.Items.ToList() };
+        if (catalog != null)
+        {
+            return new CatalogDTO()
+                { Title = catalog.Title, Description = catalog.Description, Items = catalog.Items.ToList() };
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    public void UpdateCatalog(string title, CatalogDTO catalogDTO)
+    {
+        Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
+        catalog.Update(catalogDTO.Title, catalogDTO.Description);
     }
 }
