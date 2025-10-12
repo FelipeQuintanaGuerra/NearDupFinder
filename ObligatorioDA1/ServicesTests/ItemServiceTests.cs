@@ -136,6 +136,25 @@ public class ItemServiceTests
         Assert.AreEqual(dto.Description, newItem.Description);
     }
     [TestMethod]
+    public void CreateItemWithExistingItemIdThrowsException()
+    {
+        var dto = new CreateItemDTO
+        {
+            Id = "AB100",
+            Title = "Title",
+            Brand = "Brand",
+            Model = "Model",
+            Description = "Description",
+            Category = "Category",
+            Catalog = _catalog
+        };
+
+        Assert.ThrowsException<ArgumentException>(() => _itemService.CreateItem(dto));
+
+
+    }
+    
+    [TestMethod]
     public void DeleteItemDeletesItemCorrectly()
     {
         _itemService.DeleteItem(_item.Id);
@@ -145,6 +164,6 @@ public class ItemServiceTests
     [TestMethod]
     public void DeleteItemWithInvalidIdThrowsException()
     {
-        Assert.ThrowsException<ArgumentException>(() =>         _itemService.DeleteItem(null));
+        Assert.ThrowsException<ArgumentException>(() => _itemService.DeleteItem(null));
     }
 }

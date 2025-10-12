@@ -76,6 +76,9 @@ public class ItemService
     }
     public void CreateItem(CreateItemDTO dto)
     {
+        if(_itemRepository.Exists(dto.Id))
+            throw new ArgumentException("Ya existe un item con ese ID");
+        
         var newItem = new Item(
             dto.Id,
             dto.Title,
