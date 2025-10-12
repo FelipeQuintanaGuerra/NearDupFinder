@@ -25,4 +25,16 @@ public class UserProviderTests
     {
         UserProvider userProvider = new UserProvider(null);
     }
+    
+    [TestMethod]
+    public void UserProvider_StoresUserCorrectly()
+    {
+        GetUserDTO user = new GetUserDTO();
+        user.Name = "User name";
+        user.IsAdmin = true;
+        user.IsReviewer = false;
+        UserProvider userProvider = new UserProvider(user);
+        Assert.IsNotNull(userProvider);
+        Assert.AreEqual(userProvider.User.Name, user.Name);
+    }
 }
