@@ -75,6 +75,9 @@ public class Cluster
     
     public bool IsItemInCluster(Item item)
     {
+        if (item == null)
+            throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
+
         return _members.Contains(item);
     }
 
