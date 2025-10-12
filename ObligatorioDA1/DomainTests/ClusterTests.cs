@@ -15,4 +15,12 @@ public class ClusterTests
         Assert.AreEqual(item, cluster.CanonicalItem);
         Assert.IsTrue(cluster.Members.Contains(item)); 
     }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void Cluster_ShouldThrowException_WhenItemIsNull()
+    {
+        var catalog = new Catalog("Catalog A", "Description");
+        var cluster = new Cluster(catalog, null);
+    }
+
 }
