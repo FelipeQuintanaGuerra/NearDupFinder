@@ -1,0 +1,21 @@
+using Domain;
+using DTOs;
+
+namespace LoggingTests;
+
+
+[TestClass]
+public class UserProviderTests
+{
+    [TestMethod]
+    public void UserProvider_WithValidUserDTOGetsInitializedCorrectly()
+    {
+        GetUserDTO user = new GetUserDTO();
+        user.Name = "User name";
+        user.IsAdmin = true;
+        user.IsReviewer = false;
+
+        UserProvider userProvider = new UserProvider(user);
+        Assert.IsNotNull(userProvider);
+    }
+}

@@ -18,6 +18,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServicesTests", "ServicesTe
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utils", "Utils\Utils.csproj", "{FA7420F9-C95A-4495-8E4B-6B7765DEB46E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logging", "Logging\Logging.csproj", "{9E24DE28-F6C1-4726-8FC0-533FA0D78670}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LoggingTests", "LoggingTests\LoggingTests.csproj", "{3B47E109-4BDA-46DD-A920-15FD27C0F6B7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -60,5 +64,13 @@ Global
 		{FA7420F9-C95A-4495-8E4B-6B7765DEB46E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FA7420F9-C95A-4495-8E4B-6B7765DEB46E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FA7420F9-C95A-4495-8E4B-6B7765DEB46E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9E24DE28-F6C1-4726-8FC0-533FA0D78670}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9E24DE28-F6C1-4726-8FC0-533FA0D78670}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9E24DE28-F6C1-4726-8FC0-533FA0D78670}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9E24DE28-F6C1-4726-8FC0-533FA0D78670}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B47E109-4BDA-46DD-A920-15FD27C0F6B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B47E109-4BDA-46DD-A920-15FD27C0F6B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B47E109-4BDA-46DD-A920-15FD27C0F6B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B47E109-4BDA-46DD-A920-15FD27C0F6B7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
