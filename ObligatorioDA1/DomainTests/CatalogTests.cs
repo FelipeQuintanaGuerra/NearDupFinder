@@ -84,7 +84,41 @@ public class CatalogTests
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
         Assert.ThrowsException<ArgumentNullException>(() => catalog.RemoveItem(null!));
     }
+  
     [TestMethod]
+    public void Update_ShouldChangeTitleAndDescriptionCorrectly()
+    {
+        var catalog = new Catalog("OldTitle", "OldDescription");
+        var item = new Item("Laptop", "Dell", "XPS13", "Ultrabook", "Computadoras", catalog);
+        catalog.AddItem(item);
+
+        catalog.Update("NewTitle", "NewDescription");
+
+        Assert.AreEqual("NewTitle", catalog.Title);
+        Assert.AreEqual("NewDescription", catalog.Description);
+        Assert.AreEqual(1, catalog.Items.Count);
+        Assert.AreEqual(item, catalog.Items.First());
+    }
+    
+    [ExpectedException(typeof(NullReferenceException))]
+    public void Update_ShouldThrow_WhenNewTitleIsEmpty()
+    {
+        var catalog = new Catalog("Title", "Desc");
+        catalog.Update("", "Nueva desc");
+    }
+
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Update_ShouldThrow_WhenNewDescriptionTooLong()
+    {
+        var catalog = new Catalog("Title", "Desc");
+        string longDesc = new string('A', 401);
+
+        catalog.Update("Nuevo", longDesc);
+    }
+    
+    
     public void AddDuplicateStoresDuplicateInCatalog()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
