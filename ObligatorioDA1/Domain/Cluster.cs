@@ -75,8 +75,9 @@ public class Cluster
     
     public bool IsItemInCluster(Item item)
     {
-        return true;
+        return _members.Contains(item);
     }
+
 
 
 }
