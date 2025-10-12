@@ -87,4 +87,10 @@ public class ItemService
         );
         _itemRepository.Add(newItem);
     }
+    
+    public void DeleteItem(String id)
+    {
+        _itemRepository.RemoveById(id);
+    }
+
 }

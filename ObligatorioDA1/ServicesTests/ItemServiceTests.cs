@@ -10,7 +10,7 @@ public class ItemServiceTests
 {
     private ItemRepository _itemRepository;
     private ItemService _itemService;
-    private Item  _item;
+    private Item _item;
     private Catalog _catalog;
 
     [TestInitialize]
@@ -31,6 +31,7 @@ public class ItemServiceTests
         );
         _itemRepository.Add(_item);
     }
+
     [TestMethod]
     public void GetItemByIdShouldReturnItemDto()
     {
@@ -40,13 +41,14 @@ public class ItemServiceTests
         Assert.IsNotNull(dto);
         Assert.AreEqual(dto.Title, _item.Title);
     }
+
     [TestMethod]
     public void GetItemByIdShouldThrowExceptionWhenItemIsNull()
     {
         Assert.ThrowsException<ArgumentNullException>(() => _itemService.GetItemById("1000000"));
-        
+
     }
-    
+
     [TestMethod]
     public void GetAllItemsShouldReturnItemDTOList()
     {
@@ -68,7 +70,7 @@ public class ItemServiceTests
         Assert.IsNotNull(result);
         Assert.AreEqual(ItemList.Count, result.Count);
     }
-    
+
     [TestMethod]
     public void UpdateItemWithValidDataUpdatesItem()
     {
@@ -107,7 +109,7 @@ public class ItemServiceTests
         };
         Assert.ThrowsException<ArgumentNullException>(() => _itemService.UpdateItem(dto, "10000"));
     }
-    
+
     [TestMethod]
     public void CreateItemWithValidDataAddsItemToRepository()
     {
@@ -123,7 +125,7 @@ public class ItemServiceTests
         };
 
         _itemService.CreateItem(dto);
-        
+
         var items = _itemRepository.GetAll();
         Assert.AreEqual(2, items.Count);
         var newItem = items.FirstOrDefault(u => u.Id == dto.Id);
@@ -132,6 +134,13 @@ public class ItemServiceTests
         Assert.AreEqual(dto.Brand, newItem.Brand);
         Assert.AreEqual(dto.Model, newItem.Model);
         Assert.AreEqual(dto.Description, newItem.Description);
+    }
+    [TestMethod]
+    public void DeleteItemDeletesItemCorrectly()
+    {
+        _itemService.DeleteItem(_item.Id);
+        var allItems = _itemService.GetAllItems();
+        Assert.IsFalse(allItems.Any(u => u.Id == _item.Id));
     }
 
 }
