@@ -15,8 +15,14 @@ public class UserProviderTests
         user.Name = "User name";
         user.IsAdmin = true;
         user.IsReviewer = false;
-
         UserProvider userProvider = new UserProvider(user);
         Assert.IsNotNull(userProvider);
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void UserProvider_NullUserDTOThrowsException()
+    {
+        UserProvider userProvider = new UserProvider(null);
     }
 }
