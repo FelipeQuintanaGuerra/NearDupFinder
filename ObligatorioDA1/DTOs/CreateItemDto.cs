@@ -13,6 +13,5 @@ public class CreateItemDto
     
     public string Category { get; set; }
     
-    public Catalog Catalog { get; set; }
-    
+    public string CatalogTitle { get; set; }
 }
