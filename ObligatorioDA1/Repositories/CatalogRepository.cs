@@ -42,6 +42,10 @@ public class CatalogRepository
     {
         return _catalogs.FirstOrDefault(c => c.Title == title);
     }
+    public bool Exists(string title)
+    {
+        return _catalogs.Any(x => x.Title == title);
+    }
     
     public void DeleteCatalogByTitle(string title)
     { 

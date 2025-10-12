@@ -1,17 +1,25 @@
+using System.Globalization;
 using Domain;
 using DTOs;
 using Repositories;
+using CsvHelper;
+using CsvHelper.Configuration;
+
 
 namespace Services;
 
 public class ItemService
 {
     private readonly ItemRepository _itemRepository;
+    private readonly CatalogRepository _catalogRepository;
 
-    public ItemService(ItemRepository itemRepository)
+    
+    public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository)
     {
         _itemRepository = itemRepository;
+        _catalogRepository = catalogRepository;
     }
+
 
     public GetItemDTO GetItemById(string id)
     {
@@ -76,8 +84,7 @@ public class ItemService
     }
     public void CreateItem(CreateItemDTO dto)
     {
-        if(_itemRepository.Exists(dto.Id))
-            throw new ArgumentException("Ya existe un item con ese ID");
+        ItemExists(dto.Id);
         
         var newItem = new Item(
             dto.Id,
@@ -95,5 +102,70 @@ public class ItemService
     {
         _itemRepository.RemoveById(id);
     }
+    
+    public void ImportCsv(string csvPath)
+    {
+        if (!File.Exists(csvPath))
+            throw new FileNotFoundException("No se encontró el archivo CSV.");
 
+        using var reader = new StreamReader(csvPath);
+        using var csv = new CsvReader(reader, new CsvConfiguration(CultureInfo.InvariantCulture)
+        {
+            HasHeaderRecord = true,
+            TrimOptions = TrimOptions.Trim,
+            MissingFieldFound = null
+        });
+
+        csv.Read();
+        csv.ReadHeader();
+        var expectedHeaders = new[] { "id", "titulo", "marca", "modelo", "descripción", "categoría", "catalogo" };
+        var headers = csv.HeaderRecord ?? Array.Empty<string>();
+
+        if (!expectedHeaders.SequenceEqual(headers, StringComparer.OrdinalIgnoreCase))
+            throw new ArgumentException("Los encabezados del CSV no son válidos. Deben ser exactamente: id, titulo, marca, modelo, descripción, categoría, catalogo");
+
+        var itemsToImport = csv.GetRecords<MapCreateItemDTO>().ToList();
+
+        if (itemsToImport.Count > 15)
+            throw new ArgumentException("Solo se permite importar hasta 15 ítems por archivo.");
+
+        foreach (var dtoMap in itemsToImport)
+        {
+            Catalog catalog;
+
+            if (_catalogRepository.Exists(dtoMap.titulo))
+            {
+                catalog = _catalogRepository.GetCatalogByTitle(dtoMap.titulo);
+            }
+            else
+            {
+                catalog = new Catalog(dtoMap.catalogo, "Importado desde CSV");
+            }
+            if (string.IsNullOrWhiteSpace(dtoMap.titulo))
+                throw new ArgumentException("El campo 'titulo' es obligatorio.");
+            if (string.IsNullOrWhiteSpace(dtoMap.descripción))
+                throw new ArgumentException("El campo 'descripción' es obligatorio.");
+            if (dtoMap.catalogo == null)
+                throw new ArgumentException("El campo 'catalogo' es obligatorio.");
+
+            var dto = new CreateItemDTO
+            {
+                Id = dtoMap.id,
+                Title = dtoMap.titulo,
+                Brand = dtoMap.marca,
+                Model = dtoMap.modelo,
+                Description = dtoMap.descripción,
+                Category = dtoMap.categoría,
+                Catalog = catalog
+            };
+
+            CreateItem(dto);
+        }
+    }
+
+    private void ItemExists(string id)
+    {
+        if(_itemRepository.Exists(id))
+            throw new ArgumentException("Ya existe un item con ese ID");
+    }
 }

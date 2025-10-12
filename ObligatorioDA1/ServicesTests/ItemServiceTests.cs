@@ -9,6 +9,7 @@ namespace ServicesTests;
 public class ItemServiceTests
 {
     private ItemRepository _itemRepository;
+    private CatalogRepository _catalogRepository;
     private ItemService _itemService;
     private Item _item;
     private Catalog _catalog;
@@ -17,7 +18,8 @@ public class ItemServiceTests
     public void Initialize()
     {
         _itemRepository = new ItemRepository();
-        _itemService = new ItemService(_itemRepository);
+        _catalogRepository = new CatalogRepository();
+        _itemService = new ItemService(_itemRepository, _catalogRepository);
         _catalog = new Catalog("Titulo", "Descripcion");
         _itemRepository.Clear();
         _item = new Item(
@@ -165,5 +167,18 @@ public class ItemServiceTests
     public void DeleteItemWithInvalidIdThrowsException()
     {
         Assert.ThrowsException<ArgumentException>(() => _itemService.DeleteItem(null));
+    }
+    [TestMethod]
+    public void ImportCsvAddsItemsToRepository()
+    {
+        _itemRepository.Clear();
+        string csv = "../../../CSVTest.csv";
+
+        _itemService.ImportCsv(csv);
+        
+        var items = _itemRepository.GetAll();
+        Assert.AreEqual(2, items.Count);
+        Assert.AreEqual("TV", items[0].Title);
+        Assert.AreEqual("Heladera", items[1].Title);
     }
 }
