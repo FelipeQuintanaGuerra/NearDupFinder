@@ -89,6 +89,13 @@ public class CatalogService
     public void UpdateCatalog(string title, CatalogDTO catalogDTO)
     {
         Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
-        catalog.Update(catalogDTO.Title, catalogDTO.Description);
+        if (catalog != null)
+        {
+            catalog.Update(catalogDTO.Title, catalogDTO.Description);
+        }
+        else
+        {
+            throw new ArgumentException(nameof(title), "Catalog title not found");
+        }
     }
 }
