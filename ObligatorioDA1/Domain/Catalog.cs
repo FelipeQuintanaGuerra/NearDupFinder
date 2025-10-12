@@ -5,6 +5,9 @@ public class Catalog
     public string Title { get; private set; }
     public string Description { get; private set; }
     
+    private readonly List<Cluster> _clusters = new();
+    public IReadOnlyCollection<Cluster> Clusters => _clusters.AsReadOnly();
+    
     private readonly List<Item> _items = new();
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
     public List<Duplicate> Duplicates = new();
@@ -16,6 +19,11 @@ public class Catalog
         
         Title = title;
         Description = description;
+    }
+    
+    public void AddCluster(Cluster cluster)
+    {
+        _clusters.Add(cluster);
     }
 
     public void AddDuplicate(Duplicate duplicate)
