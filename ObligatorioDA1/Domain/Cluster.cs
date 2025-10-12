@@ -21,4 +21,9 @@ public class Cluster
         CanonicalItem = firstItem;
         _members.Add(firstItem);
     }
+    public void AddItemCluster(Item item)
+    {
+        _members.Add(item);
+    }
+
 }
