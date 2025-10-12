@@ -124,5 +124,26 @@ namespace DomainTests
             Assert.AreEqual(3, clusterA.Members.Count, "El cluster fusionado debe contener todos los miembros.");
             Assert.AreEqual(item3.Title, clusterA.CanonicalItem.Title);
         }
+        [TestMethod]
+        public void RemoveItemCluster_ShouldRemoveItemAndRecalculateCanonical_WhenItemIsCanonical()
+        {
+            var catalog = new Catalog("Electrónica", "TVs y Audio");
+            var item1 = new Item("TV A", "Samsung", "Q90", "Descripción corta", "TV", catalog);
+            var item2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Descripción más larga", "TV", catalog);
+            var item3 = new Item("Samsung TV Plus", "Samsung", "Q90", "Descripción media", "TV", catalog);
+
+            var cluster = new Cluster(catalog, item1);
+            cluster.AddItemCluster(item2);
+            cluster.AddItemCluster(item3);
+
+            var canonicalBefore = cluster.CanonicalItem;
+            Assert.AreEqual(item2, canonicalBefore, "El canónico inicial debería ser item2 por su descripción más larga.");
+
+            cluster.RemoveItemCluster(item2);
+
+            Assert.IsFalse(cluster.Members.Contains(item2), "El ítem eliminado no debería seguir en el clúster.");
+            Assert.AreNotEqual(canonicalBefore, cluster.CanonicalItem, "El canónico debería recalcularse después de eliminar el anterior.");
+        }
+
     }
 }
