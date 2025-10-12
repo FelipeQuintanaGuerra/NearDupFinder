@@ -9,6 +9,7 @@
 
 <h1>Catalogos</h1>
 
+<p class="text-danger">@error</p>
 @if (_catalogs.Count == 0)
 {
     <h3>No hay catalogos</h3>
@@ -37,10 +38,10 @@ else
                     Items
                 </button></td>
                 <td>
-                    <button class="btn btn-success btn-sm" @onclick="GoToModifyCatalog">
+                    <button class="btn btn-success btn-sm" @onclick="() => GoToModifyCatalog(catalog.Title)">
                         Modificar
                     </button>
-                    <button class="btn btn-danger btn-sm" @onclick="ManageCatalogDeletion">
+                    <button class="btn btn-danger btn-sm" @onclick="() => ManageCatalogDeletion(catalog.Title)">
                         Eliminar
                     </button>
                 </td>
@@ -55,6 +56,7 @@ else
 
 @code {
     private List<CatalogDTO> _catalogs;
+    private string error = "";
     
     protected override void OnInitialized()
     {
@@ -66,12 +68,23 @@ else
         NavigationManager.NavigateTo("/catalog/newCatalog");
     }
 
-    public void ManageCatalogDeletion()
+    public void ManageCatalogDeletion(string catalogTitle)
     {
+        try
+        {
+            CatalogService.DeleteCatalog(catalogTitle);
+            _catalogs = CatalogService.GetAllCatalogs(); 
+        }
+        catch (Exception exception)
+        {
+            error = exception.Message;
+            Console.WriteLine(exception.Message);
+        }
     }
 
-    public void GoToModifyCatalog()
+    public void GoToModifyCatalog(string catalogTitle)
     {
+        NavigationManager.NavigateTo("/ModifyCatalog/" + catalogTitle);
     }
 
     public void GoToCatalogItems(string title)
