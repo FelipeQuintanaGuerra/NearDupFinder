@@ -1,5 +1,6 @@
 using Domain;
 using DTOs;
+using Logging;
 
 namespace LoggingTests;
 
