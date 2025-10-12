@@ -107,5 +107,22 @@ namespace DomainTests
             Assert.AreEqual(item2.Title, cluster.CanonicalItem.Title);
         }
 
+        [TestMethod]
+        public void MergeCluster_ShouldCombineMembersAndRecalculateCanonical()
+        {
+            var catalog = new Catalog("Electrónica", "TVs y Audio");
+            var item1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", catalog);
+            var item2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc", "TV", catalog);
+            var item3 = new Item("Samsung TV Plus", "Samsung", "Q90", "Descripción extra larga", "TV", catalog);
+
+            var clusterA = new Cluster(catalog, item1);
+            var clusterB = new Cluster(catalog, item2);
+            clusterB.AddItemCluster(item3);
+
+            clusterA.MergeCluster(clusterB);
+
+            Assert.AreEqual(3, clusterA.Members.Count, "El cluster fusionado debe contener todos los miembros.");
+            Assert.AreEqual(item3.Title, clusterA.CanonicalItem.Title);
+        }
     }
 }
