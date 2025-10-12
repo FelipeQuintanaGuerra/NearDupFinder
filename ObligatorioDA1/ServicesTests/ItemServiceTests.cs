@@ -106,4 +106,31 @@ public class ItemServiceTests
         };
         Assert.ThrowsException<ArgumentNullException>(() => _itemService.UpdateItem(dto, 10000));
     }
+    
+    [TestMethod]
+    public void CreateItemWithValidDataAddsItemToRepository()
+    {
+        var dto = new CreateItemDTO
+        {
+            Id = 10,
+            Title = "Title",
+            Brand = "Brand",
+            Model = "Model",
+            Description = "Description",
+            Category = "Category",
+            Catalog = _catalog
+        };
+
+        _itemService.CreateItem(dto);
+        
+        var items = _itemRepository.GetAll();
+        Assert.AreEqual(2, items.Count);
+        var newItem = items.FirstOrDefault(u => u.Id == dto.Id);
+        Assert.IsNotNull(newItem);
+        Assert.AreEqual(dto.Title, newItem.Title);
+        Assert.AreEqual(dto.Brand, newItem.Brand);
+        Assert.AreEqual(dto.Model, newItem.Model);
+        Assert.AreEqual(dto.Description, newItem.Description);
+    }
+
 }

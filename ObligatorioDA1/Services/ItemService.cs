@@ -74,4 +74,17 @@ public class ItemService
             Catalog = item.Catalog
         };
     }
+    public void CreateItem(CreateItemDTO dto)
+    {
+        var newItem = new Item(
+            dto.Id,
+            dto.Title,
+            dto.Brand,
+            dto.Model,
+            dto.Description,
+            dto.Category,
+            dto.Catalog
+        );
+        _itemRepository.Add(newItem);
+    }
 }
