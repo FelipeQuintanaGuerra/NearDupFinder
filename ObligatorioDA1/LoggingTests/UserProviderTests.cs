@@ -35,6 +35,6 @@ public class UserProviderTests
         user.IsReviewer = false;
         UserProvider userProvider = new UserProvider(user);
         Assert.IsNotNull(userProvider);
-        Assert.AreEqual(userProvider.User.Name, user.Name);
+        Assert.AreEqual(userProvider.GetUser().Name, user.Name);
     }
 }
