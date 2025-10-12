@@ -200,4 +200,16 @@ public class CatalogTests
         var catalog = new Catalog("Catálogo A", "Descripción");
         catalog.AddCluster(null);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AddCluster_ShouldThrowException_WhenClusterBelongsToDifferentCatalog()
+    {
+        var catalogA = new Catalog("A", "Desc");
+        var catalogB = new Catalog("B", "Desc");
+        var item = new Item("Item", "Brand", "Model", "Desc", "Cat", catalogB);
+        var cluster = new Cluster(catalogB, item);
+        catalogA.AddCluster(cluster);
+    }
+
 }
