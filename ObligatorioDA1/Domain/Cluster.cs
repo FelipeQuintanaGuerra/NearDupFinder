@@ -23,7 +23,11 @@ public class Cluster
     }
     public void AddItemCluster(Item item)
     {
+        if (item == null)
+            throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
+
         _members.Add(item);
     }
+
 
 }
