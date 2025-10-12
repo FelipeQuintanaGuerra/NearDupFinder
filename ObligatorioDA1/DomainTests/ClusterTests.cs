@@ -158,6 +158,19 @@ namespace DomainTests
 
             Assert.IsTrue(result);
         }
+        
+        [TestMethod]
+        public void IsItemInCluster_ShouldReturnFalse_WhenItemDoesNotBelongToCluster()
+        {
+            var catalog = new Catalog("Electrónica", "TVs y Audio");
+            var item1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", catalog);
+            var item2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc", "TV", catalog);
+            var cluster = new Cluster(catalog, item1);
+
+            var result = cluster.IsItemInCluster(item2);
+
+            Assert.IsFalse(result);
+        }
 
 
     }
