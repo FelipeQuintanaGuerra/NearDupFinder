@@ -58,6 +58,20 @@ public class Cluster
 
         RecalculateCanonical();
     }
-    
+    public void RemoveItemCluster(Item item)
+    {
+        if (item == null)
+            throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
+        if (!_members.Contains(item))
+            throw new ArgumentException("El ítem no pertenece al clúster.");
+
+        _members.Remove(item);
+
+        if (item == CanonicalItem && _members.Count > 0)
+            RecalculateCanonical();
+        else if (_members.Count == 0)
+            CanonicalItem = null;
+    }
+
 
 }
