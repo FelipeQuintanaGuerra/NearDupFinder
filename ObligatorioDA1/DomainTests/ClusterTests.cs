@@ -84,6 +84,17 @@ public class ClusterTests
         _cluster.RecalculateCanonical();
         Assert.AreEqual(longerDescItem, _cluster.CanonicalItem);
     }
+    
+    [TestMethod]
+    public void RecalculateCanonical_ShouldSelectItemWithLongestTitle_WhenDescriptionsAreEqual()
+    {
+        var sameDesc1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", _catalog);
+        var sameDesc2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc", "TV", _catalog);
+        _cluster.AddItemCluster(sameDesc1);
+        _cluster.AddItemCluster(sameDesc2);
+        _cluster.RecalculateCanonical();
+        Assert.AreEqual(sameDesc2, _cluster.CanonicalItem);
+    }
 
 
 

@@ -41,6 +41,4 @@ public class Cluster
             .ThenBy(i => i.Id)
             .First();
     }
-
-
 }
