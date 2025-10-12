@@ -23,8 +23,12 @@ public class Catalog
     
     public void AddCluster(Cluster cluster)
     {
+        if (cluster == null)
+            throw new ArgumentNullException(nameof(cluster), "El clúster no puede ser nulo.");
+
         _clusters.Add(cluster);
     }
+
 
     public void AddDuplicate(Duplicate duplicate)
     {
