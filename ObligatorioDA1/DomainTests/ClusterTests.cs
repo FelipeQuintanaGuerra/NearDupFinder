@@ -2,9 +2,22 @@ using Domain;
 
 namespace DomainTests;
 
-[TestClass] 
+[TestClass]
 public class ClusterTests
-{ 
+{
+    private Catalog _catalog;
+    private Item _item1;
+    private Item _item2;
+    private Cluster _cluster;
+
+    [TestInitialize]
+    public void SetUp()
+    {
+        _catalog = new Catalog("Electrónica", "TVs y Audio");
+        _item1 = new Item("TV", "Samsung", "Q90", "Smart TV 55\"", "Televisores", _catalog);
+        _item2 = new Item("Samsung TV", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores", _catalog);
+        _cluster = new Cluster(_catalog, _item1);
+    }
     [TestMethod]
     public void Cluster_ShouldCreateCorrectly_WhenValidCatalogAndItem()
     { 
