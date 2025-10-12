@@ -42,5 +42,21 @@ public class Cluster
             .ThenBy(i => i.Id)
             .First();
     }
+    
+    public void MergeCluster(Cluster other)
+    {
+        if (other == null)
+            throw new ArgumentNullException(nameof(other), "El clúster a fusionar no puede ser nulo.");
+        if (other._catalog != _catalog)
+            throw new ArgumentException("Los clústeres deben pertenecer al mismo catálogo.");
+
+        foreach (var item in other._members)
+        {
+            if (!_members.Contains(item))
+                _members.Add(item);
+        }
+
+        RecalculateCanonical();
+    }
 
 }
