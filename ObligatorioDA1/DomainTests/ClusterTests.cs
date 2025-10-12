@@ -51,6 +51,13 @@ public class ClusterTests
         _cluster.AddItemCluster(_item2);
         Assert.IsTrue(_cluster.Members.Contains(_item2));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void AddItemCluster_ShouldThrow_WhenItemIsNull()
+    {
+        _cluster.AddItemCluster(null);
+    }
 
 
 
