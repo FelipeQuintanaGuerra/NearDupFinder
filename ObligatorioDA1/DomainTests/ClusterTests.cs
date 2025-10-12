@@ -75,6 +75,16 @@ public class ClusterTests
     {
         _cluster.AddItemCluster(_item1);
     }
+    
+    [TestMethod]
+    public void RecalculateCanonical_ShouldSelectItemWithLongestDescription()
+    {
+        var longerDescItem = new Item("Samsung Q90", "Samsung", "Q90", new string('x', 300), "TV", _catalog);
+        _cluster.AddItemCluster(longerDescItem);
+        _cluster.RecalculateCanonical();
+        Assert.AreEqual(longerDescItem, _cluster.CanonicalItem);
+    }
+
 
 
 
