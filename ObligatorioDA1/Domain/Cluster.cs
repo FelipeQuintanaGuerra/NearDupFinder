@@ -72,6 +72,11 @@ public class Cluster
         else if (_members.Count == 0)
             CanonicalItem = null;
     }
+    
+    public bool IsItemInCluster(Item item)
+    {
+        return true;
+    }
 
 
 }
