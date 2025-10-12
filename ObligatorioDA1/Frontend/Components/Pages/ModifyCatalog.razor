@@ -1,15 +1,16 @@
 @page "/modifyCatalog/{catalogTitle}"
 @using DTOs
 @using Services
-@@using Services
-using DTOs
 
 @inject NavigationManager NavigationManager
 @inject CatalogService CatalogService
 
 <h3>Modificar Catalogo</h3>
 
-<p class="text-danger">@error</p>
+@if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">@error</div>
+}
 
 <EditForm Model="_catalogDTO" OnValidSubmit="ManageUpdate">
     <div class="form-floating mb-3">
@@ -27,7 +28,7 @@ using DTOs
 @code {
     [Parameter] public string catalogTitle { get; set; } = "";
     private string error = "";
-    CatalogDTO _catalogDTO;
+    CatalogDTO _catalogDTO = new CatalogDTO();
 
     public void ManageUpdate()
     {
@@ -35,6 +36,7 @@ using DTOs
         {
             CatalogService.UpdateCatalog(catalogTitle,_catalogDTO);
             catalogTitle = _catalogDTO.Title;
+            NavigationManager.NavigateTo("/catalog");
         }
         catch (Exception exception)
         {

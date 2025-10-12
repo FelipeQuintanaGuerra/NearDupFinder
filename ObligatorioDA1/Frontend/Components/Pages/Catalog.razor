@@ -38,7 +38,7 @@ else
                     Items
                 </button></td>
                 <td>
-                    <button class="btn btn-success btn-sm" @onclick="GoToModifyCatalog">
+                    <button class="btn btn-success btn-sm" @onclick="() => GoToModifyCatalog(catalog.Title)">
                         Modificar
                     </button>
                     <button class="btn btn-danger btn-sm" @onclick="() => ManageCatalogDeletion(catalog.Title)">
@@ -82,8 +82,9 @@ else
         }
     }
 
-    public void GoToModifyCatalog()
+    public void GoToModifyCatalog(string catalogTitle)
     {
+        NavigationManager.NavigateTo("/ModifyCatalog/" + catalogTitle);
     }
 
     public void GoToCatalogItems(string title)
