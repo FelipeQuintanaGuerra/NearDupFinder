@@ -22,5 +22,15 @@ public class ClusterTests
         var catalog = new Catalog("Catalog A", "Description");
         var cluster = new Cluster(catalog, null);
     }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Cluster_ShouldThrowException_WhenItemBelongsToDifferentCatalog()
+    {
+        var catalogA = new Catalog("A", "Desc");
+        var catalogB = new Catalog("B", "Desc");
+        var item = new Item("TV", "Samsung", "Q90", "Smart TV", "Electronics", catalogB);
+        var cluster = new Cluster(catalogA, item);
+    }
+
 
 }
