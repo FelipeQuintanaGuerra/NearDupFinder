@@ -44,6 +44,14 @@ public class ClusterTests
         var item = new Item("TV", "Samsung", "Q90", "Smart TV", "Electronics", catalogB);
         var cluster = new Cluster(catalogA, item);
     }
+    
+    [TestMethod]
+    public void AddItemCluster_ShouldAddNewItemToCluster_WhenValid()
+    {
+        _cluster.AddItemCluster(_item2);
+        Assert.IsTrue(_cluster.Members.Contains(_item2));
+    }
+
 
 
 }
