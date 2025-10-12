@@ -110,4 +110,11 @@ public class CatalogServiceTests
         Assert.AreEqual(catalogUpdateDTO.Title, result.Title);
         Assert.AreEqual(catalogUpdateDTO.Description, result.Description);
     }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void CatalogService_UpdateCatalog_TitleNotFoundThrowsException()
+    {
+        catalogService.UpdateCatalog(catalogDTO.Title, catalogDTO);
+    }
 }
