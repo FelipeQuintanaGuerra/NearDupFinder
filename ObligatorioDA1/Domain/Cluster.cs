@@ -32,6 +32,15 @@ public class Cluster
 
         _members.Add(item);
     }
+    
+    public void RecalculateCanonical()
+    {
+        CanonicalItem = _members
+            .OrderByDescending(i => i.Description.Length)
+            .ThenByDescending(i => i.Title.Length)
+            .ThenBy(i => i.Id)
+            .First();
+    }
 
 
 }
