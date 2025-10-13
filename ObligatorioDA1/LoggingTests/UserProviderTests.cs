@@ -7,13 +7,21 @@ namespace LoggingTests;
 [TestClass]
 public class UserProviderTests
 {
+    LogUserDTO user;
+    UserProvider userProvider;
+    
+    [TestInitialize]
+    public void OnInitialize()
+    {
+        user = new LogUserDTO();
+        user.Name = "User name";
+        user.Role = UserRoles.Admin;
+        userProvider = new UserProvider(user);
+    }
+
     [TestMethod]
     public void UserProvider_WithValidUserDTOGetsInitializedCorrectly()
     {
-        LogUserDTO user = new LogUserDTO();
-        user.Name = "User name";
-        user.Role = UserRoles.Admin;
-        UserProvider userProvider = new UserProvider(user);
         Assert.IsNotNull(userProvider);
     }
     
@@ -27,10 +35,6 @@ public class UserProviderTests
     [TestMethod]
     public void UserProvider_StoresUserCorrectly()
     {
-        LogUserDTO user = new LogUserDTO();
-        user.Name = "User name";
-        user.Role = UserRoles.Admin;
-        UserProvider userProvider = new UserProvider(user);
         Assert.IsNotNull(userProvider);
         Assert.AreEqual(userProvider.GetUser().Name, user.Name);
     }
