@@ -19,19 +19,30 @@ public class UserRepositoryTests
         user1 = new User("Felipe", "Quintana", "felipe@gmail.com", new DateTime(2000, 1, 1), "Password1!", 0);
         user2 = new User("Antony",  "Correa", "antony@gmail.com",new DateTime(2000, 1, 1), "Password1.", 0);
     }
-    
+
+    [TestMethod]
+    public void UserRepositoryInitializesWithDefaultAdminUser()
+    {
+        _userRepository = new UserRepository();
+        var allUsers = _userRepository.GetAll();
+        Assert.AreEqual(1, allUsers.Count);
+        Assert.AreEqual("Admin", allUsers[0].Name);
+        Assert.IsTrue(allUsers[0].IsAdmin);
+    }
     [TestMethod]
     public void GetAllShouldReturnAllUsers()
     {
+        _userRepository = new UserRepository();
         _userRepository.Add(user1);
         _userRepository.Add(user2);
         var allUsers = _userRepository.GetAll();
-        Assert.AreEqual(2, allUsers.Count);
+        Assert.AreEqual(3, allUsers.Count);
     }
     
     [TestMethod]
     public void ClearShouldClearAllUsers()
     {
+        _userRepository = new UserRepository();
         _userRepository.Add(user1);
         _userRepository.Clear();
         Assert.AreEqual(_userRepository.GetAll().Count, 0);
@@ -40,6 +51,7 @@ public class UserRepositoryTests
     [TestMethod]
     public void AddShouldStoreTheUser()
     {
+        _userRepository = new UserRepository();
         _userRepository.Add(user1);
         var allUsers = _userRepository.GetAll();
         Assert.IsTrue(allUsers.Contains(user1));
@@ -48,6 +60,7 @@ public class UserRepositoryTests
     [TestMethod]
     public void GetUserByEmailShouldReturnUserWhenUserExists()
     {
+        _userRepository = new UserRepository();
         _userRepository.Add(user1);
         var result = _userRepository.GetUserByMail(user1.Mail);
         Assert.AreEqual(result?.Mail, user1.Mail);
@@ -56,6 +69,7 @@ public class UserRepositoryTests
     [TestMethod]
     public void GetUserByEmailShouldReturnNullWhenUserDoesNotExist()
     {
+        _userRepository = new UserRepository();
         var result = _userRepository.GetUserByMail("nope@email.com");
 
         Assert.IsNull(result);
@@ -64,6 +78,7 @@ public class UserRepositoryTests
     [TestMethod] 
     public void AddShouldThrowArgumentExceptionWhenUserAlreadyExists()
     {
+        _userRepository = new UserRepository();
         _userRepository.Add(user2);
         Assert.ThrowsException<ArgumentException>(() => _userRepository.Add(user2));
     }
@@ -71,9 +86,16 @@ public class UserRepositoryTests
     [TestMethod]
     public void DeleteUserByMailDeletesUserCorrectly()
     {
+        _userRepository = new UserRepository();
         _userRepository.Add(user1);
         _userRepository.DeleteUserByMail("felipe@gmail.com");
         Assert.IsFalse(_userRepository.GetAll().Contains(user1));
     }
 
+    [TestMethod]
+    public void DeletUserThrowsExceptionIfUserIsTheOnlyAdmin()
+    {
+        _userRepository = new UserRepository();
+        Assert.ThrowsException<InvalidOperationException>(() => _userRepository.DeleteUserByMail("admin@mail.com"));
+    }
 }

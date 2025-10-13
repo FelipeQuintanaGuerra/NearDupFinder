@@ -1,0 +1,59 @@
+@using DTOs
+@using Services
+@inject UserService userService
+@inject NavigationManager navigationManager
+
+<EditForm Model="credentials" OnValidSubmit="OnSubmit">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+
+    <div class="mb-3">
+        <label for="email" class="form-label-login">Correo electrónico</label>
+        <input @bind="credentials.Mail" type="mail" id="mail" class="form-control"
+               placeholder="tumail@ejemplo.com" required/>
+    </div>
+
+    <div class="mb-3">
+        <label for="password" class="form-label-login">Contraseña</label>
+        <div class="input-group">
+            <input @bind="credentials.Password" id="password" class="form-control" placeholder="••••••••"
+                   type="@PasswordInputType" required/>
+            <button type="button" class="btn btn-outline-secondary" @onclick="TogglePasswordVisibility">
+                <i class="@PasswordIconClass" text-danger></i>
+            </button>
+        </div>
+    </div>
+    <ErrorMessage Message="@errorMessage"/>
+
+    <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-secondary border-secondary">Log in</button>
+    </div>
+
+</EditForm>
+
+@code {
+    private LoginDTO credentials = new();
+    private bool IsPasswordVisible { get; set; } = false;
+    private string PasswordInputType => IsPasswordVisible ? "text" : "password";
+    private string PasswordIconClass => IsPasswordVisible ? "bi bi-eye" : "bi bi-eye-slash";
+    private string? errorMessage;
+
+    private void TogglePasswordVisibility()
+    {
+        IsPasswordVisible = !IsPasswordVisible;
+    }
+
+    private void OnSubmit()
+    {
+        try
+        {
+            userService.Login(credentials);
+            navigationManager.NavigateTo("/");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
+
+}
