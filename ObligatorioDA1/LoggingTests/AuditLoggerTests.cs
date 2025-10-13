@@ -1,3 +1,4 @@
+using Domain;
 using DTOs;
 using Logging;
 
@@ -9,7 +10,7 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_GetInitializedCorrectlyWithUserProvider()
     {
-        UserProvider userProvider = new UserProvider(new GetUserDTO());
+        UserProvider userProvider = new UserProvider(new LogUserDTO());
         AuditLogger auditLogger = new AuditLogger(userProvider);
         Assert.IsNotNull(auditLogger);
     }
@@ -17,7 +18,7 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_GetLogs_EmptyLogReturnsEmptyStringList()
     {
-        UserProvider userProvider = new UserProvider(new GetUserDTO());
+        UserProvider userProvider = new UserProvider(new LogUserDTO());
         AuditLogger auditLogger = new AuditLogger(userProvider);
         List<string> emptyList = new List<string>();
         CollectionAssert.AreEqual(auditLogger.GetLogs(),emptyList);
@@ -33,7 +34,7 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_Log_GenerateLogCorrectly()
     {
-        GetUserDTO userDTO = new GetUserDTO(){Name = "User Name",IsReviewer = true};
+        LogUserDTO userDTO = new LogUserDTO(){Name = "User Name",Role=UserRoles.Revisor};
         UserProvider userProvider = new UserProvider(userDTO);
         AuditLogger auditLogger = new AuditLogger(userProvider);
         auditLogger.Log("OperationExample","EntityExample");
@@ -45,7 +46,7 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_Log_GenerateLogInCorrectFormat()
     {
-        GetUserDTO userDTO = new GetUserDTO(){Name = "User Name",IsReviewer = true,IsAdmin = true};
+        LogUserDTO userDTO = new LogUserDTO(){Name = "User Name",Role=UserRoles.Both};
         UserProvider userProvider = new UserProvider(userDTO);
         AuditLogger auditLogger = new AuditLogger(userProvider);
         auditLogger.Log("OperationExample","EntityExample");
@@ -60,7 +61,7 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_Log_IsReviewerLogsCorrectRole()
     {
-        GetUserDTO userDTO = new GetUserDTO(){Name = "User Name",IsReviewer = true};
+        LogUserDTO userDTO = new LogUserDTO(){Name = "User Name",Role=UserRoles.Revisor};
         UserProvider userProvider = new UserProvider(userDTO);
         AuditLogger auditLogger = new AuditLogger(userProvider);
         auditLogger.Log("OperationExample","EntityExample");
@@ -72,7 +73,7 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_Log_IsAdminLogsCorrectRole()
     {
-        GetUserDTO userDTO = new GetUserDTO(){Name = "User Name",IsAdmin = true};
+        LogUserDTO userDTO = new LogUserDTO(){Name = "User Name",Role=UserRoles.Admin};
         UserProvider userProvider = new UserProvider(userDTO);
         AuditLogger auditLogger = new AuditLogger(userProvider);
         auditLogger.Log("OperationExample","EntityExample");

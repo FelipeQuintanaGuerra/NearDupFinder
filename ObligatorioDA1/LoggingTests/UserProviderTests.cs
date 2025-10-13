@@ -4,17 +4,15 @@ using Logging;
 
 namespace LoggingTests;
 
-
 [TestClass]
 public class UserProviderTests
 {
     [TestMethod]
     public void UserProvider_WithValidUserDTOGetsInitializedCorrectly()
     {
-        GetUserDTO user = new GetUserDTO();
+        LogUserDTO user = new LogUserDTO();
         user.Name = "User name";
-        user.IsAdmin = true;
-        user.IsReviewer = false;
+        user.Role = UserRoles.Admin;
         UserProvider userProvider = new UserProvider(user);
         Assert.IsNotNull(userProvider);
     }
@@ -29,10 +27,9 @@ public class UserProviderTests
     [TestMethod]
     public void UserProvider_StoresUserCorrectly()
     {
-        GetUserDTO user = new GetUserDTO();
+        LogUserDTO user = new LogUserDTO();
         user.Name = "User name";
-        user.IsAdmin = true;
-        user.IsReviewer = false;
+        user.Role = UserRoles.Admin;
         UserProvider userProvider = new UserProvider(user);
         Assert.IsNotNull(userProvider);
         Assert.AreEqual(userProvider.GetUser().Name, user.Name);

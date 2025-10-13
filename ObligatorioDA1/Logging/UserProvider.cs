@@ -4,9 +4,9 @@ namespace Logging;
 
 public class UserProvider
 {
-    private readonly GetUserDTO _user;
+    private readonly LogUserDTO _user;
 
-    public UserProvider(GetUserDTO user)
+    public UserProvider(LogUserDTO user)
     {
         if (user == null)
         {
@@ -16,7 +16,7 @@ public class UserProvider
         _user = user;
     }
 
-    public GetUserDTO GetUser()
+    public LogUserDTO GetUser()
     {
         return _user; 
     }

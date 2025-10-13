@@ -19,23 +19,23 @@ public class AuditLogger
 
     public void Log(string action,string affectedEntity)
     {
-        GetUserDTO userDTO = _userProvider.GetUser();
+        LogUserDTO userDTO = _userProvider.GetUser();
         string timestamp = DateTime.UtcNow.ToString("o");
         string role = GetStringRoles(userDTO);
         string entry = $"[{timestamp}] Usuario: {userDTO.Name} | Roles: {role} | Operacion: {action} | {affectedEntity}";
         _logs.Add(entry);
     }
 
-    public static string GetStringRoles(GetUserDTO userDTO)
+    public static string GetStringRoles(LogUserDTO userDTO)
     {
         string roles = "Ninguno";
-        if (userDTO.IsReviewer && userDTO.IsAdmin)
+        if (userDTO.Role == UserRoles.Both)
         {
             roles = "Administrador del Sistema y Revisor de Catálogo";
         }
         else
         {
-            if (userDTO.IsAdmin)
+            if (userDTO.Role == UserRoles.Admin)
             {
                 roles = "Administrador del Sistema";
             }
