@@ -13,4 +13,13 @@ public class AuditLoggerTests
         AuditLogger auditLogger = new AuditLogger(userProvider);
         Assert.IsNotNull(auditLogger);
     }
+
+    [TestMethod]
+    public void AuditLoggerTest_GetLogs_EmptyLogReturnsEmptyStringList()
+    {
+        UserProvider userProvider = new UserProvider(new GetUserDTO());
+        AuditLogger auditLogger = new AuditLogger(userProvider);
+        List<string> emptyList = new List<string>();
+        Assert.AreEqual(auditLogger.GetLogs(),emptyList);
+    }
 }
