@@ -9,16 +9,20 @@ public class UserRepository
 
     public UserRepository()
     {
-        var defaultUser = new User(
-            "Admin",
-             "User",
-             "admin@mail.com",
-            new DateTime(2000, 1, 1),
-            SystemConstants.SystemDefaultPassword,
-            2
-        );
+        if (!_users.ContainsKey("admin@mail.com"))
+        {
+            var defaultUser = new User(
+                "Admin",
+                "User",
+                "admin@mail.com",
+                new DateTime(2000, 1, 1),
+                SystemConstants.SystemDefaultPassword,
+                2
+            );
 
-        _users.Add(defaultUser.Mail, defaultUser);    }
+            _users.Add(defaultUser.Mail, defaultUser);
+        }
+    }
 
     public List<User> GetAll()
     {
@@ -41,10 +45,17 @@ public class UserRepository
     }
     
     public void DeleteUserByMail(string mail)
-    { 
-        bool removed = _users.Remove(mail);
-        if (!removed)
-            throw new KeyNotFoundException($"No se encontró un usuario con el mail '{mail}'.");
+    {
+        if (!_users.TryGetValue(mail, out var userToDelete))
+            throw new KeyNotFoundException($"No se encontró un usuario con ese mail.");
 
+        if (userToDelete.IsAdmin)
+        {
+            bool hasOtherAdmins = _users.Values.Any(u => u.IsAdmin && u.Mail != mail);
+
+            if (!hasOtherAdmins)
+                throw new InvalidOperationException("No se puede eliminar el último admin del sistema.");
+        }
+        _users.Remove(mail);
     }
 }
