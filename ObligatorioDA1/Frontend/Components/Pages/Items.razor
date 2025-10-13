@@ -1,0 +1,108 @@
+@page "/items"
+@page "/items/{catalogTitle?}"
+@using DTOs
+@using Services
+
+<PageTitle>Items de Catalogo</PageTitle>
+<h1>Items</h1>
+
+@inject NavigationManager NavigationManager
+@inject CatalogService CatalogService
+
+<div class="d-flex align-items-center mb-3">
+    <label for="InputCatalog" class="me-2 fw-semibold">Catálogo:</label>
+    <InputSelect @bind-Value="selectedCatalogTitle" id="InputCatalog" class="form-select w-auto">
+        <option value="">Todos</option>
+        @foreach (var catalog in _catalogs)
+        {
+            <option value="@catalog.Title">@catalog.Title</option>
+        }
+    </InputSelect>
+</div>
+@if (string.IsNullOrEmpty(CatalogTitle) || catalog == null)
+{
+    
+}
+else
+{
+    <div>
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th>Titulo</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Descripcion</th>
+                <th>Categoria</th>
+                <th/>
+                <th/>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in catalog.Items)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Brand</td>
+                    <td>@item.Model</td>
+                    <td>@item.Description</td>
+                    <td>@item.Category</td>
+                    <td>@catalog.Items.Count</td>
+                    <td>
+                        <button class="btn btn-success btn-sm" @onclick="GoToModifyItem">
+                            Modificar
+                        </button>
+                        <button class="btn btn-danger btn-sm" @onclick="ManageItemDeletion">
+                            Eliminar
+                        </button>
+                        </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+<button class="btn btn-primary" @onclick="() => GoToNewItem(CatalogTitle)" >Agregar Item</button>
+
+
+@code {
+    [Parameter] public string? CatalogTitle { get; set; } = "";
+    CatalogDTO? catalog;
+    List<CatalogDTO> _catalogs;
+    private string? selectedCatalogTitle;
+
+    protected override void OnInitialized()
+    {
+        try
+        {
+            _catalogs = CatalogService.GetAllCatalogs();
+            catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
+        }
+        catch
+        {
+            catalog = null;
+        }
+
+    }
+    
+    private void OnCatalogChanged(ChangeEventArgs e)
+    {
+        selectedCatalogTitle = e.Value?.ToString();
+        catalog = _catalogs.FirstOrDefault(c => c.Title == selectedCatalogTitle);
+    }
+
+    public void GoToNewItem(string? CatalogTitle)
+    {
+        NavigationManager.NavigateTo("/items/newItem/" + CatalogTitle);
+    }
+
+    public void GoToModifyItem()
+    {
+    }
+
+    public void ManageItemDeletion()
+    {
+    }
+
+}

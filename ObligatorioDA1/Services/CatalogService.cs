@@ -71,4 +71,11 @@ public class CatalogService
         Catalog catalog = ToEntityFromCatalogDTO(catalogDTO);
         _catalogRepository.Add(catalog);
     }
+    
+    public CatalogDTO GetCatalogByTitle(string title)
+    {
+        Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
+        return new CatalogDTO()
+            { Title = catalog.Title, Description = catalog.Description, Items = catalog.Items.ToList() };
+    }
 }
