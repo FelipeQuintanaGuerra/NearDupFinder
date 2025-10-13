@@ -29,4 +29,16 @@ public class AuditLoggerTests
     {
         AuditLogger auditLogger = new AuditLogger(null);
     }
+    
+    [TestMethod]
+    public void AuditLoggerTest_Log_GenerateLogCorrectly()
+    {
+        GetUserDTO userDTO = new GetUserDTO(){Name = "User Name",IsReviewer = true};
+        UserProvider userProvider = new UserProvider(userDTO);
+        AuditLogger auditLogger = new AuditLogger(userProvider);
+        auditLogger.Log("OperationExample","EntityExample");
+        List<string> logs = auditLogger.GetLogs();
+        Assert.AreEqual(logs.Count, 1);
+        Assert.IsTrue(logs[0].Contains("OperationExample") && logs[0].Contains("EntityExample"));
+    }
 }
