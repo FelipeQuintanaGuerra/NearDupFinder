@@ -41,4 +41,19 @@ public class AuditLoggerTests
         Assert.AreEqual(logs.Count, 1);
         Assert.IsTrue(logs[0].Contains("OperationExample") && logs[0].Contains("EntityExample"));
     }
+    
+    [TestMethod]
+    public void AuditLoggerTest_Log_GenerateLogInCorrectFormat()
+    {
+        GetUserDTO userDTO = new GetUserDTO(){Name = "User Name",IsReviewer = true};
+        UserProvider userProvider = new UserProvider(userDTO);
+        AuditLogger auditLogger = new AuditLogger(userProvider);
+        auditLogger.Log("OperationExample","EntityExample");
+        List<string> logs = auditLogger.GetLogs();
+        Assert.AreEqual(logs.Count, 1);
+        Assert.IsTrue(logs[0].Contains("Usuario: User Name") && logs[0].Contains("Rol: Revisor de Catalogo"));
+        Assert.IsTrue(logs[0].Contains("Operacion: OperationExample") && logs[0].Contains("EntityExample"));
+        DateTime actualDate = DateTime.Now;
+        Assert.IsTrue(logs[0].Contains(actualDate.Day.ToString()) && logs[0].Contains(actualDate.Month.ToString()) && logs[0].Contains(actualDate.Year.ToString()));
+    }
 }
