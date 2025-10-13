@@ -1,8 +1,9 @@
 namespace DTOs;
 using Domain;
 
-public class CreateItemDto
+public class CreateItemDTO
 {
+    public string Id { get; set; }
     public string Title { get; set; }
     
     public string Brand { get; set; }
@@ -13,5 +14,6 @@ public class CreateItemDto
     
     public string Category { get; set; }
     
-    public string CatalogTitle { get; set; }
+    public Catalog Catalog { get; set; }
+    
 }

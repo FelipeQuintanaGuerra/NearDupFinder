@@ -10,4 +10,10 @@
       <ProjectReference Include="..\Domain\Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Reference Include="CsvHelper">
+        <HintPath>..\..\..\..\..\..\..\.nuget\packages\csvhelper\33.1.0\lib\net8.0\CsvHelper.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+
 </Project>

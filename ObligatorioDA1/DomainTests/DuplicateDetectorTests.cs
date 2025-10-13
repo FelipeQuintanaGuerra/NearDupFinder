@@ -84,8 +84,7 @@ public class DuplicateDetectorTests
     public void CompareReturnsPerfectDuplicateWhenItemsAreIdentical()
     {
         var item1 = new Item
-        (
-            "Perro de cuatro patas",
+        (null, "Perro de cuatro patas",
             "Animal doméstico leal y peludo",
             "PetBrand",
             "X100",
@@ -93,8 +92,7 @@ public class DuplicateDetectorTests
             Catalog1
         );
         var item2 = new Item
-        (
-            "Perro de cuatro patas",
+        (null, "Perro de cuatro patas",
             "Animal doméstico leal y peludo",
             "PetBrand",
             "X100",
@@ -115,8 +113,7 @@ public class DuplicateDetectorTests
     public void CompareReturnsNoDuplicateWhenCompletelyDifferent()
     {
         var item1 = new Item
-        (
-            "Licuadora Philips",
+        (null, "Licuadora Philips",
             "Potente motor de 1000W",
             "Philips",
             "BlendPro",
@@ -124,8 +121,7 @@ public class DuplicateDetectorTests
             Catalog1
         );
         var item2 = new Item
-        (
-            "Zapatillas Nike Air",
+        (null, "Zapatillas Nike Air",
             "Comodidad y estilo deportivo",
             "Nike",
             "AirMax",
@@ -146,8 +142,7 @@ public class DuplicateDetectorTests
     public void CompareReturnsPossibleDuplicateWhenScoreWithinThreshold()
     {
         var item1 = new Item
-        (
-            "Notebook HP Pavilion 15",
+        (null, "Notebook HP Pavilion 15",
             "Laptop con procesador Intel i7",
             "HP",
             "Pavilion",
@@ -155,8 +150,7 @@ public class DuplicateDetectorTests
             Catalog1
         );
         var item2 = new Item
-        (
-            "HP Pavilion Laptop 15 pulgadas",
+        (null, "HP Pavilion Laptop 15 pulgadas",
             "Procesador Intel y gran rendimiento",
             "HP",
             "Pavilion",

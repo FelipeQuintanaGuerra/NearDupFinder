@@ -9,8 +9,8 @@ public class DuplicateTests
     public void ConstructorComputesDetectionValues()
     { 
         var catalog1 = new Catalog("Title","Description"); 
-        var item1 = new Item("Samsung Galaxy S21",  "Samsung", "S21", "Smartphone con cámara de 64MP", "", catalog1); 
-        var item2 = new Item("Samsung Galaxy S21 Ultra","Samsung", "S21 Ultra", "Smartphone Samsung con gran cámara", "", catalog1);
+        var item1 = new Item(null, "Samsung Galaxy S21",  "Samsung", "S21", "Smartphone con cámara de 64MP", "", catalog1); 
+        var item2 = new Item(null, "Samsung Galaxy S21 Ultra","Samsung", "S21 Ultra", "Smartphone Samsung con gran cámara", "", catalog1);
 
         var duplicate = new Duplicate(item1, item2);
 

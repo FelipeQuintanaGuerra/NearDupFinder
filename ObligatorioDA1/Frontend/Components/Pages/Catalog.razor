@@ -9,7 +9,6 @@
 
 <h1>Catalogos</h1>
 
-<p class="text-danger">@error</p>
 @if (_catalogs.Count == 0)
 {
     <h3>No hay catalogos</h3>
@@ -34,14 +33,14 @@ else
                 <td>@catalog.Title</td>
                 <td>@catalog.Description</td>
                 <td>@catalog.Items.Count</td>
-                <td><button class="btn btn-outline-success btn-sm" @onclick="() => GoToCatalogItems(catalog.Title)">
+                <td><button class="btn btn-outline-success btn-sm" @onclick="GoToModifyCatalog">
                     Items
                 </button></td>
                 <td>
-                    <button class="btn btn-success btn-sm" @onclick="() => GoToModifyCatalog(catalog.Title)">
+                    <button class="btn btn-success btn-sm" @onclick="GoToModifyCatalog">
                         Modificar
                     </button>
-                    <button class="btn btn-danger btn-sm" @onclick="() => ManageCatalogDeletion(catalog.Title)">
+                    <button class="btn btn-danger btn-sm" @onclick="ManageCatalogDeletion">
                         Eliminar
                     </button>
                 </td>
@@ -56,7 +55,6 @@ else
 
 @code {
     private List<CatalogDTO> _catalogs;
-    private string error = "";
     
     protected override void OnInitialized()
     {
@@ -68,28 +66,11 @@ else
         NavigationManager.NavigateTo("/catalog/newCatalog");
     }
 
-    public void ManageCatalogDeletion(string catalogTitle)
+    public void ManageCatalogDeletion()
     {
-        try
-        {
-            CatalogService.DeleteCatalog(catalogTitle);
-            _catalogs = CatalogService.GetAllCatalogs(); 
-        }
-        catch (Exception exception)
-        {
-            error = exception.Message;
-            Console.WriteLine(exception.Message);
-        }
     }
 
-    public void GoToModifyCatalog(string catalogTitle)
+    public void GoToModifyCatalog()
     {
-        NavigationManager.NavigateTo("/ModifyCatalog/" + catalogTitle);
     }
-
-    public void GoToCatalogItems(string title)
-    {
-        NavigationManager.NavigateTo("items/"+title);
-    }
-
 }

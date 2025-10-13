@@ -19,11 +19,11 @@
             return _items;
         }
 
-        public Item? GetById(int id)
+        public Item? GetById(string id)
         {
            return _items.Find(x => x.Id == id);
         }
-        public void RemoveById(int id)
+        public void RemoveById(string id)
         {
             var item = GetById(id);
             if (item == null)
@@ -32,7 +32,7 @@
             _items.Remove(item);
         }
 
-        public bool Exists(int id)
+        public bool Exists(string id)
         {
             return _items.Any(x => x.Id == id);
         }

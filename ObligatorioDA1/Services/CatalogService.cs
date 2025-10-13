@@ -71,32 +71,4 @@ public class CatalogService
         Catalog catalog = ToEntityFromCatalogDTO(catalogDTO);
         _catalogRepository.Add(catalog);
     }
-
-    public CatalogDTO? GetCatalogByTitle(string title)
-    {
-        Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
-        if (catalog != null)
-        {
-            return new CatalogDTO()
-                { Title = catalog.Title, Description = catalog.Description, Items = catalog.Items.ToList() };
-        }
-        else
-        {
-            return null;
-        }
-    }
-
-    public void UpdateCatalog(string title, CatalogDTO catalogDTO)
-    {
-        Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
-        ValidateCatalogDTO(catalogDTO);
-        if (catalog != null)
-        {
-            catalog.Update(catalogDTO.Title, catalogDTO.Description);
-        }
-        else
-        {
-            throw new ArgumentException(nameof(title), "Catalog title not found");
-        }
-    }
 }

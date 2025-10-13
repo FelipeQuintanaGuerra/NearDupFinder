@@ -2,11 +2,8 @@ namespace Domain;
 
 public class Catalog
 {
-    public string Title { get; private set; }
-    public string Description { get; private set; }
-    
-    private readonly List<Cluster> _clusters = new();
-    public IReadOnlyCollection<Cluster> Clusters => _clusters.AsReadOnly();
+    public string Title { get;}
+    public string Description { get;}
     
     private readonly List<Item> _items = new();
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
@@ -20,19 +17,6 @@ public class Catalog
         Title = title;
         Description = description;
     }
-    
-    public void AddCluster(Cluster cluster)
-    {
-        if (cluster == null)
-            throw new ArgumentNullException(nameof(cluster), "El clúster no puede ser nulo.");
-
-        if (cluster.Catalog != this)
-            throw new ArgumentException("El clúster no pertenece a este catálogo.");
-
-        _clusters.Add(cluster);
-    }
-
-
 
     public void AddDuplicate(Duplicate duplicate)
     {
@@ -83,14 +67,6 @@ public class Catalog
     {
         if (description.Length > 400)
             throw new ArgumentException("La descripción es más larga de lo permitido (400)");
-    }
-    
-    public void Update(string newTitle, string newDescription)
-    {
-        ValidateTitle(newTitle);
-        ValidateDescription(newDescription);
-        Title = newTitle;
-        Description = newDescription;
     }
 
 }

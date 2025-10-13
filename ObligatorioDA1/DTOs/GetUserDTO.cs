@@ -10,5 +10,4 @@ public class GetUserDTO
     public DateTime BirthDate {get; set;}
     public string Password {get; set;}
     public bool IsAdmin {get; set;}
-    public bool IsReviewer {get; set;}
 }

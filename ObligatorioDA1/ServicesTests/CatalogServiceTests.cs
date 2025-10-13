@@ -19,7 +19,7 @@ public class CatalogServiceTests
         catalogRepository = new CatalogRepository();
         catalogService = new CatalogService(catalogRepository);
         catalog = new Catalog("CatalogTitle","CatalogDescription");
-        catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription", Items = new List<Item>()};
+        catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription"};
     }
 
     [TestMethod]
@@ -83,46 +83,5 @@ public class CatalogServiceTests
     public void CatalogService_GetAllCatalogs_ReturnsCatalogDTOList()
     {
         Assert.IsInstanceOfType<List<CatalogDTO>>(catalogService.GetAllCatalogs());
-    }
-    
-    [TestMethod]
-    public void CatalogService_GetCatalogByTitle_ReturnsCatalogDTOCorrectly()
-    {
-        catalogService.AddCatalog(catalogDTO);
-        CatalogDTO result = catalogService.GetCatalogByTitle(catalogDTO.Title);
-        Assert.AreEqual(catalogDTO.Title, result.Title);
-        Assert.AreEqual(catalogDTO.Description, result.Description);
-        CollectionAssert.AreEqual(catalogDTO.Items, result.Items);
-    }
-    
-    [TestMethod]
-    public void CatalogService_UpdateCatalog_UpdateCatalogCorrectly()
-    {
-        catalogService.AddCatalog(catalogDTO);
-        CatalogDTO catalogUpdateDTO = new CatalogDTO()
-        {
-            Title = "UpdateCatalogTitle",
-            Description = "UpdateCatalogDescription"
-        };
-        catalogService.UpdateCatalog(catalogDTO.Title, catalogUpdateDTO);
-        CatalogDTO result = catalogService.GetCatalogByTitle(catalogUpdateDTO.Title);
-        Assert.IsNull(catalogService.GetCatalogByTitle(catalogDTO.Title));
-        Assert.AreEqual(catalogUpdateDTO.Title, result.Title);
-        Assert.AreEqual(catalogUpdateDTO.Description, result.Description);
-    }
-    
-    [ExpectedException(typeof(ArgumentException))]
-    [TestMethod]
-    public void CatalogService_UpdateCatalog_TitleNotFoundThrowsException()
-    {
-        catalogService.UpdateCatalog(catalogDTO.Title, catalogDTO);
-    }
-    
-    [ExpectedException(typeof(ArgumentNullException))]
-    [TestMethod]
-    public void CatalogService_UpdateCatalog_NullCatalogDTOThrowsException()
-    {
-        catalogService.AddCatalog(catalogDTO);
-        catalogService.UpdateCatalog(catalogDTO.Title, null);
     }
 }
