@@ -56,4 +56,28 @@ public class AuditLoggerTests
         DateTime actualDate = DateTime.UtcNow;
         Assert.IsTrue(logs[0].Contains(actualDate.Day.ToString()) && logs[0].Contains(actualDate.Month.ToString()) && logs[0].Contains(actualDate.Year.ToString()));
     }
+    
+    [TestMethod]
+    public void AuditLoggerTest_Log_IsReviewerLogsCorrectRole()
+    {
+        GetUserDTO userDTO = new GetUserDTO(){Name = "User Name",IsReviewer = true};
+        UserProvider userProvider = new UserProvider(userDTO);
+        AuditLogger auditLogger = new AuditLogger(userProvider);
+        auditLogger.Log("OperationExample","EntityExample");
+        List<string> logs = auditLogger.GetLogs();
+        Assert.AreEqual(logs.Count, 1);
+        Assert.IsTrue(logs[0].Contains("Roles: Revisor de Catálogo"));
+    }
+    
+    [TestMethod]
+    public void AuditLoggerTest_Log_IsAdminLogsCorrectRole()
+    {
+        GetUserDTO userDTO = new GetUserDTO(){Name = "User Name",IsAdmin = true};
+        UserProvider userProvider = new UserProvider(userDTO);
+        AuditLogger auditLogger = new AuditLogger(userProvider);
+        auditLogger.Log("OperationExample","EntityExample");
+        List<string> logs = auditLogger.GetLogs();
+        Assert.AreEqual(logs.Count, 1);
+        Assert.IsTrue(logs[0].Contains("Roles: Administrador del Sistema"));
+    }
 }
