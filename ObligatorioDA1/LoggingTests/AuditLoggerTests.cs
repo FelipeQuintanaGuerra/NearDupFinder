@@ -22,4 +22,11 @@ public class AuditLoggerTests
         List<string> emptyList = new List<string>();
         CollectionAssert.AreEqual(auditLogger.GetLogs(),emptyList);
     }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void AuditLoggerTest_NullUserProviderThrowsException()
+    {
+        AuditLogger auditLogger = new AuditLogger(null);
+    }
 }
