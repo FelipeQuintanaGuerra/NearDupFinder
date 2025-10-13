@@ -106,7 +106,7 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
-        if (password != user.Password)
+        if (!user.VerifyPassword(password))
         {
             throw new ArgumentException("Contraseña actual incorreta");
         }
