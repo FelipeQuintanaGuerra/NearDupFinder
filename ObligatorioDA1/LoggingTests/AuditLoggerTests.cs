@@ -20,6 +20,6 @@ public class AuditLoggerTests
         UserProvider userProvider = new UserProvider(new GetUserDTO());
         AuditLogger auditLogger = new AuditLogger(userProvider);
         List<string> emptyList = new List<string>();
-        Assert.AreEqual(auditLogger.GetLogs(),emptyList);
+        CollectionAssert.AreEqual(auditLogger.GetLogs(),emptyList);
     }
 }
