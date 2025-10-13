@@ -119,6 +119,11 @@ public class UserService
         user.Password = newPassword;
     }
     
+    public void Logout()
+    {
+        _sessionRepository.ClearCurrentUser();
+    }
+    
 
     
     //Funciones auxiliares

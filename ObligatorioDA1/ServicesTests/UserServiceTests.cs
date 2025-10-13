@@ -251,4 +251,20 @@ public class UserServiceTests
         var newPassword = "newPassword";
         Assert.ThrowsException<ArgumentNullException>(() => _userService.ChangePassword(_user.Password, newPassword, "wrong@gmail.com"));
     }
+    
+    [TestMethod]
+    public void LogoutShouldClearUserSession()
+    {
+        var loginDto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Password2."
+        };
+        _userService.Login(loginDto);
+
+        var currentUser = _sessionRepository.GetCurrentSessionUser();
+        Assert.AreEqual(currentUser.Mail, "felipe@test.com");
+        _userService.Logout();
+        Assert.IsNull(_sessionRepository.GetCurrentSessionUser());
+    }
 }
