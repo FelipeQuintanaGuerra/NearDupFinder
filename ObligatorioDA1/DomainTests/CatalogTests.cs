@@ -39,7 +39,7 @@ public class CatalogTests
     public void AddItem_ShouldStoreItemInCatalog()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item = new Item("","Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
 
         catalog.AddItem(item);
 
@@ -51,7 +51,7 @@ public class CatalogTests
     public void RemoveItem_ShouldDeleteItemFromCatalog()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item = new Item("Televisor","Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item = new Item("","Televisor","Samsung", "QLED", "Smart TV", "Electro", catalog);
 
         catalog.AddItem(item);
         catalog.RemoveItem(item);
@@ -64,7 +64,7 @@ public class CatalogTests
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
         var otroCatalogo = new Catalog("Electro Hogar", "Otro catálogo distinto");
-        var foreignItem = new Item("Plancha", "Philips", "3000", "Plancha a vapor", "Electro", otroCatalogo);
+        var foreignItem = new Item("","Plancha", "Philips", "3000", "Plancha a vapor", "Electro", otroCatalogo);
 
         Assert.ThrowsException<ArgumentException>(() => catalog.RemoveItem(foreignItem));
     }
@@ -89,7 +89,7 @@ public class CatalogTests
     public void Update_ShouldChangeTitleAndDescriptionCorrectly()
     {
         var catalog = new Catalog("OldTitle", "OldDescription");
-        var item = new Item("Laptop", "Dell", "XPS13", "Ultrabook", "Computadoras", catalog);
+        var item = new Item("","Laptop", "Dell", "XPS13", "Ultrabook", "Computadoras", catalog);
         catalog.AddItem(item);
 
         catalog.Update("NewTitle", "NewDescription");
@@ -122,8 +122,8 @@ public class CatalogTests
     public void AddDuplicateStoresDuplicateInCatalog()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
-        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item1 = new Item("","Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item("","Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
         var duplicate = new Duplicate(item1, item2);
 
         catalog.AddDuplicate(duplicate);
@@ -136,8 +136,8 @@ public class CatalogTests
     public void AddDuplicateAlreadyInCatalogThrowsArgumentException()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
-        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item1 = new Item("","Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item("","Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
         var duplicate = new Duplicate(item1, item2);
 
         catalog.AddDuplicate(duplicate);
@@ -156,8 +156,8 @@ public class CatalogTests
     public void RemoveDuplicateDeletesDuplicateFromCatalog()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
-        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item1 = new Item("","Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item("","Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
         var duplicate = new Duplicate(item1, item2);
 
         catalog.AddDuplicate(duplicate);
@@ -169,8 +169,8 @@ public class CatalogTests
     public void RemoveDuplicateNotInCatalogThrowsArgumentException()
     {
         var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-        var item1 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
-        var item2 = new Item("Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item1 = new Item("","Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
+        var item2 = new Item("","Televisor", "Samsung", "QLED", "Smart TV", "Electro", catalog);
         var duplicate = new Duplicate(item1, item2);
 
         Assert.ThrowsException<ArgumentException>(() => catalog.RemoveDuplicate(duplicate));
@@ -187,7 +187,7 @@ public class CatalogTests
     public void AddCluster_ShouldAddClusterCorrectly()
     {
         var catalog = new Catalog("Catálogo A", "Descripción");
-        var item = new Item("Item 1", "Marca", "Modelo", "Desc", "Cat", catalog);
+        var item = new Item("","Item 1", "Marca", "Modelo", "Desc", "Cat", catalog);
         var cluster = new Cluster(catalog, item);
         catalog.AddCluster(cluster);
         Assert.IsTrue(catalog.Clusters.Contains(cluster));
@@ -207,7 +207,7 @@ public class CatalogTests
     {
         var catalogA = new Catalog("A", "Desc");
         var catalogB = new Catalog("B", "Desc");
-        var item = new Item("Item", "Brand", "Model", "Desc", "Cat", catalogB);
+        var item = new Item("","Item", "Brand", "Model", "Desc", "Cat", catalogB);
         var cluster = new Cluster(catalogB, item);
         catalogA.AddCluster(cluster);
     }
