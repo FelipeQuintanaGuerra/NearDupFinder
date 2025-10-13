@@ -207,6 +207,15 @@ public class UserServiceTests
     [TestMethod]
     public void DeleteUserDeletesUserCorrectly()
     {
+        var user2 = new User(
+            "Antony",
+            "Correa",
+            "antony@test.com",
+            new DateTime(2000, 1, 1),
+            "Password2.",
+            2
+        );
+        _userRepository.Add(user2);
         _userService.DeleteUser(_user.Mail);
         var allUsers = _userService.GetAllUsers();
         Assert.IsFalse(allUsers.Any(u => u.Mail == _user.Mail));
@@ -222,8 +231,9 @@ public class UserServiceTests
     public void ChangePasswordUpdatesPasswordCorrectly()
     {
         var newPassword = "NewPassword1.";
-        _userService.ChangePassword(_user.Password, newPassword, _user.Mail);
-        Assert.AreEqual(_user.Password, newPassword);
+        var oldPassword = _user.Password;
+        _userService.ChangePassword(oldPassword, newPassword, _user.Mail);
+        Assert.IsTrue(_user.VerifyPassword(newPassword));
     }
     [TestMethod]
     public void ChangePasswordThrowsExceptionWhenNewPasswordIsOldPassword()

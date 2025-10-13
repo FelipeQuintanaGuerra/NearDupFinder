@@ -1,5 +1,7 @@
 @using DTOs
 @using Services
+@using Frontend.Components.Common
+@using Frontend.Components.Forms
 @inject UserService userService
 @inject NavigationManager navigationManager
 
@@ -29,7 +31,7 @@
 </Modal>
 
 <Modal IsVisible="@_showChangePasswordModal" Title="Cambiar contraseña" ShowFooter="false">
-    <ChangePassword Email="@User.Mail"/>
+    <ChangePassword Email="@User.Mail"/><UserChangePassword/>
 </Modal>
 
 @code {

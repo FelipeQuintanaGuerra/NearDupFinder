@@ -116,7 +116,7 @@ public class UserService
             throw new ArgumentException("La contraseña debe ser distinta a la anterior");
         }
 
-        user.Password = newPassword;
+        user.Password = User.HashPassword(newPassword, user.Salt);
     }
     
     public void Logout()
