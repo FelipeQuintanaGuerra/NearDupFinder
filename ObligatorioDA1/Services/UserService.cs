@@ -123,6 +123,11 @@ public class UserService
     {
         _sessionRepository.ClearCurrentUser();
     }
+
+    public bool UserLoggedIn()
+    {
+        return (_sessionRepository.GetCurrentSessionUser() != null);
+    }
     
 
     
