@@ -94,4 +94,35 @@ public class CatalogServiceTests
         Assert.AreEqual(catalogDTO.Description, result.Description);
         CollectionAssert.AreEqual(catalogDTO.Items, result.Items);
     }
+    
+    [TestMethod]
+    public void CatalogService_UpdateCatalog_UpdateCatalogCorrectly()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        CatalogDTO catalogUpdateDTO = new CatalogDTO()
+        {
+            Title = "UpdateCatalogTitle",
+            Description = "UpdateCatalogDescription"
+        };
+        catalogService.UpdateCatalog(catalogDTO.Title, catalogUpdateDTO);
+        CatalogDTO result = catalogService.GetCatalogByTitle(catalogUpdateDTO.Title);
+        Assert.IsNull(catalogService.GetCatalogByTitle(catalogDTO.Title));
+        Assert.AreEqual(catalogUpdateDTO.Title, result.Title);
+        Assert.AreEqual(catalogUpdateDTO.Description, result.Description);
+    }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void CatalogService_UpdateCatalog_TitleNotFoundThrowsException()
+    {
+        catalogService.UpdateCatalog(catalogDTO.Title, catalogDTO);
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void CatalogService_UpdateCatalog_NullCatalogDTOThrowsException()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        catalogService.UpdateCatalog(catalogDTO.Title, null);
+    }
 }
