@@ -2,6 +2,8 @@ namespace Logging;
 
 public class AuditLogger
 {
+    private readonly List<string> _logs = new List<string>();
+    
     public AuditLogger(UserProvider userProvider)
     {
         if (userProvider == null)
@@ -10,8 +12,14 @@ public class AuditLogger
         }
     }
 
+    public void Log(string action,string affectedEntity)
+    {
+        string entry = action + " - " + affectedEntity;
+        _logs.Add(entry);
+    }
+
     public List<string> GetLogs()
     {
-        return new List<string>();
+        return _logs;
     }
 }
