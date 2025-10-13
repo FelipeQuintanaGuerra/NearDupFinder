@@ -7,21 +7,30 @@ namespace LoggingTests;
 [TestClass]
 public class AuditLoggerTests
 {
+    private UserProvider _userProvider;
+    private AuditLogger _auditLogger;
+    private LogUserDTO _userDTO;
+    
+    [TestInitialize]
+    public void OnInitialize()
+    {
+        
+        _userDTO = new LogUserDTO(){Name = "User Name",Role=UserRoles.Revisor};
+        _userProvider = new UserProvider(_userDTO);
+        _auditLogger = new AuditLogger(_userProvider);
+    }
+
     [TestMethod]
     public void AuditLoggerTest_GetInitializedCorrectlyWithUserProvider()
     {
-        UserProvider userProvider = new UserProvider(new LogUserDTO());
-        AuditLogger auditLogger = new AuditLogger(userProvider);
-        Assert.IsNotNull(auditLogger);
+        Assert.IsNotNull(_auditLogger);
     }
 
     [TestMethod]
     public void AuditLoggerTest_GetLogs_EmptyLogReturnsEmptyStringList()
     {
-        UserProvider userProvider = new UserProvider(new LogUserDTO());
-        AuditLogger auditLogger = new AuditLogger(userProvider);
         List<string> emptyList = new List<string>();
-        CollectionAssert.AreEqual(auditLogger.GetLogs(),emptyList);
+        CollectionAssert.AreEqual(_auditLogger.GetLogs(),emptyList);
     }
     
     [ExpectedException(typeof(ArgumentNullException))]
@@ -34,11 +43,8 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_Log_GenerateLogCorrectly()
     {
-        LogUserDTO userDTO = new LogUserDTO(){Name = "User Name",Role=UserRoles.Revisor};
-        UserProvider userProvider = new UserProvider(userDTO);
-        AuditLogger auditLogger = new AuditLogger(userProvider);
-        auditLogger.Log("OperationExample","EntityExample");
-        List<string> logs = auditLogger.GetLogs();
+        _auditLogger.Log("OperationExample","EntityExample");
+        List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
         Assert.IsTrue(logs[0].Contains("OperationExample") && logs[0].Contains("EntityExample"));
     }
@@ -46,11 +52,9 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_Log_GenerateLogInCorrectFormat()
     {
-        LogUserDTO userDTO = new LogUserDTO(){Name = "User Name",Role=UserRoles.Both};
-        UserProvider userProvider = new UserProvider(userDTO);
-        AuditLogger auditLogger = new AuditLogger(userProvider);
-        auditLogger.Log("OperationExample","EntityExample");
-        List<string> logs = auditLogger.GetLogs();
+        _userDTO.Role = UserRoles.Both;
+        _auditLogger.Log("OperationExample","EntityExample");
+        List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
         Assert.IsTrue(logs[0].Contains("Usuario: User Name") && logs[0].Contains("Roles: Administrador del Sistema y Revisor de Catálogo"));
         Assert.IsTrue(logs[0].Contains("Operacion: OperationExample") && logs[0].Contains("EntityExample"));
@@ -61,11 +65,9 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_Log_IsReviewerLogsCorrectRole()
     {
-        LogUserDTO userDTO = new LogUserDTO(){Name = "User Name",Role=UserRoles.Revisor};
-        UserProvider userProvider = new UserProvider(userDTO);
-        AuditLogger auditLogger = new AuditLogger(userProvider);
-        auditLogger.Log("OperationExample","EntityExample");
-        List<string> logs = auditLogger.GetLogs();
+        _userDTO.Role = UserRoles.Revisor;
+        _auditLogger.Log("OperationExample","EntityExample");
+        List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
         Assert.IsTrue(logs[0].Contains("Roles: Revisor de Catálogo"));
     }
@@ -73,11 +75,9 @@ public class AuditLoggerTests
     [TestMethod]
     public void AuditLoggerTest_Log_IsAdminLogsCorrectRole()
     {
-        LogUserDTO userDTO = new LogUserDTO(){Name = "User Name",Role=UserRoles.Admin};
-        UserProvider userProvider = new UserProvider(userDTO);
-        AuditLogger auditLogger = new AuditLogger(userProvider);
-        auditLogger.Log("OperationExample","EntityExample");
-        List<string> logs = auditLogger.GetLogs();
+        _userDTO.Role = UserRoles.Admin;
+        _auditLogger.Log("OperationExample","EntityExample");
+        List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
         Assert.IsTrue(logs[0].Contains("Roles: Administrador del Sistema"));
     }
