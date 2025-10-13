@@ -8,9 +8,11 @@ namespace Services;
 public class UserService
 {
     private readonly UserRepository _userRepository;
-    public UserService(UserRepository userRepository)
+    private readonly SessionRepository _sessionRepository;
+    public UserService(UserRepository userRepository, SessionRepository sessionRepository)
     {
         _userRepository = userRepository;
+        _sessionRepository = sessionRepository;
     }
     
     public GetUserDTO Login(LoginDTO dto)
@@ -27,6 +29,7 @@ public class UserService
             Password = user.Password,
             IsAdmin = user.IsAdmin
         };
+        _sessionRepository.SetCurrentUser(userDto);
         return userDto;
     }
     

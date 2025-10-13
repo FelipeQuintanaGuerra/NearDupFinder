@@ -11,13 +11,15 @@ public class UserServiceTests
 {
     private UserRepository _userRepository;
     private UserService _userService;
+    private SessionRepository _sessionRepository;
     private User _user;
 
     [TestInitialize]
     public void Initialize()
     {
         _userRepository = new UserRepository();
-        _userService = new UserService(_userRepository);
+        _sessionRepository = new SessionRepository();
+        _userService = new UserService(_userRepository, _sessionRepository);
 
         _userRepository.Clear();
         _user = new User(
@@ -43,6 +45,25 @@ public class UserServiceTests
         var result = _userService.Login(dto);
         Assert.IsNotNull(result);
         Assert.AreEqual(dto.Mail, result.Mail);
+    }
+
+    [TestMethod]
+    public void LoginShouldSetCurrentUserCorrectly()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Password2."
+        };
+
+        var result = _userService.Login(dto);
+        var currentUser = _sessionRepository.GetCurrentSessionUser();
+
+        Assert.IsNotNull(result);
+        Assert.IsNotNull(currentUser);
+        Assert.AreEqual(dto.Mail, result.Mail);
+        Assert.AreEqual(result.Mail, currentUser.Mail);
+        Assert.AreEqual(result.Name, currentUser.Name);
     }
 
     [TestMethod]
