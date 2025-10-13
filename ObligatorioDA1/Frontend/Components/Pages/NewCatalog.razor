@@ -16,7 +16,7 @@
 
 <EditForm Model="_catalogDTO" OnValidSubmit="ManageSave">
     <div class="form-floating mb-3">
-        <InputText @bind-Value="_catalogDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo"  />
+        <InputText @bind-Value="_catalogDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo" required/>
         <label for="InputTitle">Titulo</label>
     </div>
     <div class="form-floating mb-3">
