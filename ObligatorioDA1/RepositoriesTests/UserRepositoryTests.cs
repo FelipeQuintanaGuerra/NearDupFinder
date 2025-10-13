@@ -19,7 +19,16 @@ public class UserRepositoryTests
         user1 = new User("Felipe", "Quintana", "felipe@gmail.com", new DateTime(2000, 1, 1), "Password1!", 0);
         user2 = new User("Antony",  "Correa", "antony@gmail.com",new DateTime(2000, 1, 1), "Password1.", 0);
     }
-    
+
+    [TestMethod]
+    public void UserRepositoryInitializesWithDefaultAdminUser()
+    {
+        _userRepository = new UserRepository();
+        var allUsers = _userRepository.GetAll();
+        Assert.AreEqual(1, allUsers.Count);
+        Assert.AreEqual("Admin", allUsers[0].Name);
+        Assert.IsTrue(allUsers[0].IsAdmin);
+    }
     [TestMethod]
     public void GetAllShouldReturnAllUsers()
     {

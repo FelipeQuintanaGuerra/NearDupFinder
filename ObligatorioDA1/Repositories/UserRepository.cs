@@ -1,4 +1,5 @@
 ﻿using Domain;
+using Utils;
 
 namespace Repositories;
 
@@ -8,9 +9,16 @@ public class UserRepository
 
     public UserRepository()
     {
-     //checkear que siempre haya un admin en el sistema
-     //sino agregar un admin default
-    }
+        var defaultUser = new User(
+            "Admin",
+             "User",
+             "admin@mail.com",
+            new DateTime(2000, 1, 1),
+            SystemConstants.SystemDefaultPassword,
+            2
+        );
+
+        _users.Add(defaultUser.Mail, defaultUser);    }
 
     public List<User> GetAll()
     {
