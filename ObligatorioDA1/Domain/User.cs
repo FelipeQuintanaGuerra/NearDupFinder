@@ -22,7 +22,7 @@ public class User
         ValidateSurname(surname);
         ValidateMail(mail);
         ValidateDate(birthDate);
-        Functions.ValidatePassword(password);
+        ValidatePassword(password);
         ValidateRole(role);
 
 

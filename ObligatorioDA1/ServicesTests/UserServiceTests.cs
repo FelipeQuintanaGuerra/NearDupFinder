@@ -231,7 +231,7 @@ public class UserServiceTests
     public void ChangePasswordUpdatesPasswordCorrectly()
     {
         var newPassword = "NewPassword1.";
-        var oldPassword = _user.Password;
+        var oldPassword = "Password2.";
         _userService.ChangePassword(oldPassword, newPassword, _user.Mail);
         Assert.IsTrue(_user.VerifyPassword(newPassword));
     }
