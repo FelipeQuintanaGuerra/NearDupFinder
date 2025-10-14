@@ -44,6 +44,12 @@ namespace DomainTests
         {
             _repository.Add(null!);
         }
-
+        
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void Add_ShouldThrow_WhenClusterAlreadyExists()
+        {
+            _repository.Add(_clusterA);
+            _repository.Add(_clusterA);
     }
 }
