@@ -26,8 +26,17 @@ public class Catalog
         if (cluster == null)
             throw new ArgumentNullException(nameof(cluster), "El clúster no puede ser nulo.");
 
+        if (cluster.Catalog != this)
+            throw new ArgumentException("El clúster no pertenece a este catálogo.");
+
+        if (_clusters.Contains(cluster))
+            throw new ArgumentException("El clúster ya fue agregado a este catálogo.");
+
         _clusters.Add(cluster);
     }
+
+
+
 
     public void AddDuplicate(Duplicate duplicate)
     {

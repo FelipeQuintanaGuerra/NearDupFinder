@@ -23,24 +23,26 @@ namespace DomainTests
             var items = new List<Item> { _item1, _item2 };
             var cluster = new Cluster(items);
 
-            Assert.IsTrue(cluster.Members.Contains(_item1));
-            Assert.IsTrue(cluster.Members.Contains(_item2));
-            Assert.IsNotNull(cluster.CanonicalItem);
+            Assert.IsTrue(cluster.Members.Contains(_item1), "El ítem 1 no está en el clúster.");
+            Assert.IsTrue(cluster.Members.Contains(_item2), "El ítem 2 no está en el clúster.");
+            Assert.IsNotNull(cluster.CanonicalItem, "El ítem canónico no debería ser nulo.");
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
         public void Cluster_ShouldThrow_WhenEmptyItemListProvided()
         {
-            var cluster = new Cluster(new List<Item>());
+            var ex = Assert.ThrowsException<ArgumentException>(() => new Cluster(new List<Item>()));
+            Assert.AreEqual("La lista de ítems no puede ser nula ni vacía.", ex.Message);
         }
 
+
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
         public void Cluster_ShouldThrow_WhenItemsIsNull()
         {
-            var cluster = new Cluster(null);
+            var ex = Assert.ThrowsException<ArgumentException>(() => new Cluster(null!));
+            Assert.AreEqual("La lista de ítems no puede ser nula ni vacía.", ex.Message);
         }
+
 
         [TestMethod]
         public void Cluster_ShouldSelectCanonicalItem_ByLongestDescriptionThenTitle()
@@ -48,9 +50,9 @@ namespace DomainTests
             var itemA = new Item(1, "TV A", "Samsung", "Q90", "Desc corta", "TV", _catalog);
             var itemB = new Item(2, "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Descripción mucho más larga", "TV", _catalog);
 
-            var cluster = new Cluster(new[] { itemA, itemB });
+            var cluster = new Cluster(new List<Item> { itemA, itemB });
 
-            Assert.AreEqual(itemB, cluster.CanonicalItem);
+            Assert.AreEqual(itemB, cluster.CanonicalItem, "El ítem con descripción más larga debería ser el canónico.");
         }
 
         [TestMethod]
@@ -59,16 +61,16 @@ namespace DomainTests
             var itemA = new Item(1, "TV", "Samsung", "Q90", "Desc igual", "TV", _catalog);
             var itemB = new Item(2, "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc igual", "TV", _catalog);
 
-            var cluster = new Cluster(new[] { itemA, itemB });
+            var cluster = new Cluster(new List<Item> { itemA, itemB });
 
-            Assert.AreEqual(itemB, cluster.CanonicalItem);
+            Assert.AreEqual(itemB, cluster.CanonicalItem, "El ítem con título más largo debería ser el canónico.");
         }
 
         [TestMethod]
         public void Cluster_ShouldExposeAllMembers_AsReadOnlyCollection()
         {
-            var cluster = new Cluster(new[] { _item1, _item2 });
-            Assert.AreEqual(2, cluster.Members.Count);
+            var cluster = new Cluster(new List<Item> { _item1, _item2 });
+            Assert.AreEqual(2, cluster.Members.Count, "El clúster debería tener exactamente 2 ítems.");
         }
 
         [TestMethod]
@@ -77,9 +79,9 @@ namespace DomainTests
             var itemA = new Item(1, "TV", "Samsung", "Q90", "Desc", "TV", _catalog);
             var itemB = new Item(2, "TV", "Samsung", "Q90", "Desc", "TV", _catalog);
 
-            var cluster = new Cluster(new[] { itemA, itemB });
+            var cluster = new Cluster(new List<Item> { itemA, itemB });
 
-            Assert.AreEqual(itemA, cluster.CanonicalItem);
+            Assert.AreEqual(itemA, cluster.CanonicalItem, "Si todos los criterios son iguales, el primer ítem debería ser el canónico.");
         }
     }
 }

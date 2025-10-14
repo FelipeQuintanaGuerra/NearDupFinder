@@ -12,14 +12,24 @@ public class CatalogServiceTests
     private ClusterRepository _clusterRepository;
     private CatalogService catalogService;
     private CatalogDTO catalogDTO;
+    private Catalog _catalog;
+    private Item _item1;
+    private Item _item2;
 
     [TestInitialize]
-    public void OnInitialize()
+    public void SetUp()
     {
         _catalogRepository = new CatalogRepository();
         _clusterRepository = new ClusterRepository();
         catalogService = new CatalogService(_catalogRepository, _clusterRepository);
+
         catalogDTO = new CatalogDTO { Title = "CatalogoTitle", Description = "Desc" };
+
+        _catalog = new Catalog("Electrónica", "TVs y Audio");
+        _item1 = new Item(1, "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores", _catalog);
+        _item2 = new Item(2, "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores", _catalog);
+        _catalog.AddItem(_item1);
+        _catalog.AddItem(_item2);
     }
 
     [TestMethod]
@@ -27,7 +37,7 @@ public class CatalogServiceTests
     {
         Assert.IsNotNull(catalogService);
     }
-    
+
     [ExpectedException(typeof(ArgumentNullException))]
     [TestMethod]
     public void CatalogService_NullRepositoryThrowsException()
@@ -42,90 +52,103 @@ public class CatalogServiceTests
         catalogService = new CatalogService(new CatalogRepository(), null);
     }
 
-    
     [TestMethod]
     public void CatalogService_GetAllCatalogs_NoCatalogsInRepositoryReturns0()
     {
-        Assert.AreEqual(catalogService.GetAllCatalogs().Count,0);
+        var result = catalogService.GetAllCatalogs();
+        Assert.AreEqual(0, result.Count, "El repositorio debería estar vacío al inicio del test.");
     }
-    
+
     [TestMethod]
     public void CatalogService_DeleteCatalog_DeletesCatalogCorrectly()
     {
         catalogService.AddCatalog(catalogDTO);
         catalogService.DeleteCatalog(catalogDTO.Title);
-        Assert.IsFalse(catalogService.GetAllCatalogs().Contains(catalogDTO));
+
+        var remaining = catalogService.GetAllCatalogs();
+        Assert.IsFalse(remaining.Any(c => c.Title == catalogDTO.Title),
+            "El catálogo no se eliminó correctamente.");
     }
-    
+
     [TestMethod]
     public void CatalogService_ToEntityFromCatalogDTO_ReturnsCatalogCorrectly()
     {
         Catalog entityCatalog = catalogService.ToEntityFromCatalogDTO(catalogDTO);
+
         Assert.AreEqual(catalogDTO.Title, entityCatalog.Title);
         Assert.AreEqual(catalogDTO.Description, entityCatalog.Description);
     }
-    
+
     [TestMethod]
     public void CatalogService_AddCatalog_StoresCatalogCorrectlyFromDTO()
     {
         catalogService.AddCatalog(catalogDTO);
-        Assert.AreEqual(catalogService.GetAllCatalogs().First().Title, catalogDTO.Title);
+
+        var allCatalogs = catalogService.GetAllCatalogs();
+        Assert.AreEqual(1, allCatalogs.Count, "Debería haber un solo catálogo agregado.");
+        Assert.AreEqual(catalogDTO.Title, allCatalogs.First().Title);
     }
-    
+
     [ExpectedException(typeof(ArgumentNullException))]
     [TestMethod]
     public void CatalogService_ToEntityFromCatalogDTO_NullCatalogDTOThrowsException()
     {
-        Catalog entityCatalog = catalogService.ToEntityFromCatalogDTO(null);
+        _ = catalogService.ToEntityFromCatalogDTO(null);
     }
-    
+
     [ExpectedException(typeof(ArgumentException))]
     [TestMethod]
     public void CatalogService_ToEntityFromCatalogDTO_DefaultDTOThrowsException()
     {
-        CatalogDTO defaultCatalogDTO = new CatalogDTO(){};
+        var defaultCatalogDTO = new CatalogDTO();
         catalogService.ToEntityFromCatalogDTO(defaultCatalogDTO);
     }
-    
+
     [TestMethod]
     public void CatalogService_GetAllCatalogs_ReturnsCatalogDTOList()
     {
-        Assert.IsInstanceOfType<List<CatalogDTO>>(catalogService.GetAllCatalogs());
+        var result = catalogService.GetAllCatalogs();
+        Assert.IsInstanceOfType(result, typeof(List<CatalogDTO>));
     }
-    
+
     [TestMethod]
     public void CatalogService_GetCatalogByTitle_ReturnsCatalogDTOCorrectly()
     {
         catalogService.AddCatalog(catalogDTO);
+
         CatalogDTO result = catalogService.GetCatalogByTitle(catalogDTO.Title);
+
         Assert.AreEqual(catalogDTO.Title, result.Title);
         Assert.AreEqual(catalogDTO.Description, result.Description);
         CollectionAssert.AreEqual(catalogDTO.Items, result.Items);
     }
-    
+
     [TestMethod]
     public void CatalogService_UpdateCatalog_UpdateCatalogCorrectly()
     {
         catalogService.AddCatalog(catalogDTO);
-        CatalogDTO catalogUpdateDTO = new CatalogDTO()
+
+        var updateDTO = new CatalogDTO
         {
             Title = "UpdateCatalogTitle",
             Description = "UpdateCatalogDescription"
         };
-        catalogService.UpdateCatalog(catalogDTO.Title, catalogUpdateDTO);
-        CatalogDTO result = catalogService.GetCatalogByTitle(catalogUpdateDTO.Title);
+
+        catalogService.UpdateCatalog(catalogDTO.Title, updateDTO);
+
+        var updated = catalogService.GetCatalogByTitle(updateDTO.Title);
         Assert.IsNull(catalogService.GetCatalogByTitle(catalogDTO.Title));
-        Assert.AreEqual(catalogUpdateDTO.Title, result.Title);
-        Assert.AreEqual(catalogUpdateDTO.Description, result.Description);
+        Assert.AreEqual(updateDTO.Title, updated.Title);
+        Assert.AreEqual(updateDTO.Description, updated.Description);
     }
-    
+
     [ExpectedException(typeof(ArgumentException))]
     [TestMethod]
     public void CatalogService_UpdateCatalog_TitleNotFoundThrowsException()
     {
         catalogService.UpdateCatalog(catalogDTO.Title, catalogDTO);
     }
-    
+
     [ExpectedException(typeof(ArgumentNullException))]
     [TestMethod]
     public void CatalogService_UpdateCatalog_NullCatalogDTOThrowsException()

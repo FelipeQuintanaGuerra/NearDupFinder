@@ -1,28 +1,32 @@
-namespace Domain;
-
-public class Cluster
+namespace Domain
 {
-    private readonly List<Item> _members = new();
-
-    public int Id { get; set; }
-    public Item CanonicalItem { get; private set; }
-    public IReadOnlyCollection<Item> Members => _members.AsReadOnly();
-
-    public Cluster(IEnumerable<Item> items)
+    public class Cluster
     {
-        if (items == null || !items.Any())
-            throw new ArgumentException("El clúster debe tener al menos un ítem.");
+        public int Id { get; set; }
+        public Catalog Catalog { get; private set; }
+        public Item CanonicalItem { get; private set; }
+        public List<Item> Members { get; private set; }
 
-        _members.AddRange(items);
-        CanonicalItem = SelectCanonicalItem(_members);
-    }
+        public Cluster(List<Item> items)
+        {
+            if (items == null || items.Count == 0)
+                throw new ArgumentException("La lista de ítems no puede ser nula ni vacía.");
 
-    private Item SelectCanonicalItem(IEnumerable<Item> items)
-    {
-        return items
-            .OrderByDescending(i => i.Description.Length)
-            .ThenByDescending(i => i.Title.Length)
-            .ThenBy(i => i.Id)
-            .First();
+            Catalog = items.First().Catalog;
+            if (items.Any(i => i.Catalog != Catalog))
+                throw new ArgumentException("Todos los ítems del clúster deben pertenecer al mismo catálogo.");
+
+            Members = new List<Item>(items);
+
+            CanonicalItem = SelectCanonicalItem();
+        }
+
+        private Item SelectCanonicalItem()
+        {
+            return Members
+                .OrderByDescending(i => i.Description.Length)
+                .ThenByDescending(i => i.Title.Length)
+                .First();
+        }
     }
 }

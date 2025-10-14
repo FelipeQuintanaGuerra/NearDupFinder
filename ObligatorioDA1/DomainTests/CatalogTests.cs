@@ -176,17 +176,18 @@ namespace DomainTests
         }
 
         [TestMethod]
-        public void AddCluster_ShouldAddClusterCorrectly()
+        public void AddCluster_DeberiaAgregarClusterCorrectamente()
         {
-            var catalog = new Catalog("Catálogo A", "Descripción");
-            var item1 = new Item(1, "Item 1", "Marca", "Modelo", "Desc", "Cat", catalog);
-            var item2 = new Item(2, "Item 2", "Marca", "Modelo", "Desc", "Cat", catalog);
-            var cluster = new Cluster(new[] { item1, item2 });
-
-            catalog.AddCluster(cluster);
-
-            Assert.IsTrue(catalog.Clusters.Contains(cluster));
+            var catalogo = new Catalog("Catálogo A", "Descripción");
+            var item1 = new Item(1, "Item 1", "Marca", "Modelo", "Desc", "Cat", catalogo);
+            var item2 = new Item(2, "Item 2", "Marca", "Modelo", "Desc", "Cat", catalogo);
+            var cluster = new Cluster(new List<Item> { item1, item2 });
+            catalogo.AddCluster(cluster);
+            Assert.IsTrue(catalogo.Clusters.Contains(cluster), "El clúster no fue agregado correctamente al catálogo.");
+            Assert.AreEqual(catalogo, cluster.Catalog, "El clúster debería pertenecer al mismo catálogo.");
+            Assert.AreEqual(1, catalogo.Clusters.Count, "El catálogo debería tener exactamente un clúster.");
         }
+
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]

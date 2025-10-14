@@ -101,4 +101,5 @@ public class CatalogService
             throw new ArgumentException(nameof(title), "Catalog title not found");
         }
     }
+
 }
