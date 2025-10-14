@@ -5,7 +5,8 @@
 @using Services
 
 @inject CatalogService CatalogService
-@inject NavigationManager NavigationManager;
+@inject ItemService ItemService;
+@inject NavigationManager NavigationManager
 
 <PageTitle>Añadir Item</PageTitle>
 
@@ -38,7 +39,7 @@
         <label for="InputDescription">Descripcion</label>
     </div>
     <div class="form-floating mb-3">
-        <InputSelect @bind-Value="_itemDTO.CatalogTitle" class="form-control" id="InputCatalog" required>
+        <InputSelect @bind-Value="CatalogTitle" class="form-control" id="InputCatalog" required>
             <option value="">--Seleccionar catálogo--</option>
             @foreach (var catalog in _catalogs)
             {
@@ -53,32 +54,31 @@
 
 @code {
     [Parameter] public string? CatalogTitle { get; set; } = "";
-    private CreateItemDto _itemDTO = new CreateItemDto();
+    private CreateItemDTO _itemDTO = new CreateItemDTO();
     private List<CatalogDTO> _catalogs;
-    private string? _errorMessage;
+    private string? _errorMessage = "";
+    CatalogDTO catalogDTO;
+    Domain.Catalog catalog;
 
     protected override void OnInitialized()
     {
         _catalogs = CatalogService.GetAllCatalogs();
-
-        if (!string.IsNullOrEmpty(CatalogTitle))
-        {
-            _itemDTO.CatalogTitle = CatalogTitle;
-        }
     }
     
     public void ManageSave()
     {
         try
         {
-            //CatalogService.AddItemToCatalog(_itemDTO);
-            NavigationManager.NavigateTo("/items");
+            catalogDTO = CatalogService.GetCatalogByTitle(CatalogTitle);
+            catalog = new Domain.Catalog(catalogDTO.Title,catalogDTO.Description);
+            _itemDTO.Catalog = catalog;
+            ItemService.CreateItem(_itemDTO);
+            NavigationManager.NavigateTo("/items/"+CatalogTitle);
         }
         catch (Exception exception)
         {
             _errorMessage = exception.Message;
             Console.WriteLine(exception.Message);
         }
-        
     }
 }

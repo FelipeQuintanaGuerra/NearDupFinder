@@ -9,6 +9,12 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddSingleton<CatalogRepository>();
 builder.Services.AddScoped<CatalogService>();
+builder.Services.AddSingleton<UserRepository>();
+builder.Services.AddScoped<UserService>();
+builder.Services.AddSingleton<SessionRepository>();
+builder.Services.AddSingleton<ItemRepository>();
+builder.Services.AddScoped<ItemService>();
+
 
 var app = builder.Build();
 

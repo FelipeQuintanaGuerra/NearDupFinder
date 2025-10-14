@@ -65,7 +65,12 @@ public class CatalogService
     public Catalog ToEntityFromCatalogDTO(CatalogDTO catalogDTO)
     {
         ValidateCatalogDTO(catalogDTO);
-        return new Catalog(catalogDTO.Title, catalogDTO.Description);
+        Catalog catalog = new Catalog(catalogDTO.Title, catalogDTO.Description);
+        foreach (var item in catalogDTO.Items)
+        {
+            catalog.AddItem(item);
+        }
+        return catalog;
     }
 
     public void AddCatalog(CatalogDTO catalogDTO)
@@ -73,7 +78,7 @@ public class CatalogService
         Catalog catalog = ToEntityFromCatalogDTO(catalogDTO);
         _catalogRepository.Add(catalog);
     }
-
+    
     public CatalogDTO? GetCatalogByTitle(string title)
     {
         Catalog catalog = _catalogRepository.GetCatalogByTitle(title);

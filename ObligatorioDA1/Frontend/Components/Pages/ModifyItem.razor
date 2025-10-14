@@ -1,0 +1,65 @@
+@page "/modifyItem/{itemId}/{catalogTitle?}"
+@using Domain
+@using DTOs
+@using Services
+
+@inject NavigationManager NavigationManager
+@inject ItemService ItemService
+@inject CatalogService CatalogService
+
+<h3>Modificar Item</h3>
+
+@if (!string.IsNullOrEmpty(_error))
+{
+    <div class="alert alert-danger">@_error</div>
+}
+
+<EditForm Model="_itemDTO" OnValidSubmit="ManageUpdate">
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo" required />
+        <label for="InputTitle">Nuevo Titulo</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Brand" id="InputMarca" class="form-control" placeholder="Marca"  />
+        <label for="InputMarca">Nueva Marca</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Model" id="InputModel" class="form-control" placeholder="Modelo"  />
+        <label for="InputModel">Nuevo Modelo</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Category" id="InputCategory" class="form-control" placeholder="Categoria"  />
+        <label for="InputCategory">Nueva Categoria</label>
+    </div>
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="_itemDTO.Description" id="InputDescription" class="form-control" placeholder="Descripcion" required />
+        <label for="InputDescription">Nueva Descripcion</label>
+    </div>
+    <button type="submit" class="btn btn-success">Modificar Item</button>
+</EditForm>
+
+
+@code {
+    [Parameter] public string itemId { get; set; } = "";
+    [Parameter] public string CatalogTitle { get; set; } = "";
+    private string _error = "";
+    private UpdateItemDTO _itemDTO = new UpdateItemDTO();
+
+    public void ManageUpdate()
+    {
+        try
+        {
+            _itemDTO.Id = itemId;
+            GetItemDTO item = ItemService.GetItemById(itemId);
+            _itemDTO.Catalog = item.Catalog;
+            ItemService.UpdateItem(_itemDTO,itemId);
+            NavigationManager.NavigateTo("/items/" + CatalogTitle);
+        }
+        catch (Exception exception)
+        {
+            _error = exception.Message;
+            Console.WriteLine(exception.Message);
+        }
+    }
+
+}

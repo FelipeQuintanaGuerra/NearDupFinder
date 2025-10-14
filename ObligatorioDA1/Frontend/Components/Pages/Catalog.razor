@@ -10,6 +10,7 @@
 <h1>Catalogos</h1>
 
 <p class="text-danger">@error</p>
+
 @if (_catalogs.Count == 0)
 {
     <h3>No hay catalogos</h3>
@@ -84,12 +85,12 @@ else
 
     public void GoToModifyCatalog(string catalogTitle)
     {
-        NavigationManager.NavigateTo("/ModifyCatalog/" + catalogTitle);
+            NavigationManager.NavigateTo("/ModifyCatalog/" + catalogTitle); 
     }
-
+    
     public void GoToCatalogItems(string title)
     {
         NavigationManager.NavigateTo("items/"+title);
     }
-
+    
 }

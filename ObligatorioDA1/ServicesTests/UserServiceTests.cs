@@ -11,13 +11,15 @@ public class UserServiceTests
 {
     private UserRepository _userRepository;
     private UserService _userService;
+    private SessionRepository _sessionRepository;
     private User _user;
 
     [TestInitialize]
     public void Initialize()
     {
         _userRepository = new UserRepository();
-        _userService = new UserService(_userRepository);
+        _sessionRepository = new SessionRepository();
+        _userService = new UserService(_userRepository, _sessionRepository);
 
         _userRepository.Clear();
         _user = new User(
@@ -43,6 +45,25 @@ public class UserServiceTests
         var result = _userService.Login(dto);
         Assert.IsNotNull(result);
         Assert.AreEqual(dto.Mail, result.Mail);
+    }
+
+    [TestMethod]
+    public void LoginShouldSetCurrentUserCorrectly()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Password2."
+        };
+
+        var result = _userService.Login(dto);
+        var currentUser = _sessionRepository.GetCurrentSessionUser();
+
+        Assert.IsNotNull(result);
+        Assert.IsNotNull(currentUser);
+        Assert.AreEqual(dto.Mail, result.Mail);
+        Assert.AreEqual(result.Mail, currentUser.Mail);
+        Assert.AreEqual(result.Name, currentUser.Name);
     }
 
     [TestMethod]
@@ -186,6 +207,15 @@ public class UserServiceTests
     [TestMethod]
     public void DeleteUserDeletesUserCorrectly()
     {
+        var user2 = new User(
+            "Antony",
+            "Correa",
+            "antony@test.com",
+            new DateTime(2000, 1, 1),
+            "Password2.",
+            2
+        );
+        _userRepository.Add(user2);
         _userService.DeleteUser(_user.Mail);
         var allUsers = _userService.GetAllUsers();
         Assert.IsFalse(allUsers.Any(u => u.Mail == _user.Mail));
@@ -201,8 +231,9 @@ public class UserServiceTests
     public void ChangePasswordUpdatesPasswordCorrectly()
     {
         var newPassword = "NewPassword1.";
-        _userService.ChangePassword(_user.Password, newPassword, _user.Mail);
-        Assert.AreEqual(_user.Password, newPassword);
+        var oldPassword = "Password2.";
+        _userService.ChangePassword(oldPassword, newPassword, _user.Mail);
+        Assert.IsTrue(_user.VerifyPassword(newPassword));
     }
     [TestMethod]
     public void ChangePasswordThrowsExceptionWhenNewPasswordIsOldPassword()
@@ -229,5 +260,21 @@ public class UserServiceTests
     {
         var newPassword = "newPassword";
         Assert.ThrowsException<ArgumentNullException>(() => _userService.ChangePassword(_user.Password, newPassword, "wrong@gmail.com"));
+    }
+    
+    [TestMethod]
+    public void LogoutShouldClearUserSession()
+    {
+        var loginDto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Password2."
+        };
+        _userService.Login(loginDto);
+
+        var currentUser = _sessionRepository.GetCurrentSessionUser();
+        Assert.AreEqual(currentUser.Mail, "felipe@test.com");
+        _userService.Logout();
+        Assert.IsNull(_sessionRepository.GetCurrentSessionUser());
     }
 }

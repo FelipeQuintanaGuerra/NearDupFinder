@@ -1,0 +1,44 @@
+@if (IsVisible)
+{
+    <div class="modal-backdrop fade shadow"></div>
+    <div class="modal show d-block" tabindex="1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-black fw-bold">@Title</h5>
+                    <button type="button" class="btn-close" aria-label="Cerrar" @onclick="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @ChildContent
+                </div>
+                @if (ShowFooter)
+                {
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" @onclick="Confirm">Confirmar</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code
+{
+    [Parameter] public bool IsVisible { get; set; }
+    [Parameter] public EventCallback OnConfirm { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Title { get; set; } = "Modal";
+    [Parameter] public bool ShowFooter { get; set; } = true;
+
+    private void Close()
+    {
+        IsVisible = false;
+        OnClose.InvokeAsync();
+    }
+
+    private void Confirm()
+    {
+        OnConfirm.InvokeAsync();
+    }
+}
