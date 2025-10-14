@@ -8,10 +8,11 @@
 
 @inject NavigationManager NavigationManager
 @inject CatalogService CatalogService
+@inject ItemService ItemService
 
 <div class="d-flex align-items-center mb-3">
     <label for="InputCatalog" class="me-2 fw-semibold">Catálogo:</label>
-    <InputSelect @bind-Value="selectedCatalogTitle" id="InputCatalog" class="form-select w-auto">
+    <InputSelect @bind-Value="CatalogTitle" @onchange="OnCatalogChanged" id="InputCatalog" class="form-select w-auto">
         <option value="">Todos</option>
         @foreach (var catalog in _catalogs)
         {
@@ -19,9 +20,10 @@
         }
     </InputSelect>
 </div>
-@if (string.IsNullOrEmpty(CatalogTitle) || catalog == null)
+
+@if (_items.Count == 0)
 {
-    
+    <h3>No hay Items</h3>
 }
 else
 {
@@ -39,7 +41,7 @@ else
             </tr>
             </thead>
             <tbody>
-            @foreach (var item in catalog.Items)
+            @foreach (var item in _items)
             {
                 <tr>
                     <td>@item.Title</td>
@@ -47,7 +49,6 @@ else
                     <td>@item.Model</td>
                     <td>@item.Description</td>
                     <td>@item.Category</td>
-                    <td>@catalog.Items.Count</td>
                     <td>
                         <button class="btn btn-success btn-sm" @onclick="GoToModifyItem">
                             Modificar
@@ -69,27 +70,45 @@ else
 @code {
     [Parameter] public string? CatalogTitle { get; set; } = "";
     CatalogDTO? catalog;
-    List<CatalogDTO> _catalogs;
-    private string? selectedCatalogTitle;
+    List<CatalogDTO> _catalogs = new();
+    private List<GetItemDTO> _allItems = new List<GetItemDTO>();
+    private List<GetItemDTO> _items = new List<GetItemDTO>();
 
     protected override void OnInitialized()
     {
         try
         {
+            _allItems = ItemService.GetAllItems();
             _catalogs = CatalogService.GetAllCatalogs();
-            catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
-        }
-        catch
-        {
-            catalog = null;
-        }
 
+            if (!string.IsNullOrEmpty(CatalogTitle))
+            {
+                catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
+            }
+            else
+            {
+                _items = _allItems;
+            }
+        }
+        catch (Exception exception)
+        {
+            Console.WriteLine(exception.Message);
+        }
     }
-    
+
     private void OnCatalogChanged(ChangeEventArgs e)
     {
-        selectedCatalogTitle = e.Value?.ToString();
-        catalog = _catalogs.FirstOrDefault(c => c.Title == selectedCatalogTitle);
+        CatalogTitle = e.Value?.ToString();
+        
+        if (string.IsNullOrEmpty(CatalogTitle))
+        {
+            _items = _allItems;
+        }
+        else
+        {
+            catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
+            _items = _allItems;
+        }
     }
 
     public void GoToNewItem(string? CatalogTitle)
@@ -104,5 +123,6 @@ else
     public void ManageItemDeletion()
     {
     }
+
 
 }
