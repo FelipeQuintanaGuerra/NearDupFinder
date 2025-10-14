@@ -188,4 +188,13 @@ public class CatalogServiceTests
         catalogService.AddCatalog(catalogDTO);
         catalogService.CreateClusterFromDuplicates(catalogDTO.Title, new List<Item>());
     }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CreateClusterFromDuplicates_ShouldThrow_WhenCatalogDoesNotExist()
+    {
+        var catalogTitle = "Inexistente";
+        var fakeItem = new Item(1, "Item", "Marca", "Modelo", "Desc", "Cat", new Catalog("Otro", "Desc"));
+        catalogService.CreateClusterFromDuplicates(catalogTitle, new List<Item> { fakeItem });
+    }
+
 }
