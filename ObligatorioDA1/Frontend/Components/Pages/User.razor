@@ -10,12 +10,15 @@
 
 
 <div class="container ">
+    <h2 class="text-left my-3 fw-bold">
+        Gestión de usuarios
+    </h2>
     <div class="mx-3 mb-2">
         <div class="row">
             @if (_user.IsAdmin)
             {
                 <div class="col-6">
-                    <UserInfoCard User="_user" />
+                    <UserInfoCard User="_user"/>
                 </div>
                 <div class="col-6">
                     <UserList/>
@@ -24,7 +27,7 @@
             else
             {
                 <div class="col-12">
-                    <UserInfoCard  User="_user" />
+                    <UserInfoCard User="_user"/>
                 </div>
             }
         </div>
