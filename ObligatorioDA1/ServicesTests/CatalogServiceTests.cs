@@ -181,4 +181,11 @@ public class CatalogServiceTests
     {
         catalogService.CreateClusterFromDuplicates("", new List<Item>());
     }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CreateClusterFromDuplicates_ShouldThrow_WhenItemListIsNullOrEmpty()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        catalogService.CreateClusterFromDuplicates(catalogDTO.Title, new List<Item>());
+    }
 }
