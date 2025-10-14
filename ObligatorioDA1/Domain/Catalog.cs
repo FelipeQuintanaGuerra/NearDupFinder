@@ -29,8 +29,12 @@ public class Catalog
         if (cluster.Catalog != this)
             throw new ArgumentException("El clúster no pertenece a este catálogo.");
 
+        if (_clusters.Contains(cluster))
+            throw new ArgumentException("El clúster ya fue agregado a este catálogo.");
+
         _clusters.Add(cluster);
     }
+
 
 
 

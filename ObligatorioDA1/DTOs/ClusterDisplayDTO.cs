@@ -1,14 +1,11 @@
-namespace DTOs;
+using System.Collections.Generic;
 
-public class ClusterDisplayDTO
+namespace DTOs
 {
-    public int ClusterId { get; set; }
-    public string CanonicalTitle { get; set; }
-    public string CanonicalDescription { get; set; }
-    public List<ItemDisplayDTO> Members { get; set; }
-
-    public ClusterDisplayDTO()
+    public class ClusterDisplayDTO
     {
-        Members = new List<ItemDisplayDTO>();
+        public string CanonicalTitle { get; set; }
+        public string CanonicalDescription { get; set; }
+        public List<ItemDisplayDTO> Members { get; set; } = new();
     }
 }

@@ -1,86 +1,32 @@
-namespace Domain;
-
-public class Cluster
+namespace Domain
 {
-    private readonly Catalog _catalog;
-    internal readonly List<Item> _members = new();
-
-    public Item CanonicalItem { get; set; }
-    public Catalog Catalog => _catalog;
-    public IReadOnlyCollection<Item> Members => _members.AsReadOnly();
-
-    public Cluster(Catalog catalog, Item firstItem)
+    public class Cluster
     {
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        if (firstItem == null)
-            throw new ArgumentNullException(nameof(firstItem), "El ítem inicial no puede ser nulo.");
-        if (firstItem.Catalog != _catalog)
-            throw new ArgumentException("El ítem no pertenece al catálogo del clúster.");
+        public int Id { get; set; }
+        public Catalog Catalog { get; private set; }
+        public Item CanonicalItem { get; private set; }
+        public List<Item> Members { get; private set; }
 
-        _members.Add(firstItem);
-        CanonicalItem = firstItem;
-    }
-
-    public void AddItemCluster(Item item)
-    {
-        if (item == null)
-            throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
-        if (item.Catalog != _catalog)
-            throw new ArgumentException("El ítem no pertenece al catálogo del clúster.");
-        if (_members.Contains(item))
-            throw new ArgumentException("El ítem ya está en el clúster.");
-
-        _members.Add(item);
-        RecalculateCanonical();
-    }
-
-    public void RecalculateCanonical()
-    {
-        CanonicalItem = _members
-            .OrderByDescending(i => i.Description.Length)
-            .ThenByDescending(i => i.Title.Length)
-            .ThenBy(i => i.Id)
-            .First();
-    }
-    
-    public void MergeCluster(Cluster other)
-    {
-        if (other == null)
-            throw new ArgumentNullException(nameof(other), "El clúster a fusionar no puede ser nulo.");
-        if (other._catalog != _catalog)
-            throw new ArgumentException("Los clústeres deben pertenecer al mismo catálogo.");
-
-        foreach (var item in other._members)
+        public Cluster(List<Item> items)
         {
-            if (!_members.Contains(item))
-                _members.Add(item);
+            if (items == null || items.Count == 0)
+                throw new ArgumentException("La lista de ítems no puede ser nula ni vacía.");
+
+            Catalog = items.First().Catalog;
+            if (items.Any(i => i.Catalog != Catalog))
+                throw new ArgumentException("Todos los ítems del clúster deben pertenecer al mismo catálogo.");
+
+            Members = new List<Item>(items);
+
+            CanonicalItem = SelectCanonicalItem();
         }
 
-        RecalculateCanonical();
+        private Item SelectCanonicalItem()
+        {
+            return Members
+                .OrderByDescending(i => i.Description.Length)
+                .ThenByDescending(i => i.Title.Length)
+                .First();
+        }
     }
-    public void RemoveItemCluster(Item item)
-    {
-        if (item == null)
-            throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
-        if (!_members.Contains(item))
-            throw new ArgumentException("El ítem no pertenece al clúster.");
-
-        _members.Remove(item);
-
-        if (item == CanonicalItem && _members.Count > 0)
-            RecalculateCanonical();
-        else if (_members.Count == 0)
-            CanonicalItem = null;
-    }
-    
-    public bool IsItemInCluster(Item item)
-    {
-        if (item == null)
-            throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
-
-        return _members.Contains(item);
-    }
-
-
-
 }
