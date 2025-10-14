@@ -209,4 +209,20 @@ public class CatalogServiceTests
 
         catalogService.CreateClusterFromDuplicates(catalog.Title, new List<Item> { item1, item2 });
     }
+    [TestMethod]
+    public void GetClustersByCatalogTitle_ShouldReturnClustersForCatalog()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogDTO.Title);
+
+        var item1 = new Item(1, "TV Samsung", "Samsung", "Q90", "Smart TV", "Electro", catalog);
+        var item2 = new Item(2, "Televisor Samsung", "Samsung", "Q90", "55 pulgadas", "Electro", catalog);
+
+        var cluster = catalogService.CreateClusterFromDuplicates(catalog.Title, new List<Item> { item1, item2 });
+
+        var clusters = catalogService.GetClustersByCatalogTitle(catalog.Title);
+
+        Assert.AreEqual(1, clusters.Count);
+        Assert.AreEqual(cluster, clusters.First());
+    }
 }
