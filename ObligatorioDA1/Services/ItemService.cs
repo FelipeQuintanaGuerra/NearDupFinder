@@ -85,6 +85,7 @@ public class ItemService
     public void CreateItem(CreateItemDTO dto)
     {
         ItemExists(dto.Id);
+        Catalog catalog = _catalogRepository.GetCatalogByTitle(dto.Catalog.Title);
         
         var newItem = new Item(
             dto.Id,
@@ -93,9 +94,10 @@ public class ItemService
             dto.Model,
             dto.Description,
             dto.Category,
-            dto.Catalog
+            catalog
         );
         _itemRepository.Add(newItem);
+        catalog.AddItem(newItem);
     }
     
     public void DeleteItem(String id)
@@ -133,13 +135,14 @@ public class ItemService
         {
             Catalog catalog;
 
-            if (_catalogRepository.Exists(dtoMap.titulo))
+            if (_catalogRepository.Exists(dtoMap.catalogo))
             {
-                catalog = _catalogRepository.GetCatalogByTitle(dtoMap.titulo);
+                catalog = _catalogRepository.GetCatalogByTitle(dtoMap.catalogo);
             }
             else
             {
                 catalog = new Catalog(dtoMap.catalogo, "Importado desde CSV");
+                _catalogRepository.Add(catalog);
             }
             if (string.IsNullOrWhiteSpace(dtoMap.titulo))
                 throw new ArgumentException("El campo 'titulo' es obligatorio.");

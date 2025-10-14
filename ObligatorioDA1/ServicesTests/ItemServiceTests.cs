@@ -115,6 +115,8 @@ public class ItemServiceTests
     [TestMethod]
     public void CreateItemWithValidDataAddsItemToRepository()
     {
+        _catalogRepository.Add(_catalog);
+        
         var dto = new CreateItemDTO
         {
             Id = "10",
@@ -180,5 +182,27 @@ public class ItemServiceTests
         Assert.AreEqual(2, items.Count);
         Assert.AreEqual("TV", items[0].Title);
         Assert.AreEqual("Heladera", items[1].Title);
+    }
+    
+    [TestMethod]
+    public void ItemService_CreateItem_AddsItemToCatalog()
+    {
+        _catalogRepository.Add(_catalog);
+        CreateItemDTO item = new CreateItemDTO(){
+            Id = "10000",
+            Title="Titulo de item",
+            Brand="Marca de item",
+            Model="Modelo de item",
+            Description = "Descripcion de item",
+            Category = "Categoria de item",
+            Catalog = _catalog
+        };
+        _itemService.CreateItem(item);
+        
+        Catalog catalogFromRepo = _catalogRepository.GetCatalogByTitle(_catalog.Title);
+        Assert.AreEqual(1, catalogFromRepo.Items.Count);
+        Assert.AreEqual(item.Id, catalogFromRepo.Items.First().Id);
+        Assert.AreEqual(item.Title, catalogFromRepo.Items.First().Title);
+        Assert.AreSame(catalogFromRepo, catalogFromRepo.Items.First().Catalog);
     }
 }
