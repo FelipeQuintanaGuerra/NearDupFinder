@@ -56,8 +56,7 @@
     [Parameter] public string? CatalogTitle { get; set; } = "";
     private CreateItemDTO _itemDTO = new CreateItemDTO();
     private List<CatalogDTO> _catalogs;
-    private string? _errorMessage;
-    private string _title = "";
+    private string? _errorMessage = "";
     CatalogDTO catalogDTO;
     Domain.Catalog catalog;
 
