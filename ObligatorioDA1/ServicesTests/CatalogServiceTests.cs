@@ -196,5 +196,17 @@ public class CatalogServiceTests
         var fakeItem = new Item(1, "Item", "Marca", "Modelo", "Desc", "Cat", new Catalog("Otro", "Desc"));
         catalogService.CreateClusterFromDuplicates(catalogTitle, new List<Item> { fakeItem });
     }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CreateClusterFromDuplicates_ShouldThrow_WhenItemsBelongToDifferentCatalogs()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogDTO.Title);
+        var otherCatalog = new Catalog("Otro", "Desc");
 
+        var item1 = new Item(1, "TV1", "Marca", "Mod", "Desc", "Cat", catalog);
+        var item2 = new Item(2, "TV2", "Marca", "Mod", "Desc", "Cat", otherCatalog);
+
+        catalogService.CreateClusterFromDuplicates(catalog.Title, new List<Item> { item1, item2 });
+    }
 }
