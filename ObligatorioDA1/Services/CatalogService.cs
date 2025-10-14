@@ -101,5 +101,26 @@ public class CatalogService
             throw new ArgumentException(nameof(title), "Catalog title not found");
         }
     }
-    
+    public Cluster CreateClusterFromDuplicates(string catalogTitle, List<Item> duplicateItems)
+    {
+        if (string.IsNullOrWhiteSpace(catalogTitle))
+            throw new ArgumentException("El título del catálogo no puede ser nulo o vacío.");
+
+        if (duplicateItems == null || duplicateItems.Count < 2)
+            throw new ArgumentException("Debe proporcionar al menos dos ítems para crear un clúster.");
+
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+        if (catalog == null)
+            throw new ArgumentException("No se encontró el catálogo especificado.");
+
+        if (duplicateItems.Any(i => i.Catalog != catalog))
+            throw new ArgumentException("Todos los ítems deben pertenecer al mismo catálogo.");
+
+        var cluster = new Cluster(duplicateItems);
+        _clusterRepository.Add(cluster);
+        catalog.AddCluster(cluster);
+
+        return cluster;
+    }
+
 }
