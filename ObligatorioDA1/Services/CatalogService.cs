@@ -122,19 +122,33 @@ public class CatalogService
 
         return cluster;
     }
-    public List<Cluster> GetClustersByCatalogTitle(string catalogTitle)
+    public List<ClusterDisplayDTO> GetClustersByCatalogTitle(string catalogTitle)
     {
         if (string.IsNullOrWhiteSpace(catalogTitle))
             throw new ArgumentException("El título del catálogo no puede ser nulo o vacío.");
 
-        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
-        if (catalog == null)
-            throw new ArgumentException("No se encontró el catálogo especificado.");
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle)
+                      ?? throw new ArgumentException("No se encontró el catálogo especificado.");
 
-        return _clusterRepository
+        var clusters = _clusterRepository
             .GetAll()
             .Where(c => c.Catalog == catalog)
             .ToList();
+
+        var clusterDTOs = clusters.Select(c => new ClusterDisplayDTO
+        {
+            CanonicalTitle = c.CanonicalItem.Title,
+            CanonicalDescription = c.CanonicalItem.Description,
+            Members = c.Members.Select(m => new ItemDisplayDTO
+            {
+                Title = m.Title,
+                Description = m.Description,
+                IsCanonical = (m == c.CanonicalItem)
+            }).ToList()
+        }).ToList();
+
+        return clusterDTOs;
     }
+
 
 }
