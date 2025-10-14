@@ -21,6 +21,11 @@
     </InputSelect>
 </div>
 
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">@_errorMessage</div>
+}
+
 @if (_items.Count == 0)
 {
     <h3>No hay Items</h3>
@@ -50,10 +55,10 @@ else
                     <td>@item.Description</td>
                     <td>@item.Category</td>
                     <td>
-                        <button class="btn btn-success btn-sm" @onclick="GoToModifyItem">
+                        <button class="btn btn-success btn-sm" @onclick="() => GoToModifyItem(item.Id)">
                             Modificar
                         </button>
-                        <button class="btn btn-danger btn-sm" @onclick="ManageItemDeletion">
+                        <button class="btn btn-danger btn-sm" @onclick="() => ManageItemDeletion(item.Id)">
                             Eliminar
                         </button>
                         </td>
@@ -68,6 +73,10 @@ else
 
 
 @code {
+    List<CatalogDTO> _catalogs = new();
+    private List<GetItemDTO> _allItems = new List<GetItemDTO>();
+    private List<GetItemDTO> _items = new List<GetItemDTO>();
+    private string _errorMessage;
     [Parameter]public string? CatalogTitle { 
         get => _catalogTitle;
         set
@@ -89,14 +98,9 @@ else
         }
         else
         {
-            catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
             _items = CatalogService.GetCatalogItems(CatalogTitle);
         }
     }
-    CatalogDTO? catalog;
-    List<CatalogDTO> _catalogs = new();
-    private List<GetItemDTO> _allItems = new List<GetItemDTO>();
-    private List<GetItemDTO> _items = new List<GetItemDTO>();
 
     protected override void OnInitialized()
     {
@@ -104,34 +108,36 @@ else
         {
             _allItems = ItemService.GetAllItems();
             _catalogs = CatalogService.GetAllCatalogs();
-
-            if (!string.IsNullOrEmpty(CatalogTitle))
-            {
-                catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
-                _items = CatalogService.GetCatalogItems(CatalogTitle);
-            }
-            else
-            {
-                _items = _allItems;
-            }
+            UpdateItemsByCatalog();
         }
         catch (Exception exception)
         {
+            _errorMessage = exception.Message;
             Console.WriteLine(exception.Message);
         }
     }
-    
 
     public void GoToNewItem(string? CatalogTitle)
     {
         NavigationManager.NavigateTo("/items/newItem/" + CatalogTitle);
     }
 
-    public void GoToModifyItem()
+    public void GoToModifyItem(string itemId)
     {
+        NavigationManager.NavigateTo("/ModifyItem/" + itemId + "/" + CatalogTitle); 
     }
 
-    public void ManageItemDeletion()
+    public void ManageItemDeletion(string itemId)
     {
+        try
+        {
+            ItemService.DeleteItem(itemId);
+            UpdateItemsByCatalog();
+        }
+        catch (Exception exception)
+        {
+            _errorMessage = exception.Message;
+            Console.WriteLine(exception.Message);
+        }
     }
 }
