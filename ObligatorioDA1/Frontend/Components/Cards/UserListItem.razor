@@ -30,8 +30,8 @@
             @if (User.Mail != SessionUser?.Mail)
             {
                 <button class="btn btn-light btn-sm rounded-circle" style="background-color: #f8d7da;"
-                        @onclick="() => _showDeleteUserModal = true"
-                        title="Delete">
+                        @onclick="() => OnUserDeleted(User.Mail)"
+                        title="Eliminar usuario">
                     <i class="bi bi-trash text-danger"></i>
                 </button>
             }
@@ -55,14 +55,6 @@
 </Modal>
 
 
-<Modal IsVisible="@_showDeleteUserModal" Title="Confirmar Acción" ShowFooter="false" OnClose="CloseDeleteUserModal">
-    <RequestActionConfirmation
-        Message="@($"¿Estás seguro de que querés eliminar al usuario con email {User.Mail}?")"
-        OnSubmit="@(() => OnUserDeleted(User.Mail))"
-        OnCancel="@CloseDeleteUserModal"/>
-</Modal>
-
-
 @code {
     [Parameter] public GetUserDTO User { get; set; }
     [Parameter] public string? Role { get; set; }
@@ -70,10 +62,8 @@
     [Parameter] public GetUserDTO? SessionUser { get; set; }
     [Parameter] public bool CanRemove { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
-
-
+    
     private bool _showEditUserModal = false;
-    private bool _showDeleteUserModal = false;
 
     private void CloseEditUserModal() => _showEditUserModal = false;
 
@@ -83,9 +73,7 @@
         navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
         CloseEditUserModal();
     }
-
-    private void CloseDeleteUserModal() => _showDeleteUserModal = false;
-
+    
     private void OnUserDeleted(string deletedUserEmail)
     {
         userService.DeleteUser(deletedUserEmail);
