@@ -19,7 +19,8 @@ public class CatalogServiceTests
         catalogRepository = new CatalogRepository();
         catalogService = new CatalogService(catalogRepository);
         catalog = new Catalog("CatalogTitle","CatalogDescription");
-        catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription", Items = new List<Item>()};
+        catalog.AddItem(new Item("1","Item Title","Item Brand","Item Model", "Item Description", "Item Category",catalog));
+        catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription", Items = new List<Item>(){catalog.Items.First()}};
     }
 
     [TestMethod]
@@ -124,5 +125,15 @@ public class CatalogServiceTests
     {
         catalogService.AddCatalog(catalogDTO);
         catalogService.UpdateCatalog(catalogDTO.Title, null);
+    }
+    
+    [TestMethod]
+    public void CatalogService_GetCatalogItems_ReturnsCatalogItemDTOsList()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        List<GetItemDTO> itemList = catalogService.GetCatalogItems(catalogDTO);
+        Assert.AreEqual(catalogDTO.Items.Count,1);
+        Assert.AreEqual(catalogDTO.Items.First().Title, itemList[0].Title);
+        Assert.AreEqual(catalogDTO.Items.First().Id, itemList[0].Id);
     }
 }
