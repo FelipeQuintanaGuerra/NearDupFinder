@@ -136,4 +136,11 @@ public class CatalogServiceTests
         Assert.AreEqual(catalog.Items.First().Title, itemList[0].Title);
         Assert.AreEqual(catalog.Items.First().Id, itemList[0].Id);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CatalogService_GetCatalogItems_NonExistingCatalogThrowsException()
+    {
+        catalogService.GetCatalogItems("NonExisting");
+    }
 }
