@@ -210,19 +210,26 @@ public class CatalogServiceTests
         catalogService.CreateClusterFromDuplicates(catalog.Title, new List<Item> { item1, item2 });
     }
     [TestMethod]
-    public void GetClustersByCatalogTitle_ShouldReturnClustersForCatalog()
+    public void GetClustersByCatalogTitle_ShouldReturnClusterDisplayDTOsCorrectly()
     {
-        catalogService.AddCatalog(catalogDTO);
-        var catalog = _catalogRepository.GetCatalogByTitle(catalogDTO.Title);
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        _catalogRepository.Add(catalog);
 
         var item1 = new Item(1, "TV Samsung", "Samsung", "Q90", "Smart TV", "Electro", catalog);
-        var item2 = new Item(2, "Televisor Samsung", "Samsung", "Q90", "55 pulgadas", "Electro", catalog);
+        var item2 = new Item(2, "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Electro", catalog);
+        var cluster = new Cluster(new List<Item> { item1, item2 });
 
-        var cluster = catalogService.CreateClusterFromDuplicates(catalog.Title, new List<Item> { item1, item2 });
+        _clusterRepository.Add(cluster);
+        catalog.AddCluster(cluster);
+        
+        var result = catalogService.GetClustersByCatalogTitle(catalog.Title);
 
-        var clusters = catalogService.GetClustersByCatalogTitle(catalog.Title);
-
-        Assert.AreEqual(1, clusters.Count);
-        Assert.AreEqual(cluster, clusters.First());
+        Assert.AreEqual(1, result.Count);
+        var dto = result.First();
+        Assert.AreEqual("Televisor Samsung Q90", dto.CanonicalTitle);
+        Assert.AreEqual("Televisor 55 pulgadas", dto.CanonicalDescription);
+        Assert.AreEqual(2, dto.Members.Count);
+        Assert.IsTrue(dto.Members.Any(m => m.IsCanonical));
     }
+
 }
