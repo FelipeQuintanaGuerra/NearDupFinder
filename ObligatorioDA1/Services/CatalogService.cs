@@ -63,7 +63,12 @@ public class CatalogService
     public Catalog ToEntityFromCatalogDTO(CatalogDTO catalogDTO)
     {
         ValidateCatalogDTO(catalogDTO);
-        return new Catalog(catalogDTO.Title, catalogDTO.Description);
+        Catalog catalog = new Catalog(catalogDTO.Title, catalogDTO.Description);
+        foreach (var item in catalogDTO.Items)
+        {
+            catalog.AddItem(item);
+        }
+        return catalog;
     }
 
     public void AddCatalog(CatalogDTO catalogDTO)
@@ -98,5 +103,26 @@ public class CatalogService
         {
             throw new ArgumentException(nameof(title), "Catalog title not found");
         }
+    }
+    
+    public List<GetItemDTO> GetCatalogItems(string title)
+    {
+        Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
+        List<GetItemDTO> catalogItemsDTOs = new List<GetItemDTO>();
+        foreach (var item in catalog.Items)
+        {
+            catalogItemsDTOs.Add(new GetItemDTO()
+            {
+                Id=item.Id,
+                Title = item.Title,
+                Brand = item.Brand,
+                Model = item.Model,
+                Description = item.Description,
+                Category = item.Category,
+                Catalog = item.Catalog,
+            });
+        }
+        
+        return catalogItemsDTOs;
     }
 }

@@ -130,10 +130,10 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_GetCatalogItems_ReturnsCatalogItemDTOsList()
     {
-        catalogService.AddCatalog(catalogDTO);
-        List<GetItemDTO> itemList = catalogService.GetCatalogItems(catalogDTO);
-        Assert.AreEqual(catalogDTO.Items.Count,1);
-        Assert.AreEqual(catalogDTO.Items.First().Title, itemList[0].Title);
-        Assert.AreEqual(catalogDTO.Items.First().Id, itemList[0].Id);
+        catalogRepository.Add(catalog);
+        List<GetItemDTO> itemList = catalogService.GetCatalogItems(catalog.Title);
+        Assert.AreEqual(catalog.Items.Count,itemList.Count);
+        Assert.AreEqual(catalog.Items.First().Title, itemList[0].Title);
+        Assert.AreEqual(catalog.Items.First().Id, itemList[0].Id);
     }
 }
