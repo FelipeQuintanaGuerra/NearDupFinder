@@ -12,7 +12,7 @@
 
 <div class="d-flex align-items-center mb-3">
     <label for="InputCatalog" class="me-2 fw-semibold">Catálogo:</label>
-    <InputSelect @bind-Value="CatalogTitle" @onchange="OnCatalogChanged" id="InputCatalog" class="form-select w-auto">
+    <InputSelect @bind-Value="CatalogTitle" id="InputCatalog" class="form-select w-auto">
         <option value="">Todos</option>
         @foreach (var catalog in _catalogs)
         {
@@ -68,7 +68,31 @@ else
 
 
 @code {
-    [Parameter] public string? CatalogTitle { get; set; } = "";
+    [Parameter]public string? CatalogTitle { 
+        get => _catalogTitle;
+        set
+        {
+            if (_catalogTitle != value)
+            {
+                _catalogTitle = value;
+                UpdateItemsByCatalog();
+            }
+        } 
+    }
+    private string? _catalogTitle;
+
+    private void UpdateItemsByCatalog()
+    {
+        if (string.IsNullOrEmpty(CatalogTitle))
+        {
+            _items = _allItems;
+        }
+        else
+        {
+            catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
+            _items = CatalogService.GetCatalogItems(CatalogTitle);
+        }
+    }
     CatalogDTO? catalog;
     List<CatalogDTO> _catalogs = new();
     private List<GetItemDTO> _allItems = new List<GetItemDTO>();
@@ -84,6 +108,7 @@ else
             if (!string.IsNullOrEmpty(CatalogTitle))
             {
                 catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
+                _items = CatalogService.GetCatalogItems(CatalogTitle);
             }
             else
             {
@@ -95,21 +120,7 @@ else
             Console.WriteLine(exception.Message);
         }
     }
-
-    private void OnCatalogChanged(ChangeEventArgs e)
-    {
-        CatalogTitle = e.Value?.ToString();
-        
-        if (string.IsNullOrEmpty(CatalogTitle))
-        {
-            _items = _allItems;
-        }
-        else
-        {
-            catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
-            _items = _allItems;
-        }
-    }
+    
 
     public void GoToNewItem(string? CatalogTitle)
     {
@@ -123,6 +134,4 @@ else
     public void ManageItemDeletion()
     {
     }
-
-
 }
