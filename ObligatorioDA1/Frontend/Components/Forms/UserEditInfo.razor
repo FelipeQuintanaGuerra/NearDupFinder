@@ -1,0 +1,47 @@
+@using DTOs
+<EditForm Model="@_formUser" OnValidSubmit="@HandleSubmit">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <InputText class="form-control" @bind-Value="_formUser.Name"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Apellido</label>
+        <InputText class="form-control" @bind-Value="_formUser.Surname"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha de nacimiento</label>
+        <InputDate class="form-control" @bind-Value="_formUser.BirthDate"/>
+    </div>
+
+    <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public required GetUserDTO SessionUser { get; set; }
+
+    private UpdateUserDTO _formUser = new();
+
+    [Parameter] public EventCallback<UpdateUserDTO> OnSubmit { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        _formUser = new UpdateUserDTO
+        {
+            Name = SessionUser.Name,
+            Surname = SessionUser.Surname,
+            BirthDate = SessionUser.BirthDate,
+            Mail = SessionUser.Mail
+        };
+    }
+
+    private async Task HandleSubmit()
+    {
+        await OnSubmit.InvokeAsync(_formUser);
+    }
+
+}

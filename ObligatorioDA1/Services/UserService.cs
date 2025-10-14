@@ -106,22 +106,27 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
-        if (password != user.Password)
+        if (!user.VerifyPassword(password))
         {
             throw new ArgumentException("Contraseña actual incorreta");
         }
-        Functions.ValidatePassword(newPassword);
+        ValidatePassword(newPassword);
         if (newPassword == user.Password)
         {
             throw new ArgumentException("La contraseña debe ser distinta a la anterior");
         }
 
-        user.Password = newPassword;
+        user.Password = User.HashPassword(newPassword, user.Salt);
     }
     
     public void Logout()
     {
         _sessionRepository.ClearCurrentUser();
+    }
+
+    public bool UserLoggedIn()
+    {
+        return (_sessionRepository.GetCurrentSessionUser() != null);
     }
     
 
@@ -144,4 +149,19 @@ public class UserService
             throw new ArgumentNullException("No hay un usuario con ese email");
         }
     }
+    
+    public static void ValidatePassword(string password)
+    {
+        if (password.Length < 8)
+            throw new ArgumentException("La contraseña debe tener al menos 8 caracteres.");
+        if (!password.Any(char.IsUpper))
+            throw new ArgumentException("La contraseña debe tener al menos una mayúscula.");
+        if (!password.Any(char.IsLower))
+            throw new ArgumentException("La contraseña debe tener al menos una minuscula.");
+        if (!password.Any(char.IsDigit))
+            throw new ArgumentException("La contraseña debe contener al menos un número.");
+        if (!password.Any(c => !char.IsLetterOrDigit(c)))
+            throw new ArgumentException("La contraseña debe contener al menos un carácter especial.");
+    }
+
 }
