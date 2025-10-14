@@ -33,7 +33,7 @@
 </div>
 
 <Modal IsVisible="@_showEditCatalogModal" Title="Editar Catalogo" ShowFooter="false" OnClose="CloseEditCatalogModal">
-    <EditCatalogForm SessionUser="@Catalog" OnSubmit="@OnCatalogUpdated"/>
+    <UpdateCatalog Catalog="@Catalog" OnSubmit="@OnCatalogUpdated"/>
 </Modal>
 
 
@@ -64,7 +64,6 @@
         }
         catch (Exception exception)
         {
-            //error = exception.Message;
             Console.WriteLine(exception.Message);
         }
     }
