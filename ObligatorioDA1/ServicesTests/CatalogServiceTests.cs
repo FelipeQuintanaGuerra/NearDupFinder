@@ -8,18 +8,18 @@ namespace ServicesTests;
 [TestClass]
 public class CatalogServiceTests
 {
-    CatalogRepository catalogRepository;
-    CatalogService catalogService;
-    Catalog catalog;
-    CatalogDTO catalogDTO;
-    
+    private CatalogRepository _catalogRepository;
+    private ClusterRepository _clusterRepository;
+    private CatalogService catalogService;
+    private CatalogDTO catalogDTO;
+
     [TestInitialize]
     public void OnInitialize()
     {
-        catalogRepository = new CatalogRepository();
-        catalogService = new CatalogService(catalogRepository);
-        catalog = new Catalog("CatalogTitle","CatalogDescription");
-        catalogDTO = new CatalogDTO(){ Title="CatalogDTOTitle", Description="CatalogDTODescription", Items = new List<Item>()};
+        _catalogRepository = new CatalogRepository();
+        _clusterRepository = new ClusterRepository();
+        catalogService = new CatalogService(_catalogRepository, _clusterRepository);
+        catalogDTO = new CatalogDTO { Title = "CatalogoTitle", Description = "Desc" };
     }
 
     [TestMethod]
@@ -32,8 +32,16 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_NullRepositoryThrowsException()
     {
-        catalogService = new CatalogService(null);
+        catalogService = new CatalogService(null, new ClusterRepository());
     }
+
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void CatalogService_NullClusterRepositoryThrowsException()
+    {
+        catalogService = new CatalogService(new CatalogRepository(), null);
+    }
+
     
     [TestMethod]
     public void CatalogService_GetAllCatalogs_NoCatalogsInRepositoryReturns0()

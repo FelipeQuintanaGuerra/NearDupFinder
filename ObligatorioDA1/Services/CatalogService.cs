@@ -7,23 +7,25 @@ namespace Services;
 public class CatalogService
 {
     private readonly CatalogRepository _catalogRepository;
+    private readonly ClusterRepository _clusterRepository;
 
-    private static bool ValidateRepository(CatalogRepository repository)
+
+    private static bool ValidateRepository(CatalogRepository repository, ClusterRepository clusterRepository)
     {
         if (repository == null)
-        {
-            throw new ArgumentNullException(nameof(repository), "Repository must not be null");
-        }
+            throw new ArgumentNullException(nameof(repository), "CatalogRepository must not be null");
+        if (clusterRepository == null)
+            throw new ArgumentNullException(nameof(clusterRepository), "ClusterRepository must not be null");
         return true;
     }
 
-    public CatalogService(CatalogRepository catalogRepository)
+    public CatalogService(CatalogRepository catalogRepository, ClusterRepository clusterRepository)
     {
-        if (ValidateRepository(catalogRepository))
-        {
-            _catalogRepository = catalogRepository;
-        }
+        ValidateRepository(catalogRepository, clusterRepository);
+        _catalogRepository = catalogRepository;
+        _clusterRepository = clusterRepository;
     }
+
     
     public List<CatalogDTO> GetAllCatalogs()
     {
