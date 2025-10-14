@@ -38,6 +38,12 @@ namespace DomainTests
             Assert.AreEqual(1, all.Count);
             Assert.AreEqual(_clusterA, all.First());
         }
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void Add_ShouldThrow_WhenClusterIsNull()
+        {
+            _repository.Add(null!);
+        }
 
     }
 }
