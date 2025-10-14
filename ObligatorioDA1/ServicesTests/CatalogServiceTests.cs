@@ -175,4 +175,10 @@ public class CatalogServiceTests
         Assert.AreEqual(cluster, _clusterRepository.GetAll().First());
         Assert.IsTrue(catalog.Clusters.Contains(cluster));
     }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CreateClusterFromDuplicates_ShouldThrow_WhenCatalogTitleIsEmpty()
+    {
+        catalogService.CreateClusterFromDuplicates("", new List<Item>());
+    }
 }
