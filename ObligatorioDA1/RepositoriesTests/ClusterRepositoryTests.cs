@@ -54,5 +54,17 @@ namespace DomainTests
             _repository.Add(_clusterA);
             _repository.Add(_clusterA);
         }
+        [TestMethod]
+        public void GetAll_ShouldReturnAllClusters()
+        {
+            _repository.Add(_clusterA);
+            _repository.Add(_clusterB);
+
+            var all = _repository.GetAll();
+
+            Assert.AreEqual(2, all.Count);
+            Assert.IsTrue(all.Contains(_clusterA));
+            Assert.IsTrue(all.Contains(_clusterB));
+        }
     }
 }
