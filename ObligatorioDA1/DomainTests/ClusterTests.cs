@@ -8,181 +8,78 @@ namespace DomainTests
         private Catalog _catalog;
         private Item _item1;
         private Item _item2;
-        private Cluster _cluster;
 
         [TestInitialize]
         public void SetUp()
         {
             _catalog = new Catalog("Electrónica", "TVs y Audio");
-            _item1 = new Item("TV", "Samsung", "Q90", "Smart TV 55\"", "Televisores", _catalog);
-            _item2 = new Item("Samsung TV", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores", _catalog);
-            _cluster = new Cluster(_catalog, _item1);
+            _item1 = new Item(1, "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores", _catalog);
+            _item2 = new Item(2, "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores", _catalog);
         }
 
         [TestMethod]
-        public void Cluster_ShouldCreateCorrectly_WhenValidCatalogAndItem()
+        public void Cluster_ShouldCreateCorrectly_WithValidItems()
         {
-            var catalog = new Catalog("Catalog A", "Description");
-            var item = new Item("TV", "Samsung", "Q90", "Smart TV", "Electronics", catalog);
-            var cluster = new Cluster(catalog, item);
+            var items = new List<Item> { _item1, _item2 };
+            var cluster = new Cluster(items);
 
-            Assert.AreEqual(catalog, cluster.Catalog);
-            Assert.AreEqual(item, cluster.CanonicalItem);
-            Assert.IsTrue(cluster.Members.Contains(item));
-        }
-
-        [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
-        public void Cluster_ShouldThrowException_WhenItemIsNull()
-        {
-            var catalog = new Catalog("Catalog A", "Description");
-            var cluster = new Cluster(catalog, null);
+            Assert.IsTrue(cluster.Members.Contains(_item1));
+            Assert.IsTrue(cluster.Members.Contains(_item2));
+            Assert.IsNotNull(cluster.CanonicalItem);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
-        public void Cluster_ShouldThrowException_WhenItemBelongsToDifferentCatalog()
+        public void Cluster_ShouldThrow_WhenEmptyItemListProvided()
         {
-            var catalogA = new Catalog("A", "Desc");
-            var catalogB = new Catalog("B", "Desc");
-            var item = new Item("TV", "Samsung", "Q90", "Smart TV", "Electronics", catalogB);
-
-            var cluster = new Cluster(catalogA, item);
-        }
-
-        [TestMethod]
-        public void AddItemCluster_ShouldAddNewItemToCluster_WhenValid()
-        {
-            _cluster.AddItemCluster(_item2);
-
-            Assert.IsTrue(_cluster.Members.Contains(_item2));
-        }
-
-        [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
-        public void AddItemCluster_ShouldThrow_WhenItemIsNull()
-        {
-            _cluster.AddItemCluster(null);
+            var cluster = new Cluster(new List<Item>());
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
-        public void AddItemCluster_ShouldThrow_WhenItemBelongsToDifferentCatalog()
+        public void Cluster_ShouldThrow_WhenItemsIsNull()
         {
-            var otherCatalog = new Catalog("Otro", "Catálogo distinto");
-            var otherItem = new Item("TV", "Samsung", "Q90", "Smart TV", "Televisores", otherCatalog);
-
-            _cluster.AddItemCluster(otherItem);
+            var cluster = new Cluster(null);
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
-        public void AddItemCluster_ShouldThrow_WhenItemAlreadyInCluster()
+        public void Cluster_ShouldSelectCanonicalItem_ByLongestDescriptionThenTitle()
         {
-            _cluster.AddItemCluster(_item1);
+            var itemA = new Item(1, "TV A", "Samsung", "Q90", "Desc corta", "TV", _catalog);
+            var itemB = new Item(2, "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Descripción mucho más larga", "TV", _catalog);
+
+            var cluster = new Cluster(new[] { itemA, itemB });
+
+            Assert.AreEqual(itemB, cluster.CanonicalItem);
         }
 
         [TestMethod]
-        public void RecalculateCanonical_ShouldSelectItemWithLongestDescription()
+        public void Cluster_ShouldSelectCanonicalItem_ByTitleLength_WhenDescriptionsEqual()
         {
-            var longerDescItem = new Item("Samsung Q90", "Samsung", "Q90", new string('x', 300), "TV", _catalog);
+            var itemA = new Item(1, "TV", "Samsung", "Q90", "Desc igual", "TV", _catalog);
+            var itemB = new Item(2, "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc igual", "TV", _catalog);
 
-            _cluster.AddItemCluster(longerDescItem);
-            _cluster.RecalculateCanonical();
+            var cluster = new Cluster(new[] { itemA, itemB });
 
-            Assert.AreSame(longerDescItem, _cluster.CanonicalItem);
+            Assert.AreEqual(itemB, cluster.CanonicalItem);
         }
 
         [TestMethod]
-        public void RecalculateCanonical_ShouldSelectItemWithLongestTitle_WhenDescriptionsAreEqual()
+        public void Cluster_ShouldExposeAllMembers_AsReadOnlyCollection()
         {
-            var catalog = new Catalog("Electrónica", "TVs y Audio");
-            var item1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", catalog);
-            var item2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc", "TV", catalog);
-            var cluster = new Cluster(catalog, item1);
-
-            cluster.AddItemCluster(item2);
-            cluster.RecalculateCanonical();
-
-            Assert.AreEqual(item2.Title, cluster.CanonicalItem.Title);
+            var cluster = new Cluster(new[] { _item1, _item2 });
+            Assert.AreEqual(2, cluster.Members.Count);
         }
 
         [TestMethod]
-        public void MergeCluster_ShouldCombineMembersAndRecalculateCanonical()
+        public void Cluster_ShouldPickFirstItem_WhenAllCriteriaAreEqual()
         {
-            var catalog = new Catalog("Electrónica", "TVs y Audio");
-            var item1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", catalog);
-            var item2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc", "TV", catalog);
-            var item3 = new Item("Samsung TV Plus", "Samsung", "Q90", "Descripción extra larga", "TV", catalog);
+            var itemA = new Item(1, "TV", "Samsung", "Q90", "Desc", "TV", _catalog);
+            var itemB = new Item(2, "TV", "Samsung", "Q90", "Desc", "TV", _catalog);
 
-            var clusterA = new Cluster(catalog, item1);
-            var clusterB = new Cluster(catalog, item2);
-            clusterB.AddItemCluster(item3);
+            var cluster = new Cluster(new[] { itemA, itemB });
 
-            clusterA.MergeCluster(clusterB);
-
-            Assert.AreEqual(3, clusterA.Members.Count, "El cluster fusionado debe contener todos los miembros.");
-            Assert.AreEqual(item3.Title, clusterA.CanonicalItem.Title);
+            Assert.AreEqual(itemA, cluster.CanonicalItem);
         }
-        [TestMethod]
-        public void RemoveItemCluster_ShouldRemoveItemAndRecalculateCanonical_WhenItemIsCanonical()
-        {
-            var catalog = new Catalog("Electrónica", "TVs y Audio");
-            var item1 = new Item("TV A", "Samsung", "Q90", "Descripción corta", "TV", catalog);
-            var item2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Descripción más larga", "TV", catalog);
-            var item3 = new Item("Samsung TV Plus", "Samsung", "Q90", "Descripción media", "TV", catalog);
-
-            var cluster = new Cluster(catalog, item1);
-            cluster.AddItemCluster(item2);
-            cluster.AddItemCluster(item3);
-
-            var canonicalBefore = cluster.CanonicalItem;
-            Assert.AreEqual(item2, canonicalBefore, "El canónico inicial debería ser item2 por su descripción más larga.");
-
-            cluster.RemoveItemCluster(item2);
-
-            Assert.IsFalse(cluster.Members.Contains(item2), "El ítem eliminado no debería seguir en el clúster.");
-            Assert.AreNotEqual(canonicalBefore, cluster.CanonicalItem, "El canónico debería recalcularse después de eliminar el anterior.");
-        }
-        
-        [TestMethod]
-        public void IsItemInCluster_ShouldReturnTrue_WhenItemBelongsToCluster()
-        {
-            var catalog = new Catalog("Electrónica", "TVs y Audio");
-            var item1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", catalog);
-            var item2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc", "TV", catalog);
-            var cluster = new Cluster(catalog, item1);
-            cluster.AddItemCluster(item2);
-
-            var result = cluster.IsItemInCluster(item2);
-
-            Assert.IsTrue(result);
-        }
-        
-        [TestMethod]
-        public void IsItemInCluster_ShouldReturnFalse_WhenItemDoesNotBelongToCluster()
-        {
-            var catalog = new Catalog("Electrónica", "TVs y Audio");
-            var item1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", catalog);
-            var item2 = new Item("Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc", "TV", catalog);
-            var cluster = new Cluster(catalog, item1);
-
-            var result = cluster.IsItemInCluster(item2);
-
-            Assert.IsFalse(result);
-        }
-        
-        [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
-        public void IsItemInCluster_ShouldThrow_WhenItemIsNull()
-        {
-            var catalog = new Catalog("Electrónica", "TVs y Audio");
-            var item1 = new Item("TV A", "Samsung", "Q90", "Desc", "TV", catalog);
-            var cluster = new Cluster(catalog, item1);
-
-            cluster.IsItemInCluster(null);
-        }
-
-
     }
 }
