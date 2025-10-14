@@ -66,5 +66,18 @@ namespace DomainTests
             Assert.IsTrue(all.Contains(_clusterA));
             Assert.IsTrue(all.Contains(_clusterB));
         }
+        [TestMethod]
+        public void GetById_ShouldReturnCorrectCluster_WhenExists()
+        {
+            _clusterA.Id = 1;
+            _clusterB.Id = 2;
+            _repository.Add(_clusterA);
+            _repository.Add(_clusterB);
+
+            var result = _repository.GetById(2);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(_clusterB, result);
+        }
     }
 }
