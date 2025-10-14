@@ -4,18 +4,29 @@ using Repositories;
 namespace DomainTests
 {
     [TestClass]
-    public class CatalogRepositoryTests
+    public class ClusterRepositoryTests
     {
-        private CatalogRepository _repository;
-        private Catalog _catalogA;
-        private Catalog _catalogB;
+        private ClusterRepository _repository;
+        private Cluster _clusterA;
+        private Cluster _clusterB;
+        private Catalog _catalog;
+        private Item _item1;
+        private Item _item2;
+        private Item _item3;
 
         [TestInitialize]
         public void SetUp()
         {
-            _repository = new CatalogRepository();
-            _catalogA = new Catalog("Catálogo A", "Electrónica y audio");
-            _catalogB = new Catalog("Catálogo B", "Electrodomésticos y hogar");
+            _repository = new ClusterRepository();
+            _catalog = new Catalog("Electrónica", "TVs y Audio");
+
+            _item1 = new Item(1, "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores", _catalog);
+            _item2 = new Item(2, "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores",
+                _catalog);
+            _item3 = new Item(3, "TV LG OLED", "LG", "C1", "OLED 55 pulgadas", "Televisores", _catalog);
+
+            _clusterA = new Cluster(new List<Item> { _item1, _item2 });
+            _clusterB = new Cluster(new List<Item> { _item3 });
         }
     }
 }
