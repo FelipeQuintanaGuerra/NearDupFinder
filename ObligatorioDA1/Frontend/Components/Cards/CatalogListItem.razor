@@ -1,3 +1,4 @@
+@using System.ComponentModel
 @using DTOs
 @using Services
 @using Frontend.Components.Common
@@ -58,7 +59,8 @@
         try
         {
             catalogService.DeleteCatalog(catalogTitle);
-            _catalogs = catalogService.GetAllCatalogs(); 
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+
         }
         catch (Exception exception)
         {

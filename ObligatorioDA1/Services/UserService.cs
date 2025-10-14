@@ -103,7 +103,7 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
-        user.Password = SystemConstants.SystemDefaultPassword;
+        user.Password = User.HashPassword(SystemConstants.SystemDefaultPassword, user.Salt);
     }
     public void ChangePassword(string password, string newPassword, string mail)
     {
