@@ -27,7 +27,8 @@ public class UserService
             Mail = user.Mail,
             BirthDate = user.BirthDate,
             Password = user.Password,
-            IsAdmin = user.IsAdmin
+            IsAdmin = user.IsAdmin,
+            IsReviewer = user.IsReviewer
         };
         _sessionRepository.SetCurrentUser(userDto);
         return userDto;
@@ -43,7 +44,8 @@ public class UserService
             Surname = user.Surname,
             Mail = user.Mail,
             BirthDate = user.BirthDate,
-            IsAdmin = user.IsAdmin
+            IsAdmin = user.IsAdmin,
+            IsReviewer = user.IsReviewer
         };
     }
     
@@ -56,6 +58,7 @@ public class UserService
                 Surname = user.Surname,
                 Mail = user.Mail,
                 IsAdmin = user.IsAdmin,
+                IsReviewer = user.IsReviewer,
                 BirthDate = user.BirthDate,
             }).ToList();
     }
@@ -100,7 +103,7 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
-        user.Password = SystemConstants.SystemDefaultPassword;
+        user.Password = User.HashPassword(SystemConstants.SystemDefaultPassword, user.Salt);
     }
     public void ChangePassword(string password, string newPassword, string mail)
     {

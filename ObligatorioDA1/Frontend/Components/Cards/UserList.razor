@@ -1,6 +1,8 @@
 @using DTOs
 @using Services
 @using Frontend.Components.Cards
+@using Frontend.Components.Common
+@using Frontend.Components.Forms
 @using Repositories
 @inject UserService userService
 @inject NavigationManager navigationManager
@@ -21,10 +23,13 @@
         @foreach (var user in users)
         {
             <UserListItem User="user" SessionUser="sessionUser" IsHomePageList="true"
-                          Role="@(user.IsAdmin ? "System Admin" : null)"/>
+                          Role="@(user.IsAdmin && user.IsReviewer ? "Admin & Reviewer"
+                                : user.IsAdmin ? "Admin" : "Reviewer")"/>
         }
     </div>
 </div>
+<ErrorMessage Message="@errorMessage"/>
+
 
 <Modal IsVisible="@_showModal" Title="Crear Usuario" ShowFooter="false" OnClose="CloseCreateUserModal">
     <CreateUserForm OnSubmit="@OnUserCreate"/>
@@ -34,6 +39,7 @@
 
     private List<GetUserDTO> users = new();
     private GetUserDTO sessionUser = new();
+    private string? errorMessage;
 
     protected override void OnInitialized()
     {
@@ -45,9 +51,15 @@
 
     private void OnUserCreate(CreateUserDTO createdUser)
     {
-        userService.CreateUser(createdUser);
-        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
-        CloseCreateUserModal();
+        try
+        {
+            userService.CreateUser(createdUser);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            CloseCreateUserModal();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
     }
-
 }

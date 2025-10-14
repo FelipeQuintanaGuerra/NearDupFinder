@@ -1,0 +1,83 @@
+@using System.ComponentModel
+@using DTOs
+@using Services
+@using Frontend.Components.Common
+@using Frontend.Components.Forms
+@inject NavigationManager navigationManager
+@inject CatalogService catalogService
+
+<div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
+    <div class="rounded-circle border d-flex justify-content-center align-items-center"
+         style="width:48px; height:48px; background-color: #f8f9fa;">
+        <i class="bi bi-box-seam text-dark fs-4"></i>
+    </div>
+    <div class="flex-grow-1">
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="fw-bold text-dark">@Catalog.Title</span>
+        </div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="fw-semibold text-dark">Cantidad de items: @Catalog.Items.Count</span>
+        </div>
+        <small class="text-muted">@Catalog.Description</small>
+    </div>
+        <div class="d-flex gap-1">
+            <button class="btn btn-light btn-sm rounded-circle"
+                    @onclick="() => NavigateToItem(Catalog.Title)"
+                    title="Ver items">
+                <i class="bi bi-eye text-dark">Ver items</i>
+            </button>
+        </div>
+        <div class="d-flex gap-1">
+            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditCatalogModal = true" title="Edit">
+                <i class="bi bi-pencil text-dark"></i>
+            </button>
+        </div>
+        <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
+                @onclick="() => ManageCatalogDeletion(Catalog.Title)"
+                title="Eliminar catalogo">
+            <i class="bi bi-trash3"></i>
+        </button>
+</div>
+
+<Modal IsVisible="@_showEditCatalogModal" Title="Editar Catalogo" ShowFooter="false" OnClose="CloseEditCatalogModal">
+    <UpdateCatalog Catalog="@Catalog" OnSubmit="@OnCatalogUpdated"/>
+</Modal>
+
+
+@code {
+    [Parameter] public CatalogDTO Catalog { get; set; }
+    [Parameter] public EventCallback<string> OnRemove { get; set; }
+    private List<CatalogDTO> _catalogs;
+
+
+    private bool _showEditCatalogModal = false;
+
+    private void CloseEditCatalogModal() => _showEditCatalogModal = false;
+
+    private void OnCatalogUpdated(CatalogDTO updatedCatalog)
+    {
+        catalogService.UpdateCatalog(Catalog.Title, updatedCatalog);
+        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+        CloseEditCatalogModal();
+    }
+
+    private void NavigateToItem(string itemName)
+    {
+        navigationManager.NavigateTo($"items/{itemName}");
+    }
+    
+    public void ManageCatalogDeletion(string catalogTitle)
+    {
+        try
+        {
+            catalogService.DeleteCatalog(catalogTitle);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+
+        }
+        catch (Exception exception)
+        {
+            Console.WriteLine(exception.Message);
+        }
+    }
+
+}

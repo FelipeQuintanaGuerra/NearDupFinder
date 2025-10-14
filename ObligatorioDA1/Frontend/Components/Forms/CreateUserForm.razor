@@ -1,0 +1,61 @@
+@using DTOs
+@using Frontend.Components.Common
+
+<EditForm Model="_user" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label for="firstName" class="form-label fw-semibold">Nombre</label>
+        <InputText id="firstName" class="form-control" @bind-Value="_user.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label for="lastName" class="form-label fw-semibold">Apellido</label>
+        <InputText id="lastName" class="form-control" @bind-Value="_user.Surname" />
+    </div>
+
+    <div class="mb-3">
+        <label for="birthDate" class="form-label fw-semibold">Fecha de nacimiento</label>
+        <InputDate id="birthDate" class="form-control" @bind-Value="_user.BirthDate" />
+    </div>
+
+    <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Mail</label>
+        <InputText id="email" type="email" class="form-control" @bind-Value="_user.Mail" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Rol del usuario</label>
+        <div class="btn-group w-100" role="group">
+            <input type="radio" class="btn-check" name="roleOptions" id="roleAdmin" value="0"
+                   @onchange="() => _user.Role = 0" checked="@(_user.Role == 0)">
+            <label class="btn btn-outline-dark" for="roleAdmin">Admin</label>
+
+            <input type="radio" class="btn-check" name="roleOptions" id="roleReviewer" value="1"
+                   @onchange="() => _user.Role = 1" checked="@(_user.Role == 1)">
+            <label class="btn btn-outline-dark" for="roleReviewer">Reviewer</label>
+
+            <input type="radio" class="btn-check" name="roleOptions" id="roleBoth" value="2"
+                   @onchange="() => _user.Role = 2" checked="@(_user.Role == 2)">
+            <label class="btn btn-outline-dark" for="roleBoth">Ambos</label>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+        <button type="submit" class="btn btn-dark">
+            <i class="bi bi-check-lg me-2"></i> Guardar
+        </button>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public EventCallback<CreateUserDTO> OnSubmit { get; set; }
+
+    private CreateUserDTO _user = new() {Password = Utils.SystemConstants.SystemDefaultPassword};
+
+    private async Task HandleValidSubmit()
+    {
+        await OnSubmit.InvokeAsync(_user);
+    }
+}

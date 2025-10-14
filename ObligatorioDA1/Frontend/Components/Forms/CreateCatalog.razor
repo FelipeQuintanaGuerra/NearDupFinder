@@ -1,19 +1,6 @@
-@page "/catalog/newCatalog"
 @using DTOs
 @using Services
-
-@inject CatalogService CatalogService
-@inject NavigationManager NavigationManager;
-
-<PageTitle>Añadir Catalogo</PageTitle>
-
-<h1>Nuevo Catalogo</h1>
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <div class="alert alert-danger">@_errorMessage</div>
-}
-
+@inject CatalogService catalogService
 <EditForm Model="_catalogDTO" OnValidSubmit="ManageSave">
     <div class="form-floating mb-3">
         <InputText @bind-Value="_catalogDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo" required/>
@@ -23,25 +10,30 @@
         <InputText @bind-Value="_catalogDTO.Description" class="form-control" placeholder="Descripcion" id="InputDescription"/>
         <label for="InputDescription">Descripcion</label>
     </div>
-    <button type="submit" class="btn btn-success">Crear Catalogo</button>
+    <button type="submit" class="btn btn-dark">Crear Catalogo</button>
 </EditForm>
 
 @code {
+    [Parameter] public CatalogDTO Catalog { get; set; }
     private CatalogDTO _catalogDTO = new CatalogDTO();
     private string? _errorMessage;
+    [Parameter] public EventCallback<CatalogDTO> OnSubmit { get; set; }
+
 
     public void ManageSave()
     {
         try
         {
-            CatalogService.AddCatalog(_catalogDTO);
-            NavigationManager.NavigateTo("/catalog");
+            catalogService.AddCatalog(_catalogDTO);
+            OnSubmit.InvokeAsync(_catalogDTO);
+            
         }
         catch (Exception exception)
         {
             _errorMessage = exception.Message;
             Console.WriteLine(exception.Message);
         }
-        
     }
+
+    
 }
