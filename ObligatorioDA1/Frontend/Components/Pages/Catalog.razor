@@ -35,7 +35,7 @@ else
                 <td>@catalog.Title</td>
                 <td>@catalog.Description</td>
                 <td>@catalog.Items.Count</td>
-                <td><button class="btn btn-outline-success btn-sm" @onclick="() => GoToCatalogItems(catalog.Title)">
+                <td><button class="btn btn-outline-secondary btn-sm" @onclick="() => GoToCatalogItems(catalog.Title)">
                     Items
                 </button></td>
                 <td>
@@ -53,7 +53,7 @@ else
     </div>
 }
 
-<button class="btn btn-primary" @onclick="GoToNewCatalog">Agregar Catalogo</button>
+<button class="btn btn-dark" @onclick="GoToNewCatalog">Agregar Catalogo</button>
 
 @code {
     private List<CatalogDTO> _catalogs;
