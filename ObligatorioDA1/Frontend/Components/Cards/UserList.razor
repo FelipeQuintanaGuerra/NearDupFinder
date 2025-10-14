@@ -21,7 +21,7 @@
         @foreach (var user in users)
         {
             <UserListItem User="user" SessionUser="sessionUser" IsHomePageList="true"
-                          Role="@(user.IsAdmin ? "System Admin" : null)"/>
+                          Role="@(user.IsAdmin ? "Admin" : "Reviewer")"/>
         }
     </div>
 </div>
