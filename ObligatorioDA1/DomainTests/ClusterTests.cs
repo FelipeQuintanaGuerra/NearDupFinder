@@ -13,8 +13,8 @@ namespace DomainTests
         public void SetUp()
         {
             _catalog = new Catalog("Electrónica", "TVs y Audio");
-            _item1 = new Item(1, "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores", _catalog);
-            _item2 = new Item(2, "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores", _catalog);
+            _item1 = new Item("1", "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores", _catalog);
+            _item2 = new Item("2", "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores", _catalog);
         }
 
         [TestMethod]
@@ -35,7 +35,6 @@ namespace DomainTests
             Assert.AreEqual("La lista de ítems no puede ser nula ni vacía.", ex.Message);
         }
 
-
         [TestMethod]
         public void Cluster_ShouldThrow_WhenItemsIsNull()
         {
@@ -43,12 +42,11 @@ namespace DomainTests
             Assert.AreEqual("La lista de ítems no puede ser nula ni vacía.", ex.Message);
         }
 
-
         [TestMethod]
         public void Cluster_ShouldSelectCanonicalItem_ByLongestDescriptionThenTitle()
         {
-            var itemA = new Item(1, "TV A", "Samsung", "Q90", "Desc corta", "TV", _catalog);
-            var itemB = new Item(2, "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Descripción mucho más larga", "TV", _catalog);
+            var itemA = new Item("1", "TV A", "Samsung", "Q90", "Desc corta", "TV", _catalog);
+            var itemB = new Item("2", "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Descripción mucho más larga", "TV", _catalog);
 
             var cluster = new Cluster(new List<Item> { itemA, itemB });
 
@@ -58,8 +56,8 @@ namespace DomainTests
         [TestMethod]
         public void Cluster_ShouldSelectCanonicalItem_ByTitleLength_WhenDescriptionsEqual()
         {
-            var itemA = new Item(1, "TV", "Samsung", "Q90", "Desc igual", "TV", _catalog);
-            var itemB = new Item(2, "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc igual", "TV", _catalog);
+            var itemA = new Item("1", "TV", "Samsung", "Q90", "Desc igual", "TV", _catalog);
+            var itemB = new Item("2", "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc igual", "TV", _catalog);
 
             var cluster = new Cluster(new List<Item> { itemA, itemB });
 
@@ -76,8 +74,8 @@ namespace DomainTests
         [TestMethod]
         public void Cluster_ShouldPickFirstItem_WhenAllCriteriaAreEqual()
         {
-            var itemA = new Item(1, "TV", "Samsung", "Q90", "Desc", "TV", _catalog);
-            var itemB = new Item(2, "TV", "Samsung", "Q90", "Desc", "TV", _catalog);
+            var itemA = new Item("1", "TV", "Samsung", "Q90", "Desc", "TV", _catalog);
+            var itemB = new Item("2", "TV", "Samsung", "Q90", "Desc", "TV", _catalog);
 
             var cluster = new Cluster(new List<Item> { itemA, itemB });
 

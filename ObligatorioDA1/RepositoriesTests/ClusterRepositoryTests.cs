@@ -20,10 +20,10 @@ namespace DomainTests
             _repository = new ClusterRepository();
             _catalog = new Catalog("Electrónica", "TVs y Audio");
 
-            _item1 = new Item(1, "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores", _catalog);
-            _item2 = new Item(2, "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores",
+            _item1 = new Item("1", "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores", _catalog);
+            _item2 = new Item("2", "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores",
                 _catalog);
-            _item3 = new Item(3, "TV LG OLED", "LG", "C1", "OLED 55 pulgadas", "Televisores", _catalog);
+            _item3 = new Item("3", "TV LG OLED", "LG", "C1", "OLED 55 pulgadas", "Televisores", _catalog);
 
             _clusterA = new Cluster(new List<Item> { _item1, _item2 });
             _clusterB = new Cluster(new List<Item> { _item3 });
