@@ -1,6 +1,24 @@
-namespace Repositories;
+using Domain;
 
-public class ClusterRepository
+namespace Repositories
 {
-    
+    public class ClusterRepository
+    {
+        private readonly List<Cluster> _clusters = new();
+
+        public void Add(Cluster cluster)
+        {
+            if (cluster == null)
+                throw new ArgumentNullException(nameof(cluster), "El clúster no puede ser nulo.");
+
+            if (_clusters.Contains(cluster))
+                throw new ArgumentException("El clúster ya está registrado.");
+
+            _clusters.Add(cluster);
+        }
+        public List<Cluster> GetAll()
+        {
+            return _clusters.ToList();
+        }
+    }
 }

@@ -28,6 +28,7 @@ namespace DomainTests
             _clusterA = new Cluster(new List<Item> { _item1, _item2 });
             _clusterB = new Cluster(new List<Item> { _item3 });
         }
+
         [TestMethod]
         public void Add_ShouldStoreCluster_WhenValid()
         {
@@ -38,18 +39,20 @@ namespace DomainTests
             Assert.AreEqual(1, all.Count);
             Assert.AreEqual(_clusterA, all.First());
         }
+
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
         public void Add_ShouldThrow_WhenClusterIsNull()
         {
             _repository.Add(null!);
         }
-        
+
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
         public void Add_ShouldThrow_WhenClusterAlreadyExists()
         {
             _repository.Add(_clusterA);
             _repository.Add(_clusterA);
+        }
     }
 }
