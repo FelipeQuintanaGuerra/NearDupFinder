@@ -99,5 +99,7 @@ namespace DomainTests
             _repository.Clear();
 
             Assert.AreEqual(0, _repository.GetAll().Count);
-        }    }
+        }    
+        
+    }
 }

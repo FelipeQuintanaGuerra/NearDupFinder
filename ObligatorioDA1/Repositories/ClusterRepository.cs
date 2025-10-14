@@ -28,5 +28,9 @@ namespace Repositories
         {
             _clusters.Clear();
         }
+        public bool Exists(int id)
+        {
+            return _clusters.Any(c => c.Id == id);
+        }
     }
 }
