@@ -28,5 +28,16 @@ namespace DomainTests
             _clusterA = new Cluster(new List<Item> { _item1, _item2 });
             _clusterB = new Cluster(new List<Item> { _item3 });
         }
+        [TestMethod]
+        public void Add_ShouldStoreCluster_WhenValid()
+        {
+            _repository.Add(_clusterA);
+
+            var all = _repository.GetAll();
+
+            Assert.AreEqual(1, all.Count);
+            Assert.AreEqual(_clusterA, all.First());
+        }
+
     }
 }
