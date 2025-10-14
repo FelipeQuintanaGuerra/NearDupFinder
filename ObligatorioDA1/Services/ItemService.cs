@@ -102,6 +102,13 @@ public class ItemService
     
     public void DeleteItem(String id)
     {
+        Item itemFromRepo = _itemRepository.GetById(id);
+        if (itemFromRepo != null)
+        {
+            string catalogTitle = itemFromRepo.Catalog.Title;
+            Catalog catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+            catalog.RemoveItem(itemFromRepo);
+        }
         _itemRepository.RemoveById(id);
     }
     

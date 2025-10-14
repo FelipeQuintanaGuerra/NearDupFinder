@@ -161,6 +161,8 @@ public class ItemServiceTests
     [TestMethod]
     public void DeleteItemDeletesItemCorrectly()
     {
+        _catalog.AddItem(_item);
+        _catalogRepository.Add(_catalog);
         _itemService.DeleteItem(_item.Id);
         var allItems = _itemService.GetAllItems();
         Assert.IsFalse(allItems.Any(u => u.Id == _item.Id));
@@ -222,8 +224,6 @@ public class ItemServiceTests
         _itemService.CreateItem(item);
         _itemService.DeleteItem(item.Id);
         Catalog catalogFromRepo = _catalogRepository.GetCatalogByTitle(_catalog.Title);
-        List<Item> emptyItemList = new List<Item>();
         Assert.AreEqual(0, catalogFromRepo.Items.Count);
-        Assert.AreEqual(catalogFromRepo.Items, emptyItemList);
     }
 }
