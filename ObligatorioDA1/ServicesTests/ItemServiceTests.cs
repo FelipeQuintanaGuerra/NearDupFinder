@@ -115,6 +115,8 @@ public class ItemServiceTests
     [TestMethod]
     public void CreateItemWithValidDataAddsItemToRepository()
     {
+        _catalogRepository.Add(_catalog);
+        
         var dto = new CreateItemDTO
         {
             Id = "10",
@@ -187,7 +189,7 @@ public class ItemServiceTests
     {
         _catalogRepository.Add(_catalog);
         CreateItemDTO item = new CreateItemDTO(){
-            Id = "10",
+            Id = "10000",
             Title="Titulo de item",
             Brand="Marca de item",
             Model="Modelo de item",
