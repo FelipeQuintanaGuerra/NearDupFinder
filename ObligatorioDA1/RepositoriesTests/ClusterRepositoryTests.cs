@@ -79,5 +79,15 @@ namespace DomainTests
             Assert.IsNotNull(result);
             Assert.AreEqual(_clusterB, result);
         }
+        [TestMethod]
+        public void GetById_ShouldReturnNull_WhenClusterDoesNotExist()
+        {
+            _clusterA.Id = 1;
+            _repository.Add(_clusterA);
+
+            var result = _repository.GetById(999);
+
+            Assert.IsNull(result);
+        }
     }
 }
