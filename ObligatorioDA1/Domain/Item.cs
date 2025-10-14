@@ -10,7 +10,7 @@ public class Item
     public string Description { get; private set; }
     public string Category { get; private set; }
     public Catalog Catalog { get; private set; }
-    public int int { get; }
+    public int Id { get; }
 
     public Item(string title, string brand, string model, string description, string category, Catalog catalog)
     {
