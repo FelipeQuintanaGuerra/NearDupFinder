@@ -63,12 +63,71 @@ public class CatalogService
     public Catalog ToEntityFromCatalogDTO(CatalogDTO catalogDTO)
     {
         ValidateCatalogDTO(catalogDTO);
-        return new Catalog(catalogDTO.Title, catalogDTO.Description);
+        Catalog catalog = new Catalog(catalogDTO.Title, catalogDTO.Description);
+        foreach (var item in catalogDTO.Items)
+        {
+            catalog.AddItem(item);
+        }
+        return catalog;
     }
 
     public void AddCatalog(CatalogDTO catalogDTO)
     {
         Catalog catalog = ToEntityFromCatalogDTO(catalogDTO);
         _catalogRepository.Add(catalog);
+    }
+    
+    public CatalogDTO? GetCatalogByTitle(string title)
+    {
+        Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
+        if (catalog != null)
+        {
+            return new CatalogDTO()
+                { Title = catalog.Title, Description = catalog.Description, Items = catalog.Items.ToList() };
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    public void UpdateCatalog(string title, CatalogDTO catalogDTO)
+    {
+        Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
+        ValidateCatalogDTO(catalogDTO);
+        if (catalog != null)
+        {
+            catalog.Update(catalogDTO.Title, catalogDTO.Description);
+        }
+        else
+        {
+            throw new ArgumentException(nameof(title), "Catalog title not found");
+        }
+    }
+    
+    public List<GetItemDTO> GetCatalogItems(string title)
+    {
+        Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
+        if (catalog == null)
+        {
+            throw new ArgumentException(nameof(title), "Catalog must exist");
+        }
+
+        List<GetItemDTO> catalogItemsDTOs = new List<GetItemDTO>();
+        foreach (var item in catalog.Items)
+        {
+            catalogItemsDTOs.Add(new GetItemDTO()
+            {
+                Id=item.Id,
+                Title = item.Title,
+                Brand = item.Brand,
+                Model = item.Model,
+                Description = item.Description,
+                Category = item.Category,
+                Catalog = item.Catalog,
+            });
+        }
+        
+        return catalogItemsDTOs;
     }
 }
