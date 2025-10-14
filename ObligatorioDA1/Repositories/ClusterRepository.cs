@@ -20,5 +20,9 @@ namespace Repositories
         {
             return _clusters.ToList();
         }
+        public Cluster? GetById(int id)
+        {
+            return _clusters.FirstOrDefault(c => c.Id == id);
+        }
     }
 }
