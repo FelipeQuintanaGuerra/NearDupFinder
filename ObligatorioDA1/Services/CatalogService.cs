@@ -108,6 +108,11 @@ public class CatalogService
     public List<GetItemDTO> GetCatalogItems(string title)
     {
         Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
+        if (catalog == null)
+        {
+            throw new ArgumentException(nameof(title), "Catalog must exist");
+        }
+
         List<GetItemDTO> catalogItemsDTOs = new List<GetItemDTO>();
         foreach (var item in catalog.Items)
         {
