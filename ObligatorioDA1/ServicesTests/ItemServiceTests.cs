@@ -205,4 +205,25 @@ public class ItemServiceTests
         Assert.AreEqual(item.Title, catalogFromRepo.Items.First().Title);
         Assert.AreSame(catalogFromRepo, catalogFromRepo.Items.First().Catalog);
     }
+    
+    [TestMethod]
+    public void ItemService_DeleteItem_RemovesItemFromCatalog()
+    {
+        _catalogRepository.Add(_catalog);
+        CreateItemDTO item = new CreateItemDTO(){
+            Id = "1000",
+            Title="Titulo de item",
+            Brand="Marca de item",
+            Model="Modelo de item",
+            Description = "Descripcion de item",
+            Category = "Categoria de item",
+            Catalog = _catalog
+        };
+        _itemService.CreateItem(item);
+        _itemService.DeleteItem(item.Id);
+        Catalog catalogFromRepo = _catalogRepository.GetCatalogByTitle(_catalog.Title);
+        List<Item> emptyItemList = new List<Item>();
+        Assert.AreEqual(0, catalogFromRepo.Items.Count);
+        Assert.AreEqual(catalogFromRepo.Items, emptyItemList);
+    }
 }
