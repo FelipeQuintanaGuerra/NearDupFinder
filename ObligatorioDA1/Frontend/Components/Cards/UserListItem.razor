@@ -61,6 +61,7 @@
     [Parameter] public GetUserDTO? SessionUser { get; set; }
     [Parameter] public bool CanRemove { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
+    private string? errorMessage;
     
     private bool _showEditUserModal = false;
 
@@ -75,9 +76,17 @@
     
     private void OnUserDeleted(string deletedUserEmail)
     {
-        userService.DeleteUser(deletedUserEmail);
-        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
-        CloseEditUserModal();
+        try
+        {
+            userService.DeleteUser(deletedUserEmail);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            CloseEditUserModal();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+
     }
 
 }

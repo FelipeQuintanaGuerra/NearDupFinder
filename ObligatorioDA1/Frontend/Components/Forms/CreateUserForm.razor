@@ -30,11 +30,11 @@
         <div class="btn-group w-100" role="group">
             <input type="radio" class="btn-check" name="roleOptions" id="roleAdmin" value="0"
                    @onchange="() => _user.Role = 0" checked="@(_user.Role == 0)">
-            <label class="btn btn-outline-primary" for="roleAdmin">Admin</label>
+            <label class="btn btn-outline-dark" for="roleAdmin">Admin</label>
 
             <input type="radio" class="btn-check" name="roleOptions" id="roleReviewer" value="1"
                    @onchange="() => _user.Role = 1" checked="@(_user.Role == 1)">
-            <label class="btn btn-outline-primary" for="roleReviewer">Reviewer</label>
+            <label class="btn btn-outline-dark" for="roleReviewer">Reviewer</label>
 
             <input type="radio" class="btn-check" name="roleOptions" id="roleBoth" value="2"
                    @onchange="() => _user.Role = 2" checked="@(_user.Role == 2)">
