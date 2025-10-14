@@ -79,6 +79,7 @@ namespace DomainTests
             Assert.IsNotNull(result);
             Assert.AreEqual(_clusterB, result);
         }
+
         [TestMethod]
         public void GetById_ShouldReturnNull_WhenClusterDoesNotExist()
         {
@@ -89,5 +90,14 @@ namespace DomainTests
 
             Assert.IsNull(result);
         }
-    }
+        [TestMethod]
+        public void Clear_ShouldRemoveAllClusters()
+        {
+            _repository.Add(_clusterA);
+            _repository.Add(_clusterB);
+
+            _repository.Clear();
+
+            Assert.AreEqual(0, _repository.GetAll().Count);
+        }    }
 }

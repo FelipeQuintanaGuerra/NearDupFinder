@@ -24,5 +24,9 @@ namespace Repositories
         {
             return _clusters.FirstOrDefault(c => c.Id == id);
         }
+        public void Clear()
+        {
+            _clusters.Clear();
+        }
     }
 }
