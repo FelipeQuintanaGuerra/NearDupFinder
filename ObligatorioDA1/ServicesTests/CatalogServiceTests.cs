@@ -231,5 +231,19 @@ public class CatalogServiceTests
         Assert.AreEqual(2, dto.Members.Count);
         Assert.IsTrue(dto.Members.Any(m => m.IsCanonical));
     }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void GetClustersByCatalogTitle_ShouldThrow_WhenCatalogDoesNotExist()
+    {
+        catalogService.GetClustersByCatalogTitle("Inexistente");
+    }
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void GetClustersByCatalogTitle_ShouldThrow_WhenTitleIsEmpty()
+    {
+        catalogService.GetClustersByCatalogTitle("");
+    }
+
+
 
 }
