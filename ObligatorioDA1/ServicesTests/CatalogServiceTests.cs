@@ -243,7 +243,36 @@ public class CatalogServiceTests
     {
         catalogService.GetClustersByCatalogTitle("");
     }
+    [TestMethod]
+    public void GetClustersByCatalogTitle_ShouldReturnEmptyList_WhenCatalogHasNoClusters()
+    {
+        _catalogRepository.Add(_catalog);
 
+        var result = catalogService.GetClustersByCatalogTitle(_catalog.Title);
 
+        Assert.IsNotNull(result, "No debe devolver null.");
+        Assert.AreEqual(0, result.Count, "Debe devolver una lista vacía si no hay clusters.");
+    }
+    [TestMethod]
+    public void GetClustersByCatalogTitle_ShouldReturnAllClusters_WhenMultipleExist()
+    {
+        _catalogRepository.Add(_catalog);
 
+        var cluster1 = new Cluster(new List<Item> { _item1, _item2 });
+        var item3 = new Item(3, "TV LG", "LG", "CX", "Smart OLED", "Televisores", _catalog);
+        var item4 = new Item(4, "Televisor LG CX", "LG", "CX", "Pantalla OLED 55 pulgadas", "Televisores", _catalog);
+        var cluster2 = new Cluster(new List<Item> { item3, item4 });
+
+        _clusterRepository.Add(cluster1);
+        _clusterRepository.Add(cluster2);
+
+        _catalog.AddCluster(cluster1);
+        _catalog.AddCluster(cluster2);
+
+        var result = catalogService.GetClustersByCatalogTitle(_catalog.Title);
+
+        Assert.AreEqual(2, result.Count, "Debe devolver los dos clústeres.");
+        Assert.IsTrue(result.Any(c => c.CanonicalTitle.Contains("Samsung")));
+        Assert.IsTrue(result.Any(c => c.CanonicalTitle.Contains("LG")));
+    }
 }
