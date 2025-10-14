@@ -26,12 +26,12 @@
 </div>
 
 <Modal IsVisible="@_showModal" Title="EditUser" ShowFooter="false" OnClose="CloseModal">
-    <EditUserForm SessionUser="@User" OnSubmit="@OnUserUpdated"/>
+    <UserEditInfo SessionUser="@User" OnSubmit="@OnUserUpdated"/><UserEditInfo/>
     <ErrorMessage Message="@errorMessage"/>
 </Modal>
 
 <Modal IsVisible="@_showChangePasswordModal" Title="Cambiar contraseña" ShowFooter="false">
-    <ChangePassword Email="@User.Mail"/><UserChangePassword/>
+    <UserChangePassword Email="@User.Mail"/><UserChangePassword/>
 </Modal>
 
 @code {
