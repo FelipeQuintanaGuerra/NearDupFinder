@@ -11,7 +11,7 @@
 
 <div class="container ">
     <h2 class="text-left my-3 fw-bold">
-        Gestión de usuarios
+        @(_user?.IsAdmin == true ? "Gestion de usuarios" : " ")
     </h2>
     <div class="mx-3 mb-2">
         <div class="row">
@@ -37,6 +37,7 @@
 @code
 {
     private GetUserDTO _user = new();
+
 
 
     protected override void OnInitialized()

@@ -24,10 +24,14 @@
     @if (IsHomePageList)
     {
         <div class="d-flex gap-1">
-            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditUserModal = true" title="Edit">
-                <i class="bi bi-pencil text-secondary"></i>
+            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => resetUserPassword(User.Mail)" title="Reset password">
+                <i class="bi bi-lock text-dark"></i>
             </button>
-            @if (User.Mail != SessionUser?.Mail)
+
+            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditUserModal = true" title="Edit">
+                <i class="bi bi-pencil text-dark"></i>
+            </button>
+            @if (SessionUser?.Mail != User.Mail)
             {
                 <button class="btn btn-light btn-sm rounded-circle" style="background-color: #f8d7da;"
                         @onclick="() => OnUserDeleted(User.Mail)"
@@ -37,14 +41,6 @@
             }
 
         </div>
-    }
-    else if (OnRemove.HasDelegate && CanRemove)
-    {
-        <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
-                @onclick="() => OnRemove.InvokeAsync(User.Mail)"
-                title="Eliminar usuario">
-            <i class="bi bi-trash3"></i>
-        </button>
     }
 
 </div>
@@ -61,8 +57,10 @@
     [Parameter] public GetUserDTO? SessionUser { get; set; }
     [Parameter] public bool CanRemove { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
-    private string? errorMessage;
-    
+    private string? Message;
+    private string? successMessage;
+
+
     private bool _showEditUserModal = false;
 
     private void CloseEditUserModal() => _showEditUserModal = false;
@@ -73,7 +71,23 @@
         navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
         CloseEditUserModal();
     }
-    
+
+    private void resetUserPassword(string mail)
+    {
+        try
+        {
+            userService.ResetPassword(mail);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            successMessage = "Se restablecio la contrasena correctamente a la contrasena por defecto: Password1.";
+            CloseEditUserModal();
+        }
+        catch (Exception ex)
+        {
+            Message = ex.Message;
+        }
+
+    }
+
     private void OnUserDeleted(string deletedUserEmail)
     {
         try
@@ -84,9 +98,8 @@
         }
         catch (Exception ex)
         {
-            errorMessage = ex.Message;
+            Message = ex.Message;
         }
 
     }
-
 }
