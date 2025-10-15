@@ -9,7 +9,6 @@ namespace ServicesTests;
 public class CatalogServiceTests
 {
     private CatalogRepository _catalogRepository;
-    private ClusterRepository _clusterRepository;
     private CatalogService catalogService;
     private CatalogDTO catalogDTO;
     private Catalog _catalog;
@@ -20,8 +19,7 @@ public class CatalogServiceTests
     public void SetUp()
     {
         _catalogRepository = new CatalogRepository();
-        _clusterRepository = new ClusterRepository();
-        catalogService = new CatalogService(_catalogRepository, _clusterRepository);
+        catalogService = new CatalogService(_catalogRepository);
 
         catalogDTO = new CatalogDTO { Title = "CatalogoTitle", Description = "Desc" };
 
@@ -42,21 +40,15 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_NullRepositoryThrowsException()
     {
-        catalogService = new CatalogService(null, new ClusterRepository());
-    }
-
-    [ExpectedException(typeof(ArgumentNullException))]
-    [TestMethod]
-    public void CatalogService_NullClusterRepositoryThrowsException()
-    {
-        catalogService = new CatalogService(new CatalogRepository(), null);
+        catalogService = new CatalogService(null);
     }
 
     [TestMethod]
     public void CatalogService_GetAllCatalogs_NoCatalogsInRepositoryReturns0()
     {
+        _catalogRepository.Clear();
         var result = catalogService.GetAllCatalogs();
-        Assert.AreEqual(0, result.Count, "El repositorio debería estar vacío al inicio del test.");
+        Assert.AreEqual(0, result.Count);
     }
 
     [TestMethod]
@@ -156,141 +148,12 @@ public class CatalogServiceTests
         catalogService.AddCatalog(catalogDTO);
         catalogService.UpdateCatalog(catalogDTO.Title, null);
     }
-
-    [TestMethod]
-    public void CreateClusterFromDuplicates_ShouldCreateClusterSuccessfully()
-    {
-        catalogService.AddCatalog(catalogDTO);
-        var catalog = _catalogRepository.GetCatalogByTitle(catalogDTO.Title);
-
-        var item1 = new Item("1", "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores", catalog);
-        var item2 = new Item("2", "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores", catalog);
-        catalog.AddItem(item1);
-        catalog.AddItem(item2);
-
-        var cluster = catalogService.CreateClusterFromDuplicates(catalog.Title, new List<Item> { item1, item2 });
-
-        Assert.IsNotNull(cluster);
-        Assert.AreEqual(2, cluster.Members.Count);
-        Assert.AreEqual(catalog, cluster.Catalog);
-        Assert.AreEqual(cluster, _clusterRepository.GetAll().First());
-        Assert.IsTrue(catalog.Clusters.Contains(cluster));
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void CreateClusterFromDuplicates_ShouldThrow_WhenCatalogTitleIsEmpty()
-    {
-        catalogService.CreateClusterFromDuplicates("", new List<Item>());
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void CreateClusterFromDuplicates_ShouldThrow_WhenItemListIsNullOrEmpty()
-    {
-        catalogService.AddCatalog(catalogDTO);
-        catalogService.CreateClusterFromDuplicates(catalogDTO.Title, new List<Item>());
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void CreateClusterFromDuplicates_ShouldThrow_WhenCatalogDoesNotExist()
-    {
-        var catalogTitle = "Inexistente";
-        var fakeItem = new Item("1", "Item", "Marca", "Modelo", "Desc", "Cat", new Catalog("Otro", "Desc"));
-        catalogService.CreateClusterFromDuplicates(catalogTitle, new List<Item> { fakeItem });
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void CreateClusterFromDuplicates_ShouldThrow_WhenItemsBelongToDifferentCatalogs()
-    {
-        catalogService.AddCatalog(catalogDTO);
-        var catalog = _catalogRepository.GetCatalogByTitle(catalogDTO.Title);
-        var otherCatalog = new Catalog("Otro", "Desc");
-
-        var item1 = new Item("1", "TV1", "Marca", "Mod", "Desc", "Cat", catalog);
-        var item2 = new Item("2", "TV2", "Marca", "Mod", "Desc", "Cat", otherCatalog);
-
-        catalogService.CreateClusterFromDuplicates(catalog.Title, new List<Item> { item1, item2 });
-    }
-
-    [TestMethod]
-    public void GetClustersByCatalogTitle_ShouldReturnClusterDisplayDTOsCorrectly()
-    {
-        var catalog = new Catalog("Electrónica", "TVs y Audio");
-        _catalogRepository.Add(catalog);
-
-        var item1 = new Item("1", "TV Samsung", "Samsung", "Q90", "Smart TV", "Electro", catalog);
-        var item2 = new Item("2", "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Electro", catalog);
-        var cluster = new Cluster(new List<Item> { item1, item2 });
-
-        _clusterRepository.Add(cluster);
-        catalog.AddCluster(cluster);
-
-        var result = catalogService.GetClustersByCatalogTitle(catalog.Title);
-
-        Assert.AreEqual(1, result.Count);
-        var dto = result.First();
-        Assert.AreEqual("Televisor Samsung Q90", dto.CanonicalTitle);
-        Assert.AreEqual("Televisor 55 pulgadas", dto.CanonicalDescription);
-        Assert.AreEqual(2, dto.Members.Count);
-        Assert.IsTrue(dto.Members.Any(m => m.IsCanonical));
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void GetClustersByCatalogTitle_ShouldThrow_WhenCatalogDoesNotExist()
-    {
-        catalogService.GetClustersByCatalogTitle("Inexistente");
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void GetClustersByCatalogTitle_ShouldThrow_WhenTitleIsEmpty()
-    {
-        catalogService.GetClustersByCatalogTitle("");
-    }
-
-    [TestMethod]
-    public void GetClustersByCatalogTitle_ShouldReturnEmptyList_WhenCatalogHasNoClusters()
-    {
-        _catalogRepository.Add(_catalog);
-
-        var result = catalogService.GetClustersByCatalogTitle(_catalog.Title);
-
-        Assert.IsNotNull(result, "No debe devolver null.");
-        Assert.AreEqual(0, result.Count, "Debe devolver una lista vacía si no hay clusters.");
-    }
-
-    [TestMethod]
-    public void GetClustersByCatalogTitle_ShouldReturnAllClusters_WhenMultipleExist()
-    {
-        _catalogRepository.Add(_catalog);
-
-        var cluster1 = new Cluster(new List<Item> { _item1, _item2 });
-        var item3 = new Item("3", "TV LG", "LG", "CX", "Smart OLED", "Televisores", _catalog);
-        var item4 = new Item("4", "Televisor LG CX", "LG", "CX", "Pantalla OLED 55 pulgadas", "Televisores", _catalog);
-        var cluster2 = new Cluster(new List<Item> { item3, item4 });
-
-        _clusterRepository.Add(cluster1);
-        _clusterRepository.Add(cluster2);
-
-        _catalog.AddCluster(cluster1);
-        _catalog.AddCluster(cluster2);
-
-        var result = catalogService.GetClustersByCatalogTitle(_catalog.Title);
-
-        Assert.AreEqual(2, result.Count, "Debe devolver los dos clústeres.");
-        Assert.IsTrue(result.Any(c => c.CanonicalTitle.Contains("Samsung")));
-        Assert.IsTrue(result.Any(c => c.CanonicalTitle.Contains("LG")));
-    }
     
     [TestMethod]
     public void CatalogService_GetCatalogItems_ReturnsCatalogItemDTOsList()
     {
         _catalogRepository.Add(_catalog);
-        List<GetItemDTO> itemList = catalogService.GetCatalogItems(_catalog.Title);
+        List<ItemDTO> itemList = catalogService.GetCatalogItems(_catalog.Title);
         Assert.AreEqual(_catalog.Items.Count,itemList.Count);
         Assert.AreEqual(_catalog.Items.First().Title, itemList[0].Title);
         Assert.AreEqual(_catalog.Items.First().Id, itemList[0].Id);
@@ -301,5 +164,20 @@ public class CatalogServiceTests
     public void CatalogService_GetCatalogItems_NonExistingCatalogThrowsException()
     {
         catalogService.GetCatalogItems("NonExisting");
+    }
+    
+    [TestMethod]
+    public void Clear_ShouldRemoveAllCatalogsFromRepository()
+    {
+        var catalog1 = new Catalog("Tech", "Technology related products");
+        var catalog2 = new Catalog("Books", "All kinds of books");
+
+        _catalogRepository.Add(catalog1);
+        _catalogRepository.Add(catalog2);
+
+        _catalogRepository.Clear();
+
+        var allCatalogs = _catalogRepository.GetAll();
+        Assert.AreEqual(0, allCatalogs.Count, "El repositorio debería quedar vacío después de llamar a Clear().");
     }
 }

@@ -225,7 +225,8 @@ public class UserServiceTests
     {
         Assert.AreNotEqual(_user.Password, SystemConstants.SystemDefaultPassword);
         _userService.ResetPassword(_user.Mail);
-        Assert.AreEqual(_user.Password, SystemConstants.SystemDefaultPassword);
+        var hashPassword = User.HashPassword(SystemConstants.SystemDefaultPassword, _user.Salt);
+        Assert.AreEqual(_user.Password, hashPassword);
     }
     [TestMethod]
     public void ChangePasswordUpdatesPasswordCorrectly()

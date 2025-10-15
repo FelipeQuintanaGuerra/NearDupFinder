@@ -54,7 +54,7 @@
 
 @code {
     [Parameter] public string? CatalogTitle { get; set; } = "";
-    private CreateItemDTO _itemDTO = new CreateItemDTO();
+    private ItemDTO _itemDTO = new ItemDTO();
     private List<CatalogDTO> _catalogs;
     private string? _errorMessage = "";
     CatalogDTO catalogDTO;
