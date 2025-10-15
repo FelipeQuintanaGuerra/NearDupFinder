@@ -10,16 +10,25 @@
 <div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
     <div class="rounded-circle border d-flex justify-content-center align-items-center"
          style="width:48px; height:48px; background-color: #f8f9fa;">
-        <i class="bi bi-box-seam text-dark fs-4"></i>
+        <i class="bi bi-card-list text-dark fs-4"></i>
     </div>
     <div class="flex-grow-1">
-        <div class="d-flex align-items-center gap-2 mb-1">
-            <span class="fw-bold text-dark">@Item.Title</span>
+        <div class="text-secondary small fw-semibold mb-1">
+            ID: @Item.Id
         </div>
-        <div class="d-flex align-items-center gap-2 mb-1">
-            <span class="fw-semibold text-dark">@Item.Model marca: @Item.Brand</span>
+    </div>
+    <div class="flex-grow-1">
+        <div class="fw-bold text-dark mb-1">
+            @Item.Title - @Item.Model
         </div>
-        <small class="text-muted">@Item.Description</small>
+        <div class="text-dark mb-1">
+            <span class="fw-semibold">@Item.Brand</span> 
+        </div>
+    </div>
+    <div class="flex-grow-1" style="max-width: 350px; overflow: hidden;">
+        <div>
+            <small class="text-muted">@Item.Description</small>
+        </div>
     </div>
         <div class="d-flex gap-1">
         </div>

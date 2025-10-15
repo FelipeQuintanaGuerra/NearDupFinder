@@ -1,8 +1,14 @@
+@using Domain
 @using DTOs
 @using Microsoft.AspNetCore.Components.Forms
+@using Frontend.Components.Common
+@using Services
+@inject ItemService itemService
+@inject CatalogService catalogService
+
 
 <div class="p-3">
-    <EditForm Model="@newItem" OnValidSubmit="@HandleValidSubmit">
+    <EditForm Model="@newItem" OnValidSubmit="@ManageSave">
         <DataAnnotationsValidator />
         <ValidationSummary />
 
@@ -41,12 +47,29 @@
 
 @code {
     [Parameter] public EventCallback<ItemDTO> OnSubmit { get; set; }
+    private string? errorMessage;
+    [Parameter] public CatalogDTO catalog { get; set; }
+    private ItemDTO newItem;
 
-    private ItemDTO newItem = new();
-
-    private async Task HandleValidSubmit()
+    protected override void OnInitialized()
     {
-        await OnSubmit.InvokeAsync(newItem);
-        newItem = new();
+        newItem = new ItemDTO
+        {
+            Catalog = catalogService.ToEntityFromCatalogDTO(catalog)
+        };
+    }
+    
+    public void ManageSave()
+    {
+        try
+        {
+            OnSubmit.InvokeAsync(newItem);
+            
+        }
+        catch (Exception exception)
+        {
+            errorMessage = exception.Message;
+            Console.WriteLine(exception.Message);
+        }
     }
 }

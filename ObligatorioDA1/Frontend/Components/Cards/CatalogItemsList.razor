@@ -5,6 +5,7 @@
 @using Frontend.Components.Forms
 @using Repositories
 @inject CatalogService catalogService
+@inject ItemService itemService
 
 @inject NavigationManager navigationManager
 
@@ -29,7 +30,7 @@
 </div>
 
 <Modal IsVisible="@_showModal" Title="Crear item" ShowFooter="false" OnClose="CloseCreateItemModal">
-    <CreateItem OnSubmit="@OnItemCreate"/>
+    <CreateItem catalog="@catalog" OnSubmit="@OnItemCreate"/>
 </Modal>
 
 
@@ -49,7 +50,8 @@
 
     private void OnItemCreate(ItemDTO newItem)
     {
-        items.Add(newItem);
+        itemService.CreateItem(newItem);
+        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
         CloseCreateItemModal();
     }
 
