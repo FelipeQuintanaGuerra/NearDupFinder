@@ -5,7 +5,7 @@ public class Catalog
     public string Title { get; private set; }
     public string Description { get; private set; }
     
-    private readonly List<Cluster> _clusters = new();
+    public readonly List<Cluster> _clusters = new();
     public IReadOnlyCollection<Cluster> Clusters => _clusters.AsReadOnly();
     
     private readonly List<Item> _items = new();
@@ -25,9 +25,6 @@ public class Catalog
     {
         if (cluster == null)
             throw new ArgumentNullException(nameof(cluster), "El clúster no puede ser nulo.");
-
-        if (cluster.Catalog != this)
-            throw new ArgumentException("El clúster no pertenece a este catálogo.");
 
         if (_clusters.Contains(cluster))
             throw new ArgumentException("El clúster ya fue agregado a este catálogo.");

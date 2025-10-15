@@ -13,7 +13,7 @@
 <div class="card shadow-sm border border-secondary-subtle d-flex flex-column flex-grow-1"
      style="height: 373px; overflow-y: auto">
     <div class="card-header d-flex justify-content-between align-items-center bg-light border-bottom">
-        <h5 class="fw-bold text-black mt-2">Clusters en el catalogo</h5>
+        <h5 class="fw-bold text-black mt-2">Clusters</h5>
         <span class="fw-light text-muted fs-6 ms-1">(@clusters.Count)</span>
     </div>
 
@@ -38,7 +38,7 @@
     {
         if (catalog != null)
         {
-           // clusters = catalogService.GetCatalogClusters(catalog.Title);
+           clusters = catalogService.GetCatalogClusters(catalog.Title);
         }
         else
         {

@@ -1,6 +1,10 @@
 @using Domain
 @using Frontend.Components.Common
 @using Frontend.Components.Forms
+@using Services
+@inject NavigationManager navigationManager
+@inject CatalogService catalogService
+
 
 @if (Duplicate.IsDuplicate) 
 {
@@ -30,10 +34,16 @@
     private async Task HandleConfirmDuplicate(bool isDuplicate)
     {
         if (isDuplicate)
+        {
+            Duplicate.IsDuplicate = false;
+            catalogService.CheckClusters(Duplicate.Item1, Duplicate.Item2, Duplicate.Item1.Catalog);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
             await OnConfirmDuplicate.InvokeAsync(Duplicate);
+        }   
         else
         {
             Duplicate.IsDuplicate = false;
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
             await OnRejectDuplicate.InvokeAsync(Duplicate);
         }
 

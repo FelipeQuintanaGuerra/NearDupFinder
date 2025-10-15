@@ -136,4 +136,44 @@ public class CatalogService
         return catalog.Duplicates;
     }
 
+    public List<Cluster> GetCatalogClusters(string catalogTitle)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+
+        if (catalog == null)
+            throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
+
+        return catalog._clusters;
+    }
+
+
+    public void CheckClusters(Item item1, Item item2, Catalog catalog)
+    {
+        bool anyAdded = false;
+        List<Cluster> Clusters = GetCatalogClusters(catalog.Title);
+        foreach (var cluster in Clusters)
+        {
+            bool item1InCluster = cluster.Members.Contains(item1);
+            bool item2InCluster = cluster.Members.Contains(item2);
+
+            if (item1InCluster && !item2InCluster)
+            {
+                cluster.Members.Add(item2);
+                anyAdded = true;
+                break;
+            }
+            else if (item2InCluster && !item1InCluster)
+            {
+                cluster.Members.Add(item1);
+                anyAdded = true;
+                break;
+            }
+        }
+        if (!anyAdded)
+        {
+            var newCluster = new Cluster(new List<Item> {item1, item2});
+            catalog.AddCluster(newCluster);
+        }
+    }
+
 }

@@ -61,6 +61,7 @@ public class ItemService
     public void UpdateItem(ItemDTO dto, string id)
     {
         var item = _itemRepository.GetById(id);
+        Catalog catalog = _catalogRepository.GetCatalogByTitle(dto.Catalog.Title);
         ItemNotNull(item);
         
         item.Title = dto.Title;
@@ -69,6 +70,17 @@ public class ItemService
         item.Description = dto.Description;
         item.Category = dto.Category;
         item.Catalog = dto.Catalog;
+        
+        foreach (var existingItem in dto.Catalog.Items)
+        {
+            if (existingItem.Id == item.Id) continue;
+            var detectionResult = DuplicateDetector.Compare(item, existingItem);
+            if (detectionResult.Score >= 0.6)
+            {
+                var duplicate = new Duplicate(item, existingItem);
+                catalog.AddDuplicate(duplicate);
+            }
+        }
     }
 
     public void CreateItem(ItemDTO dto)
