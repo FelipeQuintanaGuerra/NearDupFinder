@@ -54,9 +54,9 @@ public class ItemServiceTests
     [TestMethod]
     public void GetAllItemsShouldReturnItemDTOList()
     {
-        var ItemList = new List<GetItemDTO>
+        var ItemList = new List<ItemDTO>
         {
-            new GetItemDTO
+            new ItemDTO
             {
                 Id = _item.Id,
                 Title = _item.Title,
@@ -76,7 +76,7 @@ public class ItemServiceTests
     [TestMethod]
     public void UpdateItemWithValidDataUpdatesItem()
     {
-        var dto = new UpdateItemDTO
+        var dto = new ItemDTO
         {
             Id = "1",
             Title = "TituloUpdateado",
@@ -99,7 +99,7 @@ public class ItemServiceTests
     [TestMethod]
     public void UpdateItemWithNonExistentItemThrowsException()
     {
-        var dto = new UpdateItemDTO
+        var dto = new ItemDTO
         {
             Id = "1",
             Title = "TituloUpdateado",
@@ -117,7 +117,7 @@ public class ItemServiceTests
     {
         _catalogRepository.Add(_catalog);
         
-        var dto = new CreateItemDTO
+        var dto = new ItemDTO
         {
             Id = "10",
             Title = "Title",
@@ -142,7 +142,7 @@ public class ItemServiceTests
     [TestMethod]
     public void CreateItemWithExistingItemIdThrowsException()
     {
-        var dto = new CreateItemDTO
+        var dto = new ItemDTO
         {
             Id = "AB100",
             Title = "Title",
@@ -190,7 +190,7 @@ public class ItemServiceTests
     public void ItemService_CreateItem_AddsItemToCatalog()
     {
         _catalogRepository.Add(_catalog);
-        CreateItemDTO item = new CreateItemDTO(){
+        ItemDTO item = new ItemDTO(){
             Id = "10000",
             Title="Titulo de item",
             Brand="Marca de item",
@@ -212,7 +212,7 @@ public class ItemServiceTests
     public void ItemService_DeleteItem_RemovesItemFromCatalog()
     {
         _catalogRepository.Add(_catalog);
-        CreateItemDTO item = new CreateItemDTO(){
+        ItemDTO item = new ItemDTO(){
             Id = "1000",
             Title="Titulo de item",
             Brand="Marca de item",

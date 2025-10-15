@@ -2,7 +2,7 @@ using Domain;
 
 namespace DTOs;
 
-public class GetItemDTO
+public class ItemDTO
 {
     public string Id {get; set;}
     public string Title { get; set; }

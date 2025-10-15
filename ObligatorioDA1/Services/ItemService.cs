@@ -21,11 +21,11 @@ public class ItemService
     }
 
 
-    public GetItemDTO GetItemById(string id)
+    public ItemDTO GetItemById(string id)
     {
         var item = _itemRepository.GetById(id);
         ItemNotNull(item);
-        return new GetItemDTO
+        return new ItemDTO
         
         {
             Id = item.Id,
@@ -44,10 +44,10 @@ public class ItemService
             throw new ArgumentNullException("El item seleccionado no existe");
     }
 
-    public List<GetItemDTO> GetAllItems()
+    public List<ItemDTO> GetAllItems()
     {
         return _itemRepository.GetAll()
-            .Select(item => new GetItemDTO
+            .Select(item => new ItemDTO
             {
                 Id = item.Id,
                 Title = item.Title,
@@ -58,7 +58,7 @@ public class ItemService
                 Catalog = item.Catalog
             }).ToList();
     }
-    public UpdateItemDTO UpdateItem(UpdateItemDTO dto, string id)
+    public ItemDTO UpdateItem(ItemDTO dto, string id)
     {
         var item = _itemRepository.GetById(id);
         ItemNotNull(item);
@@ -71,7 +71,7 @@ public class ItemService
         item.Category = dto.Category;
         item.Catalog = dto.Catalog;
         
-        return new UpdateItemDTO
+        return new ItemDTO
         {
             Id = item.Id,
             Title = item.Title,
@@ -82,7 +82,7 @@ public class ItemService
             Catalog = item.Catalog
         };
     }
-    public void CreateItem(CreateItemDTO dto)
+    public void CreateItem(ItemDTO dto)
     {
         ItemExists(dto.Id);
         Catalog catalog = _catalogRepository.GetCatalogByTitle(dto.Catalog.Title);
@@ -133,7 +133,7 @@ public class ItemService
         if (!expectedHeaders.SequenceEqual(headers, StringComparer.OrdinalIgnoreCase))
             throw new ArgumentException("Los encabezados del CSV no son válidos. Deben ser exactamente: id, titulo, marca, modelo, descripción, categoría, catalogo");
 
-        var itemsToImport = csv.GetRecords<MapCreateItemDTO>().ToList();
+        var itemsToImport = csv.GetRecords<MapItemDTO>().ToList();
 
         if (itemsToImport.Count > 15)
             throw new ArgumentException("Solo se permite importar hasta 15 ítems por archivo.");
@@ -158,7 +158,7 @@ public class ItemService
             if (dtoMap.catalogo == null)
                 throw new ArgumentException("El campo 'catalogo' es obligatorio.");
 
-            var dto = new CreateItemDTO
+            var dto = new ItemDTO
             {
                 Id = dtoMap.id,
                 Title = dtoMap.titulo,

@@ -3,7 +3,7 @@ using Domain;
 
 namespace DTOs;
 
-public class MapCreateItemDTO : ClassMap<CreateItemDTO>
+public class MapItemDTO : ClassMap<ItemDTO>
 {
     public string id { get; set; }
     public string titulo { get; set; }
@@ -18,7 +18,7 @@ public class MapCreateItemDTO : ClassMap<CreateItemDTO>
     
     public string catalogo { get; set; }
 
-    public MapCreateItemDTO()
+    public MapItemDTO()
     {
         Map(m => m.Id).Name("id");
         Map(m => m.Title).Name("titulo");

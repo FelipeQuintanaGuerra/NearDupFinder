@@ -43,14 +43,14 @@
     [Parameter] public string itemId { get; set; } = "";
     [Parameter] public string CatalogTitle { get; set; } = "";
     private string _error = "";
-    private UpdateItemDTO _itemDTO = new UpdateItemDTO();
+    private ItemDTO _itemDTO = new ItemDTO();
 
     public void ManageUpdate()
     {
         try
         {
             _itemDTO.Id = itemId;
-            GetItemDTO item = ItemService.GetItemById(itemId);
+            ItemDTO item = ItemService.GetItemById(itemId);
             _itemDTO.Catalog = item.Catalog;
             ItemService.UpdateItem(_itemDTO,itemId);
             NavigationManager.NavigateTo("/items/" + CatalogTitle);
