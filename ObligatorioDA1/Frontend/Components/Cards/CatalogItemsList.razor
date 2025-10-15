@@ -5,6 +5,7 @@
 @using Frontend.Components.Forms
 @using Repositories
 @inject CatalogService catalogService
+
 @inject NavigationManager navigationManager
 
 
@@ -33,14 +34,15 @@
 
 
 @code {
-    [Parameter] public Catalog catalog { get; set; }
+    [Parameter] public CatalogDTO catalog { get; set; }
 
     private List<ItemDTO> items = new();
 
     protected override void OnInitialized()
     {
-        items = catalog.GetCatalogItems(catalog.Title);
+        items = catalogService.GetCatalogItems(catalog.Title);
     }
+
 
     private bool _showModal = false;
     private void CloseCreateItemModal() => _showModal = false;
