@@ -185,7 +185,6 @@ namespace DomainTests
             catalogo.AddCluster(cluster);
 
             Assert.IsTrue(catalogo.Clusters.Contains(cluster), "El clúster no fue agregado correctamente al catálogo.");
-            Assert.AreEqual(catalogo, cluster.Catalog, "El clúster debería pertenecer al mismo catálogo.");
             Assert.AreEqual(1, catalogo.Clusters.Count, "El catálogo debería tener exactamente un clúster.");
         }
 

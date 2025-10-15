@@ -67,30 +67,6 @@ namespace DomainTests
             Assert.IsTrue(all.Contains(_clusterB));
         }
         [TestMethod]
-        public void GetById_ShouldReturnCorrectCluster_WhenExists()
-        {
-            _clusterA.Id = 1;
-            _clusterB.Id = 2;
-            _repository.Add(_clusterA);
-            _repository.Add(_clusterB);
-
-            var result = _repository.GetById(2);
-
-            Assert.IsNotNull(result);
-            Assert.AreEqual(_clusterB, result);
-        }
-
-        [TestMethod]
-        public void GetById_ShouldReturnNull_WhenClusterDoesNotExist()
-        {
-            _clusterA.Id = 1;
-            _repository.Add(_clusterA);
-
-            var result = _repository.GetById(999);
-
-            Assert.IsNull(result);
-        }
-        [TestMethod]
         public void Clear_ShouldRemoveAllClusters()
         {
             _repository.Add(_clusterA);

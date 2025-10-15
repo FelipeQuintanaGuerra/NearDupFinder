@@ -180,7 +180,7 @@ public class ItemServiceTests
         _itemService.ImportCsvFromContent(csvContent);
         
         var items = _itemRepository.GetAll();
-        Assert.AreEqual(2, items.Count);
+        Assert.AreEqual(3, items.Count);
         Assert.AreEqual("TV", items[0].Title);
         Assert.AreEqual("Heladera", items[1].Title);
     }

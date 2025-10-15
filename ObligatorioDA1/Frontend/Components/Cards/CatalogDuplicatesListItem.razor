@@ -1,0 +1,52 @@
+@using Domain
+@using Frontend.Components.Common
+@using Frontend.Components.Forms
+@using Services
+@inject NavigationManager navigationManager
+@inject CatalogService catalogService
+
+
+@if (Duplicate.IsDuplicate) 
+{
+    <div class="d-flex justify-content-between align-items-center p-2 mb-2 border rounded bg-light"
+         style="cursor:pointer;"
+         @onclick="() => _showModal = true">
+        <div>
+            <span class="fw-semibold">@Duplicate.Item1.Title</span> / 
+            <span class="fw-semibold">@Duplicate.Item2.Title</span>
+        </div>
+        <div class="text-bold">
+            @Duplicate.Level - @Duplicate.Score
+        </div>
+    </div>
+}
+<ConfirmDuplicate Duplicate="@Duplicate" IsVisible="@_showModal" OnClose="@CloseModal" OnConfirm="@HandleConfirmDuplicate" />
+
+@code {
+    [Parameter] public Duplicate Duplicate { get; set; }
+    [Parameter] public EventCallback<Duplicate> OnConfirmDuplicate { get; set; }
+    [Parameter] public EventCallback<Duplicate> OnRejectDuplicate { get; set; }
+
+    private bool _showModal = false;
+
+    private void CloseModal() => _showModal = false;
+
+    private async Task HandleConfirmDuplicate(bool isDuplicate)
+    {
+        if (isDuplicate)
+        {
+            Duplicate.IsDuplicate = false;
+            catalogService.CheckClusters(Duplicate.Item1, Duplicate.Item2, Duplicate.Item1.Catalog);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            await OnConfirmDuplicate.InvokeAsync(Duplicate);
+        }   
+        else
+        {
+            Duplicate.IsDuplicate = false;
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            await OnRejectDuplicate.InvokeAsync(Duplicate);
+        }
+
+        _showModal = false;
+    }
+}

@@ -1,0 +1,33 @@
+@using Domain
+@using Frontend.Components.Common
+@using Frontend.Components.Forms
+@inject NavigationManager navigationManager
+
+
+<div class="d-flex justify-content-between align-items-center p-2 mb-2 border rounded bg-light"
+         style="cursor:pointer;"
+         @onclick="() => _showModal = true">
+    <div>
+        <div class="fw-bold">Item Canonico</div>
+
+        <div class="fw-semibold">
+            @Cluster.CanonicalItem.Title
+            <span class="fw-semibold"> @Cluster.CanonicalItem.Model</span>
+            <span class="fw-semibold"> @Cluster.CanonicalItem.Brand</span>
+        </div>
+    </div>
+        <div class="text-semibold">
+            Cantidad de items: (@Cluster.Members.Count)   
+        </div>
+    </div>
+<ClusterDetails Cluster="@Cluster" IsVisible="@_showModal" OnClose="@CloseModal"/>
+
+@code {
+    [Parameter] public Cluster Cluster { get; set; }
+    [Parameter] public EventCallback<Cluster> OnConfirmDuplicate { get; set; }
+    [Parameter] public EventCallback<Cluster> OnRejectDuplicate { get; set; }
+
+    private bool _showModal = false;
+
+    private void CloseModal() => _showModal = false;
+}

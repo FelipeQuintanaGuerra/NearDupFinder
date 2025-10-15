@@ -13,7 +13,7 @@
 @inject ItemService ItemService
 
 <div class="d-flex align-items-center mb-3">
-    <label for="InputCatalog" class="me-2 fw-semibold">Catálogo:</label>
+    <label for="InputCatalog" class="me-2 fw-semibold">Filtrar por catálogo:</label>
     <InputSelect @bind-Value="CatalogTitle" id="InputCatalog" class="form-select w-auto">
         <option value="">Todos</option>
         @foreach (var catalog in _catalogs)
@@ -38,11 +38,12 @@ else
         <table class="table table-hover">
             <thead>
             <tr>
+                <th>Id</th>
                 <th>Titulo</th>
                 <th>Marca</th>
                 <th>Modelo</th>
                 <th>Descripcion</th>
-                <th>Categoria</th>
+                <th>Catalogo</th>
                 <th/>
                 <th/>
             </tr>
@@ -51,19 +52,22 @@ else
             @foreach (var item in _items)
             {
                 <tr>
+                    <td>@item.Id</td>
                     <td>@item.Title</td>
                     <td>@item.Brand</td>
                     <td>@item.Model</td>
                     <td>@item.Description</td>
-                    <td>@item.Category</td>
-                    <td>
-                        <button class="btn btn-success btn-sm" @onclick="() => GoToModifyItem(item.Id)">
-                            Modificar
+                    <td>@item.Catalog.Title</td>
+                    <td class="d-flex gap-2">
+                        <button class="btn btn-light btn-sm rounded-circle" @onclick="() => GoToModifyItem(item.Id)">
+                            <i class="bi bi-pencil text-dark"></i>
                         </button>
-                        <button class="btn btn-danger btn-sm" @onclick="() => ManageItemDeletion(item.Id)">
-                            Eliminar
+                        <button class="btn btn-outline-danger btn-sm d-flex rounded-circle gap-1 px-2 py-1"
+                                @onclick="() => ManageItemDeletion(item.Id)"
+                                title="Eliminar item">
+                        <i class="bi bi-trash3"></i>
                         </button>
-                        </td>
+                    </td>
                 </tr>
             }
             </tbody>
@@ -160,6 +164,7 @@ else
         try
         {
             ItemService.DeleteItem(itemId);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
             UpdateItemsByCatalog();
         }
         catch (Exception exception)

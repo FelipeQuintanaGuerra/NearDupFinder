@@ -20,17 +20,17 @@ namespace Repositories
         {
             return _clusters.ToList();
         }
-        public Cluster? GetById(int id)
+        public Cluster? GetById(Item canonicalItem)
         {
-            return _clusters.FirstOrDefault(c => c.Id == id);
+            return _clusters.FirstOrDefault(c => c.CanonicalItem == canonicalItem);
         }
         public void Clear()
         {
             _clusters.Clear();
         }
-        public bool Exists(int id)
+        public bool Exists(Item CanonicalItem)
         {
-            return _clusters.Any(c => c.Id == id);
+            return _clusters.Any(c => c.CanonicalItem == CanonicalItem);
         }
         
     }

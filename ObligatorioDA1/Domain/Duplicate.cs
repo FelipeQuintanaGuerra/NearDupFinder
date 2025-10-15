@@ -12,6 +12,7 @@ public class Duplicate
     public IEnumerable<string> TokensTitleIntersection { get; set;}
     public IEnumerable<string> TokensDescriptionIntersection { get; set;}
     public string Level { get; set;}
+    public bool IsDuplicate = true;
 
     public Duplicate(Item item1, Item item2)
     {
