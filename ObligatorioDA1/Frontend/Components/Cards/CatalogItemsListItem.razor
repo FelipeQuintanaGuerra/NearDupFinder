@@ -1,0 +1,74 @@
+@using System.ComponentModel
+@using DTOs
+@using Services
+@using Frontend.Components.Common
+@using Frontend.Components.Forms
+@inject NavigationManager navigationManager
+@inject CatalogService catalogService
+@inject ItemService itemService
+
+<div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
+    <div class="rounded-circle border d-flex justify-content-center align-items-center"
+         style="width:48px; height:48px; background-color: #f8f9fa;">
+        <i class="bi bi-box-seam text-dark fs-4"></i>
+    </div>
+    <div class="flex-grow-1">
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="fw-bold text-dark">@Item.Title</span>
+        </div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="fw-semibold text-dark">@Item.Model marca: @Item.Brand</span>
+        </div>
+        <small class="text-muted">@Item.Description</small>
+    </div>
+        <div class="d-flex gap-1">
+        </div>
+        <div class="d-flex gap-1">
+            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditItemModal = true" title="Edit">
+                <i class="bi bi-pencil text-dark"></i>
+            </button>
+        </div>
+        <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
+                @onclick="() => ManageItemDeletion(Item.Id)"
+                title="Eliminar item">
+            <i class="bi bi-trash3"></i>
+        </button>
+</div>
+
+<Modal IsVisible="@_showEditItemModal" Title="Editar item" ShowFooter="false" OnClose="CloseEditItemModal">
+    <UpdateItem Item="@Item" OnSubmit="@OnItemUpdated"/>
+</Modal>
+
+
+@code {
+    [Parameter] public ItemDTO Item { get; set; }
+    [Parameter] public EventCallback<string> OnRemove { get; set; }
+    private List<ItemDTO> _items;
+
+
+    private bool _showEditItemModal = false;
+
+    private void CloseEditItemModal() => _showEditItemModal = false;
+
+    private void OnItemUpdated(ItemDTO updatedItem)
+    {
+        itemService.UpdateItem(updatedItem, updatedItem.Id);
+        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+        CloseEditItemModal();
+    }
+    
+    public void ManageItemDeletion(string itemId)
+    {
+        try
+        {
+            itemService.DeleteItem(itemId);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+
+        }
+        catch (Exception exception)
+        {
+            Console.WriteLine(exception.Message);
+        }
+    }
+
+}
