@@ -285,4 +285,21 @@ public class CatalogServiceTests
         Assert.IsTrue(result.Any(c => c.CanonicalTitle.Contains("Samsung")));
         Assert.IsTrue(result.Any(c => c.CanonicalTitle.Contains("LG")));
     }
+    
+    [TestMethod]
+    public void CatalogService_GetCatalogItems_ReturnsCatalogItemDTOsList()
+    {
+        _catalogRepository.Add(_catalog);
+        List<GetItemDTO> itemList = catalogService.GetCatalogItems(_catalog.Title);
+        Assert.AreEqual(_catalog.Items.Count,itemList.Count);
+        Assert.AreEqual(_catalog.Items.First().Title, itemList[0].Title);
+        Assert.AreEqual(_catalog.Items.First().Id, itemList[0].Id);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CatalogService_GetCatalogItems_NonExistingCatalogThrowsException()
+    {
+        catalogService.GetCatalogItems("NonExisting");
+    }
 }
