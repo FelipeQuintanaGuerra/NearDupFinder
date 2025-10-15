@@ -160,6 +160,7 @@ else
         try
         {
             ItemService.DeleteItem(itemId);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
             UpdateItemsByCatalog();
         }
         catch (Exception exception)
