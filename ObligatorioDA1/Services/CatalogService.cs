@@ -155,5 +155,29 @@ public class CatalogService
         return clusterDTOs;
     }
 
+    public List<GetItemDTO> GetCatalogItems(string title)
+    {
+        Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
+        if (catalog == null)
+        {
+            throw new ArgumentException(nameof(title), "Catalog must exist");
+        }
 
+        List<GetItemDTO> catalogItemsDTOs = new List<GetItemDTO>();
+        foreach (var item in catalog.Items)
+        {
+            catalogItemsDTOs.Add(new GetItemDTO()
+            {
+                Id=item.Id,
+                Title = item.Title,
+                Brand = item.Brand,
+                Model = item.Model,
+                Description = item.Description,
+                Category = item.Category,
+                Catalog = item.Catalog,
+            });
+        }
+        
+        return catalogItemsDTOs;
+    }
 }
