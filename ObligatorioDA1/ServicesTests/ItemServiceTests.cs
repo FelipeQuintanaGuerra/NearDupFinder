@@ -175,9 +175,9 @@ public class ItemServiceTests
     public void ImportCsvAddsItemsToRepository()
     {
         _itemRepository.Clear();
-        string csv = "../../../CSVTest.csv";
-
-        _itemService.ImportCsv(csv);
+        string csvPath = "../../../CSVTest.csv";
+        string csvContent = File.ReadAllText(csvPath);
+        _itemService.ImportCsvFromContent(csvContent);
         
         var items = _itemRepository.GetAll();
         Assert.AreEqual(2, items.Count);

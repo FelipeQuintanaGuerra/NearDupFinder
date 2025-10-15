@@ -2,6 +2,8 @@
 @page "/items/{catalogTitle?}"
 @using DTOs
 @using Services
+@inject NavigationManager navigationManager
+
 
 <PageTitle>Items de Catalogo</PageTitle>
 <h1>Items</h1>
@@ -69,14 +71,40 @@ else
     </div>
 }
 
-<button class="btn btn-primary" @onclick="() => GoToNewItem(CatalogTitle)" >Agregar Item</button>
+<div class="mt-3">
+    <label class="btn btn-dark mb-0">
+        <i class="bi bi-upload me-2"></i> Importar CSV
+        <InputFile OnChange="HandleFileSelected" accept=".csv" style="display:none" />
+    </label>
+</div>
 
+@if (!string.IsNullOrEmpty(selectedFileName))
+{
+    <div class="mt-2 text-muted">Archivo seleccionado: @selectedFileName</div>
+}
 
 @code {
     List<CatalogDTO> _catalogs = new();
     private List<ItemDTO> _allItems = new List<ItemDTO>();
     private List<ItemDTO> _items = new List<ItemDTO>();
     private string _errorMessage;
+    private IBrowserFile? selectedFile;
+    private string? selectedFileName;
+
+    private async Task HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        selectedFileName = file.Name;
+
+        using var stream = file.OpenReadStream();
+        using var reader = new StreamReader(stream);
+        var content = await reader.ReadToEndAsync();
+
+        ItemService.ImportCsvFromContent(content);
+        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+        UpdateItemsByCatalog();
+    }
+    
     [Parameter]public string? CatalogTitle { 
         get => _catalogTitle;
         set

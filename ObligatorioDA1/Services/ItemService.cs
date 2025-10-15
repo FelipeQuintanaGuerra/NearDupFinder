@@ -100,12 +100,9 @@ public class ItemService
         _itemRepository.RemoveById(id);
     }
     
-    public void ImportCsv(string csvPath)
+    public void ImportCsvFromContent(string csvContent)
     {
-        if (!File.Exists(csvPath))
-            throw new FileNotFoundException("No se encontró el archivo CSV.");
-
-        using var reader = new StreamReader(csvPath);
+        using var reader = new StringReader(csvContent);
         using var csv = new CsvReader(reader, new CsvConfiguration(CultureInfo.InvariantCulture)
         {
             HasHeaderRecord = true,
@@ -119,7 +116,7 @@ public class ItemService
         var headers = csv.HeaderRecord ?? Array.Empty<string>();
 
         if (!expectedHeaders.SequenceEqual(headers, StringComparer.OrdinalIgnoreCase))
-            throw new ArgumentException("Los encabezados del CSV no son válidos. Deben ser exactamente: id, titulo, marca, modelo, descripción, categoría, catalogo");
+            throw new ArgumentException("Encabezados inválidos.");
 
         var itemsToImport = csv.GetRecords<MapItemDTO>().ToList();
 
@@ -129,7 +126,6 @@ public class ItemService
         foreach (var dtoMap in itemsToImport)
         {
             Catalog catalog;
-
             if (_catalogRepository.Exists(dtoMap.catalogo))
             {
                 catalog = _catalogRepository.GetCatalogByTitle(dtoMap.catalogo);
@@ -139,12 +135,6 @@ public class ItemService
                 catalog = new Catalog(dtoMap.catalogo, "Importado desde CSV");
                 _catalogRepository.Add(catalog);
             }
-            if (string.IsNullOrWhiteSpace(dtoMap.titulo))
-                throw new ArgumentException("El campo 'titulo' es obligatorio.");
-            if (string.IsNullOrWhiteSpace(dtoMap.descripción))
-                throw new ArgumentException("El campo 'descripción' es obligatorio.");
-            if (dtoMap.catalogo == null)
-                throw new ArgumentException("El campo 'catalogo' es obligatorio.");
 
             var dto = new ItemDTO
             {
