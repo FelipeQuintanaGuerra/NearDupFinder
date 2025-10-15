@@ -1,0 +1,144 @@
+@page "/prueba"
+@page "/prueba/{catalogTitle?}"
+@using DTOs
+@using Services
+@inject NavigationManager NavigationManager
+@inject CatalogService CatalogService
+@inject ItemService ItemService
+
+<PageTitle>Items de Catalogo</PageTitle>
+<h1>Items</h1>
+
+<div class="container ">
+    <CatalogItemsList SessionUser="_user" Projects="_user.Projects"/>
+    <div class="mx-3 mb-2">
+        <div class="row">
+                <div class="col-6">
+                    <CatalogDuplicatesList User="_user" />
+                </div>
+                <div class="col-6">
+                    <CatalogClustersList/>
+                </div>
+        </div>
+    </div>
+</div>
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="alert alert-danger">@_errorMessage</div>
+}
+
+@if (_items.Count == 0)
+{
+    <h3>No hay Items</h3>
+}
+else
+{
+    <div>
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th>Titulo</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Descripcion</th>
+                <th>Categoria</th>
+                <th/>
+                <th/>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in _items)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Brand</td>
+                    <td>@item.Model</td>
+                    <td>@item.Description</td>
+                    <td>@item.Category</td>
+                    <td>
+                        <button class="btn btn-success btn-sm" @onclick="() => GoToModifyItem(item.Id)">
+                            Modificar
+                        </button>
+                        <button class="btn btn-danger btn-sm" @onclick="() => ManageItemDeletion(item.Id)">
+                            Eliminar
+                        </button>
+                        </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+<button class="btn btn-primary" @onclick="() => GoToNewItem(CatalogTitle)" >Agregar Item</button>
+
+
+@code {
+    List<CatalogDTO> _catalogs = new();
+    private List<GetItemDTO> _allItems = new List<GetItemDTO>();
+    private List<GetItemDTO> _items = new List<GetItemDTO>();
+    private string _errorMessage;
+    [Parameter]public string? CatalogTitle { 
+        get => _catalogTitle;
+        set
+        {
+            if (_catalogTitle != value)
+            {
+                _catalogTitle = value;
+                UpdateItemsByCatalog();
+            }
+        } 
+    }
+    private string? _catalogTitle;
+
+    private void UpdateItemsByCatalog()
+    {
+        if (string.IsNullOrEmpty(CatalogTitle))
+        {
+            _items = _allItems;
+        }
+        else
+        {
+            _items = CatalogService.GetCatalogItems(CatalogTitle);
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        try
+        {
+            _allItems = ItemService.GetAllItems();
+            _catalogs = CatalogService.GetAllCatalogs();
+            UpdateItemsByCatalog();
+        }
+        catch (Exception exception)
+        {
+            _errorMessage = exception.Message;
+            Console.WriteLine(exception.Message);
+        }
+    }
+
+    public void GoToNewItem(string? CatalogTitle)
+    {
+        NavigationManager.NavigateTo("/items/newItem/" + CatalogTitle);
+    }
+
+    public void GoToModifyItem(string itemId)
+    {
+        NavigationManager.NavigateTo("/ModifyItem/" + itemId + "/" + CatalogTitle); 
+    }
+
+    public void ManageItemDeletion(string itemId)
+    {
+        try
+        {
+            ItemService.DeleteItem(itemId);
+            UpdateItemsByCatalog();
+        }
+        catch (Exception exception)
+        {
+            _errorMessage = exception.Message;
+            Console.WriteLine(exception.Message);
+        }
+    }
+}
