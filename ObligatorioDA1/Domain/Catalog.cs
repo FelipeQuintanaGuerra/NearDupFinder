@@ -34,9 +34,7 @@ public class Catalog
 
         _clusters.Add(cluster);
     }
-
-
-
+    
 
     public void AddDuplicate(Duplicate duplicate)
     {

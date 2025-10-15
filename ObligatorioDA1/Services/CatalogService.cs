@@ -125,4 +125,15 @@ public class CatalogService
         
         return catalogItemsDTOs;
     }
+    
+    public List<Duplicate> GetCatalogDuplicates(string catalogTitle)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+
+        if (catalog == null)
+            throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
+
+        return catalog.Duplicates;
+    }
+
 }

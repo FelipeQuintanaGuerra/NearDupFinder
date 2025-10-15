@@ -70,11 +70,12 @@ public class ItemService
         item.Category = dto.Category;
         item.Catalog = dto.Catalog;
     }
+
     public void CreateItem(ItemDTO dto)
     {
         ItemExists(dto.Id);
         Catalog catalog = _catalogRepository.GetCatalogByTitle(dto.Catalog.Title);
-        
+
         var newItem = new Item(
             dto.Id,
             dto.Title,
@@ -84,10 +85,24 @@ public class ItemService
             dto.Category,
             catalog
         );
-        _itemRepository.Add(newItem);
+
         catalog.AddItem(newItem);
+
+        foreach (var existingItem in catalog.Items)
+        {
+            if (existingItem.Id == newItem.Id) continue;
+            var detectionResult = DuplicateDetector.Compare(newItem, existingItem);
+            if (detectionResult.Score >= 0.6)
+            {
+                var duplicate = new Duplicate(newItem, existingItem);
+                catalog.AddDuplicate(duplicate);
+            }
+        }
+
+        _itemRepository.Add(newItem);
     }
-    
+
+
     public void DeleteItem(String id)
     {
         Item itemFromRepo = _itemRepository.GetById(id);
