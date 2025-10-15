@@ -53,6 +53,8 @@
     [Parameter] public ItemDTO Item { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
     private List<ItemDTO> _items;
+    private string? errorMessage;
+
 
 
     private bool _showEditItemModal = false;
@@ -61,9 +63,16 @@
 
     private void OnItemUpdated(ItemDTO updatedItem)
     {
-        itemService.UpdateItem(updatedItem, updatedItem.Id);
-        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
-        CloseEditItemModal();
+        try
+        {
+            itemService.UpdateItem(updatedItem, Item.Id);
+            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            CloseEditItemModal();
+        }
+        catch(Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
     }
     
     public void ManageItemDeletion(string itemId)
