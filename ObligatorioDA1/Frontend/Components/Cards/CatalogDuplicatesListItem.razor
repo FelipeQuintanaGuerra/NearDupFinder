@@ -1,5 +1,6 @@
 @using Domain
 @using Frontend.Components.Common
+@using Frontend.Components.Forms
 
 @if (Duplicate.IsDuplicate) 
 {
@@ -10,38 +11,12 @@
             <span class="fw-semibold">@Duplicate.Item1.Title</span> / 
             <span class="fw-semibold">@Duplicate.Item2.Title</span>
         </div>
-        <div class="text-muted">
-            @Duplicate.Level - @Duplicate.Score:F2
+        <div class="text-bold">
+            @Duplicate.Level - @Duplicate.Score
         </div>
     </div>
 }
-<Modal IsVisible="@_showModal" Title="Detalle de Duplicado" OnClose="CloseModal" ShowFooter="false">
-    <div class="mb-3">
-        <h6>Item 1:</h6>
-        <p><strong>Título:</strong> @Duplicate.Item1.Title</p>
-        <p><strong>Marca:</strong> @Duplicate.Item1.Brand</p>
-        <p><strong>Modelo:</strong> @Duplicate.Item1.Model</p>
-        <p><strong>Descripción:</strong> @Duplicate.Item1.Description</p>
-    </div>
-    <div class="mb-3">
-        <h6>Item 2:</h6>
-        <p><strong>Título:</strong> @Duplicate.Item2.Title</p>
-        <p><strong>Marca:</strong> @Duplicate.Item2.Brand</p>
-        <p><strong>Modelo:</strong> @Duplicate.Item2.Model</p>
-        <p><strong>Descripción:</strong> @Duplicate.Item2.Description</p>
-    </div>
-    <div class="mb-3">
-        <p><strong>Score:</strong> @Duplicate.Score:F2</p>
-        <p><strong>Level:</strong> @Duplicate.Level</p>
-        <p><strong>Jaccard Title:</strong> @Duplicate.JaccardTitle:F2</p>
-        <p><strong>Jaccard Description:</strong> @Duplicate.JaccardDescription:F2</p>
-        <p><strong>Brand Eq:</strong> @Duplicate.BrandEq</p>
-        <p><strong>Model Eq:</strong> @Duplicate.ModelEq</p>
-    </div>
-    <div class="d-flex justify-content-end gap-2">
-        <button class="btn btn-danger" @onclick="() => Duplicate.IsDuplicate = false">No, no es duplicado</button>
-    </div>
-</Modal>
+<ConfirmDuplicate Duplicate="@Duplicate" IsVisible="@_showModal" OnClose="@CloseModal" OnConfirm="@HandleConfirmDuplicate" />
 
 @code {
     [Parameter] public Duplicate Duplicate { get; set; }
@@ -49,16 +24,18 @@
     [Parameter] public EventCallback<Duplicate> OnRejectDuplicate { get; set; }
 
     private bool _showModal = false;
-    //<button class="btn btn-success" @onclick="() => ToCluster(Item1, Item2)">Sí, es duplicado</button>
 
     private void CloseModal() => _showModal = false;
 
-    private async Task ConfirmDuplicate(bool isDuplicate)
+    private async Task HandleConfirmDuplicate(bool isDuplicate)
     {
         if (isDuplicate)
             await OnConfirmDuplicate.InvokeAsync(Duplicate);
         else
+        {
+            Duplicate.IsDuplicate = false;
             await OnRejectDuplicate.InvokeAsync(Duplicate);
+        }
 
         _showModal = false;
     }

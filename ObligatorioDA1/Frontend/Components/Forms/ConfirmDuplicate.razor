@@ -1,0 +1,67 @@
+@using Domain
+@using Frontend.Components.Common
+
+<Modal IsVisible="@IsVisible" Title="Detalle de Duplicado" OnClose="OnClose" ShowFooter="false">
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+            <h6>Item 1</h6>
+            <p><strong>Id:</strong> @Duplicate.Item1.Id</p>
+            <p><strong>Titulo:</strong> @Duplicate.Item1.Title</p>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <h6>Item 2</h6>
+            <p><strong>Id:</strong> @Duplicate.Item2.Id</p>
+            <p><strong>Titulo:</strong> @Duplicate.Item2.Title</p>
+        </div>
+        <p><strong>Score:</strong> @Duplicate.Score</p>
+        <p><strong>Level:</strong> @Duplicate.Level</p>
+        <p><strong>Jaccard Title:</strong> @Duplicate.JaccardTitle</p>
+        <p><strong>Jaccard Description:</strong> @Duplicate.JaccardDescription</p>
+        <p><strong>Brand Eq:</strong> @Duplicate.BrandEq</p>
+        <p><strong>Model Eq:</strong> @Duplicate.ModelEq</p>
+        <p><strong>Matches en titulo:</strong> @textoTitulo</p>
+        <p><strong>Matches endescripcion:</strong> @textoDescripcion</p>
+    </div>
+    <div class="d-flex justify-content-end gap-2">
+        <button class="btn btn-outline-danger d-flex align-items-center justify-content-center rounded-circle"
+                style="width: 40px; height: 40px;"
+                title="Rechazar duplicado"
+                @onclick="() => Confirm(false)">
+        </button>
+        <button class="btn btn-outline-success d-flex align-items-center justify-content-center rounded-circle"
+                style="width: 40px; height: 40px;"
+                title="Confirmar duplicado"
+                @onclick="() => Confirm(true)">
+            <i class="bi bi-check-lg fs-4"></i>
+        </button>
+    </div>
+</Modal>
+
+@code {
+    [Parameter] public Duplicate Duplicate { get; set; } = default!;
+    [Parameter] public bool IsVisible { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback<bool> OnConfirm { get; set; }
+    
+    private string textoTitulo = "";
+    private string textoDescripcion = "";
+
+    protected override void OnParametersSet()
+    {
+        textoTitulo = Duplicate.TokensTitleIntersection != null
+            ? string.Join(", ", Duplicate.TokensTitleIntersection)
+            : "—";
+
+        textoDescripcion = Duplicate?.TokensDescriptionIntersection != null
+            ? string.Join(", ", Duplicate.TokensDescriptionIntersection)
+            : "—";
+    }
+
+    private async Task Confirm(bool isDuplicate)
+    {
+        await OnConfirm.InvokeAsync(isDuplicate);
+        await OnClose.InvokeAsync();
+    }
+}
