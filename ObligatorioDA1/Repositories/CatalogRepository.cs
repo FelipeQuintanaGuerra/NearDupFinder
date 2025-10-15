@@ -56,4 +56,9 @@ public class CatalogRepository
             _catalogs.RemoveAt(catalogIndex);
         }
     }
+
+    public void Clear()
+    {
+        _catalogs.Clear();
+    }
 }

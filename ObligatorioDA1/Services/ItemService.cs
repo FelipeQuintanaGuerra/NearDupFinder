@@ -58,29 +58,17 @@ public class ItemService
                 Catalog = item.Catalog
             }).ToList();
     }
-    public ItemDTO UpdateItem(ItemDTO dto, string id)
+    public void UpdateItem(ItemDTO dto, string id)
     {
         var item = _itemRepository.GetById(id);
         ItemNotNull(item);
         
-        item.Id = dto.Id;
         item.Title = dto.Title;
         item.Brand = dto.Brand;
         item.Model = dto.Model;
         item.Description = dto.Description;
         item.Category = dto.Category;
         item.Catalog = dto.Catalog;
-        
-        return new ItemDTO
-        {
-            Id = item.Id,
-            Title = item.Title,
-            Brand = item.Brand,
-            Model = item.Model,
-            Description = item.Description,
-            Category = item.Category,
-            Catalog = item.Catalog
-        };
     }
     public void CreateItem(ItemDTO dto)
     {

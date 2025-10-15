@@ -43,13 +43,12 @@ public class CatalogServiceTests
         catalogService = new CatalogService(null);
     }
 
-    [ExpectedException(typeof(ArgumentNullException))]
-  
     [TestMethod]
     public void CatalogService_GetAllCatalogs_NoCatalogsInRepositoryReturns0()
     {
+        _catalogRepository.Clear();
         var result = catalogService.GetAllCatalogs();
-        Assert.AreEqual(0, result.Count, "El repositorio debería estar vacío al inicio del test.");
+        Assert.AreEqual(0, result.Count);
     }
 
     [TestMethod]
@@ -165,5 +164,20 @@ public class CatalogServiceTests
     public void CatalogService_GetCatalogItems_NonExistingCatalogThrowsException()
     {
         catalogService.GetCatalogItems("NonExisting");
+    }
+    
+    [TestMethod]
+    public void Clear_ShouldRemoveAllCatalogsFromRepository()
+    {
+        var catalog1 = new Catalog("Tech", "Technology related products");
+        var catalog2 = new Catalog("Books", "All kinds of books");
+
+        _catalogRepository.Add(catalog1);
+        _catalogRepository.Add(catalog2);
+
+        _catalogRepository.Clear();
+
+        var allCatalogs = _catalogRepository.GetAll();
+        Assert.AreEqual(0, allCatalogs.Count, "El repositorio debería quedar vacío después de llamar a Clear().");
     }
 }

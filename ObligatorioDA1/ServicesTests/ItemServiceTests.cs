@@ -87,13 +87,12 @@ public class ItemServiceTests
             Catalog = _catalog
         };
 
-        var updatedItem = _itemService.UpdateItem(dto, _item.Id);
+        _itemService.UpdateItem(dto, _item.Id);
 
-        Assert.IsNotNull(updatedItem);
-        Assert.AreEqual(dto.Title, updatedItem.Title);
-        Assert.AreEqual(dto.Brand, updatedItem.Brand);
-        Assert.AreEqual(dto.Model, updatedItem.Model);
-        Assert.AreEqual(dto.Category, updatedItem.Category);
+        Assert.AreEqual(dto.Title, _item.Title);
+        Assert.AreEqual(dto.Brand, _item.Brand);
+        Assert.AreEqual(dto.Model, _item.Model);
+        Assert.AreEqual(dto.Category, _item.Category);
     }
 
     [TestMethod]
