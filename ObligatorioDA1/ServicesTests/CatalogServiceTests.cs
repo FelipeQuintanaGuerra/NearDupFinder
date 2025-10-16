@@ -191,7 +191,6 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_GetCatalogDuplicates_ReturnsDuplicatesCorrectly()
     {
-        // Arrange
         var catalog = new Catalog("Electrónica", "TVs y Audio");
         var duplicate1 = new Duplicate(_item1, _item2);
         var duplicate2 = new Duplicate(_item1, _item2);
@@ -199,10 +198,8 @@ public class CatalogServiceTests
         catalog.Duplicates.Add(duplicate2);
         _catalogRepository.Add(catalog);
 
-        // Act
         var result = catalogService.GetCatalogDuplicates(catalog.Title);
 
-        // Assert
         Assert.AreEqual(2, result.Count);
         Assert.AreSame(duplicate1, result[0]);
         Assert.AreSame(duplicate2, result[1]);
@@ -212,7 +209,6 @@ public class CatalogServiceTests
     [ExpectedException(typeof(ArgumentException))]
     public void CatalogService_GetCatalogClusters_CatalogNotFoundThrowsException()
     {
-        // Act
         catalogService.GetCatalogClusters("Inexistente");
     }
 
