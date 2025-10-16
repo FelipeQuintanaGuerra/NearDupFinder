@@ -25,7 +25,6 @@ public class Catalog
     {
         if (cluster == null)
             throw new ArgumentNullException(nameof(cluster), "El clúster no puede ser nulo.");
-
         if (_clusters.Contains(cluster))
             throw new ArgumentException("El clúster ya fue agregado a este catálogo.");
 
@@ -52,12 +51,11 @@ public class Catalog
     }
     
     
-    public Item AddItem(Item item)
+    public void AddItem(Item item)
     {
         if (item is null)
             throw new ArgumentNullException(nameof(item), "El ítem no puede ser nulo.");
         _items.Add(item);
-        return item;
     }
     
     public void RemoveItem(Item item)

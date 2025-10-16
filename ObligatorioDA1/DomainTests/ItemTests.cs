@@ -14,7 +14,6 @@ public class ItemTests
         _catalog = new Catalog("CatalogTitle", "CatalogDescription");
     }
 
-    //Tests titulo
     [TestMethod]
     public void ItemStoresAndReturnsTitle()
     {
@@ -32,7 +31,6 @@ public class ItemTests
         Assert.ThrowsException<ArgumentException>(() => new Item(null, "qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "", "", "a", "",_catalog));
     }
     
-    //Tests marca
     [TestMethod]
     public void ItemStoresAndReturnsBrand()
     {
@@ -45,7 +43,6 @@ public class ItemTests
         Assert.ThrowsException<ArgumentException>(() => new Item(null, "Computadora","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "", "a", "",_catalog));
     }
     
-    //Tests modelo
     [TestMethod]
     public void ItemStoresAndReturnsModel()
     {
@@ -58,7 +55,6 @@ public class ItemTests
         Assert.ThrowsException<ArgumentException>(() => new Item(null, "Computadora","","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "a", "",_catalog));
     }
     
-    //Tests descripcion
     [TestMethod]
     public void ItemStoresAndReturnsDescription()
     {
@@ -76,7 +72,6 @@ public class ItemTests
         Assert.ThrowsException<ArgumentException>(() => new Item(null, "Computadora", "", "","qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqqqqqqq|1", "",_catalog));
     }
     
-    //Tests categoria
     [TestMethod]
     public void ItemStoresAndReturnsCategory()
     {

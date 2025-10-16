@@ -5,7 +5,6 @@ namespace DomainTests;
 [TestClass]
 public class UserTests
 {
-    //Tests nombre
     [TestMethod]
     public void UserStoresAndReturnsName()
     {
@@ -27,7 +26,6 @@ public class UserTests
             new User("Felipe123", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0));
     }
 
-    //Tests apellido
     [TestMethod]
     public void UserStoresAndReturnsSurname()
     {
@@ -50,7 +48,6 @@ public class UserTests
     }
 
 
-    //Tests email
     [TestMethod]
     public void UserStoresAndReturnsMail()
     {
@@ -66,7 +63,6 @@ public class UserTests
     }
 
 
-    //Tests fecha de nacimiento
     [TestMethod]
     public void UserStoresAndReturnsBirthDate()
     {
@@ -98,7 +94,6 @@ public class UserTests
     }
    
 
-    //Tests contrasena
     [TestMethod]
     public void PasswordLongerThan8()
     {
@@ -145,7 +140,6 @@ public class UserTests
         Assert.IsFalse(user.VerifyPassword("Wrong123@"));
     }
     
-    //Tests rol
     [TestMethod]
     public void UserMustStoreAndReturnARole()
     {

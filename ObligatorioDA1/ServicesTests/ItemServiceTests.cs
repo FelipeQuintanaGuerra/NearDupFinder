@@ -225,4 +225,76 @@ public class ItemServiceTests
         Catalog catalogFromRepo = _catalogRepository.GetCatalogByTitle(_catalog.Title);
         Assert.AreEqual(0, catalogFromRepo.Items.Count);
     }
+    [TestMethod]
+    public void UpdateItem_ShouldAddDuplicate_WhenSimilarityIsHigh()
+    {
+        _catalogRepository.Add(_catalog);
+
+        var existingItem = new Item("EX100", "TV Samsung", "Samsung", "QLED", "Smart TV 55", "Televisores", _catalog);
+        _catalog.AddItem(existingItem);
+        _itemRepository.Add(existingItem);
+
+        var dto = new ItemDTO
+        {
+            Id = _item.Id,
+            Title = "TV Samsung",
+            Brand = "Samsung",
+            Model = "QLED",
+            Description = "Smart TV 55",
+            Category = "Televisores",
+            Catalog = _catalog
+        };
+
+        _itemService.UpdateItem(dto, _item.Id);
+
+        var catalog = _catalogRepository.GetCatalogByTitle(_catalog.Title);
+        Assert.AreEqual(1, catalog.Duplicates.Count, "Debería haberse agregado un duplicado por similitud alta.");
+        Assert.AreEqual(_item.Id, catalog.Duplicates.First().Item1.Id);
+    }
+
+    [TestMethod]
+    public void UpdateItem_ShouldNotAddDuplicate_WhenSimilarityIsLow()
+    {
+        _catalogRepository.Add(_catalog);
+
+        var existingItem = new Item("EX200", "Microondas LG", "LG", "HeatX", "Microondas rápido", "Cocina", _catalog);
+        _catalog.AddItem(existingItem);
+        _itemRepository.Add(existingItem);
+
+        var dto = new ItemDTO
+        {
+            Id = _item.Id,
+            Title = "Televisor Samsung QLED",
+            Brand = "Samsung",
+            Model = "QLED",
+            Description = "Televisor 55 pulgadas",
+            Category = "Televisores",
+            Catalog = _catalog
+        };
+
+        _itemService.UpdateItem(dto, _item.Id);
+
+        var catalog = _catalogRepository.GetCatalogByTitle(_catalog.Title);
+        Assert.AreEqual(0, catalog.Duplicates.Count, "No debería haberse agregado un duplicado por similitud baja.");
+    }
+
+    [TestMethod]
+    public void UpdateItem_ShouldHandleSelfInCatalogWithoutError()
+    {
+        _catalogRepository.Add(_catalog);
+        _catalog.AddItem(_item);
+
+        var dto = new ItemDTO
+        {
+            Id = _item.Id,
+            Title = "TV Actualizada",
+            Brand = "Samsung",
+            Model = "QLED",
+            Description = "Smart TV actualizada",
+            Category = "Televisores",
+            Catalog = _catalog
+        };
+
+        _itemService.UpdateItem(dto, _item.Id);
+    }
 }

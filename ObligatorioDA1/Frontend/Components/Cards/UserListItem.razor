@@ -2,8 +2,10 @@
 @using Services
 @using Frontend.Components.Common
 @using Frontend.Components.Forms
+@using Repositories
 @inject NavigationManager NavigationManager
 @inject UserService UserService
+@inject SessionRepository SessionRepository
 
 <div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
     <div class="rounded-circle border d-flex justify-content-center align-items-center"
@@ -30,7 +32,7 @@
             <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditUserModal = true" title="Edit">
                 <i class="bi bi-pencil text-dark"></i>
             </button>
-            @if (SessionUser?.Mail != User.Mail)
+            @if (_user.Mail != User.Mail)
             {
                 <button class="btn btn-light btn-sm rounded-circle" style="background-color: #f8d7da;"
                         @onclick="() => OnUserDeleted(User.Mail)"
@@ -68,6 +70,28 @@
 
     private void CloseEditUserModal() => _showEditUserModal = false;
 
+    private GetUserDTO _user = new();
+    
+    protected override void OnInitialized()
+    {
+        if (!UserService.UserLoggedIn())
+        {
+            NavigationManager.NavigateTo("/login");
+        }
+        else
+        {
+            var sessionUser = SessionRepository.GetCurrentSessionUser();
+
+            if (sessionUser == null || string.IsNullOrEmpty(sessionUser.Mail))
+            {
+                NavigationManager.NavigateTo("/login");
+            }
+            else
+            {
+                _user = UserService.GetUserByMail(sessionUser.Mail);
+            }
+        }
+    }
     private void OnUserUpdated(UpdateUserDTO updatedUser)
     {
         try
