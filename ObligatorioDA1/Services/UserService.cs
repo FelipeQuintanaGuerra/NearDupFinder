@@ -67,8 +67,9 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
+        
         ValidateName(dto.Name);
-        ValidateSurname(dto.Name);
+        ValidateSurname(dto.Surname);
         ValidateDate(dto.BirthDate);
         
         user.Name = dto.Name;

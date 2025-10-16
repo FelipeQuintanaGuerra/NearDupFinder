@@ -91,7 +91,6 @@ public class User
             throw new ArgumentException("El nombre solo puede contener letras.");
     }
 
-    //Funciones auxiliares genericas
     public bool IsEmpty(string String)
     {
         return string.IsNullOrEmpty(String);
