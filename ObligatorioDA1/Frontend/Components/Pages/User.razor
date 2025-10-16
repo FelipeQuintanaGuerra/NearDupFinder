@@ -1,17 +1,16 @@
 ﻿@page "/"
 @using DTOs
 @using Services
-@using Frontend
 @using Frontend.Components.Cards
 @using Repositories
-@inject NavigationManager navigationManager
-@inject UserService userService
-@inject SessionRepository sessionRepository
+@inject NavigationManager NavigationManager
+@inject UserService UserService
+@inject SessionRepository SessionRepository
 
 
 <div class="container ">
     <h2 class="text-left my-3 fw-bold">
-        @(_user?.IsAdmin == true ? "Gestion de usuarios" : " ")
+        @(_user.IsAdmin ? "Gestion de usuarios" : " ")
     </h2>
     <div class="mx-3 mb-2">
         <div class="row">
@@ -42,21 +41,21 @@
 
     protected override void OnInitialized()
     {
-        if (!userService.UserLoggedIn())
+        if (!UserService.UserLoggedIn())
         {
-            navigationManager.NavigateTo("/login");
+            NavigationManager.NavigateTo("/login");
         }
         else
         {
-            var sessionUser = sessionRepository.GetCurrentSessionUser();
+            var sessionUser = SessionRepository.GetCurrentSessionUser();
 
             if (sessionUser == null || string.IsNullOrEmpty(sessionUser.Mail))
             {
-                navigationManager.NavigateTo("/login");
+                NavigationManager.NavigateTo("/login");
             }
             else
             {
-                _user = userService.GetUserByMail(sessionUser.Mail);
+                _user = UserService.GetUserByMail(sessionUser.Mail);
             }
         }
     }

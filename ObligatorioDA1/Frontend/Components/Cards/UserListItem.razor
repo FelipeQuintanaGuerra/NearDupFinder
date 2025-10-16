@@ -2,9 +2,8 @@
 @using Services
 @using Frontend.Components.Common
 @using Frontend.Components.Forms
-@using Frontend.Components.Forms
-@inject NavigationManager navigationManager
-@inject UserService userService
+@inject NavigationManager NavigationManager
+@inject UserService UserService
 
 <div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
     <div class="rounded-circle border d-flex justify-content-center align-items-center"
@@ -24,7 +23,7 @@
     @if (IsHomePageList)
     {
         <div class="d-flex gap-1">
-            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => resetUserPassword(User.Mail)" title="Reset password">
+            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => ResetUserPassword(User.Mail)" title="Reset password">
                 <i class="bi bi-lock text-dark"></i>
             </button>
 
@@ -44,61 +43,68 @@
     }
 
 </div>
+<ErrorMessage Message="@_message"/>
+<ErrorMessage SuccessMessage="@_successMessage"/>
+
+
 
 <Modal IsVisible="@_showEditUserModal" Title="Editar Usuario" ShowFooter="false" OnClose="CloseEditUserModal">
-    <EditUserForm SessionUser="@User" OnSubmit="@OnUserUpdated"/>
+    <UserEditInfo SessionUser="@User" OnSubmit="@OnUserUpdated"/>
 </Modal>
 
 
 @code {
-    [Parameter] public GetUserDTO User { get; set; }
+    [Parameter] public required GetUserDTO User { get; set; }
     [Parameter] public string? Role { get; set; }
     [Parameter] public bool IsHomePageList { get; set; }
     [Parameter] public GetUserDTO? SessionUser { get; set; }
     [Parameter] public bool CanRemove { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
-    private string? Message;
-    private string? successMessage;
+    private string? _message;
+    private string? _successMessage;
 
 
-    private bool _showEditUserModal = false;
+    private bool _showEditUserModal;
 
     private void CloseEditUserModal() => _showEditUserModal = false;
 
     private void OnUserUpdated(UpdateUserDTO updatedUser)
     {
-        userService.UpdateUser(updatedUser, updatedUser.Mail);
-        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+        UserService.UpdateUser(updatedUser, updatedUser.Mail);
+        NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
         CloseEditUserModal();
     }
 
-    private void resetUserPassword(string mail)
+    private async Task ResetUserPassword(string mail)
     {
         try
         {
-            userService.ResetPassword(mail);
-            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
-            successMessage = "Se restablecio la contrasena correctamente a la contrasena por defecto: Password1.";
-            CloseEditUserModal();
+            UserService.ResetPassword(mail);
+            _successMessage = "Se restablecio la contraseña correctamente a la contraseña por defecto: Password1.";
+            await Task.Delay(2500);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
         }
         catch (Exception ex)
         {
-            Message = ex.Message;
+            _message = ex.Message;
         }
 
     }
 
-    private void OnUserDeleted(string deletedUserEmail)
+    private async Task OnUserDeleted(string deletedUserEmail)
     {
         try
         {
-            userService.DeleteUser(deletedUserEmail);
-            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            UserService.DeleteUser(deletedUserEmail);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
             CloseEditUserModal();
         }
         catch (Exception ex)
         {
-            Message = ex.Message;
+            _message = ex.Message;
+            await Task.Delay(2500);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
+
         }
 
     }

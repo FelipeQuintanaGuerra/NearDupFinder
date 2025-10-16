@@ -105,8 +105,8 @@ else
         var content = await reader.ReadToEndAsync();
 
         ItemService.ImportCsvFromContent(content);
-        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
         UpdateItemsByCatalog();
+        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
     }
     
     [Parameter]public string? CatalogTitle { 
@@ -148,11 +148,7 @@ else
             Console.WriteLine(exception.Message);
         }
     }
-
-    public void GoToNewItem(string? CatalogTitle)
-    {
-        NavigationManager.NavigateTo("/items/newItem/" + CatalogTitle);
-    }
+    
 
     public void GoToModifyItem(string itemId)
     {
