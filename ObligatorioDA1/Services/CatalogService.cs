@@ -156,7 +156,13 @@ public class CatalogService
             bool item1InCluster = cluster.Members.Contains(item1);
             bool item2InCluster = cluster.Members.Contains(item2);
 
-            if (item1InCluster && !item2InCluster)
+            if (item1InCluster && item2InCluster)
+            {
+                anyAdded = true;
+                break;
+
+            }
+            else if (item1InCluster && !item2InCluster)
             {
                 cluster.Members.Add(item2);
                 anyAdded = true;
