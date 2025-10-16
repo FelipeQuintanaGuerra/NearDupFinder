@@ -1,6 +1,6 @@
 @using Domain
 
-@if (IsVisible && Cluster != null)
+@if (IsVisible)
 {
     <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
         <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -22,7 +22,7 @@
 
                         <div class="col-md-6">
                             <h6 class="fw-bold mb-3 text-dark">Miembros del Cluster</h6>
-                            @if (Cluster.Members?.Any() == true)
+                            @if (Cluster.Members.Any())
                             {
                                 <ul class="list-group list-group-flush">
                                     @foreach (var item in Cluster.Members)
@@ -47,7 +47,7 @@
 }
 
 @code {
-    [Parameter] public Cluster Cluster { get; set; }
+    [Parameter] public required Cluster Cluster { get; set; }
     [Parameter] public bool IsVisible { get; set; }
     [Parameter] public EventCallback OnClose { get; set; }
 

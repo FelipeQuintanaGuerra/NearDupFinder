@@ -1,21 +1,24 @@
 @using DTOs
+@using Frontend.Components.Common
 @using Services
-@inject CatalogService catalogService
-<EditForm Model="_catalogDTO" OnValidSubmit="ManageSave">
+@inject CatalogService CatalogService
+<EditForm Model="_catalogDto" OnValidSubmit="ManageSave">
     <div class="form-floating mb-3">
-        <InputText @bind-Value="_catalogDTO.Title" id="InputTitle" class="form-control" placeholder="Titulo" required/>
+        <InputText @bind-Value="_catalogDto.Title" id="InputTitle" class="form-control" placeholder="Titulo" required/>
         <label for="InputTitle">Titulo</label>
     </div>
     <div class="form-floating mb-3">
-        <InputText @bind-Value="_catalogDTO.Description" class="form-control" placeholder="Descripcion" id="InputDescription"/>
+        <InputText @bind-Value="_catalogDto.Description" class="form-control" placeholder="Descripcion" id="InputDescription"/>
         <label for="InputDescription">Descripcion</label>
     </div>
     <button type="submit" class="btn btn-dark">Crear Catalogo</button>
 </EditForm>
+<ErrorMessage Message="@_errorMessage"/>
+
 
 @code {
-    [Parameter] public CatalogDTO Catalog { get; set; }
-    private CatalogDTO _catalogDTO = new CatalogDTO();
+    [Parameter] public required CatalogDTO Catalog { get; set; }
+    private CatalogDTO _catalogDto = new CatalogDTO();
     private string? _errorMessage;
     [Parameter] public EventCallback<CatalogDTO> OnSubmit { get; set; }
 
@@ -24,8 +27,8 @@
     {
         try
         {
-            catalogService.AddCatalog(_catalogDTO);
-            OnSubmit.InvokeAsync(_catalogDTO);
+            CatalogService.AddCatalog(_catalogDto);
+            OnSubmit.InvokeAsync(_catalogDto);
             
         }
         catch (Exception exception)

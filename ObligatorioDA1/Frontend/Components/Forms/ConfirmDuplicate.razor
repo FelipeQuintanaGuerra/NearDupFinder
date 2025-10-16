@@ -21,8 +21,8 @@
         <p><strong>Jaccard Description:</strong> @Duplicate.JaccardDescription</p>
         <p><strong>Brand Eq:</strong> @Duplicate.BrandEq</p>
         <p><strong>Model Eq:</strong> @Duplicate.ModelEq</p>
-        <p><strong>Matches en titulo:</strong> @textoTitulo</p>
-        <p><strong>Matches endescripcion:</strong> @textoDescripcion</p>
+        <p><strong>Matches en titulo:</strong> @_textoTitulo</p>
+        <p><strong>Matches endescripcion:</strong> @_textoDescripcion</p>
     </div>
     <div class="d-flex justify-content-end gap-2">
         <button class="btn btn-outline-danger d-flex align-items-center justify-content-center rounded-circle"
@@ -47,16 +47,16 @@
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public EventCallback<bool> OnConfirm { get; set; }
     
-    private string textoTitulo = "";
-    private string textoDescripcion = "";
+    private string _textoTitulo = "";
+    private string _textoDescripcion = "";
 
     protected override void OnParametersSet()
     {
-        textoTitulo = Duplicate.TokensTitleIntersection != null
+        _textoTitulo = Duplicate.TokensTitleIntersection != null
             ? string.Join(", ", Duplicate.TokensTitleIntersection)
             : "—";
 
-        textoDescripcion = Duplicate?.TokensDescriptionIntersection != null
+        _textoDescripcion = Duplicate.TokensDescriptionIntersection != null
             ? string.Join(", ", Duplicate.TokensDescriptionIntersection)
             : "—";
     }
