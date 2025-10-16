@@ -1,13 +1,7 @@
 @using Domain
 @using DTOs
 @using Services
-@using Frontend.Components.Common
-@using Frontend.Components.Forms
-@using Repositories
-@inject CatalogService catalogService
-@inject ItemService itemService
-
-@inject NavigationManager navigationManager
+@inject CatalogService CatalogService
 
 
 <div class="card shadow-sm border border-secondary-subtle d-flex flex-column flex-grow-1"
@@ -29,20 +23,14 @@
 
 
 @code {
-    [Parameter] public CatalogDTO catalog { get; set; }
+    [Parameter] public required CatalogDTO Catalog { get; set; }
 
     private List<Cluster> clusters;
     
 
     protected override void OnInitialized()
     {
-        if (catalog != null)
-        {
-           clusters = catalogService.GetCatalogClusters(catalog.Title);
-        }
-        else
-        {
-            clusters = new List<Cluster>();
-        }
+        clusters = CatalogService.GetCatalogClusters(Catalog.Title);
+        
     }
 }
