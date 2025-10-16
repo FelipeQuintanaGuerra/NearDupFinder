@@ -1,6 +1,6 @@
 ﻿@using DTOs
 @using Repositories
-@inject SessionRepository sessionRepository
+@inject SessionRepository SessionRepository
 
 <div class="d-flex flex-column justify-between vh-100" style="background-color: #2c2c2c;">
     <div class="top-row ps-3 navbar navbar-dark">
@@ -17,11 +17,11 @@
             <div class="nav-item px-3">
                 <NavLink class="nav-link text-white d-flex align-items-center" href="/" Match="NavLinkMatch.All">
                     <span class="bi bi-person fs-4 me-3 mb-4"></span>
-                    <span>@(sessionUser?.IsAdmin == true ? "Usuarios" : "Perfil")</span>
+                    <span>@(_sessionUser?.IsAdmin == true ? "Usuarios" : "Perfil")</span>
                 </NavLink>
             </div>
 
-            @if (sessionUser.IsReviewer)
+            @if (_sessionUser.IsReviewer)
             {
                 <div class="nav-item px-3">
                     <NavLink class="nav-link text-white" href="catalog">
@@ -50,10 +50,10 @@
 </div>
 
 @code {
-    private GetUserDTO? sessionUser;
+    private GetUserDTO? _sessionUser;
 
     protected override void OnInitialized()
     {
-        sessionUser = sessionRepository.GetCurrentSessionUser();
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
     }
 }
