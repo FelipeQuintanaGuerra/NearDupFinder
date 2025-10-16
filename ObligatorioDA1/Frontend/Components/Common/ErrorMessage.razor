@@ -1,4 +1,9 @@
-@if (!string.IsNullOrEmpty(Message))
+@if (!string.IsNullOrEmpty(SuccessMessage))
+{
+    <div class="alert alert-success" role="alert">
+        @SuccessMessage
+    </div>
+}@if (!string.IsNullOrEmpty(Message))
 {
     <div class="alert alert-danger mt-3" role="alert">
         @Message
@@ -7,5 +12,7 @@
 
 
 @code {
+    [Parameter] public string? SuccessMessage { get; set; }
     [Parameter] public string? Message { get; set; }
+
 }

@@ -2,9 +2,8 @@
 @using Services
 @using Frontend.Components.Common
 @using Frontend.Components.Forms
-@using Frontend.Components.Forms
-@inject NavigationManager navigationManager
-@inject UserService userService
+@inject NavigationManager NavigationManager
+@inject UserService UserService
 
 <div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
     <div class="rounded-circle border d-flex justify-content-center align-items-center"
@@ -24,10 +23,14 @@
     @if (IsHomePageList)
     {
         <div class="d-flex gap-1">
-            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditUserModal = true" title="Edit">
-                <i class="bi bi-pencil text-secondary"></i>
+            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => ResetUserPassword(User.Mail)" title="Reset password">
+                <i class="bi bi-lock text-dark"></i>
             </button>
-            @if (User.Mail != SessionUser?.Mail)
+
+            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditUserModal = true" title="Edit">
+                <i class="bi bi-pencil text-dark"></i>
+            </button>
+            @if (SessionUser?.Mail != User.Mail)
             {
                 <button class="btn btn-light btn-sm rounded-circle" style="background-color: #f8d7da;"
                         @onclick="() => OnUserDeleted(User.Mail)"
@@ -38,55 +41,71 @@
 
         </div>
     }
-    else if (OnRemove.HasDelegate && CanRemove)
-    {
-        <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
-                @onclick="() => OnRemove.InvokeAsync(User.Mail)"
-                title="Eliminar usuario">
-            <i class="bi bi-trash3"></i>
-        </button>
-    }
 
 </div>
+<ErrorMessage Message="@_message"/>
+<ErrorMessage SuccessMessage="@_successMessage"/>
+
+
 
 <Modal IsVisible="@_showEditUserModal" Title="Editar Usuario" ShowFooter="false" OnClose="CloseEditUserModal">
-    <EditUserForm SessionUser="@User" OnSubmit="@OnUserUpdated"/>
+    <UserEditInfo SessionUser="@User" OnSubmit="@OnUserUpdated"/>
 </Modal>
 
 
 @code {
-    [Parameter] public GetUserDTO User { get; set; }
+    [Parameter] public required GetUserDTO User { get; set; }
     [Parameter] public string? Role { get; set; }
     [Parameter] public bool IsHomePageList { get; set; }
     [Parameter] public GetUserDTO? SessionUser { get; set; }
     [Parameter] public bool CanRemove { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
-    private string? errorMessage;
-    
-    private bool _showEditUserModal = false;
+    private string? _message;
+    private string? _successMessage;
+
+
+    private bool _showEditUserModal;
 
     private void CloseEditUserModal() => _showEditUserModal = false;
 
     private void OnUserUpdated(UpdateUserDTO updatedUser)
     {
-        userService.UpdateUser(updatedUser, updatedUser.Mail);
-        navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+        UserService.UpdateUser(updatedUser, updatedUser.Mail);
+        NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
         CloseEditUserModal();
     }
-    
-    private void OnUserDeleted(string deletedUserEmail)
+
+    private async Task ResetUserPassword(string mail)
     {
         try
         {
-            userService.DeleteUser(deletedUserEmail);
-            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            UserService.ResetPassword(mail);
+            _successMessage = "Se restablecio la contraseña correctamente a la contraseña por defecto: Password1.";
+            await Task.Delay(2500);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            _message = ex.Message;
+        }
+
+    }
+
+    private async Task OnUserDeleted(string deletedUserEmail)
+    {
+        try
+        {
+            UserService.DeleteUser(deletedUserEmail);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
             CloseEditUserModal();
         }
         catch (Exception ex)
         {
-            errorMessage = ex.Message;
+            _message = ex.Message;
+            await Task.Delay(2500);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
+
         }
 
     }
-
 }

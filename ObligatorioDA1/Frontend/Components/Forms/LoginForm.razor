@@ -1,30 +1,30 @@
 @using DTOs
 @using Frontend.Components.Common
 @using Services
-@inject UserService userService
-@inject NavigationManager navigationManager
+@inject UserService UserService
+@inject NavigationManager NavigationManager
 
-<EditForm Model="loginCredentials" OnValidSubmit="OnSubmit">
+<EditForm Model="_loginCredentials" OnValidSubmit="OnSubmit">
     <DataAnnotationsValidator/>
     <ValidationSummary/>
 
     <div class="mb-3">
-        <label for="email" class="form-label-login">Correo electrónico</label>
-        <input @bind="loginCredentials.Mail" type="mail" id="mail" class="form-control"
+        <label for="mail" class="form-label-login">Correo electrónico</label>
+        <input @bind="_loginCredentials.Mail" id="mail" class="form-control"
                placeholder="tumail@ejemplo.com" required/>
     </div>
 
     <div class="mb-3">
         <label for="password" class="form-label-login">Contraseña</label>
         <div class="input-group">
-            <input @bind="loginCredentials.Password" id="password" class="form-control" placeholder="••••••••"
+            <input @bind="_loginCredentials.Password" id="password" class="form-control" placeholder="••••••••"
                    type="@PasswordInputType" required/>
             <button type="button" class="btn btn-outline-secondary" @onclick="TogglePasswordVisibility">
                 <i class="@PasswordIconClass" text-danger></i>
             </button>
         </div>
     </div>
-    <ErrorMessage Message="@errorMessage"/>
+    <ErrorMessage Message="@_errorMessage"/>
 
     <div class="d-grid mt-4">
         <button type="submit" class="btn btn-secondary border-secondary">Log in</button>
@@ -37,11 +37,11 @@
 </EditForm>
 
 @code {
-    private LoginDTO loginCredentials = new();
-    private bool IsPasswordVisible { get; set; } = false;
+    private LoginDTO _loginCredentials = new();
+    private bool IsPasswordVisible { get; set; }
     private string PasswordInputType => IsPasswordVisible ? "text" : "password";
     private string PasswordIconClass => IsPasswordVisible ? "bi bi-eye" : "bi bi-eye-slash";
-    private string? errorMessage;
+    private string? _errorMessage;
 
     private void TogglePasswordVisibility()
     {
@@ -52,12 +52,12 @@
     {
         try
         {
-            userService.Login(loginCredentials);
-            navigationManager.NavigateTo("/");
+            UserService.Login(_loginCredentials);
+            NavigationManager.NavigateTo("/");
         }
         catch (Exception ex)
         {
-            errorMessage = ex.Message;
+            _errorMessage = ex.Message;
         }
     }
 

@@ -1,40 +1,36 @@
-@using Domain
 @using DTOs
-@using Microsoft.AspNetCore.Components.Forms
 @using Frontend.Components.Common
-@using Services
-@inject ItemService itemService
-@inject CatalogService catalogService
+
 
 
 <div class="p-3">
-    <EditForm Model="@updatedItem" OnValidSubmit="@OnSumbit">
+    <EditForm Model="@_updatedItem" OnValidSubmit="@OnSumbit">
         <DataAnnotationsValidator />
         <ValidationSummary />
 
         <div class="mb-3">
             <label class="form-label fw-semibold">Título</label>
-            <InputText @bind-Value="updatedItem.Title" class="form-control" placeholder="Ej: iPhone 15" />
+            <InputText @bind-Value="_updatedItem.Title" class="form-control" placeholder="Ej: iPhone 15" />
         </div>
 
         <div class="mb-3">
             <label class="form-label fw-semibold">Marca</label>
-            <InputText @bind-Value="updatedItem.Brand" class="form-control" placeholder="Ej: Apple" />
+            <InputText @bind-Value="_updatedItem.Brand" class="form-control" placeholder="Ej: Apple" />
         </div>
 
         <div class="mb-3">
             <label class="form-label fw-semibold">Modelo</label>
-            <InputText @bind-Value="updatedItem.Model" class="form-control" placeholder="Ej: Pro Max" />
+            <InputText @bind-Value="_updatedItem.Model" class="form-control" placeholder="Ej: Pro Max" />
         </div>
 
         <div class="mb-3">
             <label class="form-label fw-semibold">Descripción</label>
-            <InputTextArea @bind-Value="updatedItem.Description" class="form-control" placeholder="Detalles del producto..." />
+            <InputTextArea @bind-Value="_updatedItem.Description" class="form-control" placeholder="Detalles del producto..." />
         </div>
 
         <div class="mb-3">
             <label class="form-label fw-semibold">Categoría</label>
-            <InputText @bind-Value="updatedItem.Category" class="form-control" placeholder="Ej: Electrónica" />
+            <InputText @bind-Value="_updatedItem.Category" class="form-control" placeholder="Ej: Electrónica" />
         </div>
 
         <div class="d-flex justify-content-end mt-4">
@@ -43,24 +39,26 @@
             </button>
         </div>
     </EditForm>
+    <ErrorMessage Message="@_errorMessage"/>
+
 </div>
 
 @code {
     [Parameter] public EventCallback<ItemDTO> OnSubmit { get; set; }
-    private string? errorMessage;
-    [Parameter] public ItemDTO Item { get; set; }
-    private ItemDTO updatedItem = new ItemDTO();
+    private string? _errorMessage;
+    [Parameter] public required ItemDTO Item { get; set; }
+    private ItemDTO _updatedItem = new();
     
     public void OnSumbit()
     {
         try
         {
-            OnSubmit.InvokeAsync(updatedItem);
+            OnSubmit.InvokeAsync(_updatedItem);
             
         }
         catch (Exception exception)
         {
-            errorMessage = exception.Message;
+            _errorMessage = exception.Message;
             Console.WriteLine(exception.Message);
         }
     }

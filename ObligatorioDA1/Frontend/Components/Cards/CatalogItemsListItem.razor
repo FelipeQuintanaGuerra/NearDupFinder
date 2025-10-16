@@ -1,11 +1,9 @@
-@using System.ComponentModel
 @using DTOs
 @using Services
 @using Frontend.Components.Common
 @using Frontend.Components.Forms
-@inject NavigationManager navigationManager
-@inject CatalogService catalogService
-@inject ItemService itemService
+@inject NavigationManager NavigationManager
+@inject ItemService ItemService
 
 <div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
     <div class="rounded-circle border d-flex justify-content-center align-items-center"
@@ -47,17 +45,18 @@
 <Modal IsVisible="@_showEditItemModal" Title="Editar item" ShowFooter="false" OnClose="CloseEditItemModal">
     <UpdateItem Item="@Item" OnSubmit="@OnItemUpdated"/>
 </Modal>
+<ErrorMessage Message="@_errorMessage"/>
 
 
 @code {
-    [Parameter] public ItemDTO Item { get; set; }
+    [Parameter] public required ItemDTO Item { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
     private List<ItemDTO> _items;
-    private string? errorMessage;
+    private string? _errorMessage;
 
 
 
-    private bool _showEditItemModal = false;
+    private bool _showEditItemModal;
 
     private void CloseEditItemModal() => _showEditItemModal = false;
 
@@ -65,13 +64,13 @@
     {
         try
         {
-            itemService.UpdateItem(updatedItem, Item.Id);
-            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            ItemService.UpdateItem(updatedItem, Item.Id);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
             CloseEditItemModal();
         }
         catch(Exception ex)
         {
-            errorMessage = ex.Message;
+            _errorMessage = ex.Message;
         }
     }
     
@@ -79,8 +78,8 @@
     {
         try
         {
-            itemService.DeleteItem(itemId);
-            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            ItemService.DeleteItem(itemId);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
 
         }
         catch (Exception exception)

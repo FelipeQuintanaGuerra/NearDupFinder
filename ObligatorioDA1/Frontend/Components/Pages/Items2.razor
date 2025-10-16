@@ -1,36 +1,35 @@
 @page "/prueba"
 @page "/prueba/{catalogTitle?}"
-@using Domain
 @using DTOs
 @using Services
 @using Frontend.Components.Cards
-@inject NavigationManager NavigationManager
+@using Frontend.Components.Common
 @inject CatalogService CatalogService
 @inject ItemService ItemService
 
 <PageTitle>Items de Catalogo</PageTitle>
 <div class="container ">
-    <CatalogItemsList Catalog="@catalog"/>
+    <CatalogItemsList Catalog="@Catalog"/>
     <div class="mx-3 mb-2">
         <div class="row">
                 <div class="col-6">
-                    <CatalogDuplicatesList Catalog="@catalog"/>
+                    <CatalogDuplicatesList Catalog="@Catalog"/>
                 </div>
                 <div class="col-6">
-                    <CatalogClustersList Catalog="@catalog"/>
+                    <CatalogClustersList Catalog="@Catalog"/>
                 </div>
         </div>
     </div>
 </div>
+<ErrorMessage Message="@_errorMessage"/>
 
 
 
 @code {
-    List<CatalogDTO> _catalogs = new();
     private List<ItemDTO> _allItems = new List<ItemDTO>();
     private List<ItemDTO> _items = new List<ItemDTO>();
-    private string _errorMessage;
-    public CatalogDTO? catalog;
+    private string? _errorMessage;
+    public CatalogDTO? Catalog;
 
     [Parameter]public string? CatalogTitle { 
         get => _catalogTitle;
@@ -48,7 +47,7 @@
     {
         if (!string.IsNullOrEmpty(_catalogTitle))
         {
-            catalog = CatalogService.GetCatalogByTitle(_catalogTitle);
+            Catalog = CatalogService.GetCatalogByTitle(_catalogTitle);
         }
     }    
     private void UpdateItemsByCatalog()

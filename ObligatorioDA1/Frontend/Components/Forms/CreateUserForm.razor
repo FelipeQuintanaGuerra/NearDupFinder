@@ -1,9 +1,12 @@
 @using DTOs
-@using Frontend.Components.Common
 
 <EditForm Model="_user" OnValidSubmit="HandleValidSubmit">
     <DataAnnotationsValidator />
     <ValidationSummary />
+
+    <div class="mb-3">
+        <p>Los usuarios se crean con la contraseña por defecto: Password1. </p>
+    </div>
 
     <div class="mb-3">
         <label for="firstName" class="form-label fw-semibold">Nombre</label>
