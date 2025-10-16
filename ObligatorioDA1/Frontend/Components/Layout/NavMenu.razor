@@ -1,6 +1,10 @@
 ﻿@using DTOs
 @using Repositories
+@using Services
+@inject UserService UserService
 @inject SessionRepository SessionRepository
+@inject NavigationManager NavigationManager
+
 
 <div class="d-flex flex-column justify-between vh-100" style="background-color: #2c2c2c;">
     <div class="top-row ps-3 navbar navbar-dark">
@@ -40,11 +44,10 @@
         </nav>
         
         <div class="nav-item px-3 pb-3 mt-auto">
-            <NavLink class="nav-link d-flex align-items-center gap-2" href="/login">
-                <button class="btn btn-outline-light w-100 d-flex align-items-center">
-                    <span class="bi bi-box-arrow-right" aria-hidden="true"></span> Log Out
-                </button>
-            </NavLink>
+            <button class="btn btn-outline-light w-100 d-flex align-items-center gap-2"
+                    @onclick="Logout">
+                <span class="bi bi-box-arrow-right" aria-hidden="true"></span> Log Out
+            </button>
         </div>
     </div>
 </div>
@@ -52,6 +55,11 @@
 @code {
     private GetUserDTO? _sessionUser;
 
+    private void Logout()
+    {
+        UserService.Logout();
+        NavigationManager.NavigateTo("/login", forceLoad: true);
+    }
     protected override void OnInitialized()
     {
         _sessionUser = SessionRepository.GetCurrentSessionUser();
