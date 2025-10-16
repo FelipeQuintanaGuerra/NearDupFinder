@@ -26,11 +26,10 @@
         }
     </div>
 </div>
-<ErrorMessage Message="@_errorMessage"/>
 
 
 <Modal IsVisible="@_showModal" Title="Crear Usuario" ShowFooter="false" OnClose="CloseCreateUserModal">
-    <CreateUserForm OnSubmit="@OnUserCreate"/>
+    <ErrorMessage Message="@_errorMessage"/><CreateUserForm OnSubmit="@OnUserCreate"/>
 </Modal>
 
 @code {
