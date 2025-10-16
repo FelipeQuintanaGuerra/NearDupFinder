@@ -45,17 +45,18 @@
 <Modal IsVisible="@_showEditItemModal" Title="Editar item" ShowFooter="false" OnClose="CloseEditItemModal">
     <UpdateItem Item="@Item" OnSubmit="@OnItemUpdated"/>
 </Modal>
+<ErrorMessage Message="@_errorMessage"/>
 
 
 @code {
-    [Parameter] public ItemDTO Item { get; set; }
+    [Parameter] public required ItemDTO Item { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
     private List<ItemDTO> _items;
-    private string? errorMessage;
+    private string? _errorMessage;
 
 
 
-    private bool _showEditItemModal = false;
+    private bool _showEditItemModal;
 
     private void CloseEditItemModal() => _showEditItemModal = false;
 
@@ -69,7 +70,7 @@
         }
         catch(Exception ex)
         {
-            errorMessage = ex.Message;
+            _errorMessage = ex.Message;
         }
     }
     
