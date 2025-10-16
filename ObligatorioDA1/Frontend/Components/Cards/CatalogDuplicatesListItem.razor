@@ -1,9 +1,8 @@
 @using Domain
-@using Frontend.Components.Common
 @using Frontend.Components.Forms
 @using Services
-@inject NavigationManager navigationManager
-@inject CatalogService catalogService
+@inject NavigationManager NavigationManager
+@inject CatalogService CatalogService
 
 
 @if (Duplicate.IsDuplicate) 
@@ -23,11 +22,11 @@
 <ConfirmDuplicate Duplicate="@Duplicate" IsVisible="@_showModal" OnClose="@CloseModal" OnConfirm="@HandleConfirmDuplicate" />
 
 @code {
-    [Parameter] public Duplicate Duplicate { get; set; }
+    [Parameter] public required Duplicate Duplicate { get; set; }
     [Parameter] public EventCallback<Duplicate> OnConfirmDuplicate { get; set; }
     [Parameter] public EventCallback<Duplicate> OnRejectDuplicate { get; set; }
 
-    private bool _showModal = false;
+    private bool _showModal;
 
     private void CloseModal() => _showModal = false;
 
@@ -36,14 +35,14 @@
         if (isDuplicate)
         {
             Duplicate.IsDuplicate = false;
-            catalogService.CheckClusters(Duplicate.Item1, Duplicate.Item2, Duplicate.Item1.Catalog);
-            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            CatalogService.CheckClusters(Duplicate.Item1, Duplicate.Item2, Duplicate.Item1.Catalog);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
             await OnConfirmDuplicate.InvokeAsync(Duplicate);
         }   
         else
         {
             Duplicate.IsDuplicate = false;
-            navigationManager.NavigateTo(navigationManager.Uri, forceLoad: true);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
             await OnRejectDuplicate.InvokeAsync(Duplicate);
         }
 
