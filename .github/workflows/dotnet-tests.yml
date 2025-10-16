@@ -27,12 +27,16 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      - name: Restore
-        run: dotnet restore
+      - name: Restore dependencies
+        run: dotnet restore ObligatorioDA1/ObligatorioDA1.csproj
 
       - name: Build
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build ObligatorioDA1/ObligatorioDA1.csproj --no-restore --configuration Release
 
+      - name: Run tests
+        run: dotnet test ObligatorioDA1/ObligatorioDA1.csproj --no-build --configuration Release --settings ./runsettings --logger "trx;LogFileName=test_results.trx"
+  
+  
   test:
     name: Test
     needs: build
