@@ -1,6 +1,12 @@
 @page "/catalog"
 
+@using DTOs
 @using Frontend.Components.Cards
+@using Repositories
+@using Services
+@inject NavigationManager NavigationManager
+@inject UserService UserService
+@inject SessionRepository SessionRepository
 
 <div class="container ">
     <h2 class="text-left my-3 fw-bold">
@@ -16,4 +22,27 @@
 </div>
 
 @code
-{}
+{
+    private GetUserDTO _user = new();
+
+    protected override void OnInitialized()
+    {
+        if (!UserService.UserLoggedIn())
+        {
+            NavigationManager.NavigateTo("/login");
+        }
+        else
+        {
+            var sessionUser = SessionRepository.GetCurrentSessionUser();
+
+            if (sessionUser == null || string.IsNullOrEmpty(sessionUser.Mail))
+            {
+                NavigationManager.NavigateTo("/login");
+            }
+            else
+            {
+                _user = UserService.GetUserByMail(sessionUser.Mail);
+            }
+        }
+    }
+}

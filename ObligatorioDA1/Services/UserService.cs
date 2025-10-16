@@ -67,6 +67,9 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
+        ValidateName(dto.Name);
+        ValidateSurname(dto.Name);
+        ValidateDate(dto.BirthDate);
         
         user.Name = dto.Name;
         user.Surname = dto.Surname;
@@ -165,6 +168,38 @@ public class UserService
             throw new ArgumentException("La contraseña debe contener al menos un número.");
         if (!password.Any(c => !char.IsLetterOrDigit(c)))
             throw new ArgumentException("La contraseña debe contener al menos un carácter especial.");
+    }
+
+    private void ValidateSurname(string surname)
+    {
+        if (IsEmpty(surname))
+            throw new NullReferenceException("El apellido no puede estar vacío.");
+        if (!IsLetterOnly(surname))
+            throw new ArgumentException("El apellido solo puede contener letras.");
+    }
+    private void ValidateName(string name)
+    {
+        if (IsEmpty(name))
+            throw new NullReferenceException("El nombre no puede estar vacío.");
+        if (!IsLetterOnly(name))
+            throw new ArgumentException("El nombre solo puede contener letras.");
+    }
+    public bool IsEmpty(string String)
+    {
+        return string.IsNullOrEmpty(String);
+    }
+    public bool IsLetterOnly(string String)
+    {
+        return String.All(char.IsLetter);
+    }
+    
+    private static void ValidateDate(DateTime birthDate)
+    {
+        if (birthDate > DateTime.Now)
+            throw new ArgumentException("La fecha no puede ser posterior a la actual");
+        var oldestDate = new DateTime(1900, 1, 1);
+        if(birthDate < oldestDate)
+            throw new ArgumentException("La fecha no puede ser menor al 1/1/1900.");
     }
 
 }

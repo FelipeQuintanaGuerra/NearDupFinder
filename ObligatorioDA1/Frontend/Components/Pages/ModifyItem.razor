@@ -1,9 +1,12 @@
 @page "/modifyItem/{itemId}/{catalogTitle?}"
 @using DTOs
+@using Repositories
 @using Services
 
 @inject NavigationManager NavigationManager
 @inject ItemService ItemService
+@inject UserService UserService
+@inject SessionRepository SessionRepository
 
 <h3>Modificar Item</h3>
 
@@ -42,7 +45,29 @@
     [Parameter] public string CatalogTitle { get; set; } = "";
     private string _error = "";
     private ItemDTO _itemDto = new ItemDTO();
+    private GetUserDTO _user = new();
 
+    protected override void OnInitialized()
+    {
+        if (!UserService.UserLoggedIn())
+        {
+            NavigationManager.NavigateTo("/login");
+        }
+        else
+        {
+            var sessionUser = SessionRepository.GetCurrentSessionUser();
+
+            if (sessionUser == null || string.IsNullOrEmpty(sessionUser.Mail))
+            {
+                NavigationManager.NavigateTo("/login");
+            }
+            else
+            {
+                _user = UserService.GetUserByMail(sessionUser.Mail);
+            }
+        }
+    }
+    
     public void ManageUpdate()
     {
         try

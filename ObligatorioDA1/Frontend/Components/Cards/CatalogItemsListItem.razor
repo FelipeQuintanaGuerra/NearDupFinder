@@ -82,9 +82,9 @@
             NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
 
         }
-        catch (Exception exception)
+        catch (Exception ex)
         {
-            Console.WriteLine(exception.Message);
+            _errorMessage = ex.Message;
         }
     }
 

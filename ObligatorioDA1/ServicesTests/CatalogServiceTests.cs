@@ -180,4 +180,91 @@ public class CatalogServiceTests
         var allCatalogs = _catalogRepository.GetAll();
         Assert.AreEqual(0, allCatalogs.Count, "El repositorio debería quedar vacío después de llamar a Clear().");
     }
+        [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CatalogService_GetCatalogDuplicates_CatalogNotFoundThrowsException()
+    {
+        // Act
+        catalogService.GetCatalogDuplicates("Inexistente");
+    }
+
+    [TestMethod]
+    public void CatalogService_GetCatalogDuplicates_ReturnsDuplicatesCorrectly()
+    {
+        // Arrange
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var duplicate1 = new Duplicate(_item1, _item2);
+        var duplicate2 = new Duplicate(_item1, _item2);
+        catalog.Duplicates.Add(duplicate1);
+        catalog.Duplicates.Add(duplicate2);
+        _catalogRepository.Add(catalog);
+
+        // Act
+        var result = catalogService.GetCatalogDuplicates(catalog.Title);
+
+        // Assert
+        Assert.AreEqual(2, result.Count);
+        Assert.AreSame(duplicate1, result[0]);
+        Assert.AreSame(duplicate2, result[1]);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void CatalogService_GetCatalogClusters_CatalogNotFoundThrowsException()
+    {
+        // Act
+        catalogService.GetCatalogClusters("Inexistente");
+    }
+
+    [TestMethod]
+    public void CatalogService_GetCatalogClusters_ReturnsClustersCorrectly()
+    {
+        var cluster1 = new Cluster(new List<Item>(){_item1, _item2});
+        var cluster2 = new Cluster(new List<Item>(){_item1, _item1});
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        catalog._clusters.Add(cluster1);
+        catalog._clusters.Add(cluster2);
+        _catalogRepository.Add(catalog);
+
+        var result = catalogService.GetCatalogClusters(catalog.Title);
+
+        Assert.AreEqual(2, result.Count);
+        Assert.AreSame(cluster1, result[0]);
+        Assert.AreSame(cluster2, result[1]);
+    }
+
+    [TestMethod]
+    public void CatalogService_CheckClusters_AddsItemToExistingCluster()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+        var cluster = new Cluster(new List<Item> { item1 });
+        catalog._clusters.Add(cluster);
+        _catalogRepository.Add(catalog);
+
+        catalogService.CheckClusters(item1, item2, catalog);
+
+        Assert.IsTrue(cluster.Members.Contains(item2),
+            "El item2 debería haberse agregado al cluster existente.");
+        Assert.AreEqual(1, catalog._clusters.Count,
+            "No debería haberse creado un nuevo cluster.");
+    }
+
+    [TestMethod]
+    public void CatalogService_CheckClusters_CreatesNewClusterIfNoMatchFound()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+        _catalogRepository.Add(catalog);
+
+        catalogService.CheckClusters(item1, item2, catalog);
+
+        Assert.AreEqual(1, catalog._clusters.Count,
+            "Debería haberse creado un nuevo cluster.");
+        Assert.IsTrue(catalog._clusters[0].Members.Contains(item1));
+        Assert.IsTrue(catalog._clusters[0].Members.Contains(item2));
+    }
 }
+

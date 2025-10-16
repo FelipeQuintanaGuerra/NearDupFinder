@@ -36,10 +36,10 @@ public class DuplicateDetector
         int brandEq = AreEqual(item1.Brand, item2.Brand) ? 1 : 0;
         int modelEq = AreEqual(item1.Model, item2.Model) ? 1 : 0;
 
-        double score = 0.45 * jaccardTitle
-                       + 0.35 * jaccardDescription
-                       + 0.10 * brandEq
-                       + 0.10 * modelEq;
+        double score = Math.Round((0.45 * jaccardTitle
+                                   + 0.35 * jaccardDescription
+                                   + 0.10 * brandEq
+                                   + 0.10 * modelEq), 3);
 
         string level = score >= 0.75 ? "DUPLICADO SUGERIDO"
             : score >= 0.60 ? "POSIBLE DUPLICADO"

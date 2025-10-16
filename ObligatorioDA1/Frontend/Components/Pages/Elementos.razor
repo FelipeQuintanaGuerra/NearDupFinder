@@ -1,11 +1,15 @@
-@page "/prueba"
-@page "/prueba/{catalogTitle?}"
+@page "/elementos"
+@page "/elementos/{catalogTitle?}"
 @using DTOs
 @using Services
 @using Frontend.Components.Cards
 @using Frontend.Components.Common
+@using Repositories
 @inject CatalogService CatalogService
 @inject ItemService ItemService
+@inject NavigationManager NavigationManager
+@inject UserService UserService
+@inject SessionRepository SessionRepository
 
 <PageTitle>Items de Catalogo</PageTitle>
 <div class="container ">
@@ -31,6 +35,7 @@
     private string? _errorMessage;
     public CatalogDTO? Catalog;
 
+    private GetUserDTO _user = new();
     [Parameter]public string? CatalogTitle { 
         get => _catalogTitle;
         set
@@ -43,13 +48,32 @@
         } 
     }
     private string? _catalogTitle;
+
     protected override void OnInitialized()
     {
+        if (!UserService.UserLoggedIn())
+        {
+            NavigationManager.NavigateTo("/login");
+        }
+        else
+        {
+            var sessionUser = SessionRepository.GetCurrentSessionUser();
+
+            if (sessionUser == null || string.IsNullOrEmpty(sessionUser.Mail))
+            {
+                NavigationManager.NavigateTo("/login");
+            }
+            else
+            {
+                _user = UserService.GetUserByMail(sessionUser.Mail);
+            }
+        }
         if (!string.IsNullOrEmpty(_catalogTitle))
         {
             Catalog = CatalogService.GetCatalogByTitle(_catalogTitle);
         }
-    }    
+    }
+     
     private void UpdateItemsByCatalog()
     {
         if (string.IsNullOrEmpty(CatalogTitle))
