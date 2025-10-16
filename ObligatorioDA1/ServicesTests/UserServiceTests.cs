@@ -133,8 +133,8 @@ public class UserServiceTests
     {
         var dto = new UpdateUserDTO
         {
-            Name = "Felipe2",
-            Surname = "Quintana2",
+            Name = "FelipeN",
+            Surname = "QuintanaN",
             Mail = "felipe@update.com",
             BirthDate = new DateTime(1999, 1, 1)
         };
