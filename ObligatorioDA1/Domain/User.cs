@@ -101,13 +101,11 @@ public class User
         return String.All(char.IsLetter);
     }
     
-    //Funciones auxiliares BirthDate
     public string BirthDateToString(DateTime date)
     {
         return date.ToString("M-d-yyyy");
     }
     
-    //Funciones auxiliares Password
     public static string HashPassword(string password, string salt)
     {
         var saltBytes = Convert.FromBase64String(salt);
