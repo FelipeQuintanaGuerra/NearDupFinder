@@ -117,7 +117,7 @@ public class UserService
             throw new ArgumentException("Contraseña actual incorreta");
         }
         ValidatePassword(newPassword);
-        if (newPassword == user.Password)
+        if (User.HashPassword(newPassword, user.Salt) == user.Password)
         {
             throw new ArgumentException("La contraseña debe ser distinta a la anterior");
         }

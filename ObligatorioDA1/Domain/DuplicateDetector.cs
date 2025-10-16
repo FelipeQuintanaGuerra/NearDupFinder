@@ -63,7 +63,6 @@ public class DuplicateDetector
         if (text == "") return string.Empty;
         var normalizedString = text.Normalize(NormalizationForm.FormD);
         var stringBuilder = new StringBuilder();
-
         foreach (var c in normalizedString)
         {
             var unicodeCategory = CharUnicodeInfo.GetUnicodeCategory(c);
@@ -75,7 +74,6 @@ public class DuplicateDetector
     }
     public static string Normalize(string input)
     {
-        if (input == null) return string.Empty;
         return RemoveAccents(input.ToLower().Trim());
     }
     

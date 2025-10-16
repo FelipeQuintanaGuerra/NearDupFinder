@@ -241,10 +241,39 @@ public class CatalogServiceTests
 
         catalogService.CheckClusters(item1, item2, catalog);
 
-        Assert.IsTrue(cluster.Members.Contains(item2),
-            "El item2 debería haberse agregado al cluster existente.");
-        Assert.AreEqual(1, catalog._clusters.Count,
-            "No debería haberse creado un nuevo cluster.");
+        Assert.IsTrue(cluster.Members.Contains(item2));
+        Assert.AreEqual(1, catalog._clusters.Count);
+    }
+
+    [TestMethod]
+    public void CatalogService_CheckClusters_AddsItemToExistingClusterInverted()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+        var cluster = new Cluster(new List<Item> { item1 });
+        catalog._clusters.Add(cluster);
+        _catalogRepository.Add(catalog);
+
+        catalogService.CheckClusters(item2, item1, catalog);
+
+        Assert.IsTrue(cluster.Members.Contains(item2));
+        Assert.AreEqual(1, catalog._clusters.Count);
+    }
+
+    [TestMethod]
+    public void CatalogService_CheckClusters_BothItemsInCluster()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+        var cluster = new Cluster(new List<Item> { item1, item2 });
+        catalog._clusters.Add(cluster);
+        _catalogRepository.Add(catalog);
+
+        catalogService.CheckClusters(item2, item1, catalog);
+
+        Assert.AreEqual(1, catalog._clusters.Count);
     }
 
     [TestMethod]
@@ -257,10 +286,32 @@ public class CatalogServiceTests
 
         catalogService.CheckClusters(item1, item2, catalog);
 
-        Assert.AreEqual(1, catalog._clusters.Count,
-            "Debería haberse creado un nuevo cluster.");
+        Assert.AreEqual(1, catalog._clusters.Count);
         Assert.IsTrue(catalog._clusters[0].Members.Contains(item1));
         Assert.IsTrue(catalog._clusters[0].Members.Contains(item2));
     }
+    [TestMethod]
+    public void ToEntityFromCatalogDTO_WithItems_AddsAllItemsToCatalog()
+    {
+        var catalog = new Catalog("Test Catalog", "Test Description");
+
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+
+        var dto = new CatalogDTO
+        {
+            Title = "Test Catalog",
+            Description = "Test Description",
+            Items = new List<Item> { item1, item2 }
+        };
+
+        var resultCatalog = catalogService.ToEntityFromCatalogDTO(dto);
+
+        Assert.AreEqual(dto.Title, resultCatalog.Title);
+        Assert.AreEqual(dto.Description, resultCatalog.Description);
+        Assert.AreEqual(2, resultCatalog.Items.Count);
+        CollectionAssert.AreEquivalent(dto.Items.ToList(), resultCatalog.Items.ToList());
+    }
+
 }
 

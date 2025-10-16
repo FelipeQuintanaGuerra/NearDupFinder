@@ -236,6 +236,7 @@ public class UserServiceTests
         _userService.ChangePassword(oldPassword, newPassword, _user.Mail);
         Assert.IsTrue(_user.VerifyPassword(newPassword));
     }
+
     [TestMethod]
     public void ChangePasswordThrowsExceptionWhenNewPasswordIsOldPassword()
     {
