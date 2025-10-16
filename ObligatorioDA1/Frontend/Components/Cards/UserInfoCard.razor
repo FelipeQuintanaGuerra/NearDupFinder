@@ -26,8 +26,8 @@
 </div>
 
 <Modal IsVisible="@_showModal" Title="EditUser" ShowFooter="false" OnClose="CloseModal">
-    <UserEditInfo SessionUser="@User" OnSubmit="@OnUserUpdated"/>
     <ErrorMessage Message="@_errorMessage"/>
+    <UserEditInfo SessionUser="@User" OnSubmit="@OnUserUpdated"/>
 </Modal>
 
 <Modal IsVisible="@_showChangePasswordModal" Title="Cambiar contraseña" ShowFooter="false">

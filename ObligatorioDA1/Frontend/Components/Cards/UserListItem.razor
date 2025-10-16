@@ -43,12 +43,12 @@
     }
 
 </div>
-<ErrorMessage Message="@_message"/>
 <ErrorMessage SuccessMessage="@_successMessage"/>
 
 
 
 <Modal IsVisible="@_showEditUserModal" Title="Editar Usuario" ShowFooter="false" OnClose="CloseEditUserModal">
+    <ErrorMessage Message="@_message"/>
     <UserEditInfo SessionUser="@User" OnSubmit="@OnUserUpdated"/>
 </Modal>
 
@@ -70,9 +70,17 @@
 
     private void OnUserUpdated(UpdateUserDTO updatedUser)
     {
-        UserService.UpdateUser(updatedUser, updatedUser.Mail);
-        NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
-        CloseEditUserModal();
+        try
+        {
+            UserService.UpdateUser(updatedUser, updatedUser.Mail);
+            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
+            CloseEditUserModal();
+        }
+        catch (Exception ex)
+        {
+            _message = ex.Message;
+        }
+
     }
 
     private async Task ResetUserPassword(string mail)
@@ -104,8 +112,6 @@
             _message = ex.Message;
             await Task.Delay(2500);
             NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
-
         }
-
     }
 }
