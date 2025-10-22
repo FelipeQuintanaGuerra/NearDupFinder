@@ -19,6 +19,11 @@ public class CatalogService
     public CatalogService(CatalogRepository catalogRepository,AuditLogger _auditLogger)
     {
         ValidateRepository(catalogRepository);
+        if (_auditLogger == null)
+        {
+            throw new ArgumentNullException(nameof(_auditLogger),"AuditLogger must not be null");
+        }
+
         _catalogRepository = catalogRepository;
     }
 
