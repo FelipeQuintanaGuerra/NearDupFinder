@@ -1,5 +1,6 @@
 using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 using Services;
 
@@ -14,12 +15,22 @@ public class CatalogServiceTests
     private Catalog _catalog;
     private Item _item1;
     private Item _item2;
+    private UserProvider _userProvider;
+    private AuditLogger _auditLogger;
+    private LogUserDTO _user;
 
     [TestInitialize]
     public void SetUp()
     {
+        _user = new LogUserDTO()
+        {
+            Name="UserName",
+            Role = UserRoles.Both
+        };
+        _userProvider = new UserProvider(_user);
+        _auditLogger = new AuditLogger(_userProvider);
         _catalogRepository = new CatalogRepository();
-        catalogService = new CatalogService(_catalogRepository);
+        catalogService = new CatalogService(_catalogRepository,_auditLogger);
 
         catalogDTO = new CatalogDTO { Title = "CatalogoTitle", Description = "Desc" };
 
@@ -31,7 +42,7 @@ public class CatalogServiceTests
     }
 
     [TestMethod]
-    public void CatalogService_GetInitializedWithRepositoryCorrectly()
+    public void CatalogService_GetInitializedWithRepositoryAndAuditLoggerCorrectly()
     {
         Assert.IsNotNull(catalogService);
     }
