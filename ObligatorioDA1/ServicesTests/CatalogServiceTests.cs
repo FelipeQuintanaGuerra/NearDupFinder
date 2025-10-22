@@ -51,7 +51,7 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_NullRepositoryThrowsException()
     {
-        catalogService = new CatalogService(null);
+        catalogService = new CatalogService(null,_auditLogger);
     }
 
     [TestMethod]

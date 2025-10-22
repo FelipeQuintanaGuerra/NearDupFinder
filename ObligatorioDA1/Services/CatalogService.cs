@@ -1,5 +1,6 @@
 using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 
 namespace Services;
@@ -15,7 +16,7 @@ public class CatalogService
         return true;
     }
 
-    public CatalogService(CatalogRepository catalogRepository)
+    public CatalogService(CatalogRepository catalogRepository,AuditLogger _auditLogger)
     {
         ValidateRepository(catalogRepository);
         _catalogRepository = catalogRepository;
