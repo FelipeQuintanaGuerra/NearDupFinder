@@ -324,5 +324,11 @@ public class CatalogServiceTests
         CollectionAssert.AreEquivalent(dto.Items.ToList(), resultCatalog.Items.ToList());
     }
 
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void CatalogService_NullAuditLoggerThrowsException()
+    {
+        catalogService = new CatalogService(_catalogRepository,null);
+    }
 }
 
