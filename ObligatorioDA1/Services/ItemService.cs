@@ -17,21 +17,36 @@ public class ItemService
     
     public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository,AuditLogger auditLogger)
     {
-        if (itemRepository == null)
-        {
-            throw new ArgumentNullException(nameof(itemRepository), "Item repository cannot be null");
-        }
-        if (catalogRepository == null)
-        {
-            throw new ArgumentNullException(nameof(catalogRepository), "Catalog repository cannot be null");
-        }
+        ValidateItemRepository(itemRepository);
+        ValidateCatalogRepository(catalogRepository);
+        ValidateAuditLogger(auditLogger);
+
+        _itemRepository = itemRepository;
+        _catalogRepository = catalogRepository;
+    }
+
+    private static void ValidateAuditLogger(AuditLogger auditLogger)
+    {
         if (auditLogger == null)
         {
             throw new ArgumentNullException(nameof(auditLogger), "Audit logger cannot be null");
         }
+    }
 
-        _itemRepository = itemRepository;
-        _catalogRepository = catalogRepository;
+    private static void ValidateCatalogRepository(CatalogRepository catalogRepository)
+    {
+        if (catalogRepository == null)
+        {
+            throw new ArgumentNullException(nameof(catalogRepository), "Catalog repository cannot be null");
+        }
+    }
+
+    private static void ValidateItemRepository(ItemRepository itemRepository)
+    {
+        if (itemRepository == null)
+        {
+            throw new ArgumentNullException(nameof(itemRepository), "Item repository cannot be null");
+        }
     }
 
 

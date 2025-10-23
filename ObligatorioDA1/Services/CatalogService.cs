@@ -17,19 +17,23 @@ public class CatalogService
         return true;
     }
 
-    public CatalogService(CatalogRepository catalogRepository,AuditLogger _auditLogger)
+    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger)
     {
         ValidateRepository(catalogRepository);
+        ValidateAuditLogger(auditLogger);
+        _catalogRepository = catalogRepository;
+        _auditLogger = auditLogger;
+    }
+
+    private static void ValidateAuditLogger(AuditLogger _auditLogger)
+    {
         if (_auditLogger == null)
         {
             throw new ArgumentNullException(nameof(_auditLogger),"AuditLogger must not be null");
         }
-
-        _catalogRepository = catalogRepository;
-        this._auditLogger = _auditLogger;
     }
 
-    
+
     public List<CatalogDTO> GetAllCatalogs()
     {
         List<CatalogDTO> catalogDTOs = new List<CatalogDTO>();
