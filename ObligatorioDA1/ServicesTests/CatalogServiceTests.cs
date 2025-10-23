@@ -330,5 +330,15 @@ public class CatalogServiceTests
     {
         catalogService = new CatalogService(_catalogRepository,null);
     }
+    
+    [TestMethod]
+    public void CatalogService_AddCatalog_LogsCorrectly()
+    {
+        catalogService.AddCatalog(catalogDTO);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Alta de catalogo"));
+    }
 }
 
