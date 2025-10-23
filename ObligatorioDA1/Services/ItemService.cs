@@ -4,6 +4,7 @@ using DTOs;
 using Repositories;
 using CsvHelper;
 using CsvHelper.Configuration;
+using Logging;
 
 
 namespace Services;
@@ -14,8 +15,13 @@ public class ItemService
     private readonly CatalogRepository _catalogRepository;
 
     
-    public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository)
+    public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository,AuditLogger auditLogger)
     {
+        if (itemRepository == null)
+        {
+            throw new ArgumentNullException(nameof(itemRepository), "Item repository cannot be null");
+        }
+
         _itemRepository = itemRepository;
         _catalogRepository = catalogRepository;
     }
