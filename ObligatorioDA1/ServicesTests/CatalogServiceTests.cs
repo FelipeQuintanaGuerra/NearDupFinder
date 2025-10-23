@@ -363,5 +363,25 @@ public class CatalogServiceTests
         Assert.IsTrue(logs[1].Contains("Eliminacion de catalogo"));
         Assert.IsTrue(logs[1].Contains(catalogDTO.Title));
     }
+    
+    [TestMethod]
+    public void CatalogService_UpdateCatalog_LogsCorrectly()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        CatalogDTO updateCatalog = new CatalogDTO()
+        {
+            Title = "New Catalog Name",
+            Description = "New Description",
+        };
+        catalogService.UpdateCatalog(catalogDTO.Title, updateCatalog);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Actualizacion de catalogo"));
+        Assert.IsTrue(logs[1].Contains(catalogDTO.Title));
+        Assert.IsTrue(logs[1].Contains(updateCatalog.Title));
+        Assert.IsTrue(logs[1].Contains(catalogDTO.Description));
+        Assert.IsTrue(logs[1].Contains(updateCatalog.Description));
+    }
 }
 
