@@ -21,10 +21,13 @@ public class ItemService
         {
             throw new ArgumentNullException(nameof(itemRepository), "Item repository cannot be null");
         }
-
         if (catalogRepository == null)
         {
             throw new ArgumentNullException(nameof(catalogRepository), "Catalog repository cannot be null");
+        }
+        if (auditLogger == null)
+        {
+            throw new ArgumentNullException(nameof(auditLogger), "Audit logger cannot be null");
         }
 
         _itemRepository = itemRepository;
