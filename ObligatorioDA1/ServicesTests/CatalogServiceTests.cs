@@ -361,7 +361,7 @@ public class CatalogServiceTests
         var logs = _auditLogger.GetLogs();
         Assert.AreEqual(2,logs.Count);
         Assert.IsTrue(logs[1].Contains("Eliminacion de catalogo"));
-        Assert.IsTrue(logs[0].Contains(catalogDTO.Title));
+        Assert.IsTrue(logs[1].Contains(catalogDTO.Title));
     }
 }
 

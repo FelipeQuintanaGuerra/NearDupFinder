@@ -50,6 +50,7 @@ public class CatalogService
     public void DeleteCatalog(String title)
     {
         _catalogRepository.DeleteCatalogByTitle(title);
+        _auditLogger.Log("Eliminacion de catalogo","Titulo: " + title);
     }
 
     public static bool ValidateCatalogDTO(CatalogDTO catalogDTO)
