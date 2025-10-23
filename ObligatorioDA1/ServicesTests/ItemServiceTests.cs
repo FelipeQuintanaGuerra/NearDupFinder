@@ -1,5 +1,6 @@
 using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 using Services;
 
@@ -13,13 +14,23 @@ public class ItemServiceTests
     private ItemService _itemService;
     private Item _item;
     private Catalog _catalog;
+    private UserProvider _userProvider;
+    private AuditLogger _auditLogger;
+    private LogUserDTO _user;
 
     [TestInitialize]
     public void Initialize()
     {
+        _user = new LogUserDTO()
+        {
+            Name="UserName",
+            Role = UserRoles.Both
+        };
+        _userProvider = new UserProvider(_user);
+        _auditLogger = new AuditLogger(_userProvider);
         _itemRepository = new ItemRepository();
         _catalogRepository = new CatalogRepository();
-        _itemService = new ItemService(_itemRepository, _catalogRepository);
+        _itemService = new ItemService(_itemRepository, _catalogRepository,_auditLogger);
         _catalog = new Catalog("Titulo", "Descripcion");
         _itemRepository.Clear();
         _item = new Item(
@@ -296,5 +307,12 @@ public class ItemServiceTests
         };
 
         _itemService.UpdateItem(dto, _item.Id);
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void ItemService_NullItemRepositoryThrowsException()
+    {
+        _itemService = new ItemService(null,_catalogRepository,_auditLogger);
     }
 }
