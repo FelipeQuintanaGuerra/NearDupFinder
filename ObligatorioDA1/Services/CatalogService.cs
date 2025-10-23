@@ -81,7 +81,7 @@ public class CatalogService
     {
         Catalog catalog = ToEntityFromCatalogDTO(catalogDTO);
         _catalogRepository.Add(catalog);
-        _auditLogger.Log("Alta de catalogo","Titulo: " + catalogDTO.Title + "Descripcion: " + catalogDTO.Description);
+        _auditLogger.Log("Alta de catalogo","Titulo: " + catalogDTO.Title + " | Descripcion: " + catalogDTO.Description);
     }
     
     public CatalogDTO? GetCatalogByTitle(string title)

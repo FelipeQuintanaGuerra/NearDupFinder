@@ -17,12 +17,12 @@ public class AuditLogger
         _userProvider = userProvider;
     }
 
-    public void Log(string action,string affectedEntity)
+    public void Log(string action,string detail)
     {
         LogUserDTO userDTO = _userProvider.GetUser();
         string timestamp = DateTime.UtcNow.ToString("o");
         string role = GetStringRoles(userDTO);
-        string entry = $"[{timestamp}] Usuario: {userDTO.Name} | Roles: {role} | Operacion: {action} | {affectedEntity}";
+        string entry = $"[{timestamp}] Usuario: {userDTO.Name} | Roles: {role} | Operacion: {action} | {detail}";
         _logs.Add(entry);
     }
 
