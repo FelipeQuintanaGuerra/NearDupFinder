@@ -340,5 +340,16 @@ public class CatalogServiceTests
         Assert.AreEqual(1,logs.Count);
         Assert.IsTrue(logs[0].Contains("Alta de catalogo"));
     }
+    
+    [TestMethod]
+    public void CatalogService_AddCatalog_LogsInCorrectFormat()
+    {
+        catalogService.AddCatalog(catalogDTO);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains(catalogDTO.Title));
+        Assert.IsTrue(logs[0].Contains(catalogDTO.Description));
+    }
 }
 
