@@ -322,4 +322,11 @@ public class ItemServiceTests
     {
         _itemService = new ItemService(_itemRepository,null,_auditLogger);
     }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void ItemService_NullAuditLoggerThrowsException()
+    {
+        _itemService = new ItemService(_itemRepository,_catalogRepository,null);
+    }
 }
