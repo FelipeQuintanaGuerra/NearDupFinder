@@ -8,6 +8,7 @@ namespace Services;
 public class CatalogService
 {
     private readonly CatalogRepository _catalogRepository;
+    private readonly AuditLogger _auditLogger;
 
     private static bool ValidateRepository(CatalogRepository repository)
     {
@@ -25,6 +26,7 @@ public class CatalogService
         }
 
         _catalogRepository = catalogRepository;
+        this._auditLogger = _auditLogger;
     }
 
     
@@ -78,6 +80,7 @@ public class CatalogService
     {
         Catalog catalog = ToEntityFromCatalogDTO(catalogDTO);
         _catalogRepository.Add(catalog);
+        _auditLogger.Log("Alta de catalogo","");
     }
     
     public CatalogDTO? GetCatalogByTitle(string title)
