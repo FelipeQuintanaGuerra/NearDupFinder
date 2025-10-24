@@ -22,6 +22,11 @@ public class UserService
             throw new ArgumentNullException(nameof(sessionRepository),"Session repository is null");
         }
 
+        if (auditLogger == null)
+        {
+            throw new ArgumentNullException(nameof(auditLogger), "Audit logger is null");
+        }
+
         _userRepository = userRepository;
         _sessionRepository = sessionRepository;
     }
