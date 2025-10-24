@@ -1,5 +1,6 @@
 using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 using Services;
 using Utils;
@@ -13,13 +14,23 @@ public class UserServiceTests
     private UserService _userService;
     private SessionRepository _sessionRepository;
     private User _user;
+    private UserProvider _userProvider;
+    private AuditLogger _auditLogger;
+    private LogUserDTO _logUserDTO;
 
     [TestInitialize]
     public void Initialize()
     {
+        _logUserDTO = new LogUserDTO()
+        {
+            Name="UserName",
+            Role = UserRoles.Both
+        };
+        _userProvider = new UserProvider(_logUserDTO);
+        _auditLogger = new AuditLogger(_userProvider);
         _userRepository = new UserRepository();
         _sessionRepository = new SessionRepository();
-        _userService = new UserService(_userRepository, _sessionRepository);
+        _userService = new UserService(_userRepository, _sessionRepository,_auditLogger);
 
         _userRepository.Clear();
         _user = new User(
@@ -278,5 +289,12 @@ public class UserServiceTests
         Assert.AreEqual(currentUser.Mail, "felipe@test.com");
         _userService.Logout();
         Assert.IsNull(_sessionRepository.GetCurrentSessionUser());
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void UserService_NullUserRepositoryThrowsException()
+    {
+        _userService = new UserService(null,_sessionRepository,_auditLogger);
     }
 }
