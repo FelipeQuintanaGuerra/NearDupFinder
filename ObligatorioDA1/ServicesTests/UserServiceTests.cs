@@ -304,4 +304,11 @@ public class UserServiceTests
     {
         _userService = new UserService(_userRepository,null,_auditLogger);
     }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void UserService_NullAuditLoggerThrowsException()
+    {
+        _userService = new UserService(_userRepository,_sessionRepository,null);
+    }
 }
