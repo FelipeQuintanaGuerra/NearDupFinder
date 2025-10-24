@@ -14,26 +14,38 @@ public class UserService
     
     public UserService(UserRepository userRepository, SessionRepository sessionRepository,AuditLogger auditLogger)
     {
-        if (userRepository == null)
-        {
-            throw new ArgumentNullException(nameof(userRepository),"User repository is null");
-        }
-
-        if (sessionRepository == null)
-        {
-            throw new ArgumentNullException(nameof(sessionRepository),"Session repository is null");
-        }
-
-        if (auditLogger == null)
-        {
-            throw new ArgumentNullException(nameof(auditLogger), "Audit logger is null");
-        }
-
+        ValidateUserRepository(userRepository);
+        ValidateSessionRepository(sessionRepository);
+        ValidateAuditLogger(auditLogger);
         _userRepository = userRepository;
         _sessionRepository = sessionRepository;
         _auditLogger = auditLogger;
     }
-    
+
+    private static void ValidateAuditLogger(AuditLogger auditLogger)
+    {
+        if (auditLogger == null)
+        {
+            throw new ArgumentNullException(nameof(auditLogger), "Audit logger is null");
+        }
+    }
+
+    private static void ValidateSessionRepository(SessionRepository sessionRepository)
+    {
+        if (sessionRepository == null)
+        {
+            throw new ArgumentNullException(nameof(sessionRepository),"Session repository is null");
+        }
+    }
+
+    private static void ValidateUserRepository(UserRepository userRepository)
+    {
+        if (userRepository == null)
+        {
+            throw new ArgumentNullException(nameof(userRepository),"User repository is null");
+        }
+    }
+
     public GetUserDTO Login(LoginDTO dto)
     {
         var user = _userRepository.GetUserByMail(dto.Mail);
