@@ -1,5 +1,6 @@
 ﻿using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 using Utils;
 
@@ -9,8 +10,13 @@ public class UserService
 {
     private readonly UserRepository _userRepository;
     private readonly SessionRepository _sessionRepository;
-    public UserService(UserRepository userRepository, SessionRepository sessionRepository)
+    public UserService(UserRepository userRepository, SessionRepository sessionRepository,AuditLogger auditLogger)
     {
+        if (userRepository == null)
+        {
+            throw new ArgumentNullException(nameof(userRepository),"User repository is null");
+        }
+
         _userRepository = userRepository;
         _sessionRepository = sessionRepository;
     }
