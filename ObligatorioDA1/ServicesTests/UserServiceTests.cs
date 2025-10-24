@@ -311,4 +311,25 @@ public class UserServiceTests
     {
         _userService = new UserService(_userRepository,_sessionRepository,null);
     }
+    
+    [TestMethod]
+    public void UserService_CreateUser_LogsCorrectly()
+    {
+        CreateUserDTO _createUserDTO = new CreateUserDTO()
+        {
+            Name = "UserName",
+            Mail = "UserMail",
+            Surname = "UserSurName",
+            Role = 2
+        };
+        _userService.CreateUser(_createUserDTO);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Alta de usuario"));
+        Assert.IsTrue(logs[0].Contains(_createUserDTO.Name));
+        Assert.IsTrue(logs[0].Contains(_createUserDTO.Surname));
+        Assert.IsTrue(logs[0].Contains(_createUserDTO.Mail));
+        Assert.IsTrue(logs[0].Contains("Administrador del Sistema y Revisor de Catálogo"));
+    }
 }
