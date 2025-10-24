@@ -102,11 +102,15 @@ public class UserService
         ValidateName(dto.Name);
         ValidateSurname(dto.Surname);
         ValidateDate(dto.BirthDate);
+
+        string _logDetail = GenerateUpdateLogDetail(user,dto);
         
         user.Name = dto.Name;
         user.Surname = dto.Surname;
         user.Mail = dto.Mail;
         user.BirthDate = dto.BirthDate;
+        
+        _auditLogger.Log("Actualizacion de usuario",_logDetail);
 
         return new UpdateUserDTO
         {
@@ -116,6 +120,34 @@ public class UserService
             BirthDate = user.BirthDate
         };
     }
+
+    private string GenerateUpdateLogDetail(User user,UpdateUserDTO dto)
+    {
+        string result = "Usuario Editado: " + user.Mail;
+
+        if (user.Name != dto.Name)
+        {
+            result = result + " | Nombre anterior: " + user.Name + " | Nuevo nombre: " + dto.Name;
+        }
+
+        if (user.Surname != dto.Surname)
+        {
+            result = result + " | Apellido anterior: " + user.Surname + " | Nuevo apellido: " + dto.Surname;
+        }
+        
+        if (user.Mail != dto.Mail)
+        {
+            result = result + " | Mail anterior: " + user.Mail + " | Nuevo mail: " + dto.Mail;
+        }
+        
+        if (user.BirthDate != dto.BirthDate)
+        {
+            result = result + " | Fecha de Nacimiento anterior: " + user.BirthDate.ToString("dd/MM/yyyy") + " | Nueva Fecha de Nacimiento: " + dto.BirthDate.ToString("dd/MM/yyyy");
+        }
+
+        return result;
+    }
+
     public void CreateUser(CreateUserDTO dto)
     {
         var newUser = new User(

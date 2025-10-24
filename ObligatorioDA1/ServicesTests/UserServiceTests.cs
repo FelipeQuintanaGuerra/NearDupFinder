@@ -353,6 +353,6 @@ public class UserServiceTests
         Assert.IsTrue(logs[0].Contains(_userUpdate.Name));
         Assert.IsTrue(logs[0].Contains(_userUpdate.Surname));
         Assert.IsTrue(logs[0].Contains(_userUpdate.Mail));
-        Assert.IsTrue(logs[0].Contains("9/4/2005"));
+        Assert.IsTrue(logs[0].Contains("09/04/2005"));
     }
 }
