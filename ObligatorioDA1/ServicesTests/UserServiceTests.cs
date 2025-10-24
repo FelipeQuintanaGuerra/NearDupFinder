@@ -334,4 +334,25 @@ public class UserServiceTests
         Assert.IsTrue(logs[0].Contains(_createUserDTO.Mail));
         Assert.IsTrue(logs[0].Contains("Administrador del Sistema y Revisor de Catálogo"));
     }
+    
+    [TestMethod]
+    public void UserService_UpdateUser_LogsCorrectly()
+    {
+        UpdateUserDTO _userUpdate = new UpdateUserDTO()
+        {
+            Name = "UserName",
+            Mail = "UserMail@a.com",
+            Surname = "UserSurName",
+            BirthDate = new DateTime(2005,4,9),
+        };
+        _userService.UpdateUser(_userUpdate,_user.Mail);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Actualizacion de usuario"));
+        Assert.IsTrue(logs[0].Contains(_userUpdate.Name));
+        Assert.IsTrue(logs[0].Contains(_userUpdate.Surname));
+        Assert.IsTrue(logs[0].Contains(_userUpdate.Mail));
+        Assert.IsTrue(logs[0].Contains("9/4/2005"));
+    }
 }
