@@ -10,6 +10,8 @@ public class UserService
 {
     private readonly UserRepository _userRepository;
     private readonly SessionRepository _sessionRepository;
+    private readonly AuditLogger _auditLogger;
+    
     public UserService(UserRepository userRepository, SessionRepository sessionRepository,AuditLogger auditLogger)
     {
         if (userRepository == null)
@@ -29,6 +31,7 @@ public class UserService
 
         _userRepository = userRepository;
         _sessionRepository = sessionRepository;
+        _auditLogger = auditLogger;
     }
     
     public GetUserDTO Login(LoginDTO dto)
@@ -112,6 +115,10 @@ public class UserService
             dto.Role
         );
         _userRepository.Add(newUser);
+
+        LogUserDTO _logUserForRolesString = new LogUserDTO() { Role = (UserRoles)dto.Role};
+        string _rolesString = AuditLogger.GetStringRoles(_logUserForRolesString);
+        _auditLogger.Log("Alta de usuario","Nombre: " + dto.Name + " | Apellido: " + dto.Surname + " | Mail: " + dto.Mail + " | Rol: " + _rolesString);
     }
     
     public void DeleteUser(String mail)

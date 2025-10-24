@@ -318,9 +318,11 @@ public class UserServiceTests
         CreateUserDTO _createUserDTO = new CreateUserDTO()
         {
             Name = "UserName",
-            Mail = "UserMail",
+            Mail = "UserMail@a.com",
             Surname = "UserSurName",
-            Role = 2
+            Role = 2,
+            BirthDate = new DateTime(2005,4,9),
+            Password = "Password2.",
         };
         _userService.CreateUser(_createUserDTO);
 
