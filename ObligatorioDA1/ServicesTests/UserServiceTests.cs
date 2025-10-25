@@ -379,4 +379,15 @@ public class UserServiceTests
         Assert.IsTrue(logs[0].Contains("Reinicio de contraseña de usuario"));
         Assert.IsTrue(logs[0].Contains(_user.Mail));
     }
+    
+    [TestMethod]
+    public void UserService_ChangePassword_LogsCorrectly()
+    {
+        _userService.ChangePassword("Password2.","Password3.",_user.Mail);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Cambio de contraseña de usuario"));
+        Assert.IsTrue(logs[0].Contains(_user.Mail));
+    }
 }
