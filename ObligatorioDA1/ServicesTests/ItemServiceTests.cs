@@ -347,11 +347,11 @@ public class ItemServiceTests
         _itemService.DeleteItem(_itemDTO.Id);
 
         var logs = _auditLogger.GetLogs();
-        Assert.AreEqual(1,logs.Count);
-        Assert.IsTrue(logs[0].Contains("Eliminacion de item"));
-        Assert.IsTrue(logs[0].Contains(_itemDTO.Id));
-        Assert.IsTrue(logs[0].Contains(_itemDTO.Title));
-        Assert.IsTrue(logs[0].Contains(_itemDTO.Catalog.Title));
+        Assert.AreEqual(3,logs.Count);
+        Assert.IsTrue(logs[2].Contains("Eliminacion de item"));
+        Assert.IsTrue(logs[2].Contains(_itemDTO.Id));
+        Assert.IsTrue(logs[2].Contains(_itemDTO.Title));
+        Assert.IsTrue(logs[2].Contains(_itemDTO.Catalog.Title));
     }
     
     [TestMethod]

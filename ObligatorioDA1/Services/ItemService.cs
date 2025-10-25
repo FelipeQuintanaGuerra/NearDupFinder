@@ -139,7 +139,13 @@ public class ItemService
                 catalog.AddDuplicate(duplicate);
             }
         }
-
+        
+        _auditLogger.Log("Creacion de item","ID: " + dto.Id + " | Titulo: " + dto.Title + 
+                                            " | Marca: " + dto.Brand + " | Modelo: "+dto.Model + 
+                                            " | Descripcion: " + dto.Description + " | Categoria: " + dto.Category + 
+                                            " | Catalogo: " + dto.Catalog.Title );
+        
+        _auditLogger.Log("","");
         _itemRepository.Add(newItem);
     }
 
