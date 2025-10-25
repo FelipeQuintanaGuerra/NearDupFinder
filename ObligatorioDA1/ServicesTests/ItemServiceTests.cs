@@ -329,4 +329,17 @@ public class ItemServiceTests
     {
         _itemService = new ItemService(_itemRepository,_catalogRepository,null);
     }
+    
+    [TestMethod]
+    public void ItemService_DeleteItem_LogsCorrectly()
+    {
+        _itemService.DeleteItem(_item.Id);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Eliminacion de item"));
+        Assert.IsTrue(logs[0].Contains(_item.Id));
+        Assert.IsTrue(logs[0].Contains(_item.Title));
+        Assert.IsTrue(logs[0].Contains(_item.Catalog.Title));
+    }
 }
