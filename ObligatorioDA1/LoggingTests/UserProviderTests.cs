@@ -43,4 +43,23 @@ public class UserProviderTests
         Assert.IsNotNull(_userProvider);
         Assert.AreEqual(_userProvider.GetUser().Name, _user.Name);
     }
+    
+    [TestMethod]
+    public void UserProvider_GetUser_SetCurrentUserChangesUserCorrectly()
+    {
+        GetUserDTO _newUser = new GetUserDTO();
+        _newUser.Name = "New user name";
+        _newUser.IsReviewer = false;
+        _newUser.IsAdmin = true;
+        _sessionRepository.SetCurrentUser(_newUser);
+        Assert.AreEqual(_userProvider.GetUser().Name, _newUser.Name);
+    }
+    
+    [TestMethod]
+    public void UserProvider_GetUser_SessionServiceWithoutUserReturnsEmptyUser()
+    {
+        _sessionRepository = new SessionRepository();
+        _userProvider = new UserProvider(_sessionRepository);
+        Assert.AreEqual(_userProvider.GetUser().Name, "");
+    }
 }
