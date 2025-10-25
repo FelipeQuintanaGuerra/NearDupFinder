@@ -13,14 +13,14 @@ public class ItemService
 {
     private readonly ItemRepository _itemRepository;
     private readonly CatalogRepository _catalogRepository;
-
+    private readonly AuditLogger _auditLogger;
     
     public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository,AuditLogger auditLogger)
     {
         ValidateItemRepository(itemRepository);
         ValidateCatalogRepository(catalogRepository);
         ValidateAuditLogger(auditLogger);
-
+        _auditLogger = auditLogger;
         _itemRepository = itemRepository;
         _catalogRepository = catalogRepository;
     }
@@ -152,6 +152,7 @@ public class ItemService
             string catalogTitle = itemFromRepo.Catalog.Title;
             Catalog catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
             catalog.RemoveItem(itemFromRepo);
+            _auditLogger.Log("Eliminacion de item","Id: " + id + " | Titulo: " + itemFromRepo.Title + " | Catalogo: " + catalog.Title);
         }
         _itemRepository.RemoveById(id);
     }

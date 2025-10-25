@@ -333,13 +333,24 @@ public class ItemServiceTests
     [TestMethod]
     public void ItemService_DeleteItem_LogsCorrectly()
     {
-        _itemService.DeleteItem(_item.Id);
+        _catalogRepository.Add(_catalog);
+        ItemDTO _itemDTO = new ItemDTO(){
+            Id = "500",
+            Title="TituloItem",
+            Brand="MarcaItem",
+            Model="ModeloItem",
+            Description = "DescripcionItem",
+            Category = "CategoriaItem",
+            Catalog = _catalog
+        };
+        _itemService.CreateItem(_itemDTO);
+        _itemService.DeleteItem(_itemDTO.Id);
 
         var logs = _auditLogger.GetLogs();
         Assert.AreEqual(1,logs.Count);
         Assert.IsTrue(logs[0].Contains("Eliminacion de item"));
-        Assert.IsTrue(logs[0].Contains(_item.Id));
-        Assert.IsTrue(logs[0].Contains(_item.Title));
-        Assert.IsTrue(logs[0].Contains(_item.Catalog.Title));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Id));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Title));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Catalog.Title));
     }
 }
