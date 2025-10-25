@@ -1,28 +1,33 @@
 using Domain;
 using DTOs;
 using Logging;
+using Repositories;
 
 namespace LoggingTests;
 
 [TestClass]
 public class UserProviderTests
 {
-    LogUserDTO user;
-    UserProvider userProvider;
+    SessionRepository _sessionRepository;
+    GetUserDTO _user;
+    UserProvider _userProvider;
     
     [TestInitialize]
     public void OnInitialize()
     {
-        user = new LogUserDTO();
-        user.Name = "User name";
-        user.Role = UserRoles.Admin;
-        userProvider = new UserProvider(user);
+        _user = new GetUserDTO();
+        _user.Name = "User name";
+        _user.IsReviewer = true;
+        _user.IsAdmin = true;
+        _sessionRepository = new SessionRepository();
+        _sessionRepository.SetCurrentUser(_user);
+        _userProvider = new UserProvider(_sessionRepository);
     }
 
     [TestMethod]
-    public void UserProvider_WithValidUserDTOGetsInitializedCorrectly()
+    public void UserProvider_GetsInitializedCorrectly()
     {
-        Assert.IsNotNull(userProvider);
+        Assert.IsNotNull(_userProvider);
     }
     
     [ExpectedException(typeof(ArgumentNullException))]
@@ -35,7 +40,7 @@ public class UserProviderTests
     [TestMethod]
     public void UserProvider_StoresUserCorrectly()
     {
-        Assert.IsNotNull(userProvider);
-        Assert.AreEqual(userProvider.GetUser().Name, user.Name);
+        Assert.IsNotNull(_userProvider);
+        Assert.AreEqual(_userProvider.GetUser().Name, _user.Name);
     }
 }
