@@ -207,9 +207,6 @@ public class UserService
         return (_sessionRepository.GetCurrentSessionUser() != null);
     }
     
-
-    
-    //Funciones auxiliares
     private static void VerifyLogin(LoginDTO dto, User? user)
     {
         if (user == null)
