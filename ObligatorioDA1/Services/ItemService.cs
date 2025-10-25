@@ -94,12 +94,16 @@ public class ItemService
         Catalog catalog = _catalogRepository.GetCatalogByTitle(dto.Catalog.Title);
         ItemNotNull(item);
         
+        string detail = GenerateUpdateLogDetail(item, dto);
+        
         item.Title = dto.Title;
         item.Brand = dto.Brand;
         item.Model = dto.Model;
         item.Description = dto.Description;
         item.Category = dto.Category;
         item.Catalog = dto.Catalog;
+        
+        _auditLogger.Log("Modificacion de item",detail);
         
         foreach (var existingItem in dto.Catalog.Items)
         {
@@ -111,6 +115,44 @@ public class ItemService
                 catalog.AddDuplicate(duplicate);
             }
         }
+        _auditLogger.Log("","");
+    }
+    
+    private string GenerateUpdateLogDetail(Item item,ItemDTO dto)
+    {
+        string result = "ID de item modificado: " + item.Id ;
+
+        if (item.Title != dto.Title)
+        {
+            result = result + " | Titulo anterior: " + item.Title + " | Nuevo titulo: " + dto.Title;
+        }
+
+        if (item.Brand != dto.Brand)
+        {
+            result = result + " | Marca anterior: " + item.Brand + " | Nueva marca: " + dto.Brand;
+        }
+        
+        if (item.Model != dto.Model)
+        {
+            result = result + " | Modelo anterior: " + item.Model + " | Nuevo modelo: " + dto.Model;
+        }
+        
+        if (item.Description != dto.Description)
+        {
+            result = result + " | Descripcion anterior: " + item.Description + " | Nueva descripcion: " + dto.Description;
+        }
+        
+        if (item.Category != dto.Category)
+        {
+            result = result + " | Categoria anterior: " + item.Category + " | Nueva Categoria: " + dto.Category;
+        }
+        
+        if (item.Catalog.Title != dto.Catalog.Title)
+        {
+            result = result + " | Catalogo anterior: " + item.Catalog.Title + " | Nuevo catalogo: " + dto.Catalog.Title;
+        }
+
+        return result;
     }
 
     public void CreateItem(ItemDTO dto)
