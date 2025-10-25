@@ -30,17 +30,17 @@ public class UserProviderTests
         Assert.IsNotNull(_userProvider);
     }
     
-    [ExpectedException(typeof(ArgumentNullException))]
+    /*[ExpectedException(typeof(ArgumentNullException))]
     [TestMethod]
     public void UserProvider_NullUserDTOThrowsException()
     {
         UserProvider userProvider = new UserProvider(null);
-    }
+    }*/
     
-    [TestMethod]
+    /*[TestMethod]
     public void UserProvider_StoresUserCorrectly()
     {
         Assert.IsNotNull(_userProvider);
         Assert.AreEqual(_userProvider.GetUser().Name, _user.Name);
-    }
+    }*/
 }

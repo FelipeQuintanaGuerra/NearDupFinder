@@ -14,22 +14,24 @@ public class UserServiceTests
     private UserService _userService;
     private SessionRepository _sessionRepository;
     private User _user;
-    private UserProvider _userProvider;
     private AuditLogger _auditLogger;
-    private LogUserDTO _logUserDTO;
+    private GetUserDTO _userDTO;
+    private UserProvider _userProvider;
 
     [TestInitialize]
     public void Initialize()
     {
-        _logUserDTO = new LogUserDTO()
+        _userDTO = new GetUserDTO()
         {
             Name="UserName",
-            Role = UserRoles.Both
+            IsAdmin = true,
+            IsReviewer = true
         };
-        _userProvider = new UserProvider(_logUserDTO);
-        _auditLogger = new AuditLogger(_userProvider);
         _userRepository = new UserRepository();
         _sessionRepository = new SessionRepository();
+        _sessionRepository.SetCurrentUser(_userDTO);
+        _userProvider = new UserProvider(_sessionRepository);
+        _auditLogger = new AuditLogger(_userProvider);
         _userService = new UserService(_userRepository, _sessionRepository,_auditLogger);
 
         _userRepository.Clear();
@@ -41,7 +43,6 @@ public class UserServiceTests
             "Password2.",
             0
         );
-
         _userRepository.Add(_user);
     }
 

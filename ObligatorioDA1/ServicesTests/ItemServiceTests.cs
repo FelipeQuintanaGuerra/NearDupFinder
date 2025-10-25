@@ -14,19 +14,23 @@ public class ItemServiceTests
     private ItemService _itemService;
     private Item _item;
     private Catalog _catalog;
-    private UserProvider _userProvider;
     private AuditLogger _auditLogger;
-    private LogUserDTO _user;
+    private SessionRepository _sessionRepository;
+    private GetUserDTO _user;
+    private UserProvider _userProvider;
 
     [TestInitialize]
     public void Initialize()
     {
-        _user = new LogUserDTO()
+        _user = new GetUserDTO()
         {
             Name="UserName",
-            Role = UserRoles.Both
+            IsAdmin=true,
+            IsReviewer = true
         };
-        _userProvider = new UserProvider(_user);
+        _sessionRepository = new SessionRepository();
+        _sessionRepository.SetCurrentUser(_user);
+        _userProvider = new UserProvider(_sessionRepository);
         _auditLogger = new AuditLogger(_userProvider);
         _itemRepository = new ItemRepository();
         _catalogRepository = new CatalogRepository();

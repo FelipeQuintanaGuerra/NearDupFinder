@@ -15,19 +15,23 @@ public class CatalogServiceTests
     private Catalog _catalog;
     private Item _item1;
     private Item _item2;
-    private UserProvider _userProvider;
     private AuditLogger _auditLogger;
-    private LogUserDTO _user;
+    private SessionRepository _sessionRepository;
+    private GetUserDTO _user;
+    private UserProvider _userProvider;
 
     [TestInitialize]
     public void SetUp()
     {
-        _user = new LogUserDTO()
+        _user = new GetUserDTO()
         {
             Name="UserName",
-            Role = UserRoles.Both
+            IsReviewer = true,
+            IsAdmin = true,
         };
-        _userProvider = new UserProvider(_user);
+        _sessionRepository = new SessionRepository();
+        _sessionRepository.SetCurrentUser(_user);
+        _userProvider = new UserProvider(_sessionRepository);
         _auditLogger = new AuditLogger(_userProvider);
         _catalogRepository = new CatalogRepository();
         catalogService = new CatalogService(_catalogRepository,_auditLogger);
