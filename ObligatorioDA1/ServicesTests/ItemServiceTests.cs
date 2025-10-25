@@ -438,4 +438,30 @@ public class ItemServiceTests
         Assert.IsTrue(logs[0].Contains(_itemDTO.Category));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Catalog.Title));
     }
+    
+    [TestMethod]
+    public void ItemService_UpdateItem_LogsDuplicateDetectionCorrectly()
+    {
+        _catalogRepository.Add(_catalog);
+        ItemDTO _itemDTO = new ItemDTO(){
+            Id = "500",
+            Title="TituloItem",
+            Brand="MarcaItem",
+            Model="ModeloItem",
+            Description = "DescripcionItem",
+            Category = "CategoriaItem",
+            Catalog = _catalog
+        };
+        _itemService.UpdateItem(_itemDTO,_item.Id);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Deteccion automatica de duplicados"));
+        Assert.IsTrue(logs[1].Contains(_itemDTO.Id));
+        Assert.IsTrue(logs[1].Contains(_itemDTO.Title));
+        Assert.IsTrue(logs[1].Contains(_itemDTO.Catalog.Title));
+        Assert.IsTrue(logs[1].Contains("Duracion:"));
+        Assert.IsTrue(logs[1].Contains("Comparaciones:"));
+        Assert.IsTrue(logs[1].Contains("Posibles duplicados:"));
+    }
 }
