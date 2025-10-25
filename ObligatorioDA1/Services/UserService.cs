@@ -168,6 +168,7 @@ public class UserService
     public void DeleteUser(String mail)
     {
         _userRepository.DeleteUserByMail(mail);
+        _auditLogger.Log("Eliminacion de usuario","Mail: " + mail);
     }
 
     public void ResetPassword(string mail)

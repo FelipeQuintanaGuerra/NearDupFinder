@@ -359,11 +359,13 @@ public class UserServiceTests
     [TestMethod]
     public void UserService_DeleteUser_LogsCorrectly()
     {
-        _userService.DeleteUser(_user.Mail);
+        User _newUser = new User("Name","Surname","mail@m.com",DateTime.Now,"Password1.",2);
+        _userRepository.Add(_newUser);
+        _userService.DeleteUser(_newUser.Mail);
 
         var logs = _auditLogger.GetLogs();
         Assert.AreEqual(1,logs.Count);
         Assert.IsTrue(logs[0].Contains("Eliminacion de usuario"));
-        Assert.IsTrue(logs[0].Contains(_user.Mail));
+        Assert.IsTrue(logs[0].Contains(_newUser.Mail));
     }
 }
