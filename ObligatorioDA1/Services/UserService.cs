@@ -176,7 +176,9 @@ public class UserService
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
         user.Password = User.HashPassword(SystemConstants.SystemDefaultPassword, user.Salt);
+        _auditLogger.Log("Reinicio de contraseña de usuario","Mail: " + mail );
     }
+    
     public void ChangePassword(string password, string newPassword, string mail)
     {
         var user = _userRepository.GetUserByMail(mail);
