@@ -6,16 +6,20 @@ namespace Logging;
 
 public class UserProvider
 {
-    private readonly LogUserDTO _user;
     private readonly SessionRepository _sessionRepository;
     
     public UserProvider(SessionRepository sessionRepository)
+    {
+        ValidateSessionRepository(sessionRepository);
+        _sessionRepository = sessionRepository;
+    }
+
+    private static void ValidateSessionRepository(SessionRepository sessionRepository)
     {
         if (sessionRepository == null)
         {
             throw new ArgumentNullException(nameof(sessionRepository), "Session repository cannot be null");
         }
-        _sessionRepository = sessionRepository;
     }
 
     public LogUserDTO GetUser()
@@ -26,7 +30,7 @@ public class UserProvider
         {
             return new LogUserDTO()
             {
-                Name = "",
+                Name = "Usuario no logueado",
                 Role = UserRoles.Both
             };
         }
@@ -45,6 +49,7 @@ public class UserProvider
             Name = userDTO.Name,
             Role = role
         };
+        
         return user; 
     }
 

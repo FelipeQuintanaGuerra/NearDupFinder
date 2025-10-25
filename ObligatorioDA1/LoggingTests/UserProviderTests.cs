@@ -60,6 +60,6 @@ public class UserProviderTests
     {
         _sessionRepository = new SessionRepository();
         _userProvider = new UserProvider(_sessionRepository);
-        Assert.AreEqual(_userProvider.GetUser().Name, "");
+        Assert.AreEqual(_userProvider.GetUser().Name, "Usuario no logueado");
     }
 }
