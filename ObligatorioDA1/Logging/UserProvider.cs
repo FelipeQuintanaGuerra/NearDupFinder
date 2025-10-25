@@ -11,6 +11,10 @@ public class UserProvider
     
     public UserProvider(SessionRepository sessionRepository)
     {
+        if (sessionRepository == null)
+        {
+            throw new ArgumentNullException(nameof(sessionRepository), "Session repository cannot be null");
+        }
         _sessionRepository = sessionRepository;
     }
 
