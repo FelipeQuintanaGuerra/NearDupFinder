@@ -105,17 +105,31 @@ public class ItemService
         
         _auditLogger.Log("Modificacion de item",detail);
         
+        var stopwatch = Stopwatch.StartNew();
+
+        int comparisions = 0;
+        int detected = 0;
+        
         foreach (var existingItem in dto.Catalog.Items)
         {
             if (existingItem.Id == item.Id) continue;
+            comparisions++;
             var detectionResult = DuplicateDetector.Compare(item, existingItem);
             if (detectionResult.Score >= 0.6)
             {
                 var duplicate = new Duplicate(item, existingItem);
                 catalog.AddDuplicate(duplicate);
+                detected++;
             }
         }
-        _auditLogger.Log("","");
+        
+        stopwatch.Stop();
+        double seconds = stopwatch.Elapsed.TotalSeconds;
+        
+        _auditLogger.Log("Deteccion automatica de duplicados","Catalogo: " + dto.Catalog.Title + " | ID item modificado: " + 
+                                                              id + " | Titulo item modificado: " + dto.Title + " | Duracion: " + 
+                                                              seconds + " | Comparaciones: " + comparisions + " | Posibles duplicados: " + detected);
+
     }
     
     private string GenerateUpdateLogDetail(Item item,ItemDTO dto)

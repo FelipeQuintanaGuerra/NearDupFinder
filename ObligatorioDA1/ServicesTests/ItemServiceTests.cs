@@ -457,7 +457,7 @@ public class ItemServiceTests
         var logs = _auditLogger.GetLogs();
         Assert.AreEqual(2,logs.Count);
         Assert.IsTrue(logs[1].Contains("Deteccion automatica de duplicados"));
-        Assert.IsTrue(logs[1].Contains(_itemDTO.Id));
+        Assert.IsTrue(logs[1].Contains(_item.Id));
         Assert.IsTrue(logs[1].Contains(_itemDTO.Title));
         Assert.IsTrue(logs[1].Contains(_itemDTO.Catalog.Title));
         Assert.IsTrue(logs[1].Contains("Duracion:"));
