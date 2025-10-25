@@ -1,4 +1,5 @@
 using Frontend.Components;
+using Logging;
 using Repositories;
 using Services;
 
@@ -12,6 +13,8 @@ builder.Services.AddScoped<CatalogService>();
 builder.Services.AddSingleton<UserRepository>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddSingleton<SessionRepository>();
+builder.Services.AddSingleton<UserProvider>();
+builder.Services.AddSingleton<AuditLogger>();
 builder.Services.AddSingleton<ItemRepository>();
 builder.Services.AddScoped<ItemService>();
 
