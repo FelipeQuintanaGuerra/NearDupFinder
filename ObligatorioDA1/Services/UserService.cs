@@ -194,6 +194,7 @@ public class UserService
         }
 
         user.Password = User.HashPassword(newPassword, user.Salt);
+        _auditLogger.Log("Cambio de contraseña de usuario","Mail: " + mail);
     }
     
     public void Logout()
