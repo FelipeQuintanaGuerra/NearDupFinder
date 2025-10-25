@@ -21,6 +21,16 @@ public class UserProvider
     public LogUserDTO GetUser()
     {
         GetUserDTO userDTO = _sessionRepository.GetCurrentSessionUser();
+
+        if (userDTO == null)
+        {
+            return new LogUserDTO()
+            {
+                Name = "",
+                Role = UserRoles.Both
+            };
+        }
+
         UserRoles role = UserRoles.Both;
         if (userDTO.IsReviewer && !userDTO.IsAdmin)
         {
