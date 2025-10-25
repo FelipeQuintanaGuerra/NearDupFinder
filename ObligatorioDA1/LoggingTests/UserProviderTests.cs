@@ -37,10 +37,10 @@ public class UserProviderTests
         UserProvider userProvider = new UserProvider(null);
     }
     
-    /*[TestMethod]
+    [TestMethod]
     public void UserProvider_StoresUserCorrectly()
     {
         Assert.IsNotNull(_userProvider);
         Assert.AreEqual(_userProvider.GetUser().Name, _user.Name);
-    }*/
+    }
 }
