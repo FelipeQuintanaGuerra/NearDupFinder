@@ -355,4 +355,15 @@ public class UserServiceTests
         Assert.IsTrue(logs[0].Contains(_userUpdate.Mail));
         Assert.IsTrue(logs[0].Contains("09/04/2005"));
     }
+    
+    [TestMethod]
+    public void UserService_DeleteUser_LogsCorrectly()
+    {
+        _userService.DeleteUser(_user.Mail);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Eliminacion de usuario"));
+        Assert.IsTrue(logs[0].Contains(_user.Mail));
+    }
 }
