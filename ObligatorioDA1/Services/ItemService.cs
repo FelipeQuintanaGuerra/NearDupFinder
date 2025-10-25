@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using Domain;
 using DTOs;
@@ -128,24 +129,38 @@ public class ItemService
         );
 
         catalog.AddItem(newItem);
+        
+        var stopwatch = Stopwatch.StartNew();
+
+        int comparisions = 0;
+        int detected = 0;
 
         foreach (var existingItem in catalog.Items)
         {
             if (existingItem.Id == newItem.Id) continue;
+            comparisions++;
+            
             var detectionResult = DuplicateDetector.Compare(newItem, existingItem);
             if (detectionResult.Score >= 0.6)
             {
                 var duplicate = new Duplicate(newItem, existingItem);
                 catalog.AddDuplicate(duplicate);
+                detected++;
             }
         }
+        
+        stopwatch.Stop();
+        double seconds = stopwatch.Elapsed.TotalSeconds;
         
         _auditLogger.Log("Creacion de item","ID: " + dto.Id + " | Titulo: " + dto.Title + 
                                             " | Marca: " + dto.Brand + " | Modelo: "+dto.Model + 
                                             " | Descripcion: " + dto.Description + " | Categoria: " + dto.Category + 
                                             " | Catalogo: " + dto.Catalog.Title );
         
-        _auditLogger.Log("","");
+        _auditLogger.Log("Deteccion automatica de duplicados","Catalogo: " + dto.Catalog.Title + " | ID item creado: " + 
+                                                              dto.Id + " | Titulo item creado: " + dto.Title + " | Duracion: " + 
+                                                              seconds + " | Comparaciones: " + comparisions + " | Posibles duplicados: " + detected);
+        
         _itemRepository.Add(newItem);
     }
 
