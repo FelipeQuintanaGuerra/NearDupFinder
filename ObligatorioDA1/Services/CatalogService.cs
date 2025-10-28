@@ -192,6 +192,10 @@ public class CatalogService
             {
                 cluster.Members.Add(item1);
                 anyAdded = true;
+                _auditLogger.Log("Union de cluster","Catalogo afectado: " + catalog.Title + 
+                                                    " | ID Item 1: " + item1.Id + " | Titulo Item 1: " + item1.Title + 
+                                                    " | ID Item 2: " + item2.Id + " | Titulo Item 2: " + item2.Title + 
+                                                    " | Item canonico de cluster: " + cluster.CanonicalItem.Id );
                 break;
             }
         }
