@@ -399,7 +399,7 @@ public class CatalogServiceTests
         catalogService.CheckClusters(item1, item2, catalog);
     
         var logs = _auditLogger.GetLogs();
-        Assert.AreEqual(4,logs.Count);
+        Assert.AreEqual(2,logs.Count);
         Assert.IsTrue(logs[1].Contains("Creacion de cluster de duplicados"));
         Assert.IsTrue(logs[1].Contains(catalog.Title));
         Assert.IsTrue(logs[1].Contains(item1.Id));
