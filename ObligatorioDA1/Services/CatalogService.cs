@@ -166,7 +166,9 @@ public class CatalogService
     {
         bool anyAdded = false;
         List<Cluster> Clusters = GetCatalogClusters(catalog.Title);
-        _auditLogger.Log("","");
+        _auditLogger.Log("Confirmacion de duplicado","Catalogo afectado: " + catalog.Title + 
+                                                     " | ID Item 1: " + item1.Id + " | Titulo Item 1: " + item1.Title + 
+                                                     " | ID Item 2: " + item2.Id + " | Titulo Item 2: " + item2.Title );
         foreach (var cluster in Clusters)
         {
             bool item1InCluster = cluster.Members.Contains(item1);
