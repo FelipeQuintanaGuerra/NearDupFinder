@@ -408,5 +408,28 @@ public class CatalogServiceTests
         Assert.IsTrue(logs[1].Contains(item2.Title));
         Assert.IsTrue(logs[1].Contains("Item canonico de cluster: "));
     }
+    
+    [TestMethod]
+    public void CatalogService_CheckClusters_AddsItemToExistingClusterAndLogsCorrectly()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+        var cluster = new Cluster(new List<Item> { item1 });
+        catalog._clusters.Add(cluster);
+        _catalogRepository.Add(catalog);
+
+        catalogService.CheckClusters(item1, item2, catalog);
+    
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Union de cluster"));
+        Assert.IsTrue(logs[1].Contains(catalog.Title));
+        Assert.IsTrue(logs[1].Contains(item1.Id));
+        Assert.IsTrue(logs[1].Contains(item1.Title));
+        Assert.IsTrue(logs[1].Contains(item2.Id));
+        Assert.IsTrue(logs[1].Contains(item2.Title));
+        Assert.IsTrue(logs[1].Contains("Item canonico de cluster: "));
+    }
 }
 
