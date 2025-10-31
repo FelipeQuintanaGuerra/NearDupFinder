@@ -1,5 +1,6 @@
 using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 using Services;
 
@@ -14,12 +15,26 @@ public class CatalogServiceTests
     private Catalog _catalog;
     private Item _item1;
     private Item _item2;
+    private AuditLogger _auditLogger;
+    private SessionRepository _sessionRepository;
+    private GetUserDTO _user;
+    private UserProvider _userProvider;
 
     [TestInitialize]
     public void SetUp()
     {
+        _user = new GetUserDTO()
+        {
+            Name="UserName",
+            IsReviewer = true,
+            IsAdmin = true,
+        };
+        _sessionRepository = new SessionRepository();
+        _sessionRepository.SetCurrentUser(_user);
+        _userProvider = new UserProvider(_sessionRepository);
+        _auditLogger = new AuditLogger(_userProvider);
         _catalogRepository = new CatalogRepository();
-        catalogService = new CatalogService(_catalogRepository);
+        catalogService = new CatalogService(_catalogRepository,_auditLogger);
 
         catalogDTO = new CatalogDTO { Title = "CatalogoTitle", Description = "Desc" };
 
@@ -31,7 +46,7 @@ public class CatalogServiceTests
     }
 
     [TestMethod]
-    public void CatalogService_GetInitializedWithRepositoryCorrectly()
+    public void CatalogService_GetInitializedWithRepositoryAndAuditLoggerCorrectly()
     {
         Assert.IsNotNull(catalogService);
     }
@@ -40,7 +55,7 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_NullRepositoryThrowsException()
     {
-        catalogService = new CatalogService(null);
+        catalogService = new CatalogService(null,_auditLogger);
     }
 
     [TestMethod]
@@ -313,5 +328,153 @@ public class CatalogServiceTests
         CollectionAssert.AreEquivalent(dto.Items.ToList(), resultCatalog.Items.ToList());
     }
 
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void CatalogService_NullAuditLoggerThrowsException()
+    {
+        catalogService = new CatalogService(_catalogRepository,null);
+    }
+    
+    [TestMethod]
+    public void CatalogService_AddCatalog_LogsCorrectly()
+    {
+        catalogService.AddCatalog(catalogDTO);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Alta de catalogo"));
+    }
+    
+    [TestMethod]
+    public void CatalogService_AddCatalog_LogsInCorrectFormat()
+    {
+        catalogService.AddCatalog(catalogDTO);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains(catalogDTO.Title));
+        Assert.IsTrue(logs[0].Contains(catalogDTO.Description));
+    }
+    
+    [TestMethod]
+    public void CatalogService_DeleteCatalog_LogsCorrectly()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        catalogService.DeleteCatalog(catalogDTO.Title);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Eliminacion de catalogo"));
+        Assert.IsTrue(logs[1].Contains(catalogDTO.Title));
+    }
+    
+    [TestMethod]
+    public void CatalogService_UpdateCatalog_LogsCorrectly()
+    {
+        catalogService.AddCatalog(catalogDTO);
+        CatalogDTO updateCatalog = new CatalogDTO()
+        {
+            Title = "New Catalog Name",
+            Description = "New Description",
+        };
+        catalogService.UpdateCatalog(catalogDTO.Title, updateCatalog);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Actualizacion de catalogo"));
+        Assert.IsTrue(logs[1].Contains(catalogDTO.Title));
+        Assert.IsTrue(logs[1].Contains(updateCatalog.Title));
+        Assert.IsTrue(logs[1].Contains(catalogDTO.Description));
+        Assert.IsTrue(logs[1].Contains(updateCatalog.Description));
+    }
+    
+    [TestMethod]
+    public void CatalogService_CheckClusters_CreatesNewClusterIfNoMatchFoundAndLogsCorrectly()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+        _catalogRepository.Add(catalog);
+
+        catalogService.CheckClusters(item1, item2, catalog);
+    
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Creacion de cluster de duplicados"));
+        Assert.IsTrue(logs[1].Contains(catalog.Title));
+        Assert.IsTrue(logs[1].Contains(item1.Id));
+        Assert.IsTrue(logs[1].Contains(item1.Title));
+        Assert.IsTrue(logs[1].Contains(item2.Id));
+        Assert.IsTrue(logs[1].Contains(item2.Title));
+        Assert.IsTrue(logs[1].Contains("Item canonico de cluster: "));
+    }
+    
+    [TestMethod]
+    public void CatalogService_CheckClusters_AddsItemToExistingClusterAndLogsCorrectly()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+        var cluster = new Cluster(new List<Item> { item1 });
+        catalog._clusters.Add(cluster);
+        _catalogRepository.Add(catalog);
+
+        catalogService.CheckClusters(item1, item2, catalog);
+    
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Union de cluster"));
+        Assert.IsTrue(logs[1].Contains(catalog.Title));
+        Assert.IsTrue(logs[1].Contains(item1.Id));
+        Assert.IsTrue(logs[1].Contains(item1.Title));
+        Assert.IsTrue(logs[1].Contains(item2.Id));
+        Assert.IsTrue(logs[1].Contains(item2.Title));
+        Assert.IsTrue(logs[1].Contains("Item canonico de cluster: "));
+    }
+    
+    [TestMethod]
+    public void CatalogService_CheckClusters_AddsItemToExistingClusterInvertedAndLogsCorrectly()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+        var cluster = new Cluster(new List<Item> { item1 });
+        catalog._clusters.Add(cluster);
+        _catalogRepository.Add(catalog);
+
+        catalogService.CheckClusters(item2, item1, catalog);
+    
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Union de cluster"));
+        Assert.IsTrue(logs[1].Contains(catalog.Title));
+        Assert.IsTrue(logs[1].Contains(item1.Id));
+        Assert.IsTrue(logs[1].Contains(item1.Title));
+        Assert.IsTrue(logs[1].Contains(item2.Id));
+        Assert.IsTrue(logs[1].Contains(item2.Title));
+        Assert.IsTrue(logs[1].Contains("Item canonico de cluster: "));
+    }
+    
+    [TestMethod]
+    public void CatalogService_CheckClusters_BothItemsInClusterJustLogsDuplicateConfirmation()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", catalog);
+        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos", catalog);
+        var cluster = new Cluster(new List<Item> { item1, item2 });
+        catalog._clusters.Add(cluster);
+        _catalogRepository.Add(catalog);
+
+        catalogService.CheckClusters(item2, item1, catalog);
+    
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Confirmacion de duplicado"));
+        Assert.IsTrue(logs[0].Contains(catalog.Title));
+        Assert.IsTrue(logs[0].Contains(item1.Id));
+        Assert.IsTrue(logs[0].Contains(item1.Title));
+        Assert.IsTrue(logs[0].Contains(item2.Id));
+        Assert.IsTrue(logs[0].Contains(item2.Title));
+    }
 }
 

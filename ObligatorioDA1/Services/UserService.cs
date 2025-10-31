@@ -1,5 +1,6 @@
 ﻿using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 using Utils;
 
@@ -9,12 +10,42 @@ public class UserService
 {
     private readonly UserRepository _userRepository;
     private readonly SessionRepository _sessionRepository;
-    public UserService(UserRepository userRepository, SessionRepository sessionRepository)
+    private readonly AuditLogger _auditLogger;
+    
+    public UserService(UserRepository userRepository, SessionRepository sessionRepository,AuditLogger auditLogger)
     {
+        ValidateUserRepository(userRepository);
+        ValidateSessionRepository(sessionRepository);
+        ValidateAuditLogger(auditLogger);
         _userRepository = userRepository;
         _sessionRepository = sessionRepository;
+        _auditLogger = auditLogger;
     }
-    
+
+    private static void ValidateAuditLogger(AuditLogger auditLogger)
+    {
+        if (auditLogger == null)
+        {
+            throw new ArgumentNullException(nameof(auditLogger), "Audit logger is null");
+        }
+    }
+
+    private static void ValidateSessionRepository(SessionRepository sessionRepository)
+    {
+        if (sessionRepository == null)
+        {
+            throw new ArgumentNullException(nameof(sessionRepository),"Session repository is null");
+        }
+    }
+
+    private static void ValidateUserRepository(UserRepository userRepository)
+    {
+        if (userRepository == null)
+        {
+            throw new ArgumentNullException(nameof(userRepository),"User repository is null");
+        }
+    }
+
     public GetUserDTO Login(LoginDTO dto)
     {
         var user = _userRepository.GetUserByMail(dto.Mail);
@@ -71,11 +102,15 @@ public class UserService
         ValidateName(dto.Name);
         ValidateSurname(dto.Surname);
         ValidateDate(dto.BirthDate);
+
+        string _logDetail = GenerateUpdateLogDetail(user,dto);
         
         user.Name = dto.Name;
         user.Surname = dto.Surname;
         user.Mail = dto.Mail;
         user.BirthDate = dto.BirthDate;
+        
+        _auditLogger.Log("Actualizacion de usuario",_logDetail);
 
         return new UpdateUserDTO
         {
@@ -85,6 +120,34 @@ public class UserService
             BirthDate = user.BirthDate
         };
     }
+
+    private string GenerateUpdateLogDetail(User user,UpdateUserDTO dto)
+    {
+        string result = "Usuario Editado: " + user.Mail;
+
+        if (user.Name != dto.Name)
+        {
+            result = result + " | Nombre anterior: " + user.Name + " | Nuevo nombre: " + dto.Name;
+        }
+
+        if (user.Surname != dto.Surname)
+        {
+            result = result + " | Apellido anterior: " + user.Surname + " | Nuevo apellido: " + dto.Surname;
+        }
+        
+        if (user.Mail != dto.Mail)
+        {
+            result = result + " | Mail anterior: " + user.Mail + " | Nuevo mail: " + dto.Mail;
+        }
+        
+        if (user.BirthDate != dto.BirthDate)
+        {
+            result = result + " | Fecha de Nacimiento anterior: " + user.BirthDate.ToString("dd/MM/yyyy") + " | Nueva Fecha de Nacimiento: " + dto.BirthDate.ToString("dd/MM/yyyy");
+        }
+
+        return result;
+    }
+
     public void CreateUser(CreateUserDTO dto)
     {
         var newUser = new User(
@@ -96,11 +159,16 @@ public class UserService
             dto.Role
         );
         _userRepository.Add(newUser);
+
+        LogUserDTO _logUserForRolesString = new LogUserDTO() { Role = (UserRoles)dto.Role};
+        string _rolesString = AuditLogger.GetStringRoles(_logUserForRolesString);
+        _auditLogger.Log("Alta de usuario","Nombre: " + dto.Name + " | Apellido: " + dto.Surname + " | Mail: " + dto.Mail + " | Rol: " + _rolesString);
     }
     
     public void DeleteUser(String mail)
     {
         _userRepository.DeleteUserByMail(mail);
+        _auditLogger.Log("Eliminacion de usuario","Mail: " + mail);
     }
 
     public void ResetPassword(string mail)
@@ -108,7 +176,9 @@ public class UserService
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user);
         user.Password = User.HashPassword(SystemConstants.SystemDefaultPassword, user.Salt);
+        _auditLogger.Log("Reinicio de contraseña de usuario","Mail: " + mail );
     }
+    
     public void ChangePassword(string password, string newPassword, string mail)
     {
         var user = _userRepository.GetUserByMail(mail);
@@ -124,6 +194,7 @@ public class UserService
         }
 
         user.Password = User.HashPassword(newPassword, user.Salt);
+        _auditLogger.Log("Cambio de contraseña de usuario","Mail: " + mail);
     }
     
     public void Logout()
@@ -136,9 +207,6 @@ public class UserService
         return (_sessionRepository.GetCurrentSessionUser() != null);
     }
     
-
-    
-    //Funciones auxiliares
     private static void VerifyLogin(LoginDTO dto, User? user)
     {
         if (user == null)

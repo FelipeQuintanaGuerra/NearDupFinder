@@ -1,5 +1,6 @@
 using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 using Services;
 using Utils;
@@ -13,13 +14,25 @@ public class UserServiceTests
     private UserService _userService;
     private SessionRepository _sessionRepository;
     private User _user;
+    private AuditLogger _auditLogger;
+    private GetUserDTO _userDTO;
+    private UserProvider _userProvider;
 
     [TestInitialize]
     public void Initialize()
     {
+        _userDTO = new GetUserDTO()
+        {
+            Name="UserName",
+            IsAdmin = true,
+            IsReviewer = true
+        };
         _userRepository = new UserRepository();
         _sessionRepository = new SessionRepository();
-        _userService = new UserService(_userRepository, _sessionRepository);
+        _sessionRepository.SetCurrentUser(_userDTO);
+        _userProvider = new UserProvider(_sessionRepository);
+        _auditLogger = new AuditLogger(_userProvider);
+        _userService = new UserService(_userRepository, _sessionRepository,_auditLogger);
 
         _userRepository.Clear();
         _user = new User(
@@ -30,7 +43,6 @@ public class UserServiceTests
             "Password2.",
             0
         );
-
         _userRepository.Add(_user);
     }
 
@@ -278,5 +290,105 @@ public class UserServiceTests
         Assert.AreEqual(currentUser.Mail, "felipe@test.com");
         _userService.Logout();
         Assert.IsNull(_sessionRepository.GetCurrentSessionUser());
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void UserService_NullUserRepositoryThrowsException()
+    {
+        _userService = new UserService(null,_sessionRepository,_auditLogger);
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void UserService_NullSessionRepositoryThrowsException()
+    {
+        _userService = new UserService(_userRepository,null,_auditLogger);
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void UserService_NullAuditLoggerThrowsException()
+    {
+        _userService = new UserService(_userRepository,_sessionRepository,null);
+    }
+    
+    [TestMethod]
+    public void UserService_CreateUser_LogsCorrectly()
+    {
+        CreateUserDTO _createUserDTO = new CreateUserDTO()
+        {
+            Name = "UserName",
+            Mail = "UserMail@a.com",
+            Surname = "UserSurName",
+            Role = 2,
+            BirthDate = new DateTime(2005,4,9),
+            Password = "Password2.",
+        };
+        _userService.CreateUser(_createUserDTO);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Alta de usuario"));
+        Assert.IsTrue(logs[0].Contains(_createUserDTO.Name));
+        Assert.IsTrue(logs[0].Contains(_createUserDTO.Surname));
+        Assert.IsTrue(logs[0].Contains(_createUserDTO.Mail));
+        Assert.IsTrue(logs[0].Contains("Administrador del Sistema y Revisor de Catálogo"));
+    }
+    
+    [TestMethod]
+    public void UserService_UpdateUser_LogsCorrectly()
+    {
+        UpdateUserDTO _userUpdate = new UpdateUserDTO()
+        {
+            Name = "UserName",
+            Mail = "UserMail@a.com",
+            Surname = "UserSurName",
+            BirthDate = new DateTime(2005,4,9),
+        };
+        _userService.UpdateUser(_userUpdate,_user.Mail);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Actualizacion de usuario"));
+        Assert.IsTrue(logs[0].Contains(_userUpdate.Name));
+        Assert.IsTrue(logs[0].Contains(_userUpdate.Surname));
+        Assert.IsTrue(logs[0].Contains(_userUpdate.Mail));
+        Assert.IsTrue(logs[0].Contains("09/04/2005"));
+    }
+    
+    [TestMethod]
+    public void UserService_DeleteUser_LogsCorrectly()
+    {
+        User _newUser = new User("Name","Surname","mail@m.com",DateTime.Now,"Password1.",2);
+        _userRepository.Add(_newUser);
+        _userService.DeleteUser(_newUser.Mail);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Eliminacion de usuario"));
+        Assert.IsTrue(logs[0].Contains(_newUser.Mail));
+    }
+    
+    [TestMethod]
+    public void UserService_ResetPassword_LogsCorrectly()
+    {
+        _userService.ResetPassword(_user.Mail);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Reinicio de contraseña de usuario"));
+        Assert.IsTrue(logs[0].Contains(_user.Mail));
+    }
+    
+    [TestMethod]
+    public void UserService_ChangePassword_LogsCorrectly()
+    {
+        _userService.ChangePassword("Password2.","Password3.",_user.Mail);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Cambio de contraseña de usuario"));
+        Assert.IsTrue(logs[0].Contains(_user.Mail));
     }
 }

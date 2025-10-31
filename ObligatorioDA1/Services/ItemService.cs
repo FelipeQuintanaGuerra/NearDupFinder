@@ -1,9 +1,11 @@
+using System.Diagnostics;
 using System.Globalization;
 using Domain;
 using DTOs;
 using Repositories;
 using CsvHelper;
 using CsvHelper.Configuration;
+using Logging;
 
 
 namespace Services;
@@ -12,12 +14,40 @@ public class ItemService
 {
     private readonly ItemRepository _itemRepository;
     private readonly CatalogRepository _catalogRepository;
-
+    private readonly AuditLogger _auditLogger;
     
-    public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository)
+    public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository,AuditLogger auditLogger)
     {
+        ValidateItemRepository(itemRepository);
+        ValidateCatalogRepository(catalogRepository);
+        ValidateAuditLogger(auditLogger);
+        _auditLogger = auditLogger;
         _itemRepository = itemRepository;
         _catalogRepository = catalogRepository;
+    }
+
+    private static void ValidateAuditLogger(AuditLogger auditLogger)
+    {
+        if (auditLogger == null)
+        {
+            throw new ArgumentNullException(nameof(auditLogger), "Audit logger cannot be null");
+        }
+    }
+
+    private static void ValidateCatalogRepository(CatalogRepository catalogRepository)
+    {
+        if (catalogRepository == null)
+        {
+            throw new ArgumentNullException(nameof(catalogRepository), "Catalog repository cannot be null");
+        }
+    }
+
+    private static void ValidateItemRepository(ItemRepository itemRepository)
+    {
+        if (itemRepository == null)
+        {
+            throw new ArgumentNullException(nameof(itemRepository), "Item repository cannot be null");
+        }
     }
 
 
@@ -64,6 +94,8 @@ public class ItemService
         Catalog catalog = _catalogRepository.GetCatalogByTitle(dto.Catalog.Title);
         ItemNotNull(item);
         
+        string detail = GenerateUpdateLogDetail(item, dto);
+        
         item.Title = dto.Title;
         item.Brand = dto.Brand;
         item.Model = dto.Model;
@@ -71,16 +103,70 @@ public class ItemService
         item.Category = dto.Category;
         item.Catalog = dto.Catalog;
         
+        _auditLogger.Log("Modificacion de item",detail);
+        
+        var stopwatch = Stopwatch.StartNew();
+
+        int comparisions = 0;
+        int detected = 0;
+        
         foreach (var existingItem in dto.Catalog.Items)
         {
             if (existingItem.Id == item.Id) continue;
+            comparisions++;
             var detectionResult = DuplicateDetector.Compare(item, existingItem);
             if (detectionResult.Score >= 0.6)
             {
                 var duplicate = new Duplicate(item, existingItem);
                 catalog.AddDuplicate(duplicate);
+                detected++;
             }
         }
+        
+        stopwatch.Stop();
+        double seconds = stopwatch.Elapsed.TotalSeconds;
+        
+        _auditLogger.Log("Deteccion automatica de duplicados","Catalogo: " + dto.Catalog.Title + " | ID item modificado: " + 
+                                                              id + " | Titulo item modificado: " + dto.Title + " | Duracion: " + 
+                                                              seconds + " | Comparaciones: " + comparisions + " | Posibles duplicados: " + detected);
+
+    }
+    
+    private string GenerateUpdateLogDetail(Item item,ItemDTO dto)
+    {
+        string result = "ID de item modificado: " + item.Id ;
+
+        if (item.Title != dto.Title)
+        {
+            result = result + " | Titulo anterior: " + item.Title + " | Nuevo titulo: " + dto.Title;
+        }
+
+        if (item.Brand != dto.Brand)
+        {
+            result = result + " | Marca anterior: " + item.Brand + " | Nueva marca: " + dto.Brand;
+        }
+        
+        if (item.Model != dto.Model)
+        {
+            result = result + " | Modelo anterior: " + item.Model + " | Nuevo modelo: " + dto.Model;
+        }
+        
+        if (item.Description != dto.Description)
+        {
+            result = result + " | Descripcion anterior: " + item.Description + " | Nueva descripcion: " + dto.Description;
+        }
+        
+        if (item.Category != dto.Category)
+        {
+            result = result + " | Categoria anterior: " + item.Category + " | Nueva Categoria: " + dto.Category;
+        }
+        
+        if (item.Catalog.Title != dto.Catalog.Title)
+        {
+            result = result + " | Catalogo anterior: " + item.Catalog.Title + " | Nuevo catalogo: " + dto.Catalog.Title;
+        }
+
+        return result;
     }
 
     public void CreateItem(ItemDTO dto)
@@ -99,18 +185,38 @@ public class ItemService
         );
 
         catalog.AddItem(newItem);
+        
+        var stopwatch = Stopwatch.StartNew();
+
+        int comparisions = 0;
+        int detected = 0;
 
         foreach (var existingItem in catalog.Items)
         {
             if (existingItem.Id == newItem.Id) continue;
+            comparisions++;
+            
             var detectionResult = DuplicateDetector.Compare(newItem, existingItem);
             if (detectionResult.Score >= 0.6)
             {
                 var duplicate = new Duplicate(newItem, existingItem);
                 catalog.AddDuplicate(duplicate);
+                detected++;
             }
         }
-
+        
+        stopwatch.Stop();
+        double seconds = stopwatch.Elapsed.TotalSeconds;
+        
+        _auditLogger.Log("Creacion de item","ID: " + dto.Id + " | Titulo: " + dto.Title + 
+                                            " | Marca: " + dto.Brand + " | Modelo: "+dto.Model + 
+                                            " | Descripcion: " + dto.Description + " | Categoria: " + dto.Category + 
+                                            " | Catalogo: " + dto.Catalog.Title );
+        
+        _auditLogger.Log("Deteccion automatica de duplicados","Catalogo: " + dto.Catalog.Title + " | ID item creado: " + 
+                                                              dto.Id + " | Titulo item creado: " + dto.Title + " | Duracion: " + 
+                                                              seconds + " | Comparaciones: " + comparisions + " | Posibles duplicados: " + detected);
+        
         _itemRepository.Add(newItem);
     }
 
@@ -123,6 +229,7 @@ public class ItemService
             string catalogTitle = itemFromRepo.Catalog.Title;
             Catalog catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
             catalog.RemoveItem(itemFromRepo);
+            _auditLogger.Log("Eliminacion de item","Id: " + id + " | Titulo: " + itemFromRepo.Title + " | Catalogo: " + catalog.Title);
         }
         _itemRepository.RemoveById(id);
     }

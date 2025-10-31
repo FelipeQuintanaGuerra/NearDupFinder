@@ -1,5 +1,6 @@
 using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 
 namespace Services;
@@ -7,6 +8,7 @@ namespace Services;
 public class CatalogService
 {
     private readonly CatalogRepository _catalogRepository;
+    private readonly AuditLogger _auditLogger;
 
     private static bool ValidateRepository(CatalogRepository repository)
     {
@@ -15,13 +17,23 @@ public class CatalogService
         return true;
     }
 
-    public CatalogService(CatalogRepository catalogRepository)
+    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger)
     {
         ValidateRepository(catalogRepository);
+        ValidateAuditLogger(auditLogger);
         _catalogRepository = catalogRepository;
+        _auditLogger = auditLogger;
     }
 
-    
+    private static void ValidateAuditLogger(AuditLogger _auditLogger)
+    {
+        if (_auditLogger == null)
+        {
+            throw new ArgumentNullException(nameof(_auditLogger),"AuditLogger must not be null");
+        }
+    }
+
+
     public List<CatalogDTO> GetAllCatalogs()
     {
         List<CatalogDTO> catalogDTOs = new List<CatalogDTO>();
@@ -42,6 +54,7 @@ public class CatalogService
     public void DeleteCatalog(String title)
     {
         _catalogRepository.DeleteCatalogByTitle(title);
+        _auditLogger.Log("Eliminacion de catalogo","Titulo: " + title);
     }
 
     public static bool ValidateCatalogDTO(CatalogDTO catalogDTO)
@@ -72,6 +85,7 @@ public class CatalogService
     {
         Catalog catalog = ToEntityFromCatalogDTO(catalogDTO);
         _catalogRepository.Add(catalog);
+        _auditLogger.Log("Alta de catalogo","Titulo: " + catalogDTO.Title + " | Descripcion: " + catalogDTO.Description);
     }
     
     public CatalogDTO? GetCatalogByTitle(string title)
@@ -95,6 +109,7 @@ public class CatalogService
         if (catalog != null)
         {
             catalog.Update(catalogDTO.Title, catalogDTO.Description);
+            _auditLogger.Log("Actualizacion de catalogo","Titulo Anterior: " + title + " | Nuevo Titulo: " + catalogDTO.Title + " | Descripcion Anterior: " + catalog.Description + " | Nueva Descripcion: " + catalogDTO.Description);
         }
         else
         {
@@ -151,6 +166,9 @@ public class CatalogService
     {
         bool anyAdded = false;
         List<Cluster> Clusters = GetCatalogClusters(catalog.Title);
+        _auditLogger.Log("Confirmacion de duplicado","Catalogo afectado: " + catalog.Title + 
+                                                     " | ID Item 1: " + item1.Id + " | Titulo Item 1: " + item1.Title + 
+                                                     " | ID Item 2: " + item2.Id + " | Titulo Item 2: " + item2.Title );
         foreach (var cluster in Clusters)
         {
             bool item1InCluster = cluster.Members.Contains(item1);
@@ -166,12 +184,20 @@ public class CatalogService
             {
                 cluster.Members.Add(item2);
                 anyAdded = true;
+                _auditLogger.Log("Union de cluster","Catalogo afectado: " + catalog.Title + 
+                                                                     " | ID Item 1: " + item1.Id + " | Titulo Item 1: " + item1.Title + 
+                                                                     " | ID Item 2: " + item2.Id + " | Titulo Item 2: " + item2.Title + 
+                                                                     " | Item canonico de cluster: " + cluster.CanonicalItem.Id );
                 break;
             }
             else if (item2InCluster && !item1InCluster)
             {
                 cluster.Members.Add(item1);
                 anyAdded = true;
+                _auditLogger.Log("Union de cluster","Catalogo afectado: " + catalog.Title + 
+                                                    " | ID Item 1: " + item1.Id + " | Titulo Item 1: " + item1.Title + 
+                                                    " | ID Item 2: " + item2.Id + " | Titulo Item 2: " + item2.Title + 
+                                                    " | Item canonico de cluster: " + cluster.CanonicalItem.Id );
                 break;
             }
         }
@@ -179,6 +205,10 @@ public class CatalogService
         {
             var newCluster = new Cluster(new List<Item> {item1, item2});
             catalog.AddCluster(newCluster);
+            _auditLogger.Log("Creacion de cluster de duplicados","Catalogo afectado: " + catalog.Title + 
+                                                                 " | ID Item 1: " + item1.Id + " | Titulo Item 1: " + item1.Title + 
+                                                                 " | ID Item 2: " + item2.Id + " | Titulo Item 2: " + item2.Title + 
+                                                                 " | Item canonico de cluster: " + newCluster.CanonicalItem.Id );
         }
     }
 

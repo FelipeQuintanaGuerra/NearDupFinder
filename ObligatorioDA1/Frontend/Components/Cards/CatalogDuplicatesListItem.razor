@@ -1,8 +1,10 @@
 @using Domain
 @using Frontend.Components.Forms
+@using Logging
 @using Services
 @inject NavigationManager NavigationManager
 @inject CatalogService CatalogService
+@inject AuditLogger AuditLogger
 
 
 @if (Duplicate.IsDuplicate) 
@@ -42,6 +44,9 @@
         else
         {
             Duplicate.IsDuplicate = false;
+            AuditLogger.Log("Descarte de duplicado","Catalogo afectado: " + Duplicate.Item1.Catalog.Title + 
+                                                    " | ID Item 1: " + Duplicate.Item1.Id + " | Titulo Item 1: " + Duplicate.Item1.Title + 
+                                                    " | ID Item 2: " + Duplicate.Item2.Id + " | Titulo Item 2: " + Duplicate.Item2.Title);
             NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
             await OnRejectDuplicate.InvokeAsync(Duplicate);
         }

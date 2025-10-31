@@ -1,5 +1,6 @@
 using Domain;
 using DTOs;
+using Logging;
 using Repositories;
 using Services;
 
@@ -13,13 +14,27 @@ public class ItemServiceTests
     private ItemService _itemService;
     private Item _item;
     private Catalog _catalog;
+    private AuditLogger _auditLogger;
+    private SessionRepository _sessionRepository;
+    private GetUserDTO _user;
+    private UserProvider _userProvider;
 
     [TestInitialize]
     public void Initialize()
     {
+        _user = new GetUserDTO()
+        {
+            Name="UserName",
+            IsAdmin=true,
+            IsReviewer = true
+        };
+        _sessionRepository = new SessionRepository();
+        _sessionRepository.SetCurrentUser(_user);
+        _userProvider = new UserProvider(_sessionRepository);
+        _auditLogger = new AuditLogger(_userProvider);
         _itemRepository = new ItemRepository();
         _catalogRepository = new CatalogRepository();
-        _itemService = new ItemService(_itemRepository, _catalogRepository);
+        _itemService = new ItemService(_itemRepository, _catalogRepository,_auditLogger);
         _catalog = new Catalog("Titulo", "Descripcion");
         _itemRepository.Clear();
         _item = new Item(
@@ -296,5 +311,161 @@ public class ItemServiceTests
         };
 
         _itemService.UpdateItem(dto, _item.Id);
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void ItemService_NullItemRepositoryThrowsException()
+    {
+        _itemService = new ItemService(null,_catalogRepository,_auditLogger);
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void ItemService_NullCatalogRepositoryThrowsException()
+    {
+        _itemService = new ItemService(_itemRepository,null,_auditLogger);
+    }
+    
+    [ExpectedException(typeof(ArgumentNullException))]
+    [TestMethod]
+    public void ItemService_NullAuditLoggerThrowsException()
+    {
+        _itemService = new ItemService(_itemRepository,_catalogRepository,null);
+    }
+    
+    [TestMethod]
+    public void ItemService_DeleteItem_LogsCorrectly()
+    {
+        _catalogRepository.Add(_catalog);
+        ItemDTO _itemDTO = new ItemDTO(){
+            Id = "500",
+            Title="TituloItem",
+            Brand="MarcaItem",
+            Model="ModeloItem",
+            Description = "DescripcionItem",
+            Category = "CategoriaItem",
+            Catalog = _catalog
+        };
+        _itemService.CreateItem(_itemDTO);
+        _itemService.DeleteItem(_itemDTO.Id);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(3,logs.Count);
+        Assert.IsTrue(logs[2].Contains("Eliminacion de item"));
+        Assert.IsTrue(logs[2].Contains(_itemDTO.Id));
+        Assert.IsTrue(logs[2].Contains(_itemDTO.Title));
+        Assert.IsTrue(logs[2].Contains(_itemDTO.Catalog.Title));
+    }
+    
+    [TestMethod]
+    public void ItemService_CreateItem_LogsCorrectly()
+    {
+        _catalogRepository.Add(_catalog);
+        ItemDTO _itemDTO = new ItemDTO(){
+            Id = "500",
+            Title="TituloItem",
+            Brand="MarcaItem",
+            Model="ModeloItem",
+            Description = "DescripcionItem",
+            Category = "CategoriaItem",
+            Catalog = _catalog
+        };
+        _itemService.CreateItem(_itemDTO);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Creacion de item"));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Id));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Title));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Brand));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Model));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Description));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Category));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Catalog.Title));
+    }
+    
+    [TestMethod]
+    public void ItemService_CreateItem_LogsDuplicateDetectionCorrectly()
+    {
+        _catalogRepository.Add(_catalog);
+        ItemDTO _itemDTO = new ItemDTO(){
+            Id = "500",
+            Title="TituloItem",
+            Brand="MarcaItem",
+            Model="ModeloItem",
+            Description = "DescripcionItem",
+            Category = "CategoriaItem",
+            Catalog = _catalog
+        };
+        _itemService.CreateItem(_itemDTO);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Deteccion automatica de duplicados"));
+        Assert.IsTrue(logs[1].Contains(_itemDTO.Id));
+        Assert.IsTrue(logs[1].Contains(_itemDTO.Title));
+        Assert.IsTrue(logs[1].Contains(_itemDTO.Catalog.Title));
+        Assert.IsTrue(logs[1].Contains("Duracion:"));
+        Assert.IsTrue(logs[1].Contains("Comparaciones:"));
+        Assert.IsTrue(logs[1].Contains("Posibles duplicados:"));
+    }
+    
+    [TestMethod]
+    public void ItemService_UpdateItem_LogsCorrectly()
+    {
+        _catalogRepository.Add(_catalog);
+        ItemDTO _itemDTO = new ItemDTO(){
+            Id = "500",
+            Title="TituloItem",
+            Brand="MarcaItem",
+            Model="ModeloItem",
+            Description = "DescripcionItem",
+            Category = "CategoriaItem",
+            Catalog = _catalog
+        };
+        _itemService.UpdateItem(_itemDTO,_item.Id);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Modificacion de item"));
+        Assert.IsTrue(logs[0].Contains(_item.Title));
+        Assert.IsTrue(logs[0].Contains(_item.Brand));
+        Assert.IsTrue(logs[0].Contains(_item.Model));
+        Assert.IsTrue(logs[0].Contains(_item.Description));
+        Assert.IsTrue(logs[0].Contains(_item.Category));
+        Assert.IsTrue(logs[0].Contains(_item.Catalog.Title));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Title));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Brand));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Model));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Description));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Category));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Catalog.Title));
+    }
+    
+    [TestMethod]
+    public void ItemService_UpdateItem_LogsDuplicateDetectionCorrectly()
+    {
+        _catalogRepository.Add(_catalog);
+        ItemDTO _itemDTO = new ItemDTO(){
+            Id = "500",
+            Title="TituloItem",
+            Brand="MarcaItem",
+            Model="ModeloItem",
+            Description = "DescripcionItem",
+            Category = "CategoriaItem",
+            Catalog = _catalog
+        };
+        _itemService.UpdateItem(_itemDTO,_item.Id);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[1].Contains("Deteccion automatica de duplicados"));
+        Assert.IsTrue(logs[1].Contains(_item.Id));
+        Assert.IsTrue(logs[1].Contains(_itemDTO.Title));
+        Assert.IsTrue(logs[1].Contains(_itemDTO.Catalog.Title));
+        Assert.IsTrue(logs[1].Contains("Duracion:"));
+        Assert.IsTrue(logs[1].Contains("Comparaciones:"));
+        Assert.IsTrue(logs[1].Contains("Posibles duplicados:"));
     }
 }
