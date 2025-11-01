@@ -195,5 +195,12 @@ namespace DomainTests
             var catalog = new Catalog("Catálogo A", "Descripción");
             catalog.AddCluster(null);
         }
+        
+        [ExpectedException(typeof(ArgumentException))]
+        [TestMethod]
+        public void TitleCantBeEmptySpace()
+        {
+            Catalog catalog = new Catalog(" ","");
+        }
     }
 }
