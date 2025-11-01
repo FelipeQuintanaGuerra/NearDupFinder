@@ -181,6 +181,7 @@ public class ItemService
             dto.Model,
             dto.Description,
             dto.Category,
+            dto.Price,
             catalog
         );
 
