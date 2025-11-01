@@ -90,6 +90,7 @@ public class DuplicateDetectorTests
             "X100",
             "",
             100,
+            5,
             Catalog1
         );
         var item2 = new Item
@@ -99,6 +100,7 @@ public class DuplicateDetectorTests
             "X100",
             "",
             100,
+            5,
             Catalog1
         );
 
@@ -121,6 +123,7 @@ public class DuplicateDetectorTests
             "BlendPro",
             "",
             100,
+            5,
             Catalog1
         );
         var item2 = new Item
@@ -130,6 +133,7 @@ public class DuplicateDetectorTests
             "AirMax",
             "",
             100,
+            5,
             Catalog1
         );
 
@@ -152,6 +156,7 @@ public class DuplicateDetectorTests
             "Pavilion",
             "",
             100,
+            5,
             Catalog1
         );
         var item2 = new Item
@@ -161,6 +166,7 @@ public class DuplicateDetectorTests
             "Pavilion",
             "",
             100,
+            5,
             Catalog1
         );
 

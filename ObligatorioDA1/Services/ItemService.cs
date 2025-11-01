@@ -182,6 +182,7 @@ public class ItemService
             dto.Description,
             dto.Category,
             dto.Price,
+            dto.Stock,
             catalog
         );
 

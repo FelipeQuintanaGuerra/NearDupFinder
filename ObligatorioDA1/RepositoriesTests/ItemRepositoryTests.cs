@@ -16,7 +16,7 @@ public class ItemRepositoryTests
         _repo.Clear();
 
         _catalog = new Catalog("Electro", "Catálogo de prueba");
-        _item = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro",100, _catalog);
+        _item = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro",100,5, _catalog);
     }
 
     [TestMethod]
@@ -82,8 +82,8 @@ public class ItemRepositoryTests
         // Catálogo ya creado en el Initializer: "Electro"
         var otherCatalog = new Catalog("Hogar", "Artículos para el hogar");
 
-        var item2 = new Item(null, "Heladera", "LG", "Frost", "Doble puerta", "Frio",100, _catalog);
-        var item3 = new Item(null, "Silla", "Ikea", "Basic", "Silla de madera", "Muebles",100, otherCatalog);
+        var item2 = new Item(null, "Heladera", "LG", "Frost", "Doble puerta", "Frio",100,5, _catalog);
+        var item3 = new Item(null, "Silla", "Ikea", "Basic", "Silla de madera", "Muebles",100,5, otherCatalog);
 
         _repo.Add(_item);//electro
         _repo.Add(item2);//electro
@@ -100,7 +100,7 @@ public class ItemRepositoryTests
     [TestMethod]
     public void Update_ShouldThrow_WhenItemDoesNotExist()
     {
-        var nonExistingItem = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro",100, _catalog);
+        var nonExistingItem = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro",100,5, _catalog);
 
         Assert.ThrowsException<ArgumentException>(() => _repo.Update(nonExistingItem));
     }
@@ -109,7 +109,7 @@ public class ItemRepositoryTests
     {
         _repo.Add(_item);
 
-        var updatedItem = new Item(_item.Id, "Heladera", "LG", "Cool", "Doble puerta", "Hogar",100, _catalog);
+        var updatedItem = new Item(_item.Id, "Heladera", "LG", "Cool", "Doble puerta", "Hogar",100,5, _catalog);
 
         _repo.Update(updatedItem);
 
