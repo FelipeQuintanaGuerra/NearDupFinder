@@ -142,4 +142,11 @@ public class ItemTests
         var item = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
         Assert.IsNotNull(item.Id);
     }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void TitleCantBeWhiteSpace()
+    {
+        Item item = new Item(null, " ", "", "","a", "",_catalog);
+    }
 }
