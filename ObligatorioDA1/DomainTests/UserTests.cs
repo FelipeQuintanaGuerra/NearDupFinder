@@ -215,5 +215,11 @@ public class UserTests
         Assert.IsFalse(userNotAdmin.IsAdmin);
         Assert.IsTrue(userAdmin2.IsAdmin);
     }
-
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void SurnameCantBeWhiteSpace()
+    {
+        User user = new User("Felipe", "  ", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+    }
 }
