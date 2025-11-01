@@ -156,4 +156,11 @@ public class ItemTests
     {
         Item item = new Item(null, "Computadora", "", ""," ", "",_catalog);
     }
+    
+    [TestMethod]
+    public void ItemStoresAndReturnsPrice()
+    {
+        var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",100, _catalog);
+        Assert.AreEqual(100, item.Price);
+    }
 }
