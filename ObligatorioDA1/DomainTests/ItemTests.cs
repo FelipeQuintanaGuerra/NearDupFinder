@@ -163,4 +163,11 @@ public class ItemTests
         var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",100, _catalog);
         Assert.AreEqual(100, item.Price);
     }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void ItemNegativePriceThrowsException()
+    {
+        var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",-100, _catalog);
+    }
 }
