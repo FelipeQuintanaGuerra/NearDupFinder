@@ -170,4 +170,11 @@ public class ItemTests
     {
         var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",-100, _catalog);
     }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void ItemPriceZeroThrowsException()
+    {
+        var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",0, _catalog);
+    }
 }

@@ -22,6 +22,7 @@ public class Item
         ValidateModel(model);
         ValidateDescription(description);
         ValidateCategory(category);
+        ValidatePrice(price);
         ValidateCatalog(catalog);
 
         if(string.IsNullOrEmpty(id))
@@ -47,6 +48,14 @@ public class Item
     {
         if (catalog == null)
             throw new ArgumentNullException("El item debe tener un catalogo asignado");
+    }
+    
+    private static void ValidatePrice(int price)
+    {
+        if (price < 0)
+        {
+            throw new ArgumentException(nameof(price),"Price must be greater than zero");
+        }
     }
 
     private static void ValidateCategory(string category)
