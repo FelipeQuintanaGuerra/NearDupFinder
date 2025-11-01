@@ -79,21 +79,21 @@ public class User
     private void ValidateSurname(string surname)
     {
         if (IsEmpty(surname))
-            throw new NullReferenceException("El apellido no puede estar vacío.");
+            throw new ArgumentException("El apellido no puede estar vacío.");
         if (!IsLetterOnly(surname))
             throw new ArgumentException("El apellido solo puede contener letras.");
     }
     private void ValidateName(string name)
     {
         if (IsEmpty(name))
-            throw new NullReferenceException("El nombre no puede estar vacío.");
+            throw new ArgumentException("El nombre no puede estar vacío.");
         if (!IsLetterOnly(name))
             throw new ArgumentException("El nombre solo puede contener letras.");
     }
 
     public bool IsEmpty(string String)
     {
-        return string.IsNullOrEmpty(String);
+        return string.IsNullOrWhiteSpace(String);
     }
     public bool IsLetterOnly(string String)
     {

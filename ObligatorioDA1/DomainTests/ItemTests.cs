@@ -23,7 +23,7 @@ public class ItemTests
     [TestMethod]
     public void TitleCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new Item(null, "", "", "","a", "",_catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item(null, "", "", "","a", "",_catalog));
     }
     [TestMethod]
     public void TitleCantBeOver120()
@@ -64,7 +64,7 @@ public class ItemTests
     [TestMethod]
     public void DescriptionCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new Item(null, "Computadora", "", "","", "",_catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item(null, "Computadora", "", "","", "",_catalog));
     }
     [TestMethod]
     public void DescriptionCantBeOver400()
@@ -141,5 +141,19 @@ public class ItemTests
     {
         var item = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro", _catalog);
         Assert.IsNotNull(item.Id);
+    }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void TitleCantBeWhiteSpace()
+    {
+        Item item = new Item(null, " ", "", "","a", "",_catalog);
+    }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void DescriptionCantBeWhiteSpace()
+    {
+        Item item = new Item(null, "Computadora", "", ""," ", "",_catalog);
     }
 }

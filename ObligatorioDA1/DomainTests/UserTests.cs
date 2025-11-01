@@ -15,7 +15,7 @@ public class UserTests
     [TestMethod]
     public void NameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() =>
+        Assert.ThrowsException<ArgumentException>(() =>
             new User("", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0));
     }
 
@@ -36,7 +36,7 @@ public class UserTests
     [TestMethod]
     public void SurnameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() =>
+        Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0));
     }
 
@@ -215,5 +215,18 @@ public class UserTests
         Assert.IsFalse(userNotAdmin.IsAdmin);
         Assert.IsTrue(userAdmin2.IsAdmin);
     }
-
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void SurnameCantBeWhiteSpace()
+    {
+        User user = new User("Felipe", "  ", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+    }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void NameCantBeWhiteSpace()
+    {
+        User user = new User(" ", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+    }
 }

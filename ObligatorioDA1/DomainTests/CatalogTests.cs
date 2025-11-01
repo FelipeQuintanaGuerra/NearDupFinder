@@ -15,7 +15,7 @@ namespace DomainTests
         [TestMethod]
         public void TitleCantBeEmpty()
         {
-            Assert.ThrowsException<NullReferenceException>(() => new Catalog("", "a"));
+            Assert.ThrowsException<ArgumentException>(() => new Catalog("", "a"));
         }
 
         [TestMethod]
@@ -94,7 +94,7 @@ namespace DomainTests
         }
 
         [TestMethod]
-        [ExpectedException(typeof(NullReferenceException))]
+        [ExpectedException(typeof(ArgumentException))]
         public void Update_ShouldThrow_WhenNewTitleIsEmpty()
         {
             var catalog = new Catalog("Title", "Desc");
@@ -194,6 +194,13 @@ namespace DomainTests
         {
             var catalog = new Catalog("Catálogo A", "Descripción");
             catalog.AddCluster(null);
+        }
+        
+        [ExpectedException(typeof(ArgumentException))]
+        [TestMethod]
+        public void TitleCantBeEmptySpace()
+        {
+            Catalog catalog = new Catalog(" ","");
         }
     }
 }
