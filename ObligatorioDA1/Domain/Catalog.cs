@@ -70,8 +70,8 @@ public class Catalog
     }
     private static void ValidateTitle(string title)
     {
-        if (string.IsNullOrEmpty(title))
-            throw new NullReferenceException("El título no puede estar vacío.");
+        if (string.IsNullOrWhiteSpace(title))
+            throw new ArgumentException("El título no puede estar vacío.");
 
         if (title.Length > 120)
             throw new ArgumentException("El título es más largo de lo permitido (120)");
