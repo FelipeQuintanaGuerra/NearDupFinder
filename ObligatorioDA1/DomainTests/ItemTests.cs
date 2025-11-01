@@ -64,7 +64,7 @@ public class ItemTests
     [TestMethod]
     public void DescriptionCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new Item(null, "Computadora", "", "","", "",_catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item(null, "Computadora", "", "","", "",_catalog));
     }
     [TestMethod]
     public void DescriptionCantBeOver400()

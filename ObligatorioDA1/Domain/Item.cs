@@ -55,8 +55,8 @@ public class Item
 
     private static void ValidateDescription(string description)
     {
-        if (description == "")
-            throw new NullReferenceException("La descripcion no puede estar vacía.");
+        if (string.IsNullOrWhiteSpace(description))
+            throw new ArgumentException("La descripcion no puede estar vacía.");
         if (description.Length > 400)
             throw new ArgumentException("La marca es mas larga de lo permitido (400)");
     }
