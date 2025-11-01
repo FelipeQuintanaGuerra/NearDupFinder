@@ -149,4 +149,11 @@ public class ItemTests
     {
         Item item = new Item(null, " ", "", "","a", "",_catalog);
     }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void DescriptionCantBeWhiteSpace()
+    {
+        Item item = new Item(null, "Computadora", "", ""," ", "",_catalog);
+    }
 }
