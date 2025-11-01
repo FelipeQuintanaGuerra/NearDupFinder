@@ -36,7 +36,7 @@ public class UserTests
     [TestMethod]
     public void SurnameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() =>
+        Assert.ThrowsException<ArgumentException>(() =>
             new User("Felipe", "", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0));
     }
 
