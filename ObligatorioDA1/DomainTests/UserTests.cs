@@ -15,7 +15,7 @@ public class UserTests
     [TestMethod]
     public void NameCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() =>
+        Assert.ThrowsException<ArgumentException>(() =>
             new User("", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0));
     }
 

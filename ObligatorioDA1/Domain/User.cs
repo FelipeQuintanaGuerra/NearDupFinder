@@ -86,7 +86,7 @@ public class User
     private void ValidateName(string name)
     {
         if (IsEmpty(name))
-            throw new NullReferenceException("El nombre no puede estar vacío.");
+            throw new ArgumentException("El nombre no puede estar vacío.");
         if (!IsLetterOnly(name))
             throw new ArgumentException("El nombre solo puede contener letras.");
     }
