@@ -140,6 +140,7 @@ public class ItemServiceTests
             Model = "Model",
             Description = "Description",
             Category = "Category",
+            Price = 100,
             Catalog = _catalog
         };
 
@@ -212,6 +213,7 @@ public class ItemServiceTests
             Model="Modelo de item",
             Description = "Descripcion de item",
             Category = "Categoria de item",
+            Price = 100,
             Catalog = _catalog
         };
         _itemService.CreateItem(item);
@@ -234,6 +236,7 @@ public class ItemServiceTests
             Model="Modelo de item",
             Description = "Descripcion de item",
             Category = "Categoria de item",
+            Price = 100,
             Catalog = _catalog
         };
         _itemService.CreateItem(item);
@@ -346,6 +349,7 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 100,
             Catalog = _catalog
         };
         _itemService.CreateItem(_itemDTO);
@@ -370,6 +374,7 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 100,
             Catalog = _catalog
         };
         _itemService.CreateItem(_itemDTO);
@@ -397,6 +402,7 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 100,
             Catalog = _catalog
         };
         _itemService.CreateItem(_itemDTO);
@@ -423,6 +429,7 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 100,
             Catalog = _catalog
         };
         _itemService.UpdateItem(_itemDTO,_item.Id);
@@ -455,6 +462,7 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 100,
             Catalog = _catalog
         };
         _itemService.UpdateItem(_itemDTO,_item.Id);

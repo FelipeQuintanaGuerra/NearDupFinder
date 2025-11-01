@@ -1,5 +1,5 @@
-id,titulo,marca,modelo,descripción,categoría,catalogo
-1,TV,Samsung,QLED,Smart TV,Electro,Electrónica
-2,Heladera,LG,TwinCool,Con freezer,Hogar,Electrónica
-3,Heladera,LG,TwinCool,Con freezer,Hogar,Electrónica
+id,titulo,marca,modelo,descripción,categoría,precio,catalogo
+1,TV,Samsung,QLED,Smart TV,Electro,100,Electrónica
+2,Heladera,LG,TwinCool,Con freezer,Hogar,100,Electrónica
+3,Heladera,LG,TwinCool,Con freezer,Hogar,100,Electrónica
 

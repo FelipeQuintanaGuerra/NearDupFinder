@@ -15,7 +15,9 @@ public class MapItemDTO : ClassMap<ItemDTO>
     public string descripción { get; set; }
     
     public string categoría { get; set; }
-    
+
+    public int precio { get; set; }
+
     public string catalogo { get; set; }
 
     public MapItemDTO()

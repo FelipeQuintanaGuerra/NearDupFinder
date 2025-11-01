@@ -52,7 +52,7 @@ public class Item
     
     private static void ValidatePrice(int price)
     {
-        if (price < 0)
+        if (price <= 0)
         {
             throw new ArgumentException(nameof(price),"Price must be greater than zero");
         }
