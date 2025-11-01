@@ -75,8 +75,8 @@ public class Item
 
     private static void ValidateTitle(string title)
     {
-        if (title == "")
-            throw new NullReferenceException("El titulo no puede estar vacío.");
+        if (string.IsNullOrWhiteSpace(title))
+            throw new ArgumentException("El titulo no puede estar vacío.");
         if (title.Length > 120)
             throw new ArgumentException("El titulo es mas largo de lo permitido (120)");
     }

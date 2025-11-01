@@ -23,7 +23,7 @@ public class ItemTests
     [TestMethod]
     public void TitleCantBeEmpty()
     {
-        Assert.ThrowsException<NullReferenceException>(() => new Item(null, "", "", "","a", "",_catalog));
+        Assert.ThrowsException<ArgumentException>(() => new Item(null, "", "", "","a", "",_catalog));
     }
     [TestMethod]
     public void TitleCantBeOver120()
