@@ -222,4 +222,11 @@ public class UserTests
     {
         User user = new User("Felipe", "  ", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
     }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void NameCantBeWhiteSpace()
+    {
+        User user = new User(" ", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+    }
 }
