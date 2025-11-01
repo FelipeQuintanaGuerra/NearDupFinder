@@ -24,6 +24,7 @@ public class Item
         ValidateDescription(description);
         ValidateCategory(category);
         ValidatePrice(price);
+        ValidateStock(stock);
         ValidateCatalog(catalog);
 
         if(string.IsNullOrEmpty(id))
@@ -45,7 +46,15 @@ public class Item
         Stock = stock;
         Catalog = catalog;
     }
-    
+
+    private static void ValidateStock(int stock)
+    {
+        if (stock < 0)
+        {
+            throw new ArgumentException(nameof(stock),"El stock debe ser mayor o igual a 0");
+        }
+    }
+
     private static void ValidateCatalog(Catalog catalog)
     {
         if (catalog == null)
@@ -56,7 +65,7 @@ public class Item
     {
         if (price <= 0)
         {
-            throw new ArgumentException(nameof(price),"Price must be greater than zero");
+            throw new ArgumentException(nameof(price),"El precio debe ser mayor que cero");
         }
     }
 

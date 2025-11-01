@@ -189,7 +189,7 @@ public class ItemTests
     [TestMethod]
     public void ItemStockNegativeThrowsException()
     {
-        var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",100,5, _catalog);
+        var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",100,-5, _catalog);
         Assert.AreEqual(5, item.Stock);
     }
 }
