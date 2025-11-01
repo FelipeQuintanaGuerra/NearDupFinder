@@ -177,4 +177,11 @@ public class ItemTests
     {
         var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",0, _catalog);
     }
+    
+    [TestMethod]
+    public void ItemStoresAndReturnsStock()
+    {
+        var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",100,5, _catalog);
+        Assert.AreEqual(5, item.Stock);
+    }
 }
