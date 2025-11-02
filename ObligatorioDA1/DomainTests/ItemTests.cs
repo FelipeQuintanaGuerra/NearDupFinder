@@ -192,4 +192,20 @@ public class ItemTests
         var item = new Item(null, "ItemTitle", "ItemBrand", "ItemModel", "ItemDescription", "ItemCategory",100,-5, _catalog);
         Assert.AreEqual(5, item.Stock);
     }
+    
+    [TestMethod]
+    public void ItemStoresImageAsBase64_WhenValidPathProvided()
+    {
+        string testImagePath = "../../../testImage.txt";
+        File.WriteAllText(testImagePath, "image data");
+
+        var item = new Item(
+            null, "TV", "Samsung", "QLED", "Smart TV", "Electro",
+            100, 5, _catalog, testImagePath
+        );
+
+        Assert.IsNotNull(item.ImageBase64);
+        string expectedBase64 = Convert.ToBase64String(File.ReadAllBytes(testImagePath));
+        Assert.AreEqual(expectedBase64, item.ImageBase64);
+    }
 }
