@@ -46,6 +46,7 @@ public class ItemServiceTests
             "Catrgoria",
             100,
             5,
+            null,
             _catalog
         );
         _itemRepository.Add(_item);
@@ -250,7 +251,7 @@ public class ItemServiceTests
     {
         _catalogRepository.Add(_catalog);
 
-        var existingItem = new Item("EX100", "TV Samsung", "Samsung", "QLED", "Smart TV 55", "Televisores",100,5, _catalog);
+        var existingItem = new Item("EX100", "TV Samsung", "Samsung", "QLED", "Smart TV 55", "Televisores",100,5, null,_catalog);
         _catalog.AddItem(existingItem);
         _itemRepository.Add(existingItem);
 
@@ -277,7 +278,7 @@ public class ItemServiceTests
     {
         _catalogRepository.Add(_catalog);
 
-        var existingItem = new Item("EX200", "Microondas LG", "LG", "HeatX", "Microondas rápido", "Cocina",100,5, _catalog);
+        var existingItem = new Item("EX200", "Microondas LG", "LG", "HeatX", "Microondas rápido", "Cocina",100,5,null, _catalog);
         _catalog.AddItem(existingItem);
         _itemRepository.Add(existingItem);
 

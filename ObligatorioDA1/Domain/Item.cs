@@ -13,9 +13,10 @@ public class Item
     public int Price { get; set; }
     public int Stock { get; set; }
     public Catalog Catalog { get; set; }
+    public string ImageBase64 { get; set; }
 
 
-    public Item(string id, string title, string brand, string model, string description, string category,int price,int stock, Catalog catalog)
+    public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog)
     {
             
         ValidateTitle(title);
@@ -32,11 +33,19 @@ public class Item
             Id = _counter.ToString();
             _counter++;
         }
-
         else
         {
             Id = id;
-        }  
+        }
+
+        string base64 = null;
+        
+        if (!string.IsNullOrEmpty(imagePath))
+        {
+            byte[] imageBytes = File.ReadAllBytes(imagePath);
+            base64 = Convert.ToBase64String(imageBytes);
+        }
+
         Title = title;
         Brand = brand;
         Model = model;
@@ -45,6 +54,7 @@ public class Item
         Price = price;
         Stock = stock;
         Catalog = catalog;
+        ImageBase64 = base64;
     }
 
     private static void ValidateStock(int stock)

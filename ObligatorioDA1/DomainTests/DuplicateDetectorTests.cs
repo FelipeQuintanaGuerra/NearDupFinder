@@ -91,6 +91,7 @@ public class DuplicateDetectorTests
             "",
             100,
             5,
+            null,
             Catalog1
         );
         var item2 = new Item
@@ -101,6 +102,7 @@ public class DuplicateDetectorTests
             "",
             100,
             5,
+            null,
             Catalog1
         );
 
@@ -124,6 +126,7 @@ public class DuplicateDetectorTests
             "",
             100,
             5,
+            null,
             Catalog1
         );
         var item2 = new Item
@@ -134,6 +137,7 @@ public class DuplicateDetectorTests
             "",
             100,
             5,
+            null,
             Catalog1
         );
 
@@ -157,6 +161,7 @@ public class DuplicateDetectorTests
             "",
             100,
             5,
+            null,
             Catalog1
         );
         var item2 = new Item
@@ -167,6 +172,7 @@ public class DuplicateDetectorTests
             "",
             100,
             5,
+            null,
             Catalog1
         );
 

@@ -183,6 +183,7 @@ public class ItemService
             dto.Category,
             dto.Price,
             dto.Stock,
+            dto.ImageBase64,
             catalog
         );
 
