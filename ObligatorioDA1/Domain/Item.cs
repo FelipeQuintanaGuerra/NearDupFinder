@@ -39,17 +39,7 @@ public class Item
         }
 
         string base64 = null;
-        
-        if (!string.IsNullOrEmpty(imagePath))
-        {
-            if (!File.Exists(imagePath))
-            {
-                throw new ArgumentException(nameof(imagePath),"La ruta proporcionada no es valida");
-            }
-
-            byte[] imageBytes = File.ReadAllBytes(imagePath);
-            base64 = Convert.ToBase64String(imageBytes);
-        }
+        base64 = GetBase64FromPath(imagePath);
 
         Title = title;
         Brand = brand;
@@ -60,6 +50,22 @@ public class Item
         Stock = stock;
         Catalog = catalog;
         ImageBase64 = base64;
+    }
+
+    private static string? GetBase64FromPath(string? imagePath)
+    {
+        if (!string.IsNullOrEmpty(imagePath))
+        {
+            if (!File.Exists(imagePath))
+            {
+                throw new ArgumentException(nameof(imagePath),"La ruta proporcionada no es valida");
+            }
+
+            byte[] imageBytes = File.ReadAllBytes(imagePath);
+            return Convert.ToBase64String(imageBytes);
+        }
+
+        return null;
     }
 
     private static void ValidateStock(int stock)
@@ -127,6 +133,8 @@ public class Item
         ValidateModel(updated.Model);
         ValidateDescription(updated.Description);
         ValidateCategory(updated.Category);
+        ValidatePrice(updated.Price);
+        ValidateStock(updated.Stock);
         ValidateCatalog(updated.Catalog);
         
         Title = updated.Title;
@@ -134,6 +142,9 @@ public class Item
         Model = updated.Model;
         Description = updated.Description;
         Category = updated.Category;
+        Price = updated.Price;
+        Stock = updated.Stock;
+        ImageBase64 = updated.ImageBase64;
         Catalog = updated.Catalog;
     }
 }

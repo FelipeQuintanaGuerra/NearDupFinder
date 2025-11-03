@@ -108,8 +108,11 @@ public class ItemTests
     {
         var item = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro",100,5,null, _catalog);
         var newCatalog = new Catalog("ElectroHogar", "Desc");
-
-        var updatedItem = new Item(null, "Heladera", "LG", "TwinCool", "Con freezer", "Hogar",100,5, null,newCatalog);
+        
+        string testImagePath = "../../../testImage.txt";
+        File.WriteAllText(testImagePath, "image data");
+        
+        var updatedItem = new Item(null, "Heladera", "LG", "TwinCool", "Con freezer", "Hogar",200,1, testImagePath,newCatalog);
 
         item.UpdateWith(updatedItem);
 
@@ -118,6 +121,9 @@ public class ItemTests
         Assert.AreEqual("TwinCool", item.Model);
         Assert.AreEqual("Con freezer", item.Description);
         Assert.AreEqual("Hogar", item.Category);
+        Assert.AreEqual(200, item.Price);
+        Assert.AreEqual(1, item.Stock);
+        Assert.IsNotNull(item.ImageBase64);
         Assert.AreEqual(newCatalog, item.Catalog);
     }
     [TestMethod]
