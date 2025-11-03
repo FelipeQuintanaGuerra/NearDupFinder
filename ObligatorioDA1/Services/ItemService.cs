@@ -204,10 +204,13 @@ public class ItemService
         
         stopwatch.Stop();
         double seconds = stopwatch.Elapsed.TotalSeconds;
+
+        string imageLogDetail = GenerateImageCreationLogDetail(dto.ImageBase64);
         
         _auditLogger.Log("Creacion de item","ID: " + dto.Id + " | Titulo: " + dto.Title + 
                                             " | Marca: " + dto.Brand + " | Modelo: "+dto.Model + 
                                             " | Descripcion: " + dto.Description + " | Categoria: " + dto.Category + 
+                                            " | Precio: " + dto.Price + " | Stock: " + dto.Stock + imageLogDetail + 
                                             " | Catalogo: " + dto.Catalog.Title );
         
         _auditLogger.Log("Deteccion automatica de duplicados","Catalogo: " + dto.Catalog.Title + " | ID item creado: " + 
@@ -217,6 +220,17 @@ public class ItemService
         _itemRepository.Add(newItem);
     }
 
+    private string GenerateImageCreationLogDetail(string? base64)
+    {
+        if (base64 == null)
+        {
+            return " | Sin imagen";
+        }
+        else
+        {
+            return "";
+        }
+    }
 
     public void DeleteItem(String id)
     {
