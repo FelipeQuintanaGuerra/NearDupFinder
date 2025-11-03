@@ -67,16 +67,7 @@ public class ItemService
     public List<ItemDTO> GetAllItems()
     {
         return _itemRepository.GetAll()
-            .Select(item => new ItemDTO
-            {
-                Id = item.Id,
-                Title = item.Title,
-                Brand = item.Brand,
-                Model = item.Model,
-                Description = item.Description,
-                Category = item.Category,
-                Catalog = item.Catalog
-            }).ToList();
+            .Select(item => ItemDTO.FromEntity(item)).ToList();
     }
     public void UpdateItem(ItemDTO dto, string id)
     {

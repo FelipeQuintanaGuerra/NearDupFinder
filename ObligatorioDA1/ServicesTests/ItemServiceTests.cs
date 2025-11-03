@@ -51,7 +51,7 @@ public class ItemServiceTests
         );
         _itemRepository.Add(_item);
     }
-
+    
     [TestMethod]
     public void GetItemByIdShouldReturnItemDto()
     {
@@ -74,16 +74,7 @@ public class ItemServiceTests
     {
         var ItemList = new List<ItemDTO>
         {
-            new ItemDTO
-            {
-                Id = _item.Id,
-                Title = _item.Title,
-                Brand = _item.Brand,
-                Model = _item.Model,
-                Description = _item.Description,
-                Category = _item.Category,
-                Catalog = _item.Catalog
-            }
+            ItemDTO.FromEntity(_item)
         };
         var result = _itemService.GetAllItems();
 
