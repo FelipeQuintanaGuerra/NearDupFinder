@@ -14,4 +14,21 @@ public class ItemDTO
     public int Stock { get; set; }
     public string? ImageBase64 { get; set; }
     public Catalog Catalog { get; set; }
+    
+    public static ItemDTO FromEntity(Item item)
+    {
+        return new ItemDTO
+        {
+            Id = item.Id,
+            Title = item.Title,
+            Brand = item.Brand,
+            Model = item.Model,
+            Description = item.Description,
+            Category = item.Category,
+            Price = item.Price,
+            Stock = item.Stock,
+            ImageBase64 = item.ImageBase64,
+            Catalog = item.Catalog
+        };
+    }
 }
