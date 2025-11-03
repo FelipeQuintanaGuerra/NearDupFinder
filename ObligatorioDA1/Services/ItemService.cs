@@ -55,17 +55,7 @@ public class ItemService
     {
         var item = _itemRepository.GetById(id);
         ItemNotNull(item);
-        return new ItemDTO
-        
-        {
-            Id = item.Id,
-            Title = item.Title,
-            Brand = item.Brand,
-            Model = item.Model,
-            Description = item.Description,
-            Category = item.Category,
-            Catalog = item.Catalog
-        };
+        return ItemDTO.FromEntity(item);
     }
 
     private static void ItemNotNull(Item? item)
