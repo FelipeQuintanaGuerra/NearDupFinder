@@ -257,7 +257,7 @@ public class ItemService
 
         csv.Read();
         csv.ReadHeader();
-        var expectedHeaders = new[] { "id", "titulo", "marca", "modelo", "descripción", "categoría", "precio", "catalogo" };
+        var expectedHeaders = new[] { "id", "titulo", "marca", "modelo", "descripción", "categoría", "precio","stock","imagen", "catalogo" };
         var headers = csv.HeaderRecord ?? Array.Empty<string>();
 
         if (!expectedHeaders.SequenceEqual(headers, StringComparer.OrdinalIgnoreCase))
@@ -290,6 +290,8 @@ public class ItemService
                 Description = dtoMap.descripción,
                 Category = dtoMap.categoría,
                 Price = dtoMap.precio,
+                Stock = dtoMap.stock,
+                ImageBase64 = dtoMap.imagen,
                 Catalog = catalog
             };
 
