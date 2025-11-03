@@ -82,6 +82,9 @@ public class ItemService
         item.Model = dto.Model;
         item.Description = dto.Description;
         item.Category = dto.Category;
+        item.Price = dto.Price;
+        item.Stock = dto.Stock;
+        item.ImageBase64 = dto.ImageBase64;
         item.Catalog = dto.Catalog;
         
         _auditLogger.Log("Modificacion de item",detail);
@@ -140,6 +143,16 @@ public class ItemService
         if (item.Category != dto.Category)
         {
             result = result + " | Categoria anterior: " + item.Category + " | Nueva Categoria: " + dto.Category;
+        }
+        
+        if (item.Price != dto.Price)
+        {
+            result = result + " | Precio anterior: " + item.Price + " | Nuevo precio: " + dto.Price;
+        }
+        
+        if (item.Stock != dto.Stock)
+        {
+            result = result + " | Stock anterior: " + item.Stock + " | Nuevo stock: " + dto.Stock;
         }
         
         if (item.Catalog.Title != dto.Catalog.Title)
