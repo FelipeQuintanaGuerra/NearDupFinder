@@ -208,4 +208,15 @@ public class ItemTests
         string expectedBase64 = Convert.ToBase64String(File.ReadAllBytes(testImagePath));
         Assert.AreEqual(expectedBase64, item.ImageBase64);
     }
+    
+    [ExpectedException(typeof(ArgumentException))]
+    [TestMethod]
+    public void ItemImageBase64_WhenInvalidPathThrowsException()
+    {
+
+        var item = new Item(
+            null, "TV", "Samsung", "QLED", "Smart TV", "Electro",
+            100, 5,"a", _catalog 
+        );
+    }
 }
