@@ -42,6 +42,11 @@ public class Item
         
         if (!string.IsNullOrEmpty(imagePath))
         {
+            if (!File.Exists(imagePath))
+            {
+                throw new ArgumentException(nameof(imagePath),"La ruta proporcionada no es valida");
+            }
+
             byte[] imageBytes = File.ReadAllBytes(imagePath);
             base64 = Convert.ToBase64String(imageBytes);
         }
