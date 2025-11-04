@@ -146,12 +146,6 @@ public class UserTests
         var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", UserRoles.Both);
         Assert.AreEqual(UserRoles.Both, user.Role);
     }
-    
-    /*[TestMethod]
-    public void RoleMustBeValid()
-    {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000, 1, 1), "Password123@", 99));
-    }*/
 
     [TestMethod]
     public void IsAReviewerWorksCorrectly()
@@ -228,5 +222,15 @@ public class UserTests
     public void NameCantBeWhiteSpace()
     {
         User user = new User(" ", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+    }
+
+    [TestMethod]
+    public void UserRoleOperatorIsAValidRole()
+    {
+        User user = new User("UserName", "Surname","mail@mail.com",new DateTime(2000,04,09),"Password1.",UserRoles.Operator);
+        Assert.AreEqual(user.Role,UserRoles.Operator);
+        Assert.IsTrue(user.IsOperator);
+        Assert.IsFalse(user.IsAdmin;
+        Assert.IsFalse(user.IsReviewer);
     }
 }
