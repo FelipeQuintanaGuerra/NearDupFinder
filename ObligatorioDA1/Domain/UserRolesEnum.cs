@@ -4,5 +4,6 @@ public enum UserRoles
 {
     Admin,
     Revisor,
+    Operator,
     Both
 }

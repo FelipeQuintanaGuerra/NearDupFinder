@@ -16,6 +16,7 @@ public class User
     public UserRoles Role { get; set;}
     public bool IsAdmin { get; }
     public bool IsReviewer { get; }
+    public bool IsOperator { get; }
   
     public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
     {
@@ -32,10 +33,10 @@ public class User
         BirthDate = birthDate;
         Salt = salt;
         Password = HashPassword(password, salt);
-        Role = (UserRoles)role;
+        Role = role;
         IsAdmin = role == UserRoles.Admin || role == UserRoles.Both;
         IsReviewer = role == UserRoles.Revisor || role == UserRoles.Both;
-
+        IsOperator = role == UserRoles.Operator;
     }
 
     private static void ValidateRole(int role)

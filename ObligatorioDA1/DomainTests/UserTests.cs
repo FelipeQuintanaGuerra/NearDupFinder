@@ -230,7 +230,7 @@ public class UserTests
         User user = new User("UserName", "Surname","mail@mail.com",new DateTime(2000,04,09),"Password1.",UserRoles.Operator);
         Assert.AreEqual(user.Role,UserRoles.Operator);
         Assert.IsTrue(user.IsOperator);
-        Assert.IsFalse(user.IsAdmin;
+        Assert.IsFalse(user.IsAdmin);
         Assert.IsFalse(user.IsReviewer);
     }
 }
