@@ -143,7 +143,7 @@ public class UserTests
     [TestMethod]
     public void UserMustStoreAndReturnARole()
     {
-        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 2);
+        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", UserRoles.Both);
         Assert.AreEqual(UserRoles.Both, user.Role);
     }
     
