@@ -5,6 +5,7 @@ namespace DomainTests;
 [TestClass]
 public class UserTests
 {
+    UserRoles _adminReviewer = UserRoles.Admin | UserRoles.Revisor;   
     [TestMethod]
     public void UserStoresAndReturnsName()
     {
@@ -143,8 +144,8 @@ public class UserTests
     [TestMethod]
     public void UserMustStoreAndReturnARole()
     {
-        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", UserRoles.Both);
-        Assert.AreEqual(UserRoles.Both, user.Role);
+        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", _adminReviewer);
+        Assert.AreEqual(_adminReviewer, user.Role);
     }
 
     [TestMethod]
@@ -172,7 +173,7 @@ public class UserTests
                 "juan@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                UserRoles.Both
+                _adminReviewer
             );
         Assert.IsFalse(userNotReviewer.IsReviewer);
         Assert.IsTrue(userReviewer.IsReviewer);
@@ -203,7 +204,7 @@ public class UserTests
                 "juan@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                UserRoles.Both
+                _adminReviewer
             );
         Assert.IsTrue(userAdmin.IsAdmin);
         Assert.IsFalse(userNotAdmin.IsAdmin);

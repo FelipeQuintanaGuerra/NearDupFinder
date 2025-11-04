@@ -18,7 +18,7 @@ public class UserRepository
                 "admin@mail.com",
                 new DateTime(2000, 1, 1),
                 SystemConstants.SystemDefaultPassword,
-                UserRoles.Both
+                UserRoles.Admin | UserRoles.Revisor
             );
 
             _users.Add(defaultUser.Mail, defaultUser);

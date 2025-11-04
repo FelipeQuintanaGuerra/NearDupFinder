@@ -31,11 +31,11 @@ public class UserProvider
             return new LogUserDTO()
             {
                 Name = "Usuario no logueado",
-                Role = UserRoles.Both
+                Role = (UserRoles.Admin | UserRoles.Revisor),
             };
         }
 
-        UserRoles role = UserRoles.Both;
+        UserRoles role = (UserRoles.Admin | UserRoles.Revisor);
         if (userDTO.IsReviewer && !userDTO.IsAdmin)
         {
             role = UserRoles.Revisor;

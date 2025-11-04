@@ -41,7 +41,7 @@
             <label class="btn btn-outline-dark" for="roleReviewer">Reviewer</label>
 
             <input type="radio" class="btn-check" name="roleOptions" id="roleBoth" value="2"
-                   @onchange="() => _user.Role = UserRoles.Both" checked="@(_user.Role == UserRoles.Both)">
+                   @onchange="() => _user.Role = (UserRoles.Admin | UserRoles.Revisor)" checked="@(_user.Role == (UserRoles.Admin | UserRoles.Revisor))">
             <label class="btn btn-outline-dark" for="roleBoth">Ambos</label>
         </div>
     </div>

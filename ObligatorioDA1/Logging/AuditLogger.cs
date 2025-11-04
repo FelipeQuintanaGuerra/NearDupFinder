@@ -29,7 +29,7 @@ public class AuditLogger
     public static string GetStringRoles(LogUserDTO userDTO)
     {
         string roles = "Ninguno";
-        if (userDTO.Role == UserRoles.Both)
+        if (userDTO.Role == (UserRoles.Admin | UserRoles.Revisor))
         {
             roles = "Administrador del Sistema y Revisor de Catálogo";
         }

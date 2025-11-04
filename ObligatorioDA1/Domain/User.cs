@@ -13,7 +13,7 @@ public class User
     public DateTime  BirthDate { get; set;}
     public string Password { get; set;}
     public string Salt { get;}
-    public UserRoles Role { get; set;}
+    public UserRoles Role { get; set;} = UserRoles.Admin;
     public bool IsAdmin { get; }
     public bool IsReviewer { get; }
     public bool IsOperator { get; }
@@ -34,9 +34,9 @@ public class User
         Salt = salt;
         Password = HashPassword(password, salt);
         Role = role;
-        IsAdmin = role == UserRoles.Admin || role == UserRoles.Both;
-        IsReviewer = role == UserRoles.Revisor || role == UserRoles.Both;
-        IsOperator = role == UserRoles.Operator;
+        IsAdmin = role.HasFlag(UserRoles.Admin) || role == 0;
+        IsReviewer = role.HasFlag(UserRoles.Revisor);
+        IsOperator = role.HasFlag(UserRoles.Operator);
     }
 
     private static void ValidateRole(int role)
