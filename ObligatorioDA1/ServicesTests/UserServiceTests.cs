@@ -185,7 +185,7 @@ public class UserServiceTests
             Mail = "antony@mail.com",
             BirthDate = new DateTime(2000, 1, 1),
             Password = "Password1.",
-            Role = 2
+            Role = UserRoles.Both
         };
 
         _userService.CreateUser(dto);
@@ -209,7 +209,7 @@ public class UserServiceTests
             Mail = "felipe@test.com",
             BirthDate = new DateTime(2000, 1, 1),
             Password = "Password1.",
-            Role = 2
+            Role = UserRoles.Both
         };
 
         Assert.ThrowsException<ArgumentException>(() => _userService.CreateUser(dto));
@@ -225,7 +225,7 @@ public class UserServiceTests
             "antony@test.com",
             new DateTime(2000, 1, 1),
             "Password2.",
-            2
+            UserRoles.Both
         );
         _userRepository.Add(user2);
         _userService.DeleteUser(_user.Mail);
@@ -321,7 +321,7 @@ public class UserServiceTests
             Name = "UserName",
             Mail = "UserMail@a.com",
             Surname = "UserSurName",
-            Role = 2,
+            Role = UserRoles.Both,
             BirthDate = new DateTime(2005,4,9),
             Password = "Password2.",
         };
@@ -360,7 +360,7 @@ public class UserServiceTests
     [TestMethod]
     public void UserService_DeleteUser_LogsCorrectly()
     {
-        User _newUser = new User("Name","Surname","mail@m.com",DateTime.Now,"Password1.",2);
+        User _newUser = new User("Name","Surname","mail@m.com",DateTime.Now,"Password1.",UserRoles.Both);
         _userRepository.Add(_newUser);
         _userService.DeleteUser(_newUser.Mail);
 

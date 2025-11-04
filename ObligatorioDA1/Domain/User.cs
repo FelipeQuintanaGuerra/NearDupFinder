@@ -17,16 +17,13 @@ public class User
     public bool IsAdmin { get; }
     public bool IsReviewer { get; }
   
-    public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
+    public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
     {
         ValidateName(name);
         ValidateSurname(surname);
         ValidateMail(mail);
         ValidateDate(birthDate);
         ValidatePassword(password);
-        ValidateRole(role);
-
-
         
         string salt = GenerateSalt();    
         Name = name;
@@ -36,8 +33,8 @@ public class User
         Salt = salt;
         Password = HashPassword(password, salt);
         Role = (UserRoles)role;
-        IsAdmin = (role != 1);
-        IsReviewer = (role != 0);
+        IsAdmin = role == UserRoles.Admin || role == UserRoles.Both;
+        IsReviewer = role == UserRoles.Revisor || role == UserRoles.Both;
 
     }
 

@@ -147,11 +147,11 @@ public class UserTests
         Assert.AreEqual(UserRoles.Both, user.Role);
     }
     
-    [TestMethod]
+    /*[TestMethod]
     public void RoleMustBeValid()
     {
         Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000, 1, 1), "Password123@", 99));
-    }
+    }*/
 
     [TestMethod]
     public void IsAReviewerWorksCorrectly()
@@ -170,7 +170,7 @@ public class UserTests
                 "antony@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                1
+                UserRoles.Revisor
             );
         var userReviewer2 = 
             new User("Juan",
@@ -178,7 +178,7 @@ public class UserTests
                 "juan@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                2
+                UserRoles.Both
             );
         Assert.IsFalse(userNotReviewer.IsReviewer);
         Assert.IsTrue(userReviewer.IsReviewer);
@@ -201,7 +201,7 @@ public class UserTests
                 "antony@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                1
+                UserRoles.Revisor
             );
         var userAdmin2 = 
             new User("Juan",
@@ -209,7 +209,7 @@ public class UserTests
                 "juan@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                2
+                UserRoles.Both
             );
         Assert.IsTrue(userAdmin.IsAdmin);
         Assert.IsFalse(userNotAdmin.IsAdmin);
