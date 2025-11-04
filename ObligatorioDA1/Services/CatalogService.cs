@@ -115,7 +115,8 @@ public class CatalogService
         {
             throw new ArgumentException(nameof(title), "Catalog title not found");
         }
-    }    public List<ItemDTO> GetCatalogItems(string title)
+    }    
+    public List<ItemDTO> GetCatalogItems(string title)
     {
         Catalog catalog = _catalogRepository.GetCatalogByTitle(title);
         if (catalog == null)
@@ -126,16 +127,7 @@ public class CatalogService
         List<ItemDTO> catalogItemsDTOs = new List<ItemDTO>();
         foreach (var item in catalog.Items)
         {
-            catalogItemsDTOs.Add(new ItemDTO()
-            {
-                Id=item.Id,
-                Title = item.Title,
-                Brand = item.Brand,
-                Model = item.Model,
-                Description = item.Description,
-                Category = item.Category,
-                Catalog = item.Catalog,
-            });
+            catalogItemsDTOs.Add(ItemDTO.FromEntity(item));
         }
         
         return catalogItemsDTOs;

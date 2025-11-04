@@ -89,6 +89,9 @@ public class DuplicateDetectorTests
             "PetBrand",
             "X100",
             "",
+            100,
+            5,
+            null,
             Catalog1
         );
         var item2 = new Item
@@ -97,6 +100,9 @@ public class DuplicateDetectorTests
             "PetBrand",
             "X100",
             "",
+            100,
+            5,
+            null,
             Catalog1
         );
 
@@ -118,6 +124,9 @@ public class DuplicateDetectorTests
             "Philips",
             "BlendPro",
             "",
+            100,
+            5,
+            null,
             Catalog1
         );
         var item2 = new Item
@@ -126,6 +135,9 @@ public class DuplicateDetectorTests
             "Nike",
             "AirMax",
             "",
+            100,
+            5,
+            null,
             Catalog1
         );
 
@@ -147,6 +159,9 @@ public class DuplicateDetectorTests
             "HP",
             "Pavilion",
             "",
+            100,
+            5,
+            null,
             Catalog1
         );
         var item2 = new Item
@@ -155,6 +170,9 @@ public class DuplicateDetectorTests
             "HP",
             "Pavilion",
             "",
+            100,
+            5,
+            null,
             Catalog1
         );
 

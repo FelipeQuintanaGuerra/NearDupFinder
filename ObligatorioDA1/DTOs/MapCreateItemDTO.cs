@@ -15,7 +15,11 @@ public class MapItemDTO : ClassMap<ItemDTO>
     public string descripción { get; set; }
     
     public string categoría { get; set; }
-    
+
+    public int precio { get; set; }
+    public int stock { get; set; }
+    public string? imagen { get; set; }
+
     public string catalogo { get; set; }
 
     public MapItemDTO()
@@ -26,6 +30,9 @@ public class MapItemDTO : ClassMap<ItemDTO>
         Map(m => m.Model).Name("modelo");
         Map(m => m.Description).Name("descripcion");
         Map(m => m.Category).Name("categoria");
+        Map(m => m.Price).Name("precio");
+        Map(m => m.Stock).Name("stock");
+        Map(m => m.ImageBase64).Name("imagen");
         Map(m => m.Catalog).Name("catalogo");
     }
 }

@@ -44,11 +44,14 @@ public class ItemServiceTests
             "Modelo",
             "Descripcion",
             "Catrgoria",
+            100,
+            5,
+            null,
             _catalog
         );
         _itemRepository.Add(_item);
     }
-
+    
     [TestMethod]
     public void GetItemByIdShouldReturnItemDto()
     {
@@ -58,7 +61,7 @@ public class ItemServiceTests
         Assert.IsNotNull(dto);
         Assert.AreEqual(dto.Title, _item.Title);
     }
-
+    
     [TestMethod]
     public void GetItemByIdShouldThrowExceptionWhenItemIsNull()
     {
@@ -71,16 +74,7 @@ public class ItemServiceTests
     {
         var ItemList = new List<ItemDTO>
         {
-            new ItemDTO
-            {
-                Id = _item.Id,
-                Title = _item.Title,
-                Brand = _item.Brand,
-                Model = _item.Model,
-                Description = _item.Description,
-                Category = _item.Category,
-                Catalog = _item.Catalog
-            }
+            ItemDTO.FromEntity(_item)
         };
         var result = _itemService.GetAllItems();
 
@@ -99,6 +93,9 @@ public class ItemServiceTests
             Model = "UpdatedModel",
             Description = "UpdatedDescription",
             Category = "CategoriaUpdateada",
+            Price = 300,
+            Stock = 10,
+            ImageBase64 = null,
             Catalog = _catalog
         };
 
@@ -108,6 +105,11 @@ public class ItemServiceTests
         Assert.AreEqual(dto.Brand, _item.Brand);
         Assert.AreEqual(dto.Model, _item.Model);
         Assert.AreEqual(dto.Category, _item.Category);
+        Assert.AreEqual(dto.Description, _item.Description);
+        Assert.AreEqual(dto.Price, _item.Price);
+        Assert.AreEqual(dto.Stock, _item.Stock);
+        Assert.AreEqual(dto.ImageBase64, _item.ImageBase64);
+        Assert.AreEqual(dto.Catalog.Title, _item.Catalog.Title);
     }
 
     [TestMethod]
@@ -139,6 +141,9 @@ public class ItemServiceTests
             Model = "Model",
             Description = "Description",
             Category = "Category",
+            Price = 100,
+            Stock = 7,
+            ImageBase64 = null,
             Catalog = _catalog
         };
 
@@ -152,6 +157,9 @@ public class ItemServiceTests
         Assert.AreEqual(dto.Brand, newItem.Brand);
         Assert.AreEqual(dto.Model, newItem.Model);
         Assert.AreEqual(dto.Description, newItem.Description);
+        Assert.AreEqual(dto.Price, newItem.Price);
+        Assert.AreEqual(dto.Stock, newItem.Stock);
+        Assert.AreEqual(dto.ImageBase64, newItem.ImageBase64);
     }
     [TestMethod]
     public void CreateItemWithExistingItemIdThrowsException()
@@ -164,12 +172,13 @@ public class ItemServiceTests
             Model = "Model",
             Description = "Description",
             Category = "Category",
+            Price = 300,
+            Stock = 10,
+            ImageBase64 = null,
             Catalog = _catalog
         };
 
         Assert.ThrowsException<ArgumentException>(() => _itemService.CreateItem(dto));
-
-
     }
     
     [TestMethod]
@@ -211,6 +220,9 @@ public class ItemServiceTests
             Model="Modelo de item",
             Description = "Descripcion de item",
             Category = "Categoria de item",
+            Price = 100,
+            Stock = 6,
+            ImageBase64 = null,
             Catalog = _catalog
         };
         _itemService.CreateItem(item);
@@ -233,6 +245,9 @@ public class ItemServiceTests
             Model="Modelo de item",
             Description = "Descripcion de item",
             Category = "Categoria de item",
+            Price = 100,
+            Stock = 6,
+            ImageBase64 = null,
             Catalog = _catalog
         };
         _itemService.CreateItem(item);
@@ -240,12 +255,13 @@ public class ItemServiceTests
         Catalog catalogFromRepo = _catalogRepository.GetCatalogByTitle(_catalog.Title);
         Assert.AreEqual(0, catalogFromRepo.Items.Count);
     }
+    
     [TestMethod]
     public void UpdateItem_ShouldAddDuplicate_WhenSimilarityIsHigh()
     {
         _catalogRepository.Add(_catalog);
 
-        var existingItem = new Item("EX100", "TV Samsung", "Samsung", "QLED", "Smart TV 55", "Televisores", _catalog);
+        var existingItem = new Item("EX100", "TV Samsung", "Samsung", "QLED", "Smart TV 55", "Televisores",100,5, null,_catalog);
         _catalog.AddItem(existingItem);
         _itemRepository.Add(existingItem);
 
@@ -257,6 +273,9 @@ public class ItemServiceTests
             Model = "QLED",
             Description = "Smart TV 55",
             Category = "Televisores",
+            Price = 30,
+            Stock = 7,
+            ImageBase64 = null,
             Catalog = _catalog
         };
 
@@ -272,7 +291,7 @@ public class ItemServiceTests
     {
         _catalogRepository.Add(_catalog);
 
-        var existingItem = new Item("EX200", "Microondas LG", "LG", "HeatX", "Microondas rápido", "Cocina", _catalog);
+        var existingItem = new Item("EX200", "Microondas LG", "LG", "HeatX", "Microondas rápido", "Cocina",100,5,null, _catalog);
         _catalog.AddItem(existingItem);
         _itemRepository.Add(existingItem);
 
@@ -284,6 +303,9 @@ public class ItemServiceTests
             Model = "QLED",
             Description = "Televisor 55 pulgadas",
             Category = "Televisores",
+            Price = 200,
+            Stock = 7,
+            ImageBase64 = null,
             Catalog = _catalog
         };
 
@@ -307,6 +329,9 @@ public class ItemServiceTests
             Model = "QLED",
             Description = "Smart TV actualizada",
             Category = "Televisores",
+            Price = 100,
+            Stock = 7,
+            ImageBase64 = null,
             Catalog = _catalog
         };
 
@@ -345,6 +370,9 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 100,
+            Stock = 3,
+            ImageBase64 = null,
             Catalog = _catalog
         };
         _itemService.CreateItem(_itemDTO);
@@ -369,6 +397,9 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 100,
+            Stock = 3,
+            ImageBase64 = null,
             Catalog = _catalog
         };
         _itemService.CreateItem(_itemDTO);
@@ -382,6 +413,9 @@ public class ItemServiceTests
         Assert.IsTrue(logs[0].Contains(_itemDTO.Model));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Description));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Category));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Price.ToString()));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Stock.ToString()));
+        Assert.IsTrue(logs[0].Contains("Sin imagen"));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Catalog.Title));
     }
     
@@ -396,6 +430,9 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 100,
+            Stock = 2,
+            ImageBase64 = null,
             Catalog = _catalog
         };
         _itemService.CreateItem(_itemDTO);
@@ -422,6 +459,9 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 200,
+            Stock = 9,
+            ImageBase64 = null,
             Catalog = _catalog
         };
         _itemService.UpdateItem(_itemDTO,_item.Id);
@@ -434,12 +474,16 @@ public class ItemServiceTests
         Assert.IsTrue(logs[0].Contains(_item.Model));
         Assert.IsTrue(logs[0].Contains(_item.Description));
         Assert.IsTrue(logs[0].Contains(_item.Category));
+        Assert.IsTrue(logs[0].Contains(_item.Price.ToString()));
+        Assert.IsTrue(logs[0].Contains(_item.Stock.ToString()));
         Assert.IsTrue(logs[0].Contains(_item.Catalog.Title));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Title));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Brand));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Model));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Description));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Category));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Price.ToString()));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Stock.ToString()));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Catalog.Title));
     }
     
@@ -454,6 +498,9 @@ public class ItemServiceTests
             Model="ModeloItem",
             Description = "DescripcionItem",
             Category = "CategoriaItem",
+            Price = 200,
+            Stock = 9,
+            ImageBase64 = null,
             Catalog = _catalog
         };
         _itemService.UpdateItem(_itemDTO,_item.Id);
@@ -467,5 +514,41 @@ public class ItemServiceTests
         Assert.IsTrue(logs[1].Contains("Duracion:"));
         Assert.IsTrue(logs[1].Contains("Comparaciones:"));
         Assert.IsTrue(logs[1].Contains("Posibles duplicados:"));
+    }
+    
+    [TestMethod]
+    public void ItemService_CreateItem_ValidImageDoesNotLogImageDetails()
+    {
+        string testImagePath = "../../../testImage.txt";
+        File.WriteAllText(testImagePath, "image data");
+        
+        _catalogRepository.Add(_catalog);
+        ItemDTO _itemDTO = new ItemDTO(){
+            Id = "500",
+            Title="TituloItem",
+            Brand="MarcaItem",
+            Model="ModeloItem",
+            Description = "DescripcionItem",
+            Category = "CategoriaItem",
+            Price = 100,
+            Stock = 3,
+            ImageBase64 = testImagePath,
+            Catalog = _catalog
+        };
+        _itemService.CreateItem(_itemDTO);
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(2,logs.Count);
+        Assert.IsTrue(logs[0].Contains("Creacion de item"));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Id));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Title));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Brand));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Model));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Description));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Category));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Price.ToString()));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Stock.ToString()));
+        Assert.IsTrue(!logs[0].Contains("Sin imagen"));
+        Assert.IsTrue(logs[0].Contains(_itemDTO.Catalog.Title));
     }
 }

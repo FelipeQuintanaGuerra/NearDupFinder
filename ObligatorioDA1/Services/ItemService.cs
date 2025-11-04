@@ -55,17 +55,7 @@ public class ItemService
     {
         var item = _itemRepository.GetById(id);
         ItemNotNull(item);
-        return new ItemDTO
-        
-        {
-            Id = item.Id,
-            Title = item.Title,
-            Brand = item.Brand,
-            Model = item.Model,
-            Description = item.Description,
-            Category = item.Category,
-            Catalog = item.Catalog
-        };
+        return ItemDTO.FromEntity(item);
     }
 
     private static void ItemNotNull(Item? item)
@@ -77,16 +67,7 @@ public class ItemService
     public List<ItemDTO> GetAllItems()
     {
         return _itemRepository.GetAll()
-            .Select(item => new ItemDTO
-            {
-                Id = item.Id,
-                Title = item.Title,
-                Brand = item.Brand,
-                Model = item.Model,
-                Description = item.Description,
-                Category = item.Category,
-                Catalog = item.Catalog
-            }).ToList();
+            .Select(item => ItemDTO.FromEntity(item)).ToList();
     }
     public void UpdateItem(ItemDTO dto, string id)
     {
@@ -101,6 +82,9 @@ public class ItemService
         item.Model = dto.Model;
         item.Description = dto.Description;
         item.Category = dto.Category;
+        item.Price = dto.Price;
+        item.Stock = dto.Stock;
+        item.ImageBase64 = dto.ImageBase64;
         item.Catalog = dto.Catalog;
         
         _auditLogger.Log("Modificacion de item",detail);
@@ -161,6 +145,16 @@ public class ItemService
             result = result + " | Categoria anterior: " + item.Category + " | Nueva Categoria: " + dto.Category;
         }
         
+        if (item.Price != dto.Price)
+        {
+            result = result + " | Precio anterior: " + item.Price + " | Nuevo precio: " + dto.Price;
+        }
+        
+        if (item.Stock != dto.Stock)
+        {
+            result = result + " | Stock anterior: " + item.Stock + " | Nuevo stock: " + dto.Stock;
+        }
+        
         if (item.Catalog.Title != dto.Catalog.Title)
         {
             result = result + " | Catalogo anterior: " + item.Catalog.Title + " | Nuevo catalogo: " + dto.Catalog.Title;
@@ -181,6 +175,9 @@ public class ItemService
             dto.Model,
             dto.Description,
             dto.Category,
+            dto.Price,
+            dto.Stock,
+            dto.ImageBase64,
             catalog
         );
 
@@ -207,10 +204,13 @@ public class ItemService
         
         stopwatch.Stop();
         double seconds = stopwatch.Elapsed.TotalSeconds;
+
+        string imageLogDetail = GenerateImageCreationLogDetail(dto.ImageBase64);
         
         _auditLogger.Log("Creacion de item","ID: " + dto.Id + " | Titulo: " + dto.Title + 
                                             " | Marca: " + dto.Brand + " | Modelo: "+dto.Model + 
                                             " | Descripcion: " + dto.Description + " | Categoria: " + dto.Category + 
+                                            " | Precio: " + dto.Price + " | Stock: " + dto.Stock + imageLogDetail + 
                                             " | Catalogo: " + dto.Catalog.Title );
         
         _auditLogger.Log("Deteccion automatica de duplicados","Catalogo: " + dto.Catalog.Title + " | ID item creado: " + 
@@ -220,6 +220,17 @@ public class ItemService
         _itemRepository.Add(newItem);
     }
 
+    private string GenerateImageCreationLogDetail(string? base64)
+    {
+        if (base64 == null)
+        {
+            return " | Sin imagen";
+        }
+        else
+        {
+            return "";
+        }
+    }
 
     public void DeleteItem(String id)
     {
@@ -246,7 +257,7 @@ public class ItemService
 
         csv.Read();
         csv.ReadHeader();
-        var expectedHeaders = new[] { "id", "titulo", "marca", "modelo", "descripción", "categoría", "catalogo" };
+        var expectedHeaders = new[] { "id", "titulo", "marca", "modelo", "descripción", "categoría", "precio","stock","imagen", "catalogo" };
         var headers = csv.HeaderRecord ?? Array.Empty<string>();
 
         if (!expectedHeaders.SequenceEqual(headers, StringComparer.OrdinalIgnoreCase))
@@ -278,6 +289,9 @@ public class ItemService
                 Model = dtoMap.modelo,
                 Description = dtoMap.descripción,
                 Category = dtoMap.categoría,
+                Price = dtoMap.precio,
+                Stock = dtoMap.stock,
+                ImageBase64 = dtoMap.imagen,
                 Catalog = catalog
             };
 

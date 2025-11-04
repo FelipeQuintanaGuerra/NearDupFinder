@@ -10,10 +10,13 @@ public class Item
     public string Model { get; set; }
     public string Description { get; set; }
     public string Category { get; set; }
+    public int Price { get; set; }
+    public int Stock { get; set; }
     public Catalog Catalog { get; set; }
+    public string? ImageBase64 { get; set; }
 
 
-    public Item(string id, string title, string brand, string model, string description, string category, Catalog catalog)
+    public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog)
     {
             
         ValidateTitle(title);
@@ -21,6 +24,8 @@ public class Item
         ValidateModel(model);
         ValidateDescription(description);
         ValidateCategory(category);
+        ValidatePrice(price);
+        ValidateStock(stock);
         ValidateCatalog(catalog);
 
         if(string.IsNullOrEmpty(id))
@@ -28,23 +33,61 @@ public class Item
             Id = _counter.ToString();
             _counter++;
         }
-
         else
         {
             Id = id;
-        }  
+        }
+
+        string base64 = null;
+        base64 = GetBase64FromPath(imagePath);
+
         Title = title;
         Brand = brand;
         Model = model;
         Description = description;
         Category = category;
+        Price = price;
+        Stock = stock;
         Catalog = catalog;
+        ImageBase64 = base64;
     }
-    
+
+    private static string? GetBase64FromPath(string? imagePath)
+    {
+        if (!string.IsNullOrEmpty(imagePath))
+        {
+            if (!File.Exists(imagePath))
+            {
+                throw new ArgumentException(nameof(imagePath),"La ruta proporcionada no es valida");
+            }
+
+            byte[] imageBytes = File.ReadAllBytes(imagePath);
+            return Convert.ToBase64String(imageBytes);
+        }
+
+        return null;
+    }
+
+    private static void ValidateStock(int stock)
+    {
+        if (stock < 0)
+        {
+            throw new ArgumentException(nameof(stock),"El stock debe ser mayor o igual a 0");
+        }
+    }
+
     private static void ValidateCatalog(Catalog catalog)
     {
         if (catalog == null)
             throw new ArgumentNullException("El item debe tener un catalogo asignado");
+    }
+    
+    private static void ValidatePrice(int price)
+    {
+        if (price <= 0)
+        {
+            throw new ArgumentException(nameof(price),"El precio debe ser mayor que cero");
+        }
     }
 
     private static void ValidateCategory(string category)
@@ -90,6 +133,8 @@ public class Item
         ValidateModel(updated.Model);
         ValidateDescription(updated.Description);
         ValidateCategory(updated.Category);
+        ValidatePrice(updated.Price);
+        ValidateStock(updated.Stock);
         ValidateCatalog(updated.Catalog);
         
         Title = updated.Title;
@@ -97,6 +142,9 @@ public class Item
         Model = updated.Model;
         Description = updated.Description;
         Category = updated.Category;
+        Price = updated.Price;
+        Stock = updated.Stock;
+        ImageBase64 = updated.ImageBase64;
         Catalog = updated.Catalog;
     }
 }
