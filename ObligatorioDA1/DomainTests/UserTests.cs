@@ -233,4 +233,16 @@ public class UserTests
         Assert.IsFalse(user.IsAdmin);
         Assert.IsFalse(user.IsReviewer);
     }
+    
+    [TestMethod]
+    public void UserCanHaveMultipleRoles()
+    {
+        var roles = UserRoles.Admin | UserRoles.Operator | UserRoles.Revisor;
+        var user = new User("Juan", "Perez", "juan@mail.com", new DateTime(1990, 5, 1), "Password1.", roles);
+
+        Assert.AreEqual(roles, user.Role);
+        Assert.IsTrue(user.IsAdmin);
+        Assert.IsTrue(user.IsReviewer);
+        Assert.IsTrue(user.IsOperator);
+    }
 }
