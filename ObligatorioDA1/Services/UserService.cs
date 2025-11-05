@@ -66,15 +66,7 @@ public class UserService
     public List<GetUserDTO> GetAllUsers()
     {
         return _userRepository.GetAll()
-            .Select(user => new GetUserDTO
-            {
-                Name = user.Name,
-                Surname = user.Surname,
-                Mail = user.Mail,
-                IsAdmin = user.IsAdmin,
-                IsReviewer = user.IsReviewer,
-                BirthDate = user.BirthDate,
-            }).ToList();
+            .Select(user => GetUserDTO.FromEntity(user)).ToList();
     }
     
     public UpdateUserDTO UpdateUser(UpdateUserDTO dto, string mail)
