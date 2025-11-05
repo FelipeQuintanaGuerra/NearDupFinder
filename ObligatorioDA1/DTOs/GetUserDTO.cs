@@ -11,4 +11,5 @@ public class GetUserDTO
     public string Password {get; set;}
     public bool IsAdmin {get; set;}
     public bool IsReviewer { get; set; }
+    public bool IsOperator { get; set; }
 }
