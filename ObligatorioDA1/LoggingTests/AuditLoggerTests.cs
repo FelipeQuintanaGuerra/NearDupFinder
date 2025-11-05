@@ -71,6 +71,7 @@ public class AuditLoggerTests
     {
         _userDTO.IsAdmin = false;
         _userDTO.IsReviewer = true;
+        _userDTO.IsOperator = false;
         _auditLogger.Log("OperationExample","DetailExample");
         List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
@@ -82,6 +83,7 @@ public class AuditLoggerTests
     {
         _userDTO.IsAdmin = true;
         _userDTO.IsReviewer = false;
+        _userDTO.IsOperator = false;
         _auditLogger.Log("OperationExample","DetailExample");
         List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);

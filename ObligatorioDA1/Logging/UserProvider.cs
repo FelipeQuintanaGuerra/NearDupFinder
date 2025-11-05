@@ -35,14 +35,18 @@ public class UserProvider
             };
         }
 
-        UserRoles role = (UserRoles.Admin | UserRoles.Revisor);
-        if (userDTO.IsReviewer && !userDTO.IsAdmin)
+        UserRoles role = 0;
+        if (userDTO.IsAdmin)
         {
-            role = UserRoles.Revisor;
+            role = role | UserRoles.Admin;
         }
-        if (!userDTO.IsReviewer && userDTO.IsAdmin)
+        if (userDTO.IsReviewer)
         {
-            role = UserRoles.Admin;
+            role = role | UserRoles.Revisor;
+        }
+        if (userDTO.IsOperator)
+        {
+            role = role | UserRoles.Operator;
         }
         LogUserDTO user = new LogUserDTO()
         {
