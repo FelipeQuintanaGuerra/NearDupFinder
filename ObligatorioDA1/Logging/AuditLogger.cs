@@ -35,27 +35,34 @@ public class AuditLogger
         }
         else
         {
-
             if (userDTO.Role == (UserRoles.Admin | UserRoles.Revisor))
             {
                 roles = "Administrador del Sistema y Revisor de Catálogo";
             }
             else
             {
-                if (userDTO.Role == UserRoles.Admin)
+                if (userDTO.Role.HasFlag(UserRoles.Admin | UserRoles.Operator))
                 {
-                    roles = "Administrador del Sistema";
+                    roles = "Administrador del Sistema y Operario";
                 }
                 else
                 {
-                    if (userDTO.Role == UserRoles.Operator)
+
+                    if (userDTO.Role == UserRoles.Admin)
                     {
-                        roles = "Operario";
+                        roles = "Administrador del Sistema";
                     }
                     else
                     {
+                        if (userDTO.Role == UserRoles.Operator)
+                        {
+                            roles = "Operario";
+                        }
+                        else
+                        {
 
-                        roles = "Revisor de Catálogo";
+                            roles = "Revisor de Catálogo";
+                        }
                     }
                 }
             }
