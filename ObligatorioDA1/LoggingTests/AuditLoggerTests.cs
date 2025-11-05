@@ -89,4 +89,16 @@ public class AuditLoggerTests
         Assert.AreEqual(logs.Count, 1);
         Assert.IsTrue(logs[0].Contains("Roles: Administrador del Sistema"));
     }
+    
+    [TestMethod]
+    public void AuditLoggerTest_Log_IsOperatorLogsCorrectRole()
+    {
+        _userDTO.IsAdmin = false;
+        _userDTO.IsReviewer = false;
+        _userDTO.IsOperator = true;
+        _auditLogger.Log("OperationExample","DetailExample");
+        List<string> logs = _auditLogger.GetLogs();
+        Assert.AreEqual(logs.Count, 1);
+        Assert.IsTrue(logs[0].Contains("Roles: Opeario"));
+    }
 }
