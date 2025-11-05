@@ -99,6 +99,6 @@ public class AuditLoggerTests
         _auditLogger.Log("OperationExample","DetailExample");
         List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
-        Assert.IsTrue(logs[0].Contains("Roles: Opeario"));
+        Assert.IsTrue(logs[0].Contains("Roles: Operario"));
     }
 }

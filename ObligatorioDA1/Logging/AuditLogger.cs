@@ -41,7 +41,15 @@ public class AuditLogger
             }
             else
             {
-                roles = "Revisor de Catálogo";
+                if (userDTO.Role == UserRoles.Operator)
+                {
+                    roles = "Operario";
+                }
+                else
+                {
+
+                    roles = "Revisor de Catálogo";
+                }
             }
         }
 
