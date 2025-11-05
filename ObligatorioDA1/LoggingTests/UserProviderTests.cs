@@ -62,4 +62,19 @@ public class UserProviderTests
         _userProvider = new UserProvider(_sessionRepository);
         Assert.AreEqual(_userProvider.GetUser().Name, "Usuario no logueado");
     }
+    
+    [TestMethod]
+    public void UserProvider_GetUser_OperatorOnlyReturnsOperatorRole()
+    {
+        _user.IsAdmin = false;
+        _user.IsReviewer = false;
+        _user.IsOperator = true;
+        _sessionRepository.SetCurrentUser(_user);
+        _userProvider = new UserProvider(_sessionRepository);
+
+        LogUserDTO result = _userProvider.GetUser();
+
+        Assert.AreEqual(UserRoles.Operator, result.Role);
+    }
+
 }
