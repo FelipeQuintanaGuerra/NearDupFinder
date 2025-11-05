@@ -60,15 +60,7 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user); 
-        return new GetUserDTO
-        {
-            Name = user.Name,
-            Surname = user.Surname,
-            Mail = user.Mail,
-            BirthDate = user.BirthDate,
-            IsAdmin = user.IsAdmin,
-            IsReviewer = user.IsReviewer
-        };
+        return GetUserDTO.FromEntity(user);
     }
     
     public List<GetUserDTO> GetAllUsers()
