@@ -413,4 +413,29 @@ public class UserServiceTests
         Assert.AreEqual(_user.IsReviewer,currentUser.IsReviewer);
         Assert.AreEqual(_user.IsOperator,currentUser.IsOperator);
     }
+    
+    [TestMethod]
+    public void GetAllUsersShouldReturnUserRolesCorrectly()
+    {
+        var userList = new List<GetUserDTO>
+        {
+            new GetUserDTO
+            {
+                Name = _user.Name,
+                Surname = _user.Surname,
+                Mail = _user.Mail,
+                BirthDate = _user.BirthDate,
+                IsAdmin = _user.IsAdmin,
+                IsReviewer = _user.IsReviewer,
+                IsOperator = _user.IsOperator
+            }
+        };
+        var result = _userService.GetAllUsers();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(userList.Count, result.Count);
+        Assert.AreEqual(result[0].IsAdmin,_user.IsAdmin);
+        Assert.AreEqual(result[0].IsReviewer,_user.IsReviewer);
+        Assert.AreEqual(result[0].IsOperator,_user.IsOperator);
+    }
 }
