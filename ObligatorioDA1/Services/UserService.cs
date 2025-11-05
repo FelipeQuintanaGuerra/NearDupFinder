@@ -59,7 +59,8 @@ public class UserService
             BirthDate = user.BirthDate,
             Password = user.Password,
             IsAdmin = user.IsAdmin,
-            IsReviewer = user.IsReviewer
+            IsReviewer = user.IsReviewer,
+            IsOperator = user.IsOperator
         };
         _sessionRepository.SetCurrentUser(userDto);
         return userDto;
