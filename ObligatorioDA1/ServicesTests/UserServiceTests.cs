@@ -337,7 +337,7 @@ public class UserServiceTests
         Assert.IsTrue(logs[0].Contains(_createUserDTO.Name));
         Assert.IsTrue(logs[0].Contains(_createUserDTO.Surname));
         Assert.IsTrue(logs[0].Contains(_createUserDTO.Mail));
-        Assert.IsTrue(logs[0].Contains("Administrador del Sistema y Revisor de Catálogo"));
+        Assert.IsTrue(logs[0].Contains("Administrador del Sistema, Revisor de Catálogo"));
     }
     
     [TestMethod]

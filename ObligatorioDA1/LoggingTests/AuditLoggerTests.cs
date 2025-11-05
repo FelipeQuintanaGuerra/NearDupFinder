@@ -60,7 +60,7 @@ public class AuditLoggerTests
         _auditLogger.Log("OperationExample","DetailExample");
         List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
-        Assert.IsTrue(logs[0].Contains("Usuario: User Name") && logs[0].Contains("Roles: Administrador del Sistema y Revisor de Catálogo"));
+        Assert.IsTrue(logs[0].Contains("Usuario: User Name") && logs[0].Contains("Roles: Administrador del Sistema, Revisor de Catálogo"));
         Assert.IsTrue(logs[0].Contains("Operacion: OperationExample") && logs[0].Contains("DetailExample"));
         DateTime actualDate = DateTime.UtcNow;
         Assert.IsTrue(logs[0].Contains(actualDate.Day.ToString()) && logs[0].Contains(actualDate.Month.ToString()) && logs[0].Contains(actualDate.Year.ToString()));
@@ -111,7 +111,7 @@ public class AuditLoggerTests
         _auditLogger.Log("OperationExample","DetailExample");
         List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
-        Assert.IsTrue(logs[0].Contains("Roles: Administrador del Sistema, Revisor de Catálogo y Operario"));
+        Assert.IsTrue(logs[0].Contains("Roles: Administrador del Sistema, Revisor de Catálogo, Operario"));
     }
     
     [TestMethod]
@@ -123,7 +123,7 @@ public class AuditLoggerTests
         _auditLogger.Log("OperationExample","DetailExample");
         List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
-        Assert.IsTrue(logs[0].Contains("Roles: Administrador del Sistema y Operario"));
+        Assert.IsTrue(logs[0].Contains("Roles: Administrador del Sistema, Operario"));
     }
     
     [TestMethod]
@@ -135,6 +135,6 @@ public class AuditLoggerTests
         _auditLogger.Log("OperationExample","DetailExample");
         List<string> logs = _auditLogger.GetLogs();
         Assert.AreEqual(logs.Count, 1);
-        Assert.IsTrue(logs[0].Contains("Roles: Revisor de Catálogo y Operario"));
+        Assert.IsTrue(logs[0].Contains("Roles: Revisor de Catálogo, Operario"));
     }
 }

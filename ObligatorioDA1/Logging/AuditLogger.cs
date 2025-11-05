@@ -28,54 +28,32 @@ public class AuditLogger
 
     public static string GetStringRoles(LogUserDTO userDTO)
     {
-        string roles = "Ninguno";
-        if (userDTO.Role.HasFlag(UserRoles.Admin | UserRoles.Revisor | UserRoles.Operator))
-        {
-            roles = "Administrador del Sistema, Revisor de Catálogo y Operario";
-        }
-        else
-        {
-            if (userDTO.Role == (UserRoles.Admin | UserRoles.Revisor))
-            {
-                roles = "Administrador del Sistema y Revisor de Catálogo";
-            }
-            else
-            {
-                if (userDTO.Role.HasFlag(UserRoles.Admin | UserRoles.Operator))
-                {
-                    roles = "Administrador del Sistema y Operario";
-                }
-                else
-                {
-                    if (userDTO.Role.HasFlag(UserRoles.Revisor | UserRoles.Operator))
-                    {
-                        roles = "Revisor de Catálogo y Operario";
-                    }
-                    else
-                    {
+        
+        string result = "Ninguno";
+            
+        List<string> roles = new List<string>();
 
-                        if (userDTO.Role == UserRoles.Admin)
-                        {
-                            roles = "Administrador del Sistema";
-                        }
-                        else
-                        {
-                            if (userDTO.Role == UserRoles.Operator)
-                            {
-                                roles = "Operario";
-                            }
-                            else
-                            {
-
-                                roles = "Revisor de Catálogo";
-                            }
-                        }
-                    }
-                }
-            }
+        if (userDTO.Role.HasFlag(UserRoles.Admin))
+        {
+            roles.Add("Administrador del Sistema");
         }
 
-        return roles;
+        if (userDTO.Role.HasFlag(UserRoles.Revisor))
+        {
+            roles.Add("Revisor de Catálogo");
+        }
+
+        if (userDTO.Role.HasFlag(UserRoles.Operator))
+        {
+            roles.Add("Operario");
+        }
+
+        if (roles.Count > 0)
+        {
+            result = string.Join(", ", roles);
+        }
+
+        return result;
     }
 
     public List<string> GetLogs()
