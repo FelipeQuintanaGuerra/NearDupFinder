@@ -42,7 +42,7 @@ public class UserServiceTests
             "felipe@test.com",
             new DateTime(2000, 1, 1),
             "Password2.",
-            0
+            UserRoles.Admin | UserRoles.Revisor | UserRoles.Admin
         );
         _userRepository.Add(_user);
     }
@@ -391,5 +391,23 @@ public class UserServiceTests
         Assert.AreEqual(1,logs.Count);
         Assert.IsTrue(logs[0].Contains("Cambio de contraseña de usuario"));
         Assert.IsTrue(logs[0].Contains(_user.Mail));
+    }
+    
+    [TestMethod]
+    public void LoginShouldSetCurrentUserRolesCorrectly()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Password2.",
+        };
+
+        _userService.Login(dto);
+        var currentUser = _sessionRepository.GetCurrentSessionUser();
+
+        Assert.IsNotNull(currentUser);
+        Assert.IsTrue(currentUser.IsAdmin);
+        Assert.IsTrue(currentUser.IsReviewer);
+        Assert.IsTrue(currentUser.IsOperator);
     }
 }
