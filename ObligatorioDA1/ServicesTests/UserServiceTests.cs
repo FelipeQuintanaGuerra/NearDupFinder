@@ -111,6 +111,9 @@ public class UserServiceTests
 
         Assert.IsNotNull(dto);
         Assert.AreEqual(dto.Name, _user.Name);
+        Assert.AreEqual(_user.IsAdmin, dto.IsAdmin);
+        Assert.AreEqual(_user.IsReviewer, dto.IsReviewer);
+        Assert.AreEqual(_user.IsOperator, dto.IsOperator);
     }
 
     [TestMethod]
@@ -406,8 +409,8 @@ public class UserServiceTests
         var currentUser = _sessionRepository.GetCurrentSessionUser();
 
         Assert.IsNotNull(currentUser);
-        Assert.IsTrue(currentUser.IsAdmin);
-        Assert.IsTrue(currentUser.IsReviewer);
-        Assert.IsTrue(currentUser.IsOperator);
+        Assert.AreEqual(_user.IsAdmin,currentUser.IsAdmin);
+        Assert.AreEqual(_user.IsReviewer,currentUser.IsReviewer);
+        Assert.AreEqual(_user.IsOperator,currentUser.IsOperator);
     }
 }
