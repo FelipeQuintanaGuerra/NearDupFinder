@@ -12,4 +12,18 @@ public class GetUserDTO
     public bool IsAdmin {get; set;}
     public bool IsReviewer { get; set; }
     public bool IsOperator { get; set; }
+
+    public static GetUserDTO FromEntity(User user)
+    {
+        return new GetUserDTO
+        {
+            Name = user.Name,
+            Surname = user.Surname,
+            Mail = user.Mail,
+            BirthDate = user.BirthDate,
+            IsAdmin = user.IsAdmin,
+            IsReviewer = user.IsReviewer,
+            IsOperator = user.IsOperator
+        };
+    }
 }

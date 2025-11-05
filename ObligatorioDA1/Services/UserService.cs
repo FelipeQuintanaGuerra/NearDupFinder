@@ -50,18 +50,8 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(dto.Mail);
         VerifyLogin(dto, user);
-
-        var userDto = new GetUserDTO
-        {
-            Name = user.Name,
-            Surname = user.Surname,
-            Mail = user.Mail,
-            BirthDate = user.BirthDate,
-            Password = user.Password,
-            IsAdmin = user.IsAdmin,
-            IsReviewer = user.IsReviewer,
-            IsOperator = user.IsOperator
-        };
+    
+        var userDto = GetUserDTO.FromEntity(user);
         _sessionRepository.SetCurrentUser(userDto);
         return userDto;
     }
