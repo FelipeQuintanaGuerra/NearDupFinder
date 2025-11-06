@@ -42,7 +42,7 @@ public class UserServiceTests
             "felipe@test.com",
             new DateTime(2000, 1, 1),
             "Password2.",
-            UserRoles.Admin | UserRoles.Revisor | UserRoles.Operator
+            UserRoles.Admin | UserRoles.Revisor | UserRoles.Operario
         );
         _userRepository.Add(_user);
     }

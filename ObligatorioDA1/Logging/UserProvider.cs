@@ -46,7 +46,7 @@ public class UserProvider
         }
         if (userDTO.IsOperator)
         {
-            role = role | UserRoles.Operator;
+            role = role | UserRoles.Operario;
         }
         LogUserDTO user = new LogUserDTO()
         {

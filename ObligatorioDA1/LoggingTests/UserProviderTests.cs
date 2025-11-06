@@ -74,7 +74,7 @@ public class UserProviderTests
 
         LogUserDTO result = _userProvider.GetUser();
 
-        Assert.AreEqual(UserRoles.Operator, result.Role);
+        Assert.AreEqual(UserRoles.Operario, result.Role);
     }
 
 }

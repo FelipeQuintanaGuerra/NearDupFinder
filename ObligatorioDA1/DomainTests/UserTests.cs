@@ -228,8 +228,8 @@ public class UserTests
     [TestMethod]
     public void UserRoleOperatorIsAValidRole()
     {
-        User user = new User("UserName", "Surname","mail@mail.com",new DateTime(2000,04,09),"Password1.",UserRoles.Operator);
-        Assert.AreEqual(user.Role,UserRoles.Operator);
+        User user = new User("UserName", "Surname","mail@mail.com",new DateTime(2000,04,09),"Password1.",UserRoles.Operario);
+        Assert.AreEqual(user.Role,UserRoles.Operario);
         Assert.IsTrue(user.IsOperator);
         Assert.IsFalse(user.IsAdmin);
         Assert.IsFalse(user.IsReviewer);
@@ -238,7 +238,7 @@ public class UserTests
     [TestMethod]
     public void UserCanHaveMultipleRoles()
     {
-        var roles = UserRoles.Admin | UserRoles.Operator | UserRoles.Revisor;
+        var roles = UserRoles.Admin | UserRoles.Operario | UserRoles.Revisor;
         var user = new User("Juan", "Perez", "juan@mail.com", new DateTime(1990, 5, 1), "Password1.", roles);
 
         Assert.AreEqual(roles, user.Role);

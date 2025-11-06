@@ -43,7 +43,7 @@ public class AuditLogger
             roles.Add("Revisor de Catálogo");
         }
 
-        if (userDTO.Role.HasFlag(UserRoles.Operator))
+        if (userDTO.Role.HasFlag(UserRoles.Operario))
         {
             roles.Add("Operario");
         }

@@ -36,7 +36,7 @@ public class User
         Role = role;
         IsAdmin = role.HasFlag(UserRoles.Admin) || role == 0;
         IsReviewer = role.HasFlag(UserRoles.Revisor);
-        IsOperator = role.HasFlag(UserRoles.Operator);
+        IsOperator = role.HasFlag(UserRoles.Operario);
     }
 
     private static void ValidateRole(int role)
