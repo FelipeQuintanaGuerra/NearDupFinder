@@ -15,9 +15,14 @@
     <div class="flex-grow-1">
         <div class="d-flex align-items-center gap-2 mb-1">
             <span class="fw-semibold text-dark">@User.Name @User.Surname</span>
-            @if (!string.IsNullOrEmpty(@Role))
+            @if (Roles != null && Roles.Count > 0)
             {
-                <span class="badge text-bg-light border border-warning text-warning small px-2">@Role</span>
+                <div class="d-flex flex-wrap gap-1">
+                    @foreach (var role in Roles)
+                    {
+                        <span class="badge text-bg-light border border-warning text-warning small px-2">@role</span>
+                    }
+                </div>
             }
         </div>
         <small class="text-muted">@User.Mail</small>
@@ -57,7 +62,7 @@
 
 @code {
     [Parameter] public required GetUserDTO User { get; set; }
-    [Parameter] public string? Role { get; set; }
+    [Parameter] public List<string> Roles { get; set; } = new List<string>();
     [Parameter] public bool IsHomePageList { get; set; }
     [Parameter] public GetUserDTO? SessionUser { get; set; }
     [Parameter] public bool CanRemove { get; set; }

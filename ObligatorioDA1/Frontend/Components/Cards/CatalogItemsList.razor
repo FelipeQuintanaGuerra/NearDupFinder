@@ -2,8 +2,10 @@
 @using Services
 @using Frontend.Components.Common
 @using Frontend.Components.Forms
+@using Repositories
 @inject CatalogService CatalogService
 @inject ItemService ItemService
+@inject SessionRepository SessionRepository
 
 @inject NavigationManager NavigationManager
 
@@ -13,12 +15,15 @@
     <div class="card-header d-flex justify-content-between align-items-center bg-light border-bottom">
         <h5 class="fw-bold text-black mt-2">Items en el catalogo: @Catalog.Title</h5>
         <span class="fw-light text-muted fs-6 ms-1">Cantidad (@_items.Count)</span>
-        <button class="btn btn-dark create-new-button" title="Add Catalog" @onclick="() => _showModal = true">
-            <i class="bi bi-plus-lg me-3"></i>
-            Nuevo
-        </button>
+        @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
+        {
+            <button class="btn btn-dark create-new-button" title="Add Catalog" @onclick="() => _showModal = true">
+                <i class="bi bi-plus-lg me-3"></i>
+                Nuevo
+            </button>
+        }
     </div>
-
+    
     <div class="card-body p-3 mb-4 overflow-auto">
         @foreach (var item in _items)
         {
@@ -34,12 +39,13 @@
 
 @code {
     [Parameter] public required CatalogDTO Catalog { get; set; }
-
+    private GetUserDTO? _sessionUser;
     private List<ItemDTO> _items = new();
 
     protected override void OnInitialized()
     {
         _items = CatalogService.GetCatalogItems(Catalog.Title);
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
     }
 
 

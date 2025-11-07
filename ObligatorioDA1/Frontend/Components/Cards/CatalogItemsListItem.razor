@@ -2,8 +2,10 @@
 @using Services
 @using Frontend.Components.Common
 @using Frontend.Components.Forms
+@using Repositories
 @inject NavigationManager NavigationManager
 @inject ItemService ItemService
+@inject SessionRepository SessionRepository
 
 <div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
     <div class="rounded-circle border d-flex justify-content-center align-items-center"
@@ -30,16 +32,30 @@
     </div>
         <div class="d-flex gap-1">
         </div>
-        <div class="d-flex gap-1">
+    <div class="d-flex gap-1">
+        @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
+        {
             <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditItemModal = true" title="Edit">
                 <i class="bi bi-pencil text-dark"></i>
             </button>
-        </div>
+        }
+    </div>
+    @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
+    {
         <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
                 @onclick="() => ManageItemDeletion(Item.Id)"
                 title="Eliminar item">
             <i class="bi bi-trash3"></i>
         </button>
+    }
+    @if(_sessionUser.IsOperator){
+        <button class="btn btn-danger btn-sm d-flex align-items-center gap-2 px-2 py-1"
+                @onclick="() => ManageItemReserve(Item.Id)"
+                title="Reservar item">
+            <i class="bi bi-box-seam"></i>
+            <span>Reservar item</span>
+        </button>
+    }
 </div>
 
 <Modal IsVisible="@_showEditItemModal" Title="Editar item" ShowFooter="false" OnClose="CloseEditItemModal">
@@ -49,6 +65,7 @@
 
 
 @code {
+    private GetUserDTO? _sessionUser;
     [Parameter] public required ItemDTO Item { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
     private List<ItemDTO> _items;
@@ -86,6 +103,15 @@
         {
             _errorMessage = ex.Message;
         }
+    }
+    
+    public void ManageItemReserve(string itemId)
+    {
+    }
+    
+    protected override void OnInitialized()
+    {
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
     }
 
 }

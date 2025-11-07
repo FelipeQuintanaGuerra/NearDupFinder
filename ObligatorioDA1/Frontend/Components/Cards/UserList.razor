@@ -22,7 +22,7 @@
         @foreach (var user in _users)
         {
             <UserListItem User="user" SessionUser="_sessionUser" IsHomePageList="true"
-                          Role="@GetStringRoles(@user)"/>
+                          Roles="@GetRoles(user)" />
         }
     </div>
 </div>
@@ -60,27 +60,13 @@
         }
     }
 
-    private string GetStringRoles(GetUserDTO user)
+    private List<string> GetRoles(GetUserDTO user)
     {
-        string result = "";
         List<string> roles = new List<string>();
-        if (user.IsAdmin)
-        {
-            roles.Add("Administrador del Sistema");
-        }
-        if (user.IsReviewer)
-        {
-            roles.Add("Revisor de Catálogo");
-        }
-        if (user.IsOperator)
-        {
-            roles.Add("Operario");
-        }
-        if (roles.Count > 0)
-        {
-            result = string.Join(", ", roles);
-        }
-        return result;
+        if (user.IsAdmin) roles.Add("Administrador del Sistema");
+        if (user.IsReviewer) roles.Add("Revisor de Catálogo");
+        if (user.IsOperator) roles.Add("Operario");
+        return roles;
     }
 
 }
