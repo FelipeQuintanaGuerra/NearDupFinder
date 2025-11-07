@@ -37,9 +37,8 @@ public class Item
         {
             Id = id;
         }
+        string? base64 = FromBase64OrPath(imagePath);
 
-        string base64 = null;
-        base64 = GetBase64FromPath(imagePath);
 
         Title = title;
         Brand = brand;
@@ -52,20 +51,34 @@ public class Item
         ImageBase64 = base64;
     }
 
-    private static string? GetBase64FromPath(string? imagePath)
+    private static string? FromBase64OrPath(string? value)
     {
-        if (!string.IsNullOrEmpty(imagePath))
-        {
-            if (!File.Exists(imagePath))
-            {
-                throw new ArgumentException(nameof(imagePath),"La ruta proporcionada no es valida");
-            }
+        if (string.IsNullOrWhiteSpace(value))
+            return null;
 
-            byte[] imageBytes = File.ReadAllBytes(imagePath);
-            return Convert.ToBase64String(imageBytes);
+        if (value.StartsWith("data:image", StringComparison.OrdinalIgnoreCase))
+        {
+            var comma = value.IndexOf(',');
+            var raw = comma >= 0 ? value[(comma + 1)..] : value;
+            _ = Convert.FromBase64String(raw);
+            return raw;
         }
 
-        return null;
+        try
+        {
+            _ = Convert.FromBase64String(value);
+            return value;
+        }
+        catch
+        {
+            
+        }
+
+        if (!File.Exists(value))
+            throw new ArgumentException(nameof(value), "La ruta proporcionada no es valida");
+
+        byte[] imageBytes = File.ReadAllBytes(value);
+        return Convert.ToBase64String(imageBytes);
     }
 
     private static void ValidateStock(int stock)
