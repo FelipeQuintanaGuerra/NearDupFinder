@@ -195,11 +195,11 @@ public class CatalogServiceTests
         var allCatalogs = _catalogRepository.GetAll();
         Assert.AreEqual(0, allCatalogs.Count, "El repositorio debería quedar vacío después de llamar a Clear().");
     }
-        [TestMethod]
+    
+    [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void CatalogService_GetCatalogDuplicates_CatalogNotFoundThrowsException()
     {
-        // Act
         catalogService.GetCatalogDuplicates("Inexistente");
     }
 
@@ -475,6 +475,24 @@ public class CatalogServiceTests
         Assert.IsTrue(logs[0].Contains(item1.Title));
         Assert.IsTrue(logs[0].Contains(item2.Id));
         Assert.IsTrue(logs[0].Contains(item2.Title));
+    }
+    
+    [TestMethod]
+    public void CatalogService_GetCanonicalAndUnclusteredItems_ReturnsCorrectItemDTOsList()
+    {
+        Item _item3 = new Item("3", "Iphone 5", "Apple", "5", "Iphone5", "Celulares",399,10,null, _catalog);
+        Item _item4 = new Item("4", "Iphone5", "Apple", "5", "Iphone 5", "Celulares",400,5,null, _catalog);
+        _catalog.AddItem(_item3);
+        _catalog.AddItem(_item4);
+        Cluster cluster1 = new Cluster(new List<Item>(){_item3, _item4});
+        _catalog.AddCluster(cluster1);
+        _catalogRepository.Add(_catalog);
+        List<ItemDTO> itemList = catalogService.GetCanonicalAndUnclusteredItems(_catalog.Title);
+        Assert.AreEqual(3,itemList.Count);
+        Assert.IsTrue(itemList.Contains(ItemDTO.FromEntity(_item1)));
+        Assert.IsTrue(itemList.Contains(ItemDTO.FromEntity(_item2)));
+        Assert.IsTrue(itemList.Contains(ItemDTO.FromEntity(_item3)));
+        Assert.IsFalse(itemList.Contains(ItemDTO.FromEntity(_item4)));
     }
 }
 
