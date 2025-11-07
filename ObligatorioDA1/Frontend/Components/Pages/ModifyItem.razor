@@ -1,88 +1,59 @@
-@page "/modifyItem/{itemId}/{catalogTitle?}"
+@page "/ModifyItem/{id}/{catalogTitle?}"
 @using DTOs
-@using Repositories
 @using Services
-
-@inject NavigationManager NavigationManager
+@using Frontend.Components.Forms
 @inject ItemService ItemService
-@inject UserService UserService
-@inject SessionRepository SessionRepository
+@inject CatalogService CatalogService
+@inject NavigationManager Nav
 
-<h3>Modificar Item</h3>
+<h2>Modificar Item</h2>
 
-@if (!string.IsNullOrEmpty(_error))
+@if (_error is not null)
 {
     <div class="alert alert-danger">@_error</div>
 }
-
-<EditForm Model="_itemDto" OnValidSubmit="ManageUpdate">
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="_itemDto.Title" id="InputTitle" class="form-control" placeholder="Titulo" required />
-        <label for="InputTitle">Nuevo Titulo</label>
-    </div>
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="_itemDto.Brand" id="InputMarca" class="form-control" placeholder="Marca"  />
-        <label for="InputMarca">Nueva Marca</label>
-    </div>
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="_itemDto.Model" id="InputModel" class="form-control" placeholder="Modelo"  />
-        <label for="InputModel">Nuevo Modelo</label>
-    </div>
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="_itemDto.Category" id="InputCategory" class="form-control" placeholder="Categoria"  />
-        <label for="InputCategory">Nueva Categoria</label>
-    </div>
-    <div class="form-floating mb-3">
-        <InputText @bind-Value="_itemDto.Description" id="InputDescription" class="form-control" placeholder="Descripcion" required />
-        <label for="InputDescription">Nueva Descripcion</label>
-    </div>
-    <button type="submit" class="btn btn-dark">Modificar Item</button>
-</EditForm>
-
+else if (_item is null)
+{
+    <div class="text-muted">Cargando...</div>
+}
+else
+{
+    <UpdateItem Item="@_item" OnSubmit="@HandleUpdate" />
+}
 
 @code {
-    [Parameter] public string ItemId { get; set; } = "";
-    [Parameter] public string CatalogTitle { get; set; } = "";
-    private string _error = "";
-    private ItemDTO _itemDto = new ItemDTO();
-    private GetUserDTO _user = new();
+    [Parameter] public string id { get; set; } = default!;
+    [Parameter] public string? catalogTitle { get; set; }
+
+    private ItemDTO? _item;
+    private string? _error;
 
     protected override void OnInitialized()
     {
-        if (!UserService.UserLoggedIn())
+        try
         {
-            NavigationManager.NavigateTo("/login");
+            _item = ItemService.GetItemById(id);
         }
-        else
+        catch (Exception ex)
         {
-            var sessionUser = SessionRepository.GetCurrentSessionUser();
-
-            if (sessionUser == null || string.IsNullOrEmpty(sessionUser.Mail))
-            {
-                NavigationManager.NavigateTo("/login");
-            }
-            else
-            {
-                _user = UserService.GetUserByMail(sessionUser.Mail);
-            }
+            _error = ex.Message;
         }
     }
-    
-    public void ManageUpdate()
+
+    private void HandleUpdate(ItemDTO updated)
     {
         try
         {
-            _itemDto.Id = ItemId;
-            ItemDTO item = ItemService.GetItemById(ItemId);
-            _itemDto.Catalog = item.Catalog;
-            ItemService.UpdateItem(_itemDto,ItemId);
-            NavigationManager.NavigateTo("/items/" + CatalogTitle);
+            ItemService.UpdateItem(updated, id);
+
+            if (!string.IsNullOrWhiteSpace(catalogTitle))
+                Nav.NavigateTo($"/elementos/{catalogTitle}");
+            else
+                Nav.NavigateTo("/elementos");
         }
-        catch (Exception exception)
+        catch (Exception ex)
         {
-            _error = exception.Message;
-            Console.WriteLine(exception.Message);
+            _error = ex.Message;
         }
     }
-
 }
