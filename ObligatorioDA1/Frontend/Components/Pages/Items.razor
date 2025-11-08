@@ -10,10 +10,8 @@
 @inject CatalogService CatalogService
 @inject ItemService ItemService
 
-
 <PageTitle>Items de Catalogo</PageTitle>
 <h1>Items</h1>
-
 
 <div class="d-flex align-items-center mb-3">
     <label for="InputCatalog" class="me-2 fw-semibold">Filtrar por catálogo:</label>
@@ -46,6 +44,9 @@ else
                 <th>Marca</th>
                 <th>Modelo</th>
                 <th>Descripcion</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Imagen</th>
                 <th>Catalogo</th>
                 <th/>
                 <th/>
@@ -59,7 +60,22 @@ else
                     <td>@item.Title</td>
                     <td>@item.Brand</td>
                     <td>@item.Model</td>
-                    <td>@item.Description</td>
+                    <td class="text-truncate" style="max-width: 360px">@item.Description</td>
+                    <td>@FormatPrice(item.Price)</td>
+                    <td>
+                        <span class="badge @StockBadgeClass(item.Stock)">@item.Stock</span>
+                    </td>
+                    <td>
+                        @if (HasImage(item.ImageBase64))
+                        {
+                            <img src="@ImageSrc(item.ImageBase64!)" alt="img"
+                                 style="max-width:64px; max-height:64px; object-fit:cover; border-radius:6px;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
                     <td>@item.Catalog.Title</td>
                     <td class="d-flex gap-2">
                         <button class="btn btn-light btn-sm rounded-circle" @onclick="() => GoToModifyItem(item.Id)">
@@ -68,7 +84,7 @@ else
                         <button class="btn btn-outline-danger btn-sm d-flex rounded-circle gap-1 px-2 py-1"
                                 @onclick="() => ManageItemDeletion(item.Id)"
                                 title="Eliminar item">
-                        <i class="bi bi-trash3"></i>
+                            <i class="bi bi-trash3"></i>
                         </button>
                     </td>
                 </tr>
@@ -110,8 +126,13 @@ else
         var content = await reader.ReadToEndAsync();
 
         ItemService.ImportCsvFromContent(content);
+
+        // 🔄 Refrescar datasets y lista visible
+        _allItems = ItemService.GetAllItems();
+        _catalogs = CatalogService.GetAllCatalogs();
         UpdateItemsByCatalog();
-        NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
+
+        StateHasChanged();
     }
     
     [Parameter]public string? CatalogTitle { 
@@ -171,7 +192,6 @@ else
         }
     }
     
-
     public void GoToModifyItem(string itemId)
     {
         NavigationManager.NavigateTo("/ModifyItem/" + itemId + "/" + CatalogTitle); 
@@ -182,8 +202,9 @@ else
         try
         {
             ItemService.DeleteItem(itemId);
-            NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
+            _allItems = ItemService.GetAllItems();
             UpdateItemsByCatalog();
+            StateHasChanged();
         }
         catch (Exception exception)
         {
@@ -191,4 +212,18 @@ else
             Console.WriteLine(exception.Message);
         }
     }
+
+    private static bool HasImage(string? b64) 
+        => !string.IsNullOrWhiteSpace(b64);
+
+    private static string ImageSrc(string b64) 
+        => $"data:image/*;base64,{b64}";
+
+    private static string FormatPrice(int price) 
+        => price.ToString("C0", new System.Globalization.CultureInfo("es-UY"));
+
+    private static string StockBadgeClass(int stock)
+        => stock == 0 ? "badge bg-danger"
+            : stock <= 5 ? "badge bg-warning text-dark"
+            : "badge bg-success";
 }

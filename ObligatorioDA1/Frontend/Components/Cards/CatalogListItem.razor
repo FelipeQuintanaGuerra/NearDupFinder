@@ -18,25 +18,25 @@
             <span class="fw-bold text-dark">@Catalog.Title</span>
         </div>
         <div class="d-flex align-items-center gap-2 mb-1">
-            <span class="fw-semibold text-dark">Cantidad de items: @Catalog.Items.Count</span>
+            <span class="fw-semibold text-dark">Cantidad de items: @_itemsCount</span>
         </div>
         <small class="text-muted">@Catalog.Description</small>
-        </div>
-    <div class="d-flex gap-1">
-        <button class="btn btn-light btn-sm rounded-circle"
-                @onclick="() => NavigateToItem(Catalog.Title)"
-                title="Ver items">
-            <i class="bi bi-eye text-dark">Ver items</i>
-        </button>
+    </div>
+        <div class="d-flex gap-1">
+            <button class="btn btn-light btn-sm rounded-circle"
+                    @onclick="() => NavigateToItem(Catalog.Title)"
+                    title="Ver items">
+                <i class="bi bi-eye text-dark">Ver items</i>
+            </button>
         </div>
     @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
     {
             <div class="d-flex gap-1">
                 <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditCatalogModal = true" title="Edit">
                 <i class="bi bi-pencil text-dark"></i>
-                </button>
-            </div>
-            <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
+            </button>
+        </div>
+        <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
                 @onclick="() => ManageCatalogDeletion(Catalog.Title)"
                 title="Eliminar catalogo">
                 <i class="bi bi-trash3"></i>
@@ -55,22 +55,30 @@
     [Parameter] public EventCallback<string> OnRemove { get; set; }
     private List<CatalogDTO> _catalogs;
 
+    private int _itemsCount;
 
     private bool _showEditCatalogModal;
-
-    private void CloseEditCatalogModal() => _showEditCatalogModal = false;
     
     protected override void OnInitialized()
     {
         _sessionUser = SessionRepository.GetCurrentSessionUser();
     }
-
+    
     private void OnCatalogUpdated(CatalogDTO updatedCatalog)
     {
         CatalogService.UpdateCatalog(Catalog.Title, updatedCatalog);
-        NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
-        CloseEditCatalogModal();
+        _itemsCount = CatalogService.GetCatalogItems(updatedCatalog.Title).Count;
+        _showEditCatalogModal = false;
+        StateHasChanged();
     }
+    
+    protected override void OnParametersSet()
+    {
+        _itemsCount = CatalogService.GetCatalogItems(Catalog.Title).Count;
+    }
+    
+    private void CloseEditCatalogModal() => _showEditCatalogModal = false;
+
 
     private void NavigateToItem(string catalogTitle)
     {

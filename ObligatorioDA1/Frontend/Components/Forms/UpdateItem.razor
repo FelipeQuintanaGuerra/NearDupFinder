@@ -1,10 +1,8 @@
 @using DTOs
 @using Frontend.Components.Common
 
-
-
 <div class="p-3">
-    <EditForm Model="@_updatedItem" OnValidSubmit="@OnSumbit">
+    <EditForm Model="@_updatedItem" OnValidSubmit="HandleValidSubmit">
         <DataAnnotationsValidator />
         <ValidationSummary />
 
@@ -33,28 +31,79 @@
             <InputText @bind-Value="_updatedItem.Category" class="form-control" placeholder="Ej: Electrónica" />
         </div>
 
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Precio</label>
+            <InputNumber @bind-Value="_updatedItem.Price" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Stock</label>
+            <InputNumber @bind-Value="_updatedItem.Stock" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Imagen</label>
+            <InputFile OnChange="OnImageSelected" accept="image/*" />
+            @if (!string.IsNullOrWhiteSpace(_updatedItem.ImageBase64))
+            {
+                <div class="mt-2">
+                    <img src="data:image/*;base64,@_updatedItem.ImageBase64"
+                         style="max-width:96px; max-height:96px; object-fit:cover; border-radius:6px;" />
+                </div>
+            }
+        </div>
+
         <div class="d-flex justify-content-end mt-4">
             <button type="submit" class="btn btn-dark px-4">
                 <i class="bi bi-check-circle me-2"></i>Guardar
             </button>
         </div>
     </EditForm>
-    <ErrorMessage Message="@_errorMessage"/>
 
+    <ErrorMessage Message="@_errorMessage"/>
 </div>
 
 @code {
     [Parameter] public EventCallback<ItemDTO> OnSubmit { get; set; }
-    private string? _errorMessage;
     [Parameter] public required ItemDTO Item { get; set; }
+
     private ItemDTO _updatedItem = new();
-    
-    public void OnSumbit()
+    private string? _errorMessage;
+
+    protected override void OnParametersSet()
+    {
+        _updatedItem = new ItemDTO
+        {
+            Id = Item.Id,
+            Title = Item.Title,
+            Brand = Item.Brand,
+            Model = Item.Model,
+            Description = Item.Description,
+            Category = Item.Category,
+            Price = Item.Price,
+            Stock = Item.Stock,
+            ImageBase64 = Item.ImageBase64,
+            Catalog = Item.Catalog
+        };
+    }
+
+    private async Task OnImageSelected(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file is null) return;
+
+        using var stream = file.OpenReadStream();
+        using var ms = new MemoryStream();
+        await stream.CopyToAsync(ms);
+        _updatedItem.ImageBase64 = Convert.ToBase64String(ms.ToArray());
+        StateHasChanged();
+    }
+
+    private async Task HandleValidSubmit()
     {
         try
         {
-            OnSubmit.InvokeAsync(_updatedItem);
-            
+            await OnSubmit.InvokeAsync(_updatedItem);
         }
         catch (Exception exception)
         {

@@ -65,10 +65,18 @@
 
     private void OnItemCreate(ItemDTO newItem)
     {
-        ItemService.CreateItem(newItem);
-        NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
-        CloseCreateItemModal();
+        try
+        {
+            ItemService.CreateItem(newItem);
+
+            _items = CatalogService.GetCatalogItems(Catalog.Title);
+
+            _showModal = false;
+            StateHasChanged();
+        }
+        catch (Exception exception)
+        {
+            Console.WriteLine(exception.Message);
+        }
     }
-
-
 }
