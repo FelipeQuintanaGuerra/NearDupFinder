@@ -14,24 +14,29 @@
 <PageTitle>Items de Catalogo</PageTitle>
 <div class="container ">
     <CatalogItemsList Catalog="@Catalog"/>
-    <div class="mx-3 mb-2">
-        <div class="row">
+    @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
+    {
+        <div class="mx-3 mb-2">
+            <div class="row">
                 <div class="col-6">
                     <CatalogDuplicatesList Catalog="@Catalog"/>
                 </div>
                 <div class="col-6">
                     <CatalogClustersList Catalog="@Catalog"/>
                 </div>
+            </div>
         </div>
-    </div>
+    }
 </div>
 <ErrorMessage Message="@_errorMessage"/>
 
 
 
 @code {
+    private GetUserDTO? _sessionUser;
     private List<ItemDTO> _allItems = new List<ItemDTO>();
     private List<ItemDTO> _items = new List<ItemDTO>();
+    private List<ItemDTO> _canonicalAndUnclusteredItems = new List<ItemDTO>();
     private string? _errorMessage;
     public CatalogDTO? Catalog;
 
@@ -72,6 +77,7 @@
         {
             Catalog = CatalogService.GetCatalogByTitle(_catalogTitle);
         }
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
     }
      
     private void UpdateItemsByCatalog()
@@ -79,10 +85,12 @@
         if (string.IsNullOrEmpty(CatalogTitle))
         {
             _items = _allItems;
+            _canonicalAndUnclusteredItems = _allItems;
         }
         else
         {
             _items = CatalogService.GetCatalogItems(CatalogTitle);
+            _canonicalAndUnclusteredItems = CatalogService.GetCanonicalAndUnclusteredItems(CatalogTitle);
         }
     }
 

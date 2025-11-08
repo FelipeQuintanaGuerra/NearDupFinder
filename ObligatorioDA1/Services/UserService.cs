@@ -50,17 +50,8 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(dto.Mail);
         VerifyLogin(dto, user);
-
-        var userDto = new GetUserDTO
-        {
-            Name = user.Name,
-            Surname = user.Surname,
-            Mail = user.Mail,
-            BirthDate = user.BirthDate,
-            Password = user.Password,
-            IsAdmin = user.IsAdmin,
-            IsReviewer = user.IsReviewer
-        };
+    
+        var userDto = GetUserDTO.FromEntity(user);
         _sessionRepository.SetCurrentUser(userDto);
         return userDto;
     }
@@ -69,29 +60,13 @@ public class UserService
     {
         var user = _userRepository.GetUserByMail(mail);
         UserNotNull(user); 
-        return new GetUserDTO
-        {
-            Name = user.Name,
-            Surname = user.Surname,
-            Mail = user.Mail,
-            BirthDate = user.BirthDate,
-            IsAdmin = user.IsAdmin,
-            IsReviewer = user.IsReviewer
-        };
+        return GetUserDTO.FromEntity(user);
     }
     
     public List<GetUserDTO> GetAllUsers()
     {
         return _userRepository.GetAll()
-            .Select(user => new GetUserDTO
-            {
-                Name = user.Name,
-                Surname = user.Surname,
-                Mail = user.Mail,
-                IsAdmin = user.IsAdmin,
-                IsReviewer = user.IsReviewer,
-                BirthDate = user.BirthDate,
-            }).ToList();
+            .Select(user => GetUserDTO.FromEntity(user)).ToList();
     }
     
     public UpdateUserDTO UpdateUser(UpdateUserDTO dto, string mail)

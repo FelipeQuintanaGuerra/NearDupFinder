@@ -1,3 +1,4 @@
+@using Domain
 @using DTOs
 
 <EditForm Model="_user" OnValidSubmit="HandleValidSubmit">
@@ -29,19 +30,27 @@
     </div>
 
     <div class="mb-3">
-        <label class="form-label fw-semibold">Rol del usuario</label>
-        <div class="btn-group w-100" role="group">
-            <input type="radio" class="btn-check" name="roleOptions" id="roleAdmin" value="0"
-                   @onchange="() => _user.Role = 0" checked="@(_user.Role == 0)">
-            <label class="btn btn-outline-dark" for="roleAdmin">Admin</label>
+        <label class="form-label">Roles</label>
 
-            <input type="radio" class="btn-check" name="roleOptions" id="roleReviewer" value="1"
-                   @onchange="() => _user.Role = 1" checked="@(_user.Role == 1)">
-            <label class="btn btn-outline-dark" for="roleReviewer">Reviewer</label>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="roleAdmin"
+                   checked="@_user.Role.HasFlag(UserRoles.Admin)"
+                   @onchange="(e) => ToggleRole(UserRoles.Admin, e.Value)">
+            <label class="form-check-label" for="roleAdmin">Admin</label>
+        </div>
 
-            <input type="radio" class="btn-check" name="roleOptions" id="roleBoth" value="2"
-                   @onchange="() => _user.Role = 2" checked="@(_user.Role == 2)">
-            <label class="btn btn-outline-dark" for="roleBoth">Ambos</label>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="roleReviewer"
+                   checked="@_user.Role.HasFlag(UserRoles.Revisor)"
+                   @onchange="(e) => ToggleRole(UserRoles.Revisor, e.Value)">
+            <label class="form-check-label" for="roleReviewer">Reviewer</label>
+        </div>
+
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="roleOperator"
+                   checked="@_user.Role.HasFlag(UserRoles.Operario)"
+                   @onchange="(e) => ToggleRole(UserRoles.Operario, e.Value)">
+            <label class="form-check-label" for="roleOperator">Operator</label>
         </div>
     </div>
 
@@ -60,5 +69,15 @@
     private async Task HandleValidSubmit()
     {
         await OnSubmit.InvokeAsync(_user);
+    }
+    
+    private void ToggleRole(UserRoles role, object? checkedValue)
+    {
+        bool isChecked = (bool?)checkedValue ?? false;
+
+        if (isChecked)
+            _user.Role |= role; // agrega el flag
+        else
+            _user.Role &= ~role; // lo quita
     }
 }

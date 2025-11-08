@@ -5,6 +5,7 @@ namespace DomainTests;
 [TestClass]
 public class UserTests
 {
+    UserRoles _adminReviewer = UserRoles.Admin | UserRoles.Revisor;   
     [TestMethod]
     public void UserStoresAndReturnsName()
     {
@@ -143,14 +144,8 @@ public class UserTests
     [TestMethod]
     public void UserMustStoreAndReturnARole()
     {
-        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 2);
-        Assert.AreEqual(UserRoles.Both, user.Role);
-    }
-    
-    [TestMethod]
-    public void RoleMustBeValid()
-    {
-        Assert.ThrowsException<ArgumentException>(() => new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000, 1, 1), "Password123@", 99));
+        var user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", _adminReviewer);
+        Assert.AreEqual(_adminReviewer, user.Role);
     }
 
     [TestMethod]
@@ -170,7 +165,7 @@ public class UserTests
                 "antony@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                1
+                UserRoles.Revisor
             );
         var userReviewer2 = 
             new User("Juan",
@@ -178,7 +173,7 @@ public class UserTests
                 "juan@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                2
+                _adminReviewer
             );
         Assert.IsFalse(userNotReviewer.IsReviewer);
         Assert.IsTrue(userReviewer.IsReviewer);
@@ -201,7 +196,7 @@ public class UserTests
                 "antony@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                1
+                UserRoles.Revisor
             );
         var userAdmin2 = 
             new User("Juan",
@@ -209,7 +204,7 @@ public class UserTests
                 "juan@mail.com",
                 new DateTime(2000, 1, 1),
                 "Password123@",
-                2
+                _adminReviewer
             );
         Assert.IsTrue(userAdmin.IsAdmin);
         Assert.IsFalse(userNotAdmin.IsAdmin);
@@ -228,5 +223,27 @@ public class UserTests
     public void NameCantBeWhiteSpace()
     {
         User user = new User(" ", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+    }
+
+    [TestMethod]
+    public void UserRoleOperatorIsAValidRole()
+    {
+        User user = new User("UserName", "Surname","mail@mail.com",new DateTime(2000,04,09),"Password1.",UserRoles.Operario);
+        Assert.AreEqual(user.Role,UserRoles.Operario);
+        Assert.IsTrue(user.IsOperator);
+        Assert.IsFalse(user.IsAdmin);
+        Assert.IsFalse(user.IsReviewer);
+    }
+    
+    [TestMethod]
+    public void UserCanHaveMultipleRoles()
+    {
+        var roles = UserRoles.Admin | UserRoles.Operario | UserRoles.Revisor;
+        var user = new User("Juan", "Perez", "juan@mail.com", new DateTime(1990, 5, 1), "Password1.", roles);
+
+        Assert.AreEqual(roles, user.Role);
+        Assert.IsTrue(user.IsAdmin);
+        Assert.IsTrue(user.IsReviewer);
+        Assert.IsTrue(user.IsOperator);
     }
 }

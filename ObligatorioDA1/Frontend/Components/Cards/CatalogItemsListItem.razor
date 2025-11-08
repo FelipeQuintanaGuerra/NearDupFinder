@@ -1,9 +1,12 @@
+@using System.Globalization
 @using DTOs
 @using Services
 @using Frontend.Components.Common
-@inject ItemService ItemService
+@using Frontend.Components.Forms
+@using Repositories
 @inject NavigationManager NavigationManager
-@using System.Globalization
+@inject ItemService ItemService
+@inject SessionRepository SessionRepository
 
 <div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
     <div class="rounded d-flex justify-content-center align-items-center"
@@ -18,54 +21,67 @@
             <i class="bi bi-card-image text-secondary fs-3"></i>
         }
     </div>
-
+    <div class="rounded-circle border d-flex justify-content-center align-items-center"
+         style="width:48px; height:48px; background-color: #f8f9fa;">
+        <i class="bi bi-card-list text-dark fs-4"></i>
+    </div>
     <div class="flex-grow-1">
         <div class="text-secondary small fw-semibold mb-1">
             ID: @Item.Id
         </div>
-
         <div class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
             <span>@Item.Title - @Item.Model</span>
             <span class="badge @(Item.Stock == 0 ? "bg-danger" : (Item.Stock <= 5 ? "bg-warning text-dark" : "bg-success"))">
                 @Item.Stock
             </span>
         </div>
-
         <div class="text-dark mb-1">
             <span class="fw-semibold">@Item.Brand</span>
             <span class="mx-2 text-muted">•</span>
             <span>@Item.Price.ToString("C0", new CultureInfo("es-UY"))</span>
         </div>
-
         <div class="text-muted" style="max-width: 520px; overflow: hidden; text-overflow: ellipsis;">
             <small>@Item.Description</small>
         </div>
     </div>
-
     <div class="d-flex align-items-center gap-1 ms-auto">
-        <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditItemModal = true" title="Editar">
-            <i class="bi bi-pencil text-dark"></i>
-        </button>
-        <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
-                @onclick="() => ManageItemDeletion(Item.Id)"
-                title="Eliminar item">
-            <i class="bi bi-trash3"></i>
-        </button>
+        @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
+        {
+            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditItemModal = true" title="Editar">
+                <i class="bi bi-pencil text-dark"></i>
+            </button>
+            <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
+                    @onclick="() => ManageItemDeletion(Item.Id)"
+                    title="Eliminar item">
+                <i class="bi bi-trash3"></i>
+            </button>
+        }
+        @if(_sessionUser.IsOperator && IsReservable){
+            <button class="btn btn-danger btn-sm d-flex align-items-center gap-2 px-2 py-1"
+                    @onclick="() => ManageItemReserve(Item.Id)"
+                    title="Reservar item">
+                <i class="bi bi-box-seam"></i>
+                <span>Reservar item</span>
+            </button>
+        }
     </div>
 </div>
 
 <Modal IsVisible="@_showEditItemModal" Title="Editar item" ShowFooter="false" OnClose="CloseEditItemModal">
-    <UpdateItem Item="@Item" OnSubmit="@OnItemUpdated" />
+    <UpdateItem Item="@Item" OnSubmit="@OnItemUpdated"/>
 </Modal>
-<ErrorMessage Message="@_errorMessage" />
+<ErrorMessage Message="@_errorMessage"/>
+
 
 @code {
+    private GetUserDTO? _sessionUser;
     [Parameter] public required ItemDTO Item { get; set; }
-
     [Parameter] public EventCallback<string> OnRemove { get; set; }
+    [Parameter] public bool IsReservable { get; set; }
+    private List<ItemDTO> _items;
+    private string? _errorMessage;
 
     private bool _showEditItemModal;
-    private string? _errorMessage;
 
     private void CloseEditItemModal() => _showEditItemModal = false;
 
@@ -78,12 +94,12 @@
             CloseEditItemModal();
             StateHasChanged();
         }
-        catch (Exception ex)
+        catch(Exception ex)
         {
             _errorMessage = ex.Message;
         }
     }
-
+    
     public void ManageItemDeletion(string itemId)
     {
         try
@@ -96,5 +112,14 @@
         {
             _errorMessage = ex.Message;
         }
+    }
+    
+    public void ManageItemReserve(string itemId)
+    {
+    }
+    
+    protected override void OnInitialized()
+    {
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
     }
 }

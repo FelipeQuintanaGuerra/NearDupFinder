@@ -17,6 +17,7 @@ public class UserServiceTests
     private AuditLogger _auditLogger;
     private GetUserDTO _userDTO;
     private UserProvider _userProvider;
+    private UserRoles _adminReviewer = UserRoles.Admin | UserRoles.Revisor;
 
     [TestInitialize]
     public void Initialize()
@@ -41,7 +42,7 @@ public class UserServiceTests
             "felipe@test.com",
             new DateTime(2000, 1, 1),
             "Password2.",
-            0
+            UserRoles.Admin | UserRoles.Revisor | UserRoles.Operario
         );
         _userRepository.Add(_user);
     }
@@ -110,6 +111,9 @@ public class UserServiceTests
 
         Assert.IsNotNull(dto);
         Assert.AreEqual(dto.Name, _user.Name);
+        Assert.AreEqual(_user.IsAdmin, dto.IsAdmin);
+        Assert.AreEqual(_user.IsReviewer, dto.IsReviewer);
+        Assert.AreEqual(_user.IsOperator, dto.IsOperator);
     }
 
     [TestMethod]
@@ -185,7 +189,7 @@ public class UserServiceTests
             Mail = "antony@mail.com",
             BirthDate = new DateTime(2000, 1, 1),
             Password = "Password1.",
-            Role = 2
+            Role = _adminReviewer
         };
 
         _userService.CreateUser(dto);
@@ -209,7 +213,7 @@ public class UserServiceTests
             Mail = "felipe@test.com",
             BirthDate = new DateTime(2000, 1, 1),
             Password = "Password1.",
-            Role = 2
+            Role = _adminReviewer
         };
 
         Assert.ThrowsException<ArgumentException>(() => _userService.CreateUser(dto));
@@ -225,7 +229,7 @@ public class UserServiceTests
             "antony@test.com",
             new DateTime(2000, 1, 1),
             "Password2.",
-            2
+            _adminReviewer
         );
         _userRepository.Add(user2);
         _userService.DeleteUser(_user.Mail);
@@ -321,7 +325,7 @@ public class UserServiceTests
             Name = "UserName",
             Mail = "UserMail@a.com",
             Surname = "UserSurName",
-            Role = 2,
+            Role = _adminReviewer,
             BirthDate = new DateTime(2005,4,9),
             Password = "Password2.",
         };
@@ -333,7 +337,7 @@ public class UserServiceTests
         Assert.IsTrue(logs[0].Contains(_createUserDTO.Name));
         Assert.IsTrue(logs[0].Contains(_createUserDTO.Surname));
         Assert.IsTrue(logs[0].Contains(_createUserDTO.Mail));
-        Assert.IsTrue(logs[0].Contains("Administrador del Sistema y Revisor de Catálogo"));
+        Assert.IsTrue(logs[0].Contains("Administrador del Sistema, Revisor de Catálogo"));
     }
     
     [TestMethod]
@@ -360,7 +364,7 @@ public class UserServiceTests
     [TestMethod]
     public void UserService_DeleteUser_LogsCorrectly()
     {
-        User _newUser = new User("Name","Surname","mail@m.com",DateTime.Now,"Password1.",2);
+        User _newUser = new User("Name","Surname","mail@m.com",DateTime.Now,"Password1.",_adminReviewer);
         _userRepository.Add(_newUser);
         _userService.DeleteUser(_newUser.Mail);
 
@@ -390,5 +394,48 @@ public class UserServiceTests
         Assert.AreEqual(1,logs.Count);
         Assert.IsTrue(logs[0].Contains("Cambio de contraseña de usuario"));
         Assert.IsTrue(logs[0].Contains(_user.Mail));
+    }
+    
+    [TestMethod]
+    public void LoginShouldSetCurrentUserRolesCorrectly()
+    {
+        var dto = new LoginDTO
+        {
+            Mail = "felipe@test.com",
+            Password = "Password2.",
+        };
+
+        _userService.Login(dto);
+        var currentUser = _sessionRepository.GetCurrentSessionUser();
+
+        Assert.IsNotNull(currentUser);
+        Assert.AreEqual(_user.IsAdmin,currentUser.IsAdmin);
+        Assert.AreEqual(_user.IsReviewer,currentUser.IsReviewer);
+        Assert.AreEqual(_user.IsOperator,currentUser.IsOperator);
+    }
+    
+    [TestMethod]
+    public void GetAllUsersShouldReturnUserRolesCorrectly()
+    {
+        var userList = new List<GetUserDTO>
+        {
+            new GetUserDTO
+            {
+                Name = _user.Name,
+                Surname = _user.Surname,
+                Mail = _user.Mail,
+                BirthDate = _user.BirthDate,
+                IsAdmin = _user.IsAdmin,
+                IsReviewer = _user.IsReviewer,
+                IsOperator = _user.IsOperator
+            }
+        };
+        var result = _userService.GetAllUsers();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(userList.Count, result.Count);
+        Assert.AreEqual(result[0].IsAdmin,_user.IsAdmin);
+        Assert.AreEqual(result[0].IsReviewer,_user.IsReviewer);
+        Assert.AreEqual(result[0].IsOperator,_user.IsOperator);
     }
 }

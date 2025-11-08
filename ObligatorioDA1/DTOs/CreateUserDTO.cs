@@ -9,5 +9,5 @@ public class CreateUserDTO
     public string Mail {get; set;}
     public DateTime BirthDate {get; set;}
     public string Password {get; set;}
-    public int Role {get; set;}
+    public UserRoles Role {get; set;}
 }

@@ -1,8 +1,9 @@
 namespace Domain;
 
+[Flags]
 public enum UserRoles
 {
-    Admin,
-    Revisor,
-    Both
+    Admin = 1,
+    Revisor = 2,
+    Operario = 4,
 }

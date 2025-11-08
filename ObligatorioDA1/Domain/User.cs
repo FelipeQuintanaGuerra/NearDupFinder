@@ -13,20 +13,18 @@ public class User
     public DateTime  BirthDate { get; set;}
     public string Password { get; set;}
     public string Salt { get;}
-    public UserRoles Role { get; set;}
+    public UserRoles Role { get; set;} = UserRoles.Admin;
     public bool IsAdmin { get; }
     public bool IsReviewer { get; }
+    public bool IsOperator { get; }
   
-    public User(string name, string surname, string mail, DateTime birthDate, string password, int role)
+    public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
     {
         ValidateName(name);
         ValidateSurname(surname);
         ValidateMail(mail);
         ValidateDate(birthDate);
         ValidatePassword(password);
-        ValidateRole(role);
-
-
         
         string salt = GenerateSalt();    
         Name = name;
@@ -35,10 +33,10 @@ public class User
         BirthDate = birthDate;
         Salt = salt;
         Password = HashPassword(password, salt);
-        Role = (UserRoles)role;
-        IsAdmin = (role != 1);
-        IsReviewer = (role != 0);
-
+        Role = role;
+        IsAdmin = role.HasFlag(UserRoles.Admin) || role == 0;
+        IsReviewer = role.HasFlag(UserRoles.Revisor);
+        IsOperator = role.HasFlag(UserRoles.Operario);
     }
 
     private static void ValidateRole(int role)

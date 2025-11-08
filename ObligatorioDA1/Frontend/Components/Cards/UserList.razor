@@ -1,3 +1,4 @@
+@using Domain
 @using DTOs
 @using Services
 @using Frontend.Components.Common
@@ -21,8 +22,7 @@
         @foreach (var user in _users)
         {
             <UserListItem User="user" SessionUser="_sessionUser" IsHomePageList="true"
-                          Role="@(user.IsAdmin && user.IsReviewer ? "Admin & Reviewer"
-                                : user.IsAdmin ? "Admin" : "Reviewer")"/>
+                          Roles="@GetRoles(user)" />
         }
     </div>
 </div>
@@ -59,4 +59,14 @@
             _errorMessage = ex.Message;
         }
     }
+
+    private List<string> GetRoles(GetUserDTO user)
+    {
+        List<string> roles = new List<string>();
+        if (user.IsAdmin) roles.Add("Administrador del Sistema");
+        if (user.IsReviewer) roles.Add("Revisor de Catálogo");
+        if (user.IsOperator) roles.Add("Operario");
+        return roles;
+    }
+
 }

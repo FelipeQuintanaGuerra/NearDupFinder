@@ -28,24 +28,32 @@ public class AuditLogger
 
     public static string GetStringRoles(LogUserDTO userDTO)
     {
-        string roles = "Ninguno";
-        if (userDTO.Role == UserRoles.Both)
+        
+        string result = "Ninguno";
+            
+        List<string> roles = new List<string>();
+
+        if (userDTO.Role.HasFlag(UserRoles.Admin))
         {
-            roles = "Administrador del Sistema y Revisor de Catálogo";
-        }
-        else
-        {
-            if (userDTO.Role == UserRoles.Admin)
-            {
-                roles = "Administrador del Sistema";
-            }
-            else
-            {
-                roles = "Revisor de Catálogo";
-            }
+            roles.Add("Administrador del Sistema");
         }
 
-        return roles;
+        if (userDTO.Role.HasFlag(UserRoles.Revisor))
+        {
+            roles.Add("Revisor de Catálogo");
+        }
+
+        if (userDTO.Role.HasFlag(UserRoles.Operario))
+        {
+            roles.Add("Operario");
+        }
+
+        if (roles.Count > 0)
+        {
+            result = string.Join(", ", roles);
+        }
+
+        return result;
     }
 
     public List<string> GetLogs()

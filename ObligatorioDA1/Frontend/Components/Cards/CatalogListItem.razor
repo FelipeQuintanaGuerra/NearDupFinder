@@ -2,8 +2,11 @@
 @using Services
 @using Frontend.Components.Common
 @using Frontend.Components.Forms
+@using Repositories
 @inject NavigationManager NavigationManager
 @inject CatalogService CatalogService
+@inject UserService UserService
+@inject SessionRepository SessionRepository
 
 <div class="d-flex mb-2 align-items-center gap-3 p-3 border rounded ">
     <div class="rounded-circle border d-flex justify-content-center align-items-center"
@@ -26,16 +29,19 @@
                 <i class="bi bi-eye text-dark">Ver items</i>
             </button>
         </div>
-        <div class="d-flex gap-1">
-            <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditCatalogModal = true" title="Edit">
+    @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
+    {
+            <div class="d-flex gap-1">
+                <button class="btn btn-light btn-sm rounded-circle" @onclick="() => _showEditCatalogModal = true" title="Edit">
                 <i class="bi bi-pencil text-dark"></i>
             </button>
         </div>
         <button class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 px-2 py-1"
                 @onclick="() => ManageCatalogDeletion(Catalog.Title)"
                 title="Eliminar catalogo">
-            <i class="bi bi-trash3"></i>
-        </button>
+                <i class="bi bi-trash3"></i>
+            </button>
+    }
 </div>
 
 <Modal IsVisible="@_showEditCatalogModal" Title="Editar Catalogo" ShowFooter="false" OnClose="CloseEditCatalogModal">
@@ -44,6 +50,7 @@
 
 
 @code {
+    private GetUserDTO? _sessionUser;
     [Parameter] public required CatalogDTO Catalog { get; set; }
     [Parameter] public EventCallback<string> OnRemove { get; set; }
     private List<CatalogDTO> _catalogs;
@@ -51,8 +58,12 @@
     private int _itemsCount;
 
     private bool _showEditCatalogModal;
-
-
+    
+    protected override void OnInitialized()
+    {
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
+    }
+    
     private void OnCatalogUpdated(CatalogDTO updatedCatalog)
     {
         CatalogService.UpdateCatalog(Catalog.Title, updatedCatalog);
@@ -87,4 +98,5 @@
             Console.WriteLine(exception.Message);
         }
     }
+
 }

@@ -1,7 +1,6 @@
 using Domain;
 
 namespace Repositories;
-//
 public class CatalogRepository
 {
     private readonly List<Catalog> _catalogs = new List<Catalog>();

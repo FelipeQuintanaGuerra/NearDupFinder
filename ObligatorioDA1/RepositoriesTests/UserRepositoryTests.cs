@@ -28,6 +28,8 @@ public class UserRepositoryTests
         Assert.AreEqual(1, allUsers.Count);
         Assert.AreEqual("Admin", allUsers[0].Name);
         Assert.IsTrue(allUsers[0].IsAdmin);
+        Assert.IsTrue(allUsers[0].IsReviewer);
+        Assert.IsTrue(allUsers[0].IsOperator);
     }
     [TestMethod]
     public void GetAllShouldReturnAllUsers()

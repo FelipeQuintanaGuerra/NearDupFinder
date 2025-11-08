@@ -195,11 +195,11 @@ public class CatalogServiceTests
         var allCatalogs = _catalogRepository.GetAll();
         Assert.AreEqual(0, allCatalogs.Count, "El repositorio debería quedar vacío después de llamar a Clear().");
     }
-        [TestMethod]
+    
+    [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void CatalogService_GetCatalogDuplicates_CatalogNotFoundThrowsException()
     {
-        // Act
         catalogService.GetCatalogDuplicates("Inexistente");
     }
 
@@ -475,6 +475,35 @@ public class CatalogServiceTests
         Assert.IsTrue(logs[0].Contains(item1.Title));
         Assert.IsTrue(logs[0].Contains(item2.Id));
         Assert.IsTrue(logs[0].Contains(item2.Title));
+    }
+    
+    [TestMethod]
+    public void CatalogService_GetCanonicalAndUnclusteredItems_ReturnsCorrectItemDTOsList()
+    {
+        Item _item3 = new Item("3", "Iphone 5", "Apple", "5", "Iphone5", "Celulares",399,10,null, _catalog);
+        Item _item4 = new Item("4", "Iphone5", "Apple", "5", "Iphone 5", "Celulares",400,5,null, _catalog);
+        _catalog.AddItem(_item3);
+        _catalog.AddItem(_item4);
+        int totalStock = _item3.Stock + _item4.Stock;
+        Cluster cluster1 = new Cluster(new List<Item>(){_item3, _item4});
+        _catalog.AddCluster(cluster1);
+        _catalogRepository.Add(_catalog);
+        List<ItemDTO> itemList = catalogService.GetCanonicalAndUnclusteredItems(_catalog.Title);
+        Assert.AreEqual(3,itemList.Count);
+        Assert.IsTrue(itemList.Any(i => i.Id == _item1.Id));
+        Assert.IsTrue(itemList.Any(i => i.Id == _item2.Id));
+        Assert.IsFalse(itemList.Any(i => i.Id == _item3.Id));
+        Assert.IsTrue(itemList.Any(i => i.Id == _item4.Id));
+        Assert.IsTrue(itemList.Any(i => i.Stock == totalStock));
+    }
+
+    [TestMethod]
+    public void CatalogService_GetCanonicalAndUnclusteredItems_EmptyCatalogReturnsEmptyList()
+    {
+        Catalog emptyCatalog = new Catalog("Vacio", "Nada");
+        _catalogRepository.Add(emptyCatalog);
+        List<ItemDTO> itemList = catalogService.GetCanonicalAndUnclusteredItems(emptyCatalog.Title);
+        Assert.AreEqual(0,itemList.Count);
     }
 }
 
