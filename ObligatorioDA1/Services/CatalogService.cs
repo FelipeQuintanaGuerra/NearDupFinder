@@ -204,4 +204,28 @@ public class CatalogService
         }
     }
 
+
+    public List<ItemDTO> GetCanonicalAndUnclusteredItems(string catalogTitle)
+    {
+        List<Cluster> clusters = GetCatalogClusters(catalogTitle);
+        List<ItemDTO> itemList = new List<ItemDTO>();
+        foreach (var cluster in clusters)
+        {
+            int totalStock = cluster.Members.Sum(i => i.Stock);
+            ItemDTO canonicalDTO = ItemDTO.FromEntity(cluster.CanonicalItem);
+            canonicalDTO.Stock = totalStock;
+            itemList.Add(canonicalDTO);
+        }
+        
+        List<ItemDTO> allItems = GetCatalogItems(catalogTitle);
+        var clusteredItemIds = clusters
+            .SelectMany(c => c.Members)
+            .Select(i => i.Id)
+            .ToHashSet();
+
+        var unclusteredItems = allItems
+            .Where(i => !clusteredItemIds.Contains(i.Id));
+        
+        return itemList.Concat(unclusteredItems).ToList();
+    }
 }

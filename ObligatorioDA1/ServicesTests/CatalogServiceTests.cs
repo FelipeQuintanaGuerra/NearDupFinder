@@ -484,15 +484,17 @@ public class CatalogServiceTests
         Item _item4 = new Item("4", "Iphone5", "Apple", "5", "Iphone 5", "Celulares",400,5,null, _catalog);
         _catalog.AddItem(_item3);
         _catalog.AddItem(_item4);
+        int totalStock = _item3.Stock + _item4.Stock;
         Cluster cluster1 = new Cluster(new List<Item>(){_item3, _item4});
         _catalog.AddCluster(cluster1);
         _catalogRepository.Add(_catalog);
         List<ItemDTO> itemList = catalogService.GetCanonicalAndUnclusteredItems(_catalog.Title);
         Assert.AreEqual(3,itemList.Count);
-        Assert.IsTrue(itemList.Contains(ItemDTO.FromEntity(_item1)));
-        Assert.IsTrue(itemList.Contains(ItemDTO.FromEntity(_item2)));
-        Assert.IsTrue(itemList.Contains(ItemDTO.FromEntity(_item3)));
-        Assert.IsFalse(itemList.Contains(ItemDTO.FromEntity(_item4)));
+        Assert.IsTrue(itemList.Any(i => i.Id == _item1.Id));
+        Assert.IsTrue(itemList.Any(i => i.Id == _item2.Id));
+        Assert.IsFalse(itemList.Any(i => i.Id == _item3.Id));
+        Assert.IsTrue(itemList.Any(i => i.Id == _item4.Id));
+        Assert.IsTrue(itemList.Any(i => i.Stock == totalStock));
     }
 }
 
