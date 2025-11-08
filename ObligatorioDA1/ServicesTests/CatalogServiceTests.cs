@@ -496,5 +496,14 @@ public class CatalogServiceTests
         Assert.IsTrue(itemList.Any(i => i.Id == _item4.Id));
         Assert.IsTrue(itemList.Any(i => i.Stock == totalStock));
     }
+
+    [TestMethod]
+    public void CatalogService_GetCanonicalAndUnclusteredItems_EmptyCatalogReturnsEmptyList()
+    {
+        Catalog emptyCatalog = new Catalog("Vacio", "Nada");
+        _catalogRepository.Add(emptyCatalog);
+        List<ItemDTO> itemList = catalogService.GetCanonicalAndUnclusteredItems(emptyCatalog.Title);
+        Assert.AreEqual(0,itemList.Count);
+    }
 }
 
