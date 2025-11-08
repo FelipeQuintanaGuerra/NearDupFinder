@@ -23,11 +23,10 @@
             </button>
         }
     </div>
-    
     <div class="card-body p-3 mb-4 overflow-auto">
-        @foreach (var item in _items)
+        @foreach (var item in _itemList)
         {
-            <CatalogItemsListItem Item="item"/>
+            <CatalogItemsListItem Item="item" IsReservable="_canonicalAndUnclusteredItems.Any(c => c.Id == item.Id)"/>
         }
     </div>
 </div>
@@ -41,11 +40,23 @@
     [Parameter] public required CatalogDTO Catalog { get; set; }
     private GetUserDTO? _sessionUser;
     private List<ItemDTO> _items = new();
+    private List<ItemDTO> _itemList = new();
+    private List<ItemDTO> _canonicalAndUnclusteredItems = new();
 
     protected override void OnInitialized()
     {
         _items = CatalogService.GetCatalogItems(Catalog.Title);
+        _canonicalAndUnclusteredItems = CatalogService.GetCanonicalAndUnclusteredItems(Catalog.Title);
         _sessionUser = SessionRepository.GetCurrentSessionUser();
+        _itemList = _items;
+        if (!_sessionUser.IsReviewer && _sessionUser.IsOperator)
+        {
+            _itemList = _canonicalAndUnclusteredItems;
+        }
+        if (_sessionUser.IsReviewer)
+        {
+            _itemList = _items;
+        }
     }
 
 
