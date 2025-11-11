@@ -4,6 +4,13 @@ namespace Domain
     {
         public Item CanonicalItem { get; private set; }
         public List<Item> Members { get; private set; }
+        
+        public string? CanonicalImageBase64 { get; private set; }
+        
+        public decimal? CanonicalPrice { get; private set; }
+        
+        public int? MinStockThreshold { get; private set; }
+        public int CanonicalStock => Members.Sum(m => m.Stock);
 
         public Cluster(List<Item> items)
         {
