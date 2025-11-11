@@ -123,5 +123,15 @@ namespace DomainTests
 
             cluster.ConfigureCanonical("imgA", 0m, 0);
         }
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void ConfigureCanonical_lanza_si_umbral_es_negativo()
+        {
+            var catalog = new Catalog("Test", "Descripcion de test");
+            var i1 = new Item("A","A","brand","model","desc","cat",100,3,null,catalog);
+            var cluster = new Cluster(new List<Item> { i1 });
+
+            cluster.ConfigureCanonical("imgA", 10m, -1);
+        }
     }
 }
