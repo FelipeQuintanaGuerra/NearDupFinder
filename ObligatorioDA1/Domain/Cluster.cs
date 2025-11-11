@@ -29,5 +29,11 @@ namespace Domain
                 .ThenByDescending(i => i.Title.Length)
                 .First();
         }
+        public void ConfigureCanonical(string? imageBase64OrNull, decimal price, int minStockThreshold)
+        {
+            CanonicalImageBase64 = imageBase64OrNull;
+            CanonicalPrice = price;
+            MinStockThreshold = minStockThreshold;
+        }
     }
 }
