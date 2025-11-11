@@ -30,7 +30,8 @@ namespace Domain
                 .First();
         }
         public void ConfigureCanonical(string? imageBase64OrNull, decimal price, int minStockThreshold)
-        {
+        {   
+            if (price <= 0) throw new ArgumentException(nameof(price));
             CanonicalImageBase64 = imageBase64OrNull;
             CanonicalPrice = price;
             MinStockThreshold = minStockThreshold;
