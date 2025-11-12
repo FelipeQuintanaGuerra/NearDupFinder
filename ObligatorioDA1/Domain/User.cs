@@ -17,6 +17,7 @@ public class User
     public bool IsAdmin { get; }
     public bool IsReviewer { get; }
     public bool IsOperator { get; }
+    public List<Notification> Notifications { get; set; }
   
     public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
     {
