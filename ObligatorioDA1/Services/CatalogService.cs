@@ -227,6 +227,24 @@ public class CatalogService
         var created = catalog._clusters.First(c => c.Members.Contains(item1) && c.Members.Contains(item2));
         return created.Members.Select(ItemDTO.FromEntity).ToList();
     }
+    
+    public void ConfigureCanonicalForCluster(string catalogTitle, string? selectedItemIdOrNull, decimal price, int minStockThreshold)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+        if (catalog == null)
+            throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
+
+        var cluster = catalog._clusters
+            .FirstOrDefault(c => c.Members.Any(i => i.Id == selectedItemIdOrNull));
+
+        if (cluster == null)
+            throw new ArgumentException("No se encontró un clúster para configurar.");
+
+        var selectedItem = cluster.Members.First(i => i.Id == selectedItemIdOrNull);
+        string? imageBase64 = selectedItem.ImageBase64;
+
+        cluster.ConfigureCanonical(imageBase64, price, minStockThreshold);
+    }
 
 
 
