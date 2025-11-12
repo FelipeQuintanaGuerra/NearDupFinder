@@ -203,7 +203,19 @@ public class CatalogService
                                                                  " | Item canonico de cluster: " + newCluster.CanonicalItem.Id );
         }
     }
-    
+    public List<ItemDTO> CheckClustersAndReturnClusterMembers(string catalogTitle, string itemId1, string itemId2)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+        if (catalog == null) throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
+
+        var item1 = catalog.Items.First(i => i.Id == itemId1);
+        var item2 = catalog.Items.First(i => i.Id == itemId2);
+
+        var cluster = catalog._clusters.FirstOrDefault(c => c.Members.Contains(item1) && c.Members.Contains(item2));
+        if (cluster == null) throw new InvalidOperationException("No se encontró un clúster que contenga ambos ítems.");
+
+        return cluster.Members.Select(ItemDTO.FromEntity).ToList();
+    }
 
 
     public List<ItemDTO> GetCanonicalAndUnclusteredItems(string catalogTitle)
