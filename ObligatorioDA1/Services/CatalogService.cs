@@ -223,8 +223,11 @@ public class CatalogService
             return affected.Members.Select(ItemDTO.FromEntity).ToList();
         }
 
-        throw new NotImplementedException();
+        CheckClusters(item1, item2, catalog);
+        var created = catalog._clusters.First(c => c.Members.Contains(item1) && c.Members.Contains(item2));
+        return created.Members.Select(ItemDTO.FromEntity).ToList();
     }
+
 
 
     public List<ItemDTO> GetCanonicalAndUnclusteredItems(string catalogTitle)
