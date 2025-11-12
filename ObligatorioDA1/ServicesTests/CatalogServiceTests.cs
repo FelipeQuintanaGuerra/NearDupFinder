@@ -590,6 +590,29 @@ public class CatalogServiceTests
         Assert.AreEqual(199.90m, cluster.CanonicalPrice);
         Assert.AreEqual(2, cluster.MinStockThreshold);
     }
+    [TestMethod]
+    public void ConfigureCanonicalForCluster_LogsConfigurationCorrectly()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", 100, 3, "imgA", catalog);
+        var cluster = new Cluster(new List<Item> { item1 });
+        catalog._clusters.Add(cluster);
+        _catalogRepository.Add(catalog);
+
+        catalogService.ConfigureCanonicalForCluster(
+            catalogTitle: catalog.Title,
+            selectedItemIdOrNull: item1.Id,
+            price: 150.0m,
+            minStockThreshold: 1
+        );
+
+        var logs = _auditLogger.GetLogs();
+        Assert.AreEqual(1, logs.Count);
+        Assert.IsTrue(logs[0].Contains("Configuración de canónico"));
+        Assert.IsTrue(logs[0].Contains(catalog.Title));
+        Assert.IsTrue(logs[0].Contains("150.0"));
+        Assert.IsTrue(logs[0].Contains("1"));
+    }
 
 }
 
