@@ -526,6 +526,29 @@ public class CatalogServiceTests
         Assert.IsTrue(members.Any(x => x.Id == i1.Id));
         Assert.IsTrue(members.Any(x => x.Id == i2.Id));
     }
+    
+    [TestMethod]
+    public void CheckClustersAndReturnClusterMembers_OneInsideClusterOtherOutside()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var i1 = new Item("1","A","brand","model","desc","cat",100,3,"imgA",catalog);
+        var i2 = new Item("2","B","brand","model","desc","cat",200,5,"imgB",catalog);
+        catalog.AddItem(i1);
+        catalog.AddItem(i2);
+
+        var cluster = new Cluster(new List<Item>{ i1 });
+        catalog._clusters.Add(cluster);
+        _catalogRepository.Add(catalog);
+
+        var members = catalogService.CheckClustersAndReturnClusterMembers(
+            catalog.Title, i1.Id, i2.Id
+        );
+
+        Assert.AreEqual(2, members.Count);
+        Assert.IsTrue(members.Any(x => x.Id == i1.Id));
+        Assert.IsTrue(members.Any(x => x.Id == i2.Id));
+        Assert.AreEqual(1, catalog._clusters.Count);
+    }
 
 }
 
