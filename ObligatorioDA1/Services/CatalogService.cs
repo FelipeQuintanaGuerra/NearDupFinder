@@ -203,6 +203,7 @@ public class CatalogService
                                                                  " | Item canonico de cluster: " + newCluster.CanonicalItem.Id );
         }
     }
+    
 
 
     public List<ItemDTO> GetCanonicalAndUnclusteredItems(string catalogTitle)

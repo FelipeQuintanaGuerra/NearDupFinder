@@ -505,5 +505,27 @@ public class CatalogServiceTests
         List<ItemDTO> itemList = catalogService.GetCanonicalAndUnclusteredItems(emptyCatalog.Title);
         Assert.AreEqual(0,itemList.Count);
     }
+    [TestMethod]
+    public void CheckClustersAndReturnClusterMembers_BothItemsAlreadyInSameCluster()
+    {
+        var catalog = new Catalog("Electrónica", "TVs y Audio");
+        var i1 = new Item("1","A","brand","model","desc","cat",100,3,"imgA",catalog);
+        var i2 = new Item("2","B","brand","model","desc","cat",200,5,"imgB",catalog);
+        catalog.AddItem(i1);
+        catalog.AddItem(i2);
+
+        var existing = new Cluster(new List<Item>{ i1, i2 });
+        catalog._clusters.Add(existing);
+        _catalogRepository.Add(catalog);
+
+        var members = catalogService.CheckClustersAndReturnClusterMembers(
+            catalog.Title, i1.Id, i2.Id
+        );
+
+        Assert.AreEqual(2, members.Count);
+        Assert.IsTrue(members.Any(x => x.Id == i1.Id));
+        Assert.IsTrue(members.Any(x => x.Id == i2.Id));
+    }
+
 }
 
