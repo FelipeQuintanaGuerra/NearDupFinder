@@ -211,10 +211,19 @@ public class CatalogService
         var item1 = catalog.Items.First(i => i.Id == itemId1);
         var item2 = catalog.Items.First(i => i.Id == itemId2);
 
-        var cluster = catalog._clusters.FirstOrDefault(c => c.Members.Contains(item1) && c.Members.Contains(item2));
-        if (cluster == null) throw new InvalidOperationException("No se encontró un clúster que contenga ambos ítems.");
+        var together = catalog._clusters.FirstOrDefault(c => c.Members.Contains(item1) && c.Members.Contains(item2));
+        if (together != null)
+            return together.Members.Select(ItemDTO.FromEntity).ToList();
 
-        return cluster.Members.Select(ItemDTO.FromEntity).ToList();
+        var partial = catalog._clusters.FirstOrDefault(c => c.Members.Contains(item1) || c.Members.Contains(item2));
+        if (partial != null)
+        {
+            CheckClusters(item1, item2, catalog);
+            var affected = catalog._clusters.First(c => c.Members.Contains(item1) && c.Members.Contains(item2));
+            return affected.Members.Select(ItemDTO.FromEntity).ToList();
+        }
+
+        throw new NotImplementedException();
     }
 
 
