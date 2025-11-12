@@ -234,17 +234,35 @@ public class CatalogService
         if (catalog == null)
             throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
 
-        var cluster = catalog._clusters
-            .FirstOrDefault(c => c.Members.Any(i => i.Id == selectedItemIdOrNull));
+        Cluster? cluster = null;
 
-        if (cluster == null)
-            throw new ArgumentException("No se encontró un clúster para configurar.");
+        if (!string.IsNullOrWhiteSpace(selectedItemIdOrNull))
+        {
+            cluster = catalog._clusters
+                .FirstOrDefault(c => c.Members.Any(i => i.Id == selectedItemIdOrNull));
 
-        var selectedItem = cluster.Members.First(i => i.Id == selectedItemIdOrNull);
-        string? imageBase64 = selectedItem.ImageBase64;
+            if (cluster == null)
+                throw new ArgumentException("No se encontró un clúster para configurar.");
 
-        cluster.ConfigureCanonical(imageBase64, price, minStockThreshold);
+            var selectedItem = cluster.Members.First(i => i.Id == selectedItemIdOrNull);
+            string? imageBase64 = selectedItem.ImageBase64;
+            cluster.ConfigureCanonical(imageBase64, price, minStockThreshold);
+        }
+        else
+        {
+            cluster = catalog._clusters.FirstOrDefault();
+            if (cluster == null)
+                throw new InvalidOperationException("No hay clústeres para configurar.");
+
+            cluster.ConfigureCanonical(null, price, minStockThreshold);
+        }
+
+        _auditLogger.Log("Configuración de canónico",
+            "Catálogo: " + catalog.Title +
+            " | Precio: " + price +
+            " | Umbral stock mínimo: " + minStockThreshold);
     }
+
 
 
 
