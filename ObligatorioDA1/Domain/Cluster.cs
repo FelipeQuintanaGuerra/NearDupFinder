@@ -2,6 +2,7 @@ namespace Domain
 {
     public class Cluster
     {
+        public int Id { get; private set; }
         public Item CanonicalItem { get; private set; }
         public List<Item> Members { get; private set; }
         

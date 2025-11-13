@@ -2,6 +2,7 @@ namespace Domain;
 
 public class Duplicate
 {
+    public int Id { get; private set; }
     public Item Item1 { get; set;}
     public Item Item2 { get; set;}
     public double Score { get; set;}
