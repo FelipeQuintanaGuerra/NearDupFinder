@@ -181,4 +181,13 @@ public class DuplicateDetectorTests
         Assert.IsTrue(result.Score >= 0.60 && result.Score < 0.75);
         Assert.AreEqual("POSIBLE DUPLICADO", result.Level);
     }
+
+    [TestMethod]
+    public void Tokenize_RemovesStopwords()
+    {
+        var input = "Monitor de 24 pulgadas con resolución Full HD y puerto HDMI";
+        List<string> lista = new List<string> { "Monitor", "24", "pulgadas", "resolucion", "full", "hd", "puerto", "hdmi" };
+        var result = DuplicateDetector.Tokenize(input);
+        CollectionAssert.AreEqual(lista, result);
+    }
 }
