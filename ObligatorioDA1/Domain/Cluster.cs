@@ -4,6 +4,13 @@ namespace Domain
     {
         public Item CanonicalItem { get; private set; }
         public List<Item> Members { get; private set; }
+        
+        public string? CanonicalImageBase64 { get; private set; }
+        
+        public decimal? CanonicalPrice { get; private set; }
+        
+        public int? MinStockThreshold { get; private set; }
+        public int CanonicalStock => Members.Sum(m => m.Stock);
 
         public Cluster(List<Item> items)
         {
@@ -21,6 +28,15 @@ namespace Domain
                 .OrderByDescending(i => i.Description.Length)
                 .ThenByDescending(i => i.Title.Length)
                 .First();
+        }
+        public void ConfigureCanonical(string? imageBase64OrNull, decimal price, int minStockThreshold)
+        {   
+            if (price <= 0) throw new ArgumentException(nameof(price));
+            if (minStockThreshold < 0) throw new ArgumentException(nameof(minStockThreshold));
+
+            CanonicalImageBase64 = imageBase64OrNull;
+            CanonicalPrice = price;
+            MinStockThreshold = minStockThreshold;
         }
     }
 }

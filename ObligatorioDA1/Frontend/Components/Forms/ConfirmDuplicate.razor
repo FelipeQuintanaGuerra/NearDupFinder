@@ -1,9 +1,13 @@
 @using Domain
+@using DTOs
 @using Frontend.Components.Common
+@using Frontend.Components.Forms
+@using Services
+
+@inject CatalogService CatalogService
 
 <Modal IsVisible="@IsVisible" Title="Detalle de Duplicado" OnClose="OnClose" ShowFooter="false">
     <div class="row">
-
         <div class="col-md-6 mb-3">
             <h6>Item 1</h6>
             <p><strong>Id:</strong> @Duplicate.Item1.Id</p>
@@ -30,7 +34,6 @@
                 title="Rechazar duplicado"
                 @onclick="() => Confirm(false)">
             <i class="bi bi-x fs-4"></i>
-
         </button>
         <button class="btn btn-outline-success d-flex align-items-center justify-content-center rounded-circle"
                 style="width: 40px; height: 40px;"
@@ -41,14 +44,26 @@
     </div>
 </Modal>
 
+@if (_showCanonicalSettings)
+{
+    <CanonicalSettings IsVisible="@_showCanonicalSettings"
+                       CatalogTitle="@CatalogTitle"
+                       Items="@_canonicalCandidates"
+                       OnClose="OnCanonicalClosed"
+                       OnSaved="OnCanonicalSaved" />
+}
+
 @code {
     [Parameter] public Duplicate Duplicate { get; set; } = default!;
     [Parameter] public bool IsVisible { get; set; }
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public EventCallback<bool> OnConfirm { get; set; }
+    [Parameter] public string CatalogTitle { get; set; } = string.Empty;
     
     private string _textoTitulo = "";
     private string _textoDescripcion = "";
+    private bool _showCanonicalSettings;
+    private List<ItemDTO> _canonicalCandidates = new();
 
     protected override void OnParametersSet()
     {
@@ -63,7 +78,31 @@
 
     private async Task Confirm(bool isDuplicate)
     {
-        await OnConfirm.InvokeAsync(isDuplicate);
+        if (!isDuplicate)
+        {
+            await OnConfirm.InvokeAsync(false);
+            await OnClose.InvokeAsync();
+            return;
+        }
+
+        _canonicalCandidates = CatalogService.CheckClustersAndReturnClusterMembers(
+            CatalogTitle,
+            Duplicate.Item1.Id,
+            Duplicate.Item2.Id);
+
+        _showCanonicalSettings = true;
+    }
+
+    private async Task OnCanonicalSaved()
+    {
+        _showCanonicalSettings = false;
+        await OnConfirm.InvokeAsync(true);
         await OnClose.InvokeAsync();
+    }
+
+    private Task OnCanonicalClosed()
+    {
+        _showCanonicalSettings = false;
+        return Task.CompletedTask;
     }
 }

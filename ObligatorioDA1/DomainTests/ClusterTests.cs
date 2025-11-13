@@ -81,5 +81,57 @@ namespace DomainTests
 
             Assert.AreEqual(itemA, cluster.CanonicalItem, "Si todos los criterios son iguales, el primer ítem debería ser el canónico.");
         }
+        
+        [TestMethod]
+        public void ConfigureCanonical_setea_imagen_precio_y_umbral()
+        {
+            var catalog = new Catalog("Test", "Descripcion de test");
+
+            var i1 = new Item("A", "A", "brand", "model", "desc", "cat", 100, 3, "imgA", catalog);
+            var i2 = new Item("B", "B", "brand", "model", "desc", "cat", 200, 5, "imgB", catalog);
+            var cluster = new Cluster(new List<Item> { i1, i2 });
+
+            cluster.ConfigureCanonical("imgB", 199.90m, 2);
+
+            Assert.AreEqual("imgB", cluster.CanonicalImageBase64);
+            Assert.AreEqual(199.90m, cluster.CanonicalPrice);
+            Assert.AreEqual(2, cluster.MinStockThreshold);
+        }
+
+        [TestMethod]
+        public void ConfigureCanonical_permite_sin_imagen()
+        {
+            var catalog = new Catalog("Test", "Descripcion de test");
+
+            var i1 = new Item("A", "A", "brand", "model", "desc", "cat", 100, 3, "imgA", catalog);
+            var cluster = new Cluster(new List<Item> { i1 });
+
+            cluster.ConfigureCanonical(null, 10m, 0);
+
+            Assert.IsNull(cluster.CanonicalImageBase64);
+            Assert.AreEqual(10m, cluster.CanonicalPrice);
+            Assert.AreEqual(0, cluster.MinStockThreshold);
+        }
+        
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void ConfigureCanonical_lanza_si_precio_no_es_positivo()
+        {
+            var catalog = new Catalog("Test", "Descripcion de test");
+            var i1 = new Item("A","A","brand","model","desc","cat",100,3,null,catalog);
+            var cluster = new Cluster(new List<Item> { i1 });
+
+            cluster.ConfigureCanonical("imgA", 0m, 0);
+        }
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void ConfigureCanonical_lanza_si_umbral_es_negativo()
+        {
+            var catalog = new Catalog("Test", "Descripcion de test");
+            var i1 = new Item("A","A","brand","model","desc","cat",100,3,null,catalog);
+            var cluster = new Cluster(new List<Item> { i1 });
+
+            cluster.ConfigureCanonical("imgA", 10m, -1);
+        }
     }
 }

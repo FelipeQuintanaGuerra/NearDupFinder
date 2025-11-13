@@ -203,6 +203,67 @@ public class CatalogService
                                                                  " | Item canonico de cluster: " + newCluster.CanonicalItem.Id );
         }
     }
+    public List<ItemDTO> CheckClustersAndReturnClusterMembers(string catalogTitle, string itemId1, string itemId2)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+        if (catalog == null) throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
+
+        var item1 = catalog.Items.First(i => i.Id == itemId1);
+        var item2 = catalog.Items.First(i => i.Id == itemId2);
+
+        var together = catalog._clusters.FirstOrDefault(c => c.Members.Contains(item1) && c.Members.Contains(item2));
+        if (together != null)
+            return together.Members.Select(ItemDTO.FromEntity).ToList();
+
+        var partial = catalog._clusters.FirstOrDefault(c => c.Members.Contains(item1) || c.Members.Contains(item2));
+        if (partial != null)
+        {
+            CheckClusters(item1, item2, catalog);
+            var affected = catalog._clusters.First(c => c.Members.Contains(item1) && c.Members.Contains(item2));
+            return affected.Members.Select(ItemDTO.FromEntity).ToList();
+        }
+
+        CheckClusters(item1, item2, catalog);
+        var created = catalog._clusters.First(c => c.Members.Contains(item1) && c.Members.Contains(item2));
+        return created.Members.Select(ItemDTO.FromEntity).ToList();
+    }
+    
+    public void ConfigureCanonicalForCluster(string catalogTitle, string? selectedItemIdOrNull, decimal price, int minStockThreshold)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+        if (catalog == null)
+            throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
+
+        Cluster? cluster = null;
+
+        if (!string.IsNullOrWhiteSpace(selectedItemIdOrNull))
+        {
+            cluster = catalog._clusters
+                .FirstOrDefault(c => c.Members.Any(i => i.Id == selectedItemIdOrNull));
+
+            if (cluster == null)
+                throw new ArgumentException("No se encontró un clúster para configurar.");
+
+            var selectedItem = cluster.Members.First(i => i.Id == selectedItemIdOrNull);
+            string? imageBase64 = selectedItem.ImageBase64;
+            cluster.ConfigureCanonical(imageBase64, price, minStockThreshold);
+        }
+        else
+        {
+            cluster = catalog._clusters.FirstOrDefault();
+            if (cluster == null)
+                throw new InvalidOperationException("No hay clústeres para configurar.");
+
+            cluster.ConfigureCanonical(null, price, minStockThreshold);
+        }
+
+        _auditLogger.Log("Configuración de canónico",
+            "Catálogo: " + catalog.Title +
+            " | Precio: " + price +
+            " | Umbral stock mínimo: " + minStockThreshold);
+    }
+
+
 
 
     public List<ItemDTO> GetCanonicalAndUnclusteredItems(string catalogTitle)

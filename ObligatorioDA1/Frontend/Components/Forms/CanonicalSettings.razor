@@ -1,0 +1,100 @@
+@using DTOs
+@using Frontend.Components.Common
+@using Services
+
+@inject CatalogService CatalogService
+
+<Modal IsVisible="@IsVisible"
+       Title="Configuración de producto canónico"
+       OnClose="HandleClose"
+       ShowFooter="false">
+
+    <div class="mb-3">
+        <label class="form-label">Imagen canónica</label>
+        <div class="list-group">
+            @foreach (var item in Items)
+            {
+                <label class="list-group-item d-flex align-items-center">
+                    <input type="radio"
+                           class="form-check-input me-2"
+                           value="@item.Id"
+                           checked="@(_selectedItemId == item.Id)"
+                           @onchange="() => _selectedItemId = item.Id" />
+                    <span>@item.Title (@item.Id)</span>
+                </label>
+            }
+            <label class="list-group-item d-flex align-items-center">
+                <input type="radio"
+                       class="form-check-input me-2"
+                       value=""
+                       checked="@(_selectedItemId == null)"
+                       @onchange="() => _selectedItemId = null" />
+                <span>Sin imagen</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Precio</label>
+        <input type="number" class="form-control" @bind="_price" step="1" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Stock mínimo</label>
+        <input type="number" class="form-control" @bind="_minStockThreshold" />
+    </div>
+
+    <ErrorMessage Message="@_errorMessage" />
+
+    <div class="d-flex justify-content-end gap-2">
+        <button class="btn btn-secondary" @onclick="Cancel">Cancelar</button>
+        <button class="btn btn-primary" @onclick="Save">Guardar</button>
+    </div>
+</Modal>
+
+@code {
+    [Parameter] public bool IsVisible { get; set; }
+    [Parameter] public string CatalogTitle { get; set; } = string.Empty;
+    [Parameter] public List<ItemDTO> Items { get; set; } = new();
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnSaved { get; set; }
+
+    private string? _selectedItemId;
+    private decimal _price;
+    private int _minStockThreshold;
+    private string? _errorMessage;
+
+    private async Task Save()
+    {
+        try
+        {
+            CatalogService.ConfigureCanonicalForCluster(
+                CatalogTitle,
+                _selectedItemId,
+                _price,
+                _minStockThreshold);
+
+            _errorMessage = null;
+
+            if (OnSaved.HasDelegate)
+                await OnSaved.InvokeAsync();
+
+            if (OnClose.HasDelegate)
+                await OnClose.InvokeAsync();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = ex.Message;
+        }
+    }
+
+    private async Task Cancel()
+    {
+        _errorMessage = null;
+
+        if (OnClose.HasDelegate)
+            await OnClose.InvokeAsync();
+    }
+
+    private Task HandleClose() => Cancel();
+}

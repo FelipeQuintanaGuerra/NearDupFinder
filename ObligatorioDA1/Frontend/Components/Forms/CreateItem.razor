@@ -62,12 +62,14 @@
         </div>
     </EditForm>
 </div>
+
 <ErrorMessage Message="@_errorMessage"/>
 
 @code {
     [Parameter] public EventCallback<ItemDTO> OnSubmit { get; set; }
-    private string? _errorMessage;
     [Parameter] public required CatalogDTO Catalog { get; set; }
+
+    private string? _errorMessage;
     private ItemDTO _newItem;
 
     protected override void OnInitialized()
