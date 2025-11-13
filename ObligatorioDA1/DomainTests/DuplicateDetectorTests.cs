@@ -202,4 +202,11 @@ public class DuplicateDetectorTests
         var result = DuplicateDetector.Tokenize(input);
         CollectionAssert.AreEqual(lista, result);
     }
+    
+    [TestMethod]
+    public void Tokenize_EmptyTextReturnsEmptyList()
+    {
+        var result = DuplicateDetector.Tokenize("");
+        Assert.AreEqual(0, result.Count);
+    }
 }
