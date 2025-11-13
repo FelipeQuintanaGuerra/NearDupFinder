@@ -43,8 +43,9 @@ public class DuplicateDetectorTests
     {
         var input = "perro de cuatro patas";
         List<string> lista = new List<string> { "perro", "cuatro", "patas" };
+        var expected = lista.Select(DuplicateDetector.Stem).ToList();
         var result = DuplicateDetector.Tokenize(input);
-        CollectionAssert.AreEqual(lista, result);
+        CollectionAssert.AreEqual(expected, result);
     }
     
     [TestMethod]
@@ -52,8 +53,9 @@ public class DuplicateDetectorTests
     {
         var input = "Voy a China";
         List<string> lista = new List<string> { "voy", "china"};
+        var expected = lista.Select(DuplicateDetector.Stem).ToList();
         var result = DuplicateDetector.Tokenize(input);
-        CollectionAssert.AreEqual(lista, result);
+        CollectionAssert.AreEqual(expected, result);
     }
 
     [TestMethod]
@@ -187,8 +189,9 @@ public class DuplicateDetectorTests
     {
         var input = "Monitor De 24 pulgadas con resolución Full HD y puerto HDMI";
         List<string> lista = new List<string> { "monitor", "24", "pulgadas", "resolucion", "full", "hd", "puerto", "hdmi" };
+        var expected = lista.Select(DuplicateDetector.Stem).ToList();
         var result = DuplicateDetector.Tokenize(input);
-        CollectionAssert.AreEqual(lista, result);
+        CollectionAssert.AreEqual(expected, result);
     }
     
     [TestMethod]

@@ -1,10 +1,20 @@
 using System.Globalization;
 using System.Text;
+using Lucene.Net.Tartarus.Snowball.Ext;
 
 namespace Domain;
 
 public class DuplicateDetector
 {
+    private static readonly SpanishStemmer Stemmer = new SpanishStemmer();
+    
+    public static string Stem(string word)
+    {
+        Stemmer.SetCurrent(word);
+        Stemmer.Stem();
+        return Stemmer.Current;
+    }
+    
     public record DetectionResult(
         double Score,
         double JaccardTitle,
@@ -89,6 +99,7 @@ public class DuplicateDetector
         List<string> tokens = text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
             .Select(t => Normalize(t))
             .Where(t => t.Length > 1 && !Stopwords.Contains(t))
+            .Select(t => Stem(t)) 
             .ToList();;
         Console.WriteLine(tokens[0]);
         return tokens;
