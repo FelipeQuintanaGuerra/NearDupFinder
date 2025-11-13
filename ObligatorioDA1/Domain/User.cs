@@ -1,4 +1,4 @@
-﻿using System.Security.Cryptography;
+﻿﻿using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Utils;
@@ -17,7 +17,7 @@ public class User
     public bool IsAdmin { get; }
     public bool IsReviewer { get; }
     public bool IsOperator { get; }
-    public List<Notification> Notifications { get; set; }
+    public List<Notification> Notifications = new();
   
     public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
     {
@@ -40,10 +40,9 @@ public class User
         IsOperator = role.HasFlag(UserRoles.Operario);
     }
 
-    private static void ValidateRole(int role)
+    public void AddNotification(Notification notification)
     {
-        if (!Enum.IsDefined(typeof(UserRoles), role))
-            throw new ArgumentException("Invalid role value");
+        Notifications.Add(notification);
     }
 
     public static void ValidatePassword(string password)
@@ -108,7 +107,7 @@ public class User
     {
         var saltBytes = Convert.FromBase64String(salt);
         using var pbkdf2 = new Rfc2898DeriveBytes(password, saltBytes, 100_000, HashAlgorithmName.SHA256);
-        var hash = pbkdf2.GetBytes(32); // 256 bits
+        var hash = pbkdf2.GetBytes(32);
         return Convert.ToBase64String(hash);
     }
     private static string GenerateSalt()

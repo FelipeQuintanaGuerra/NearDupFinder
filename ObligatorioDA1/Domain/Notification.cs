@@ -2,8 +2,26 @@ namespace Domain;
 
 public class Notification
 {
-    public User _usuario { get; set; }
-    public String _message { get; set; }
-    public Boolean _read { get; set; } = false;
+    public User User { get; set; }
+    public String Message { get; set; }
+    public Boolean IsRead { get; set; } = false;
+
+    public Notification(User user, String message)
+    {
+        if(user == null!)
+            throw new ArgumentNullException("El usuario no existe");
+
+        if (string.IsNullOrWhiteSpace(message))
+            throw new ArgumentNullException("El mensaje no puede ser vacio");
+        
+        User = user;
+        Message = message;
+    
+    }
+    
+    public void MarkAsRead()
+    {
+        IsRead = true;
+    }
 
 }
