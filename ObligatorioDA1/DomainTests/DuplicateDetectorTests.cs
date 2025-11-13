@@ -190,4 +190,13 @@ public class DuplicateDetectorTests
         var result = DuplicateDetector.Tokenize(input);
         CollectionAssert.AreEqual(lista, result);
     }
+    
+    [TestMethod]
+    public void Tokenize_AppliesStemmingCorrectly()
+    {
+        var input = "corriendo televisores pantallas grandes";
+        List<string> lista = new List<string> { "corr", "televisor", "pantall", "grand" };
+        var result = DuplicateDetector.Tokenize(input);
+        CollectionAssert.AreEqual(lista, result);
+    }
 }
