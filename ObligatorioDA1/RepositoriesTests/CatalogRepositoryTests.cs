@@ -17,6 +17,8 @@ public class CatalogRepositoryTests
         var optionBuilder = new DbContextOptionsBuilder<SqlContext>();
         optionBuilder.UseInMemoryDatabase("TestDB");
         _context = new SqlContext(optionBuilder.Options);
+        _context.Catalogs.RemoveRange(_context.Catalogs);
+        _context.SaveChanges();
         catalogRepository = new CatalogRepository(_context);
         catalog = new Catalog("CatalogTitle", "CatalogDescription");
     }
@@ -46,19 +48,19 @@ public class CatalogRepositoryTests
     {
         catalogRepository.Add(null);
     }
-    
+
     [TestMethod]
     public void CatalogRepository_GetCatalogByTitle_ReturnsCatalogCorrectly()
     {
-        catalogRepository.Add(catalog);
+        catalogRepository.Add(catalog); 
         Assert.AreEqual(catalogRepository.GetCatalogByTitle("CatalogTitle"),catalog);
     }
-    
+
     [TestMethod]
     public void CatalogRepository_DeleteCatalogByTitle_DeletsCatalogCorrectly()
     {
-        catalogRepository.Add(catalog);
-        catalogRepository.DeleteCatalogByTitle("CatalogTitle");
+        catalogRepository.Add(catalog); 
+        catalogRepository.DeleteCatalogByTitle("CatalogTitle"); 
         Assert.IsFalse(catalogRepository.GetAll().Contains(catalog));
     }
     
