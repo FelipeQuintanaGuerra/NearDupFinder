@@ -1,4 +1,5 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
 using Repositories;
 
 namespace RepositoriesTests;
@@ -6,13 +7,17 @@ namespace RepositoriesTests;
 [TestClass]
 public class CatalogRepositoryTests
 {
+    private SqlContext _context;
     CatalogRepository catalogRepository;
     Catalog catalog;
     
     [TestInitialize]
     public void OnInitialize()
     {
-        catalogRepository = new CatalogRepository();
+        var optionBuilder = new DbContextOptionsBuilder<SqlContext>();
+        optionBuilder.UseInMemoryDatabase("TestDB");
+        _context = new SqlContext(optionBuilder.Options);
+        catalogRepository = new CatalogRepository(_context);
         catalog = new Catalog("CatalogTitle", "CatalogDescription");
     }
 
