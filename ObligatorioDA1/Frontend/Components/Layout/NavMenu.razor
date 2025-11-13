@@ -18,14 +18,16 @@
     <div class="nav-scrollable d-flex flex-column justify-content-between" style="background-color: #333333;" 
          onclick="document.querySelector('.navbar-toggler').click()">
         <nav class="flex-column">
+        @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
+        {
             <div class="nav-item px-3">
                 <NavLink class="nav-link text-white d-flex align-items-center" href="/" Match="NavLinkMatch.All">
                     <span class="bi bi-person fs-4 me-3 mb-4"></span>
                     <span>@(_sessionUser?.IsAdmin == true ? "Usuarios" : "Perfil")</span>
                 </NavLink>
             </div>
-
-            @if (_sessionUser.IsReviewer || _sessionUser.IsOperator)
+        }
+        @if (_sessionUser.IsReviewer || _sessionUser.IsOperator)
             {
                 <div class="nav-item px-3">
                     <NavLink class="nav-link text-white" href="catalog">
@@ -33,17 +35,27 @@
                         <span>Catalogos</span>
                     </NavLink>
                 </div>
-                
-                @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
-                {
+            }
+            @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
+            {
                     <div class="nav-item px-3">
                         <NavLink class="nav-link text-white" href="items">
                             <span class="bi bi-card-list fs-4 me-3 mb-4"></span>
                             <span>Items</span>
                         </NavLink>
                     </div>
-                }
             }
+            @if (_sessionUser.IsReviewer)
+            {
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link text-white" href="notifications">
+                        <span class="bi bi-bell fs-4 me-3 mb-4"></span>
+                        <span>Notificaciones</span>
+                    </NavLink>
+                </div>
+            }
+
+            
         </nav>
         
         <div class="nav-item px-3 pb-3 mt-auto">
