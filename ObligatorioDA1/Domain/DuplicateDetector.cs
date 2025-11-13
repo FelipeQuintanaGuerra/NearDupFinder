@@ -1,10 +1,21 @@
 using System.Globalization;
 using System.Text;
+using Lucene.Net.Tartarus.Snowball.Ext;
+using Utils;
 
 namespace Domain;
 
 public class DuplicateDetector
 {
+    private static readonly SpanishStemmer Stemmer = new SpanishStemmer();
+    
+    public static string Stem(string word)
+    {
+        Stemmer.SetCurrent(word);
+        Stemmer.Stem();
+        return Stemmer.Current;
+    }
+    
     public record DetectionResult(
         double Score,
         double JaccardTitle,
@@ -79,9 +90,15 @@ public class DuplicateDetector
     
     public static List<string> Tokenize(string text)
     {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return new List<string>();
+        }
         return text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .Where(t => t.Length > 1)
-            .ToList();
+            .Select(t => Normalize(t))
+            .Where(t => t.Length > 1 && !SystemConstants.Stopwords.Contains(t))
+            .Select(t => Stem(t)) 
+            .ToList();;
     }
     
     public static bool AreEqual(string? a, string? b)

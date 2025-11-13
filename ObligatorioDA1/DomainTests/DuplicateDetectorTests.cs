@@ -42,18 +42,20 @@ public class DuplicateDetectorTests
     public void TokenizeReturnsAListOfStrings()
     {
         var input = "perro de cuatro patas";
-        List<string> lista = new List<string> { "perro", "de", "cuatro", "patas" };
+        List<string> lista = new List<string> { "perro", "cuatro", "patas" };
+        var expected = lista.Select(DuplicateDetector.Stem).ToList();
         var result = DuplicateDetector.Tokenize(input);
-        CollectionAssert.AreEqual(lista, result);
+        CollectionAssert.AreEqual(expected, result);
     }
     
     [TestMethod]
     public void TokenizeIgnoresWordsOfLength1()
     {
         var input = "Voy a China";
-        List<string> lista = new List<string> { "Voy", "China"};
+        List<string> lista = new List<string> { "voy", "china"};
+        var expected = lista.Select(DuplicateDetector.Stem).ToList();
         var result = DuplicateDetector.Tokenize(input);
-        CollectionAssert.AreEqual(lista, result);
+        CollectionAssert.AreEqual(expected, result);
     }
 
     [TestMethod]
@@ -180,5 +182,31 @@ public class DuplicateDetectorTests
 
         Assert.IsTrue(result.Score >= 0.60 && result.Score < 0.75);
         Assert.AreEqual("POSIBLE DUPLICADO", result.Level);
+    }
+
+    [TestMethod]
+    public void Tokenize_RemovesStopwords()
+    {
+        var input = "Monitor De 24 pulgadas con resolución Full HD y puerto HDMI";
+        List<string> lista = new List<string> { "monitor", "24", "pulgadas", "resolucion", "full", "hd", "puerto", "hdmi" };
+        var expected = lista.Select(DuplicateDetector.Stem).ToList();
+        var result = DuplicateDetector.Tokenize(input);
+        CollectionAssert.AreEqual(expected, result);
+    }
+    
+    [TestMethod]
+    public void Tokenize_AppliesStemmingCorrectly()
+    {
+        var input = "corriendo televisores pantallas grandes";
+        List<string> lista = new List<string> { "corr", "televisor", "pantall", "grand" };
+        var result = DuplicateDetector.Tokenize(input);
+        CollectionAssert.AreEqual(lista, result);
+    }
+    
+    [TestMethod]
+    public void Tokenize_EmptyTextReturnsEmptyList()
+    {
+        var result = DuplicateDetector.Tokenize("");
+        Assert.AreEqual(0, result.Count);
     }
 }
