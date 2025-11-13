@@ -1,5 +1,6 @@
 using Frontend.Components;
 using Logging;
+using Microsoft.EntityFrameworkCore;
 using Repositories;
 using Services;
 
@@ -8,6 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddDbContext<SqlContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")
+    ,providerOptions => providerOptions.EnableRetryOnFailure()));
 builder.Services.AddSingleton<CatalogRepository>();
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddSingleton<UserRepository>();
