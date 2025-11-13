@@ -79,7 +79,9 @@ public class DuplicateDetector
     
     private static readonly List<string> Stopwords = new List<string>()
     {
-        "de", "y","con"
+        "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "en", "y",
+        "a", "por", "para", "con", "sin", "al", "su", "sus", "este", "esta", "estos",
+        "estas", "ese", "esa", "esos", "esas", "lo", "que", "se", "o", "u", "es"
     };
     
     public static List<string> Tokenize(string text)
