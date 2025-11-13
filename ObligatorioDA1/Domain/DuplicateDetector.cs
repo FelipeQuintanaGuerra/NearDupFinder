@@ -77,11 +77,19 @@ public class DuplicateDetector
         return RemoveAccents(input.ToLower().Trim());
     }
     
+    private static readonly List<string> Stopwords = new List<string>()
+    {
+        "de", "y","con"
+    };
+    
     public static List<string> Tokenize(string text)
     {
-        return text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .Where(t => t.Length > 1)
-            .ToList();
+        List<string> tokens = text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(t => Normalize(t))
+            .Where(t => t.Length > 1 && !Stopwords.Contains(t))
+            .ToList();;
+        Console.WriteLine(tokens[0]);
+        return tokens;
     }
     
     public static bool AreEqual(string? a, string? b)

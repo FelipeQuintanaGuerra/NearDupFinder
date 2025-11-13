@@ -42,7 +42,7 @@ public class DuplicateDetectorTests
     public void TokenizeReturnsAListOfStrings()
     {
         var input = "perro de cuatro patas";
-        List<string> lista = new List<string> { "perro", "de", "cuatro", "patas" };
+        List<string> lista = new List<string> { "perro", "cuatro", "patas" };
         var result = DuplicateDetector.Tokenize(input);
         CollectionAssert.AreEqual(lista, result);
     }
@@ -51,7 +51,7 @@ public class DuplicateDetectorTests
     public void TokenizeIgnoresWordsOfLength1()
     {
         var input = "Voy a China";
-        List<string> lista = new List<string> { "Voy", "China"};
+        List<string> lista = new List<string> { "voy", "china"};
         var result = DuplicateDetector.Tokenize(input);
         CollectionAssert.AreEqual(lista, result);
     }
@@ -185,8 +185,8 @@ public class DuplicateDetectorTests
     [TestMethod]
     public void Tokenize_RemovesStopwords()
     {
-        var input = "Monitor de 24 pulgadas con resolución Full HD y puerto HDMI";
-        List<string> lista = new List<string> { "Monitor", "24", "pulgadas", "resolucion", "full", "hd", "puerto", "hdmi" };
+        var input = "Monitor De 24 pulgadas con resolución Full HD y puerto HDMI";
+        List<string> lista = new List<string> { "monitor", "24", "pulgadas", "resolucion", "full", "hd", "puerto", "hdmi" };
         var result = DuplicateDetector.Tokenize(input);
         CollectionAssert.AreEqual(lista, result);
     }
