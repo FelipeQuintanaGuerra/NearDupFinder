@@ -96,6 +96,10 @@ public class DuplicateDetector
     
     public static List<string> Tokenize(string text)
     {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return new List<string>();
+        }
         List<string> tokens = text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
             .Select(t => Normalize(t))
             .Where(t => t.Length > 1 && !Stopwords.Contains(t))
