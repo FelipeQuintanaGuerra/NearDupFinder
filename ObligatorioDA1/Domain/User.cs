@@ -18,7 +18,11 @@ public class User
     public bool IsReviewer { get; }
     public bool IsOperator { get; }
     public List<Notification> Notifications = new();
-  
+
+    public User()
+    {
+    }
+
     public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
     {
         ValidateName(name);

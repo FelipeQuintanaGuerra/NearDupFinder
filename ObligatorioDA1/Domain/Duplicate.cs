@@ -14,6 +14,10 @@ public class Duplicate
     public string Level { get; set;}
     public bool IsDuplicate = true;
 
+    private Duplicate()
+    {
+    }
+
     public Duplicate(Item item1, Item item2)
     {
         var detectionResult = DuplicateDetector.Compare(item1, item2);

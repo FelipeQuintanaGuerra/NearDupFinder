@@ -15,6 +15,9 @@ public class Item
     public Catalog Catalog { get; set; }
     public string? ImageBase64 { get; set; }
 
+    private Item()
+    {
+    }
 
     public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog)
     {

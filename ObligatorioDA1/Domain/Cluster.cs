@@ -12,6 +12,10 @@ namespace Domain
         public int? MinStockThreshold { get; private set; }
         public int CanonicalStock => Members.Sum(m => m.Stock);
 
+        private Cluster()
+        {
+        }
+
         public Cluster(List<Item> items)
         {
             if (items == null || items.Count == 0)

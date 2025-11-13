@@ -6,6 +6,10 @@ public class Notification
     public String Message { get; set; }
     public Boolean IsRead { get; set; } = false;
 
+    private Notification()
+    {
+    }
+
     public Notification(User user, String message)
     {
         if(user == null!)
