@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using Lucene.Net.Tartarus.Snowball.Ext;
+using Utils;
 
 namespace Domain;
 
@@ -87,26 +88,17 @@ public class DuplicateDetector
         return RemoveAccents(input.ToLower().Trim());
     }
     
-    private static readonly List<string> Stopwords = new List<string>()
-    {
-        "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "en", "y",
-        "a", "por", "para", "con", "sin", "al", "su", "sus", "este", "esta", "estos",
-        "estas", "ese", "esa", "esos", "esas", "lo", "que", "se", "o", "u", "es"
-    };
-    
     public static List<string> Tokenize(string text)
     {
         if (string.IsNullOrWhiteSpace(text))
         {
             return new List<string>();
         }
-        List<string> tokens = text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        return text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
             .Select(t => Normalize(t))
-            .Where(t => t.Length > 1 && !Stopwords.Contains(t))
+            .Where(t => t.Length > 1 && !SystemConstants.Stopwords.Contains(t))
             .Select(t => Stem(t)) 
             .ToList();;
-        Console.WriteLine(tokens[0]);
-        return tokens;
     }
     
     public static bool AreEqual(string? a, string? b)
