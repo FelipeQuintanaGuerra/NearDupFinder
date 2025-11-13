@@ -13,7 +13,7 @@
 
 <PageTitle>Items de Catalogo</PageTitle>
 <div class="container ">
-    <CatalogItemsList Catalog="@Catalog"/>
+    <CatalogItemsList Catalog="@Catalog" OnItemsChanged="ReloadCatalog" />
     @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
     {
         <div class="mx-3 mb-2">
@@ -108,4 +108,15 @@
             Console.WriteLine(exception.Message);
         }
     }
+    private void ReloadCatalog()
+    {
+        if (!string.IsNullOrEmpty(CatalogTitle))
+        {
+            Catalog = CatalogService.GetCatalogByTitle(CatalogTitle);
+        }
+
+        UpdateItemsByCatalog();
+        StateHasChanged();
+    }
+
 }

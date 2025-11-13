@@ -10,6 +10,7 @@
 @inject NavigationManager NavigationManager
 
 
+
 <div class="card shadow-sm border border-secondary-subtle d-flex flex-column flex-grow-1"
      style="height: 373px; overflow-y: auto">
     <div class="card-header d-flex justify-content-between align-items-center bg-light border-bottom">
@@ -37,6 +38,7 @@
 
 
 @code {
+    [Parameter] public EventCallback OnItemsChanged { get; set; }
     [Parameter] public required CatalogDTO Catalog { get; set; }
     private GetUserDTO? _sessionUser;
     private List<ItemDTO> _items = new();
@@ -45,33 +47,49 @@
 
     protected override void OnInitialized()
     {
-        _items = CatalogService.GetCatalogItems(Catalog.Title);
-        _canonicalAndUnclusteredItems = CatalogService.GetCanonicalAndUnclusteredItems(Catalog.Title);
         _sessionUser = SessionRepository.GetCurrentSessionUser();
-        _itemList = _items;
-        if (!_sessionUser.IsReviewer && _sessionUser.IsOperator)
-        {
-            _itemList = _canonicalAndUnclusteredItems;
-        }
-        if (_sessionUser.IsReviewer)
-        {
-            _itemList = _items;
-        }
+        LoadItems();
     }
 
+    private void LoadItems()
+    {
+        _items = CatalogService.GetCatalogItems(Catalog.Title);
+        _canonicalAndUnclusteredItems = CatalogService.GetCanonicalAndUnclusteredItems(Catalog.Title);
+
+        _itemList = _items;
+
+        if (_sessionUser != null)
+        {
+            if (!_sessionUser.IsReviewer && _sessionUser.IsOperator)
+            {
+                _itemList = _canonicalAndUnclusteredItems;
+            }
+
+            if (_sessionUser.IsReviewer)
+            {
+                _itemList = _items;
+            }
+        }
+    }
 
     private bool _showModal;
     private void CloseCreateItemModal() => _showModal = false;
 
-    private void OnItemCreate(ItemDTO newItem)
+    private async Task OnItemCreate(ItemDTO newItem)
     {
         try
         {
             ItemService.CreateItem(newItem);
 
-            _items = CatalogService.GetCatalogItems(Catalog.Title);
+            LoadItems();
 
             _showModal = false;
+
+            if (OnItemsChanged.HasDelegate)
+            {
+                await OnItemsChanged.InvokeAsync();
+            }
+
             StateHasChanged();
         }
         catch (Exception exception)
