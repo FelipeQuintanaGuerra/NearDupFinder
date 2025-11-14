@@ -12,6 +12,7 @@ public class GetUserDTO
     public bool IsAdmin {get; set;}
     public bool IsReviewer { get; set; }
     public bool IsOperator { get; set; }
+    public List<Notification> Notifications { get; set; }
 
     public static GetUserDTO FromEntity(User user)
     {
@@ -23,7 +24,8 @@ public class GetUserDTO
             BirthDate = user.BirthDate,
             IsAdmin = user.IsAdmin,
             IsReviewer = user.IsReviewer,
-            IsOperator = user.IsOperator
+            IsOperator = user.IsOperator,
+            Notifications = user.Notifications
         };
     }
 }

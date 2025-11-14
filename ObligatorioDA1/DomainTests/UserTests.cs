@@ -285,6 +285,14 @@ public class UserTests
         CollectionAssert.DoesNotContain(result1, n4);
         Assert.AreEqual(1, result2.Count);
         CollectionAssert.Contains(result2, n4);
+    }
+    
+    [TestMethod]
+    public void GetUserNotifications_IfNoNotifications_ShouldReturnEmptyList()
+    {
 
+        var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+        var result = user.GetUserNotifications();
+        Assert.AreEqual(0, result.Count);
     }
 }
