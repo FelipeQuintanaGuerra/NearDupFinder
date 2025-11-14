@@ -8,13 +8,15 @@ public class DuplicateDetectorTests
 {
     private DuplicateDetector _detector;
     private Catalog Catalog1 = new Catalog("title", "description");
-
+    private User _user;
     
     [TestInitialize]
-    public void Setup()
+    public void OnInitialize()
     {
+        _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
         _detector = new DuplicateDetector();
     }
+
     [TestMethod]
     public void RemoveAccentsRemovesAccentedCharacters()
     {
@@ -94,7 +96,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1, null);
+            Catalog1, _user);
         var item2 = new Item
         (null, "Perro de cuatro patas",
             "Animal doméstico leal y peludo",
@@ -104,7 +106,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1, null);
+            Catalog1, _user);
 
         var result = DuplicateDetector.Compare(item1, item2);
 
@@ -127,7 +129,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1, null);
+            Catalog1, _user);
         var item2 = new Item
         (null, "Zapatillas Nike Air",
             "Comodidad y estilo deportivo",
@@ -137,7 +139,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1, null);
+            Catalog1, _user);
 
         var result = DuplicateDetector.Compare(item1, item2);
 
@@ -160,7 +162,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1, null);
+            Catalog1, _user);
         var item2 = new Item
         (null, "HP Pavilion Laptop 15 pulgadas",
             "Procesador Intel y gran rendimiento",
@@ -170,7 +172,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1, null);
+            Catalog1, _user);
 
         var result = DuplicateDetector.Compare(item1, item2);
 

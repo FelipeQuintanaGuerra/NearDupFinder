@@ -17,7 +17,7 @@ public class Item
     public User Creator { get; set; }
 
 
-    public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog, User? creator)
+    public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog, User creator)
     {
             
         ValidateTitle(title);
@@ -47,6 +47,7 @@ public class Item
             Id = id;
         }
         string? base64 = FromBase64OrPath(imagePath);
+        
 
 
         Title = title;
@@ -58,6 +59,7 @@ public class Item
         Stock = stock;
         Catalog = catalog;
         ImageBase64 = base64;
+        Creator = creator;
     }
 
     private static string? FromBase64OrPath(string? value)

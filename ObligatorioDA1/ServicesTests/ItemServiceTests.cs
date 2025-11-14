@@ -16,20 +16,21 @@ public class ItemServiceTests
     private Catalog _catalog;
     private AuditLogger _auditLogger;
     private SessionRepository _sessionRepository;
-    private GetUserDTO _user;
+    private GetUserDTO _userDto;
     private UserProvider _userProvider;
+    private User _user;
 
     [TestInitialize]
     public void Initialize()
     {
-        _user = new GetUserDTO()
+        _userDto = new GetUserDTO()
         {
             Name="UserName",
             IsAdmin=true,
             IsReviewer = true
         };
         _sessionRepository = new SessionRepository();
-        _sessionRepository.SetCurrentUser(_user);
+        _sessionRepository.SetCurrentUser(_userDto);
         _userProvider = new UserProvider(_sessionRepository);
         _auditLogger = new AuditLogger(_userProvider);
         _itemRepository = new ItemRepository();
@@ -37,6 +38,7 @@ public class ItemServiceTests
         _itemService = new ItemService(_itemRepository, _catalogRepository,_auditLogger);
         _catalog = new Catalog("Titulo", "Descripcion");
         _itemRepository.Clear();
+        _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
         _item = new Item(
             "AB100",
             "Titulo",
@@ -47,7 +49,8 @@ public class ItemServiceTests
             100,
             5,
             null,
-            _catalog, null);
+            _catalog, 
+            _user);
         _itemRepository.Add(_item);
     }
     
@@ -260,7 +263,7 @@ public class ItemServiceTests
     {
         _catalogRepository.Add(_catalog);
 
-        var existingItem = new Item("EX100", "TV Samsung", "Samsung", "QLED", "Smart TV 55", "Televisores",100,5, null,_catalog, null);
+        var existingItem = new Item("EX100", "TV Samsung", "Samsung", "QLED", "Smart TV 55", "Televisores",100,5, null,_catalog, _user);
         _catalog.AddItem(existingItem);
         _itemRepository.Add(existingItem);
 
@@ -290,7 +293,7 @@ public class ItemServiceTests
     {
         _catalogRepository.Add(_catalog);
 
-        var existingItem = new Item("EX200", "Microondas LG", "LG", "HeatX", "Microondas rápido", "Cocina",100,5,null, _catalog, null);
+        var existingItem = new Item("EX200", "Microondas LG", "LG", "HeatX", "Microondas rápido", "Cocina",100,5,null, _catalog, _user);
         _catalog.AddItem(existingItem);
         _itemRepository.Add(existingItem);
 
