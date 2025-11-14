@@ -2,12 +2,23 @@
 @using DTOs
 @using Repositories
 @using Services
+@using Frontend.Components.Cards
 @inject NavigationManager NavigationManager
 @inject UserService UserService
 @inject SessionRepository SessionRepository
 
-<h3>Notificaciones</h3>
-
+<div class="container ">
+    <h2 class="text-left my-3 fw-bold">
+        Notificaciones
+    </h2>
+    <div class="mx-3 mb-2">
+        <div class="row">
+            <div class="w-100">
+                <UserNotificationList/>
+            </div>
+        </div>
+    </div>
+</div>
 @code {
     
     private GetUserDTO _user = new();
