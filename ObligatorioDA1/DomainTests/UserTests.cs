@@ -246,4 +246,15 @@ public class UserTests
         Assert.IsTrue(user.IsReviewer);
         Assert.IsTrue(user.IsOperator);
     }
+    
+    [TestMethod]
+    public void AddNotification_ShouldStoreNotificationInUser()
+    {
+        var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+        var notification = new Notification(user, "Mensaje");
+
+        user.AddNotification(notification);
+
+        Assert.AreEqual(1, user.Notifications.Count);
+    }
 }
