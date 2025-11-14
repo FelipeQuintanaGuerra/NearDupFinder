@@ -1,8 +1,8 @@
 @page "/UserNotiicationList"
+@using Domain
 @using DTOs
 @using Repositories
 @using Services
-@inject CatalogService CatalogService
 @inject UserService UserService
 @inject SessionRepository SessionRepository
 
@@ -23,12 +23,12 @@
 
 @code {
     
-    /*private GetUserDTO? _sessionUser;
-    private List<NotificationDTO> _notifications = new();
+    private GetUserDTO? _sessionUser;
+    private List<Notification> _notifications = new();
     
     protected override void OnInitialized()
     {
         _sessionUser = SessionRepository.GetCurrentSessionUser();
-        _notifications = UserService.GetNotifications(_sessionUser);
-    }*/
+        _notifications = _sessionUser.Notifications;
+    }
 }
