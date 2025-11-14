@@ -45,6 +45,15 @@ public class User
         Notifications.Add(notification);
     }
 
+    public List<Notification> GetUserNotifications()
+    {
+        {
+            return Notifications
+                .Where(n => !n.IsRead)
+                .ToList();
+        }
+    }
+
     public static void ValidatePassword(string password)
     {
         if (password.Length < 8)
