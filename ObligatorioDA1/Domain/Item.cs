@@ -14,9 +14,10 @@ public class Item
     public int Stock { get; set; }
     public Catalog Catalog { get; set; }
     public string? ImageBase64 { get; set; }
+    public User Creator { get; set; }
 
 
-    public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog)
+    public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog, User? creator)
     {
             
         ValidateTitle(title);
@@ -30,11 +31,19 @@ public class Item
 
         if(string.IsNullOrEmpty(id))
         {
+            while (catalog.Items.Any(item => item.Id == _counter.ToString()))
+                _counter++;
+            
             Id = _counter.ToString();
             _counter++;
         }
         else
         {
+            while (catalog.Items.Any(item => item.Id == id)) 
+            {
+                id = _counter.ToString();
+                _counter++; 
+            }
             Id = id;
         }
         string? base64 = FromBase64OrPath(imagePath);

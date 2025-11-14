@@ -178,8 +178,7 @@ public class ItemService
             dto.Price,
             dto.Stock,
             dto.ImageBase64,
-            catalog
-        );
+            catalog, null);
 
         catalog.AddItem(newItem);
         

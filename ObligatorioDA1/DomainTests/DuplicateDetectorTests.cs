@@ -94,8 +94,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1
-        );
+            Catalog1, null);
         var item2 = new Item
         (null, "Perro de cuatro patas",
             "Animal doméstico leal y peludo",
@@ -105,8 +104,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1
-        );
+            Catalog1, null);
 
         var result = DuplicateDetector.Compare(item1, item2);
 
@@ -129,8 +127,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1
-        );
+            Catalog1, null);
         var item2 = new Item
         (null, "Zapatillas Nike Air",
             "Comodidad y estilo deportivo",
@@ -140,8 +137,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1
-        );
+            Catalog1, null);
 
         var result = DuplicateDetector.Compare(item1, item2);
 
@@ -164,8 +160,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1
-        );
+            Catalog1, null);
         var item2 = new Item
         (null, "HP Pavilion Laptop 15 pulgadas",
             "Procesador Intel y gran rendimiento",
@@ -175,8 +170,7 @@ public class DuplicateDetectorTests
             100,
             5,
             null,
-            Catalog1
-        );
+            Catalog1, null);
 
         var result = DuplicateDetector.Compare(item1, item2);
 
