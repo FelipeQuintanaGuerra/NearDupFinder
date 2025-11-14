@@ -8,13 +8,15 @@ namespace DomainTests
         private Catalog _catalog;
         private Item _item1;
         private Item _item2;
-
+        private User _user;
+        
         [TestInitialize]
-        public void SetUp()
+        public void OnInitialize()
         {
+            _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
             _catalog = new Catalog("Electrónica", "TVs y Audio");
-            _item1 = new Item("1", "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores",100,5,null, _catalog, null);
-            _item2 = new Item("2", "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores",100,5,null, _catalog, null);
+            _item1 = new Item("1", "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores",100,5,null, _catalog, _user);
+            _item2 = new Item("2", "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores",100,5,null, _catalog, _user);
         }
 
         [TestMethod]
@@ -45,8 +47,8 @@ namespace DomainTests
         [TestMethod]
         public void Cluster_ShouldSelectCanonicalItem_ByLongestDescriptionThenTitle()
         {
-            var itemA = new Item("1", "TV A", "Samsung", "Q90", "Desc corta", "TV",100,5, null,_catalog, null);
-            var itemB = new Item("2", "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Descripción mucho más larga", "TV",100,5, null,_catalog, null);
+            var itemA = new Item("1", "TV A", "Samsung", "Q90", "Desc corta", "TV",100,5, null,_catalog, _user);
+            var itemB = new Item("2", "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Descripción mucho más larga", "TV",100,5, null,_catalog, _user);
 
             var cluster = new Cluster(new List<Item> { itemA, itemB });
 
@@ -56,8 +58,8 @@ namespace DomainTests
         [TestMethod]
         public void Cluster_ShouldSelectCanonicalItem_ByTitleLength_WhenDescriptionsEqual()
         {
-            var itemA = new Item("1", "TV", "Samsung", "Q90", "Desc igual", "TV",100,5,null, _catalog, null);
-            var itemB = new Item("2", "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc igual", "TV",100,5,null, _catalog, null);
+            var itemA = new Item("1", "TV", "Samsung", "Q90", "Desc igual", "TV",100,5,null, _catalog, _user);
+            var itemB = new Item("2", "Televisor Samsung Q90 Ultra", "Samsung", "Q90", "Desc igual", "TV",100,5,null, _catalog, _user);
 
             var cluster = new Cluster(new List<Item> { itemA, itemB });
 
@@ -74,8 +76,8 @@ namespace DomainTests
         [TestMethod]
         public void Cluster_ShouldPickFirstItem_WhenAllCriteriaAreEqual()
         {
-            var itemA = new Item("1", "TV", "Samsung", "Q90", "Desc", "TV",100,5, null,_catalog, null);
-            var itemB = new Item("2", "TV", "Samsung", "Q90", "Desc", "TV",100,5, null,_catalog, null);
+            var itemA = new Item("1", "TV", "Samsung", "Q90", "Desc", "TV",100,5, null,_catalog, _user);
+            var itemB = new Item("2", "TV", "Samsung", "Q90", "Desc", "TV",100,5, null,_catalog, _user);
 
             var cluster = new Cluster(new List<Item> { itemA, itemB });
 
@@ -87,8 +89,8 @@ namespace DomainTests
         {
             var catalog = new Catalog("Test", "Descripcion de test");
 
-            var i1 = new Item("A", "A", "brand", "model", "desc", "cat", 100, 3, "imgA", catalog, null);
-            var i2 = new Item("B", "B", "brand", "model", "desc", "cat", 200, 5, "imgB", catalog, null);
+            var i1 = new Item("A", "A", "brand", "model", "desc", "cat", 100, 3, "imgA", catalog, _user);
+            var i2 = new Item("B", "B", "brand", "model", "desc", "cat", 200, 5, "imgB", catalog, _user);
             var cluster = new Cluster(new List<Item> { i1, i2 });
 
             cluster.ConfigureCanonical("imgB", 199.90m, 2);
@@ -103,7 +105,7 @@ namespace DomainTests
         {
             var catalog = new Catalog("Test", "Descripcion de test");
 
-            var i1 = new Item("A", "A", "brand", "model", "desc", "cat", 100, 3, "imgA", catalog, null);
+            var i1 = new Item("A", "A", "brand", "model", "desc", "cat", 100, 3, "imgA", catalog, _user);
             var cluster = new Cluster(new List<Item> { i1 });
 
             cluster.ConfigureCanonical(null, 10m, 0);
@@ -118,7 +120,7 @@ namespace DomainTests
         public void ConfigureCanonical_lanza_si_precio_no_es_positivo()
         {
             var catalog = new Catalog("Test", "Descripcion de test");
-            var i1 = new Item("A","A","brand","model","desc","cat",100,3,null,catalog, null);
+            var i1 = new Item("A","A","brand","model","desc","cat",100,3,null,catalog, _user);
             var cluster = new Cluster(new List<Item> { i1 });
 
             cluster.ConfigureCanonical("imgA", 0m, 0);
@@ -128,7 +130,7 @@ namespace DomainTests
         public void ConfigureCanonical_lanza_si_umbral_es_negativo()
         {
             var catalog = new Catalog("Test", "Descripcion de test");
-            var i1 = new Item("A","A","brand","model","desc","cat",100,3,null,catalog, null);
+            var i1 = new Item("A","A","brand","model","desc","cat",100,3,null,catalog, _user);
             var cluster = new Cluster(new List<Item> { i1 });
 
             cluster.ConfigureCanonical("imgA", 10m, -1);
