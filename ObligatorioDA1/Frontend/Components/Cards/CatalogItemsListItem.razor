@@ -57,7 +57,7 @@
             </button>
         }
         @if(_sessionUser.IsOperator && IsReservable){
-            <button class="btn btn-danger btn-sm d-flex align-items-center gap-2 px-2 py-1"
+            <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-2 px-2 py-1"
                     @onclick="() => ManageItemReserve(Item.Id)"
                     title="Reservar item">
                 <i class="bi bi-box-seam"></i>

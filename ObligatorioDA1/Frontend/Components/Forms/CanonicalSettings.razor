@@ -47,8 +47,8 @@
     <ErrorMessage Message="@_errorMessage" />
 
     <div class="d-flex justify-content-end gap-2">
-        <button class="btn btn-secondary" @onclick="Cancel">Cancelar</button>
-        <button class="btn btn-primary" @onclick="Save">Guardar</button>
+        <button class="btn btn-danger" @onclick="Cancel">Cancelar</button>
+        <button class="btn btn-dark" @onclick="Save">Guardar</button>
     </div>
 </Modal>
 
@@ -74,7 +74,6 @@
                 _price,
                 _minStockThreshold);
 
-            _errorMessage = null;
 
             if (OnSaved.HasDelegate)
                 await OnSaved.InvokeAsync();
@@ -90,7 +89,6 @@
 
     private async Task Cancel()
     {
-        _errorMessage = null;
 
         if (OnClose.HasDelegate)
             await OnClose.InvokeAsync();

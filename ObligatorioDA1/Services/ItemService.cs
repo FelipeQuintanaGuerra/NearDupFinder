@@ -281,9 +281,10 @@ public class ItemService
                 _catalogRepository.Add(catalog);
             }
 
+            var uniqueId = GenerateUniqueId(dtoMap.id, catalog);
             var dto = new ItemDTO
             {
-                Id = dtoMap.id,
+                Id = uniqueId,
                 Title = dtoMap.titulo,
                 Brand = dtoMap.marca,
                 Model = dtoMap.modelo,
@@ -298,7 +299,28 @@ public class ItemService
             CreateItem(dto);
         }
     }
+    
+    private string GenerateUniqueId(string id, Catalog catalog)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            int aux = 0;
+            while (catalog.Items.Any(i => i.Id == aux.ToString()))
+                aux++;
 
+            return aux.ToString();
+        }
+        string newId = id;
+        int counter = 0;
+        while (catalog.Items.Any(i => i.Id == newId))
+        {
+            newId = $"{id}_{counter}";
+            counter++;
+        }
+
+        return newId;
+    }
+    
     private void ItemExists(string id)
     {
         if(_itemRepository.Exists(id))
