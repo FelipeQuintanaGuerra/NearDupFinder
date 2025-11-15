@@ -22,7 +22,6 @@ public class AuditExportServiceCsvTests
             ms,
             DateTime.Now,
             DateTime.Now,
-            ";",
             new List<AuditExportRowDTO>());
 
         ms.Position = 0;
@@ -50,7 +49,6 @@ public class AuditExportServiceCsvTests
             ms,
             DateTime.MinValue,
             DateTime.MaxValue,
-            ";",
             new List<AuditExportRowDTO> { row });
         ms.Position = 0;
         var result = Encoding.UTF8.GetString(ms.ToArray()).Trim();
@@ -93,7 +91,6 @@ public class AuditExportServiceCsvTests
             ms,
             DateTime.MinValue,
             DateTime.MaxValue,
-            ";",
             rows);
 
         ms.Position = 0;

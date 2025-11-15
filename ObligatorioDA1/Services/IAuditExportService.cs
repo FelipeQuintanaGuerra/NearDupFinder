@@ -12,6 +12,5 @@ public interface IAuditExportService
         Stream destination,
         DateTime desde,
         DateTime hasta,
-        string? separador,
         List<AuditExportRowDTO> rows);
 }

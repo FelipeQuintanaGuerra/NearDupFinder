@@ -13,10 +13,9 @@ public class AuditExportService : IAuditExportService
         Stream destination,
         DateTime desde,
         DateTime hasta,
-        string? separador,
         List<AuditExportRowDTO> rows)
     {
-        var sep = string.IsNullOrEmpty(separador) ? ";" : separador;
+        var sep = ";";
 
         var sb = new StringBuilder();
 
