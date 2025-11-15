@@ -16,7 +16,7 @@ namespace DomainTests
             _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
             _catalog = new Catalog("Electrónica", "TVs y Audio");
             _item1 = new Item("1", "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores",100,5,null, _catalog, _user);
-            _item2 = new Item("2", "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores",100,5,null, _catalog, _user);
+            _item2 = new Item("2", "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores",100,6,null, _catalog, _user);
         }
 
         [TestMethod]
@@ -134,6 +134,24 @@ namespace DomainTests
             var cluster = new Cluster(new List<Item> { i1 });
 
             cluster.ConfigureCanonical("imgA", 10m, -1);
+        }
+        [TestMethod]
+        public void RestarStock_Deberia_RestarStock_correctamente_ordenado_por_stock()
+        {
+            Catalog catalog = new Catalog("Electrónica", "TVs y Audio");
+            Item itemA = new Item("A", "Prod A", "Brand", "M1", "Desc", "Cat", 100, 5, null, catalog, _user);
+            Item itemB = new Item("B", "Prod B", "Brand", "M2", "Desc", "Cat", 100, 2, null, catalog, _user);
+            Item itemC = new Item("B", "Prod B", "Brand", "M2", "Desc", "Cat", 100, 10, null, catalog, _user);
+            catalog.AddItem(itemA);
+            catalog.AddItem(itemB);
+            Cluster cluster = new Cluster(new List<Item>() { itemA, itemB, itemC });
+            catalog.AddCluster(cluster);
+
+            cluster.TakeStock(6);
+
+            Assert.AreEqual(0, cluster.Members[1].Stock);
+            Assert.AreEqual(1, cluster.Members[0].Stock);
+            Assert.AreEqual(10, cluster.Members[2].Stock);
         }
     }
 }

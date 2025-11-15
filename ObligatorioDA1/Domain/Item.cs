@@ -171,4 +171,10 @@ public class Item
         ImageBase64 = updated.ImageBase64;
         Catalog = updated.Catalog;
     }
+    public void TakeStock(int amount)
+    {
+        if (amount > Stock)
+            throw new ArgumentException("No se puede reservar mas que el stock del item");
+        Stock -= amount;
+    }
 }

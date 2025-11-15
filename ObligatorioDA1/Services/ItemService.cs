@@ -326,4 +326,15 @@ public class ItemService
         if(_itemRepository.Exists(id))
             throw new ArgumentException("Ya existe un item con ese ID");
     }
+
+    public void TakeStockItem(ItemDTO itemDto, int amount)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(itemDto.Catalog.Title);
+        if (catalog == null)
+            throw new ArgumentException("El item no tiene un catalogo asociado");
+
+        Item item = catalog.Items.FirstOrDefault(i => i.Id == itemDto.Id);
+        item.TakeStock(amount);
+        itemDto.Stock -= amount;
+    }
 }
