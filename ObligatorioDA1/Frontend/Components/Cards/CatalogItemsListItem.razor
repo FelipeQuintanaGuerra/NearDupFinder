@@ -69,7 +69,7 @@
             @if (_sessionUser.IsOperator && IsReservable)
             {
                 <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-2 px-2 py-1"
-                        @onclick="() => ManageItemReserve(Item.Id)"
+                        @onclick="() => ManageClusterItemReserve(Item)"
                         title="Reservar item">
                     <i class="bi bi-box-seam"></i>
                     <span>Reservar item</span>
@@ -131,12 +131,20 @@
             }
             @if (_sessionUser.IsOperator && IsReservable)
             {
-                <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-2 px-2 py-1"
-                        @onclick="() => ManageItemReserve(Item.Id)"
-                        title="Reservar item">
-                    <i class="bi bi-box-seam"></i>
-                    <span>Reservar item</span>
-                </button>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="number"
+                           min="1"
+                           max=@Item.Stock
+                           class="form-control form-control-sm"
+                           style="width: 70px;"
+                           @bind="_reserveAmount" />
+
+                    <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-2 px-2 py-1"
+                            @onclick="() => ManageItemReserve(Item)">
+                        <i class="bi bi-box-seam"></i>
+                        <span>Reservar</span>
+                    </button>
+                </div>
             }
         </div>
     }
@@ -159,6 +167,8 @@
     private List<ItemDTO> _items;
     private string? _errorMessage;
     private Cluster _cluster;
+    private int _reserveAmount = 1;
+
 
     private bool _showEditItemModal;
 
@@ -193,8 +203,27 @@
         }
     }
     
-    public void ManageItemReserve(string itemId)
+    public void ManageItemReserve(ItemDTO itemDto)
     {
+        try
+        {
+            ItemService.TakeStockItem(itemDto, _reserveAmount);
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = ex.Message;
+        }
+    }
+    public void ManageClusterItemReserve(ItemDTO CanonicDto )
+    {
+        try
+        {
+            
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = ex.Message;
+        }
     }
     
     protected override void OnInitialized()
