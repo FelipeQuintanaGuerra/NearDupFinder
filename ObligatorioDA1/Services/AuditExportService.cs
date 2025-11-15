@@ -22,9 +22,8 @@ public class AuditExportService : IAuditExportService
 
         sb.Append($"Fecha{sep}Usuario{sep}Accion{sep}Detalle");
 
-        if (rows.Count > 0)
+        foreach (var r in rows)
         {
-            var r = rows[0];
             sb.Append("\n");
             sb.Append(
                 $"{r.Fecha:yyyy-MM-ddTHH:mm:ss}{sep}{r.Usuario}{sep}{r.Accion}{sep}{r.Detalle}");
@@ -34,4 +33,5 @@ public class AuditExportService : IAuditExportService
         return destination.WriteAsync(bytes, 0, bytes.Length);
     }
 }
+
 
