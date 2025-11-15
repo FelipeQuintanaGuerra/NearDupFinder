@@ -615,6 +615,76 @@ public class CatalogServiceTests
         Assert.IsTrue(logs[0].Contains("150.0"));
         Assert.IsTrue(logs[0].Contains("1"));
     }
+    [TestMethod]
+    public void CatalogService_GetCanonicalItems_ReturnsCanonicalDTOsWithTotalStock()
+    {
+        Item itemA = new Item("A", "Prod A", "Brand", "M1", "Desc", "Cat", 100, 3, null, _catalog, _user);
+        Item itemB = new Item("B", "Prod B", "Brand", "M2", "Desc", "Cat", 100, 7, null, _catalog, _user);
+        Item itemUnclustered = new Item("99", "Random", "Brand", "X", "Desc", "Celulares", 100, 3, null, _catalog, _user);
+        _catalog.AddItem(itemA);
+        _catalog.AddItem(itemB);
+        Cluster cluster = new Cluster(new List<Item>() { itemA, itemB });
+        _catalog.AddCluster(cluster);
+        _catalogRepository.Add(_catalog);
+        _catalog.AddItem(itemUnclustered);
+        int totalStock = itemA.Stock + itemB.Stock;
+        List<ItemDTO> result = catalogService.GetCanonicalItems(_catalog.Title);
+
+        Assert.AreEqual(1, result.Count);
+        Assert.AreEqual(cluster.CanonicalItem.Id, result[0].Id);
+        Assert.AreEqual(totalStock, result[0].Stock);
+    }
+    [TestMethod]
+    public void GetClusterByCanonicalItemId_ShouldThrow_WhenCatalogDoesNotExist()
+    {
+        Item itemA = new Item("A", "Prod A", "Brand", "M1", "Desc", "Cat", 100, 3, null, _catalog, _user);
+        Item itemB = new Item("B", "Prod B", "Brand", "M2", "Desc", "Cat", 100, 7, null, _catalog, _user);
+        _catalog.AddItem(itemA);
+        _catalog.AddItem(itemB);
+        Cluster cluster = new Cluster(new List<Item>() { itemA, itemB });
+        _catalog.AddCluster(cluster);
+
+        Assert.ThrowsException<ArgumentException>(() =>
+            catalogService.GetClusterByCanonicalItemId("Inexistente", "A"));
+    }
+
+    [TestMethod]
+    public void GetClusterByCanonicalItemId_ShouldReturnCluster_WhenCanonicalItemMatches()
+    {
+        Catalog catalog = new Catalog("Electrónica", "TVs y Audio");
+        _catalogRepository.Add(catalog);
+        Item itemA = new Item("A", "Prod A", "Brand", "M1", "Desc", "Cat", 100, 3, null, catalog, _user);
+        Item itemB = new Item("B", "Prod B", "Brand", "M2", "Desc", "Cat", 100, 7, null, catalog, _user);
+        Item itemUnclustered = new Item("99", "Random", "Brand", "X", "Desc", "Celulares", 100, 3, null, catalog, _user);
+        catalog.AddItem(itemA);
+        catalog.AddItem(itemB);
+        Cluster cluster = new Cluster(new List<Item>() { itemA, itemB });
+        catalog.AddCluster(cluster);
+
+
+        var result = catalogService.GetClusterByCanonicalItemId(catalog.Title, "A");
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(cluster.CanonicalItem, result.CanonicalItem);
+    }
+
+    [TestMethod]
+    public void GetClusterByCanonicalItemId_ShouldReturnNull_WhenNoClusterMatches()
+    {
+        Catalog catalog = new Catalog("Electrónica", "TVs y Audio");
+        _catalogRepository.Add(catalog);
+        Item itemA = new Item("A", "Prod A", "Brand", "M1", "Desc", "Cat", 100, 3, null, catalog, _user);
+        Item itemB = new Item("B", "Prod B", "Brand", "M2", "Desc", "Cat", 100, 7, null, catalog, _user);
+        Item itemUnclustered = new Item("99", "Random", "Brand", "X", "Desc", "Celulares", 100, 3, null, catalog, _user);
+        catalog.AddItem(itemA);
+        catalog.AddItem(itemB);
+        Cluster cluster = new Cluster(new List<Item>() { itemA, itemB });
+        _catalog.AddCluster(cluster);
+
+        var result = catalogService.GetClusterByCanonicalItemId("Electrónica", "notFoundItem");
+
+        Assert.IsNull(result);
+    }
 
 }
 

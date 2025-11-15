@@ -289,4 +289,29 @@ public class CatalogService
         
         return itemList.Concat(unclusteredItems).ToList();
     }
+    public List<ItemDTO> GetCanonicalItems(string catalogTitle)
+    {
+        List<Cluster> clusters = GetCatalogClusters(catalogTitle);
+        List<ItemDTO> itemList = new List<ItemDTO>();
+        foreach (var cluster in clusters)
+        {
+            int totalStock = cluster.Members.Sum(i => i.Stock);
+            ItemDTO canonicalDTO = ItemDTO.FromEntity(cluster.CanonicalItem);
+            canonicalDTO.Stock = totalStock;
+            itemList.Add(canonicalDTO);
+        }
+
+        return itemList;
+    }
+    public Cluster? GetClusterByCanonicalItemId(string catalogTitle, string canonicalItemId)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+
+        if (catalog == null)
+            throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
+
+        return catalog._clusters
+            .FirstOrDefault(c => c.CanonicalItem.Id == canonicalItemId);
+    }
+    
 }

@@ -14,7 +14,7 @@
 <PageTitle>Items de Catalogo</PageTitle>
 <div class="container ">
     <CatalogItemsList Catalog="@Catalog" OnItemsChanged="ReloadCatalog" />
-    @if (_sessionUser.IsAdmin || _sessionUser.IsReviewer)
+    @if (_sessionUser.IsReviewer)
     {
         <div class="mx-3 mb-2">
             <div class="row">
