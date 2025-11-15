@@ -171,4 +171,8 @@ public class Item
         ImageBase64 = updated.ImageBase64;
         Catalog = updated.Catalog;
     }
+    public void TakeStock(int amount)
+    {
+        Stock -= amount;
+    }
 }

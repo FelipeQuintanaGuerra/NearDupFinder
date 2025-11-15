@@ -685,6 +685,5 @@ public class CatalogServiceTests
 
         Assert.IsNull(result);
     }
-
 }
 
