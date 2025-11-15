@@ -31,7 +31,15 @@ public class AuditExportService : IAuditExportService
         var bytes = Encoding.UTF8.GetBytes(sb.ToString());
         return destination.WriteAsync(bytes, 0, bytes.Length);
     }
-    
+    public Task WriteXlsx(
+        Stream destination,
+        DateTime desde,
+        DateTime hasta,
+        List<AuditExportRowDTO> rows)
+    {
+        var bytes = Encoding.UTF8.GetBytes("XLSX");
+        return destination.WriteAsync(bytes, 0, bytes.Length);
+    }
 }
 
 
