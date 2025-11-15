@@ -20,7 +20,7 @@
                 <img src="data:image/*;base64,@Item.ImageBase64"
                      alt="img" style="width:100%; height:100%; object-fit:cover;"/>
             }
-            else
+            else if (IsReservable)
             {
                 <i class="bi bi-card-image text-secondary fs-3"></i>
             }
@@ -68,12 +68,20 @@
             }
             @if (_sessionUser.IsOperator && IsReservable)
             {
-                <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-2 px-2 py-1"
-                        @onclick="() => ManageClusterItemReserve(Item)"
-                        title="Reservar item">
-                    <i class="bi bi-box-seam"></i>
-                    <span>Reservar item</span>
-                </button>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="number"
+                           min="1"
+                           max=@Item.Stock
+                           class="form-control form-control-sm"
+                           style="width: 70px;"
+                           @bind="_reserveAmount" />
+
+                    <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-2 px-2 py-1"
+                            @onclick="() => ManageClusterItemReserve(Item)">
+                        <i class="bi bi-box-seam"></i>
+                        <span>Reservar</span>
+                    </button>
+                </div>
             }
         </div>
     }
@@ -218,7 +226,7 @@
     {
         try
         {
-            
+            CatalogService.TakeStockCluster(CanonicDto, _reserveAmount);
         }
         catch (Exception ex)
         {

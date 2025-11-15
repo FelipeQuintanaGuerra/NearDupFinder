@@ -314,4 +314,16 @@ public class CatalogService
             .FirstOrDefault(c => c.CanonicalItem.Id == canonicalItemId);
     }
     
+    public void TakeStockCluster(ItemDTO canonicalDto, int amount)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(canonicalDto.Catalog.Title);
+        if (catalog == null)
+            throw new ArgumentException("El item no tiene un catalogo asociado");
+
+        Cluster cluster  = GetClusterByCanonicalItemId(catalog.Title, canonicalDto.Id);
+        cluster.TakeStock(amount);
+    }
+    
+    
+    
 }
