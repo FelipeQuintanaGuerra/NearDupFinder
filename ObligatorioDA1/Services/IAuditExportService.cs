@@ -13,4 +13,10 @@ public interface IAuditExportService
         DateTime desde,
         DateTime hasta,
         List<AuditExportRowDTO> rows);
+    
+    Task WriteXlsx(
+        Stream destination,
+        DateTime desde,
+        DateTime hasta,
+        List<AuditExportRowDTO> rows);
 }

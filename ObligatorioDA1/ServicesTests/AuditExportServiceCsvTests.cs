@@ -103,5 +103,26 @@ public class AuditExportServiceCsvTests
 
         Assert.AreEqual(expected, result);
     }
+    [TestMethod]
+    public async Task WriteXlsx_ShouldWriteNonEmptyFile()
+    {
+        var service = new AuditExportService();
+        using var ms = new MemoryStream();
 
+        var fecha = new DateTime(2025, 1, 20, 10, 30, 0);
+        var rows = new List<AuditExportRowDTO>
+        {
+            new AuditExportRowDTO
+            {
+                Fecha = fecha,
+                Usuario = "juan@test.com",
+                Accion = "Crear",
+                Detalle = "Se creó item"
+            }
+        };
+        
+        await service.WriteXlsx(ms, DateTime.MinValue, DateTime.MaxValue, rows);
+
+        Assert.IsTrue(ms.Length > 0, "El archivo XLSX generado no debería estar vacío.");
+    }
 }
