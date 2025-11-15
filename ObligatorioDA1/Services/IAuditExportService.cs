@@ -1,12 +1,17 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
+using DTOs;
 
-namespace Services
+namespace Services;
+
+public interface IAuditExportService
 {
-    public interface IAuditExportService
-    {
-        Task WriteCsv(Stream destination, DateTime desde, DateTime hasta, string? separador);
-        Task WriteXlsx(Stream destination, DateTime desde, DateTime hasta);
-    }
+    Task WriteCsv(
+        Stream destination,
+        DateTime desde,
+        DateTime hasta,
+        string? separador,
+        List<AuditExportRowDTO> rows);
 }
