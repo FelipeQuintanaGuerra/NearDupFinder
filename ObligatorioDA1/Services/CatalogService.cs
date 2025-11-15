@@ -289,7 +289,7 @@ public class CatalogService
         
         return itemList.Concat(unclusteredItems).ToList();
     }
-    /*public List<ItemDTO> GetCanonicalItems(string catalogTitle)
+    public List<ItemDTO> GetCanonicalItems(string catalogTitle)
     {
         List<Cluster> clusters = GetCatalogClusters(catalogTitle);
         List<ItemDTO> itemList = new List<ItemDTO>();
@@ -302,5 +302,5 @@ public class CatalogService
         }
 
         return itemList;
-    }*/
+    }
 }
