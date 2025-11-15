@@ -11,6 +11,7 @@ namespace Domain
         
         public int? MinStockThreshold { get; private set; }
         public int CanonicalStock => Members.Sum(m => m.Stock);
+        public User? Creator {get; set;}
 
         public Cluster(List<Item> items)
         {
@@ -41,6 +42,11 @@ namespace Domain
         
         public void TakeStock(int amount)
         {
+            Boolean notified = false;
+                
+            if (CanonicalStock <= MinStockThreshold)
+                notified = true;
+                
             if (amount <= 0)
                 throw new ArgumentException("La cantidad debe ser mayor a 0.");
             
@@ -61,6 +67,11 @@ namespace Domain
                 int takeFromThis = Math.Min(item.Stock, remaining);
                 item.TakeStock(takeFromThis);
                 remaining -= takeFromThis;
+            }
+
+            if ((CanonicalStock <= MinStockThreshold) & !notified)
+            {
+                
             }
         }
     }
