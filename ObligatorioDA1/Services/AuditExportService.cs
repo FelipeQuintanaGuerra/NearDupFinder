@@ -18,9 +18,20 @@ public class AuditExportService : IAuditExportService
     {
         var sep = string.IsNullOrEmpty(separador) ? ";" : separador;
 
-        var header = $"Fecha{sep}Usuario{sep}Accion{sep}Detalle";
+        var sb = new StringBuilder();
 
-        var bytes = Encoding.UTF8.GetBytes(header);
+        sb.Append($"Fecha{sep}Usuario{sep}Accion{sep}Detalle");
+
+        if (rows.Count > 0)
+        {
+            var r = rows[0];
+            sb.Append("\n");
+            sb.Append(
+                $"{r.Fecha:yyyy-MM-ddTHH:mm:ss}{sep}{r.Usuario}{sep}{r.Accion}{sep}{r.Detalle}");
+        }
+
+        var bytes = Encoding.UTF8.GetBytes(sb.ToString());
         return destination.WriteAsync(bytes, 0, bytes.Length);
     }
 }
+
