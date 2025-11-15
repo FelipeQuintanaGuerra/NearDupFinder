@@ -6,7 +6,6 @@
 @inject CatalogService CatalogService
 @inject ItemService ItemService
 @inject SessionRepository SessionRepository
-
 @inject NavigationManager NavigationManager
 
 
@@ -27,7 +26,11 @@
     <div class="card-body p-3 mb-4 overflow-auto">
         @foreach (var item in _itemList)
         {
-            <CatalogItemsListItem Item="item" IsReservable="_canonicalAndUnclusteredItems.Any(c => c.Id == item.Id)"/>
+            <CatalogItemsListItem 
+                Item="item" 
+                IsReservable="_canonicalAndUnclusteredItems.Any(c => c.Id == item.Id)"
+                IsCanonical="_cannonicalItems.Any(c => c.Id == item.Id)"
+                Catalog="@Catalog"/>
         }
     </div>
 </div>
@@ -44,6 +47,8 @@
     private List<ItemDTO> _items = new();
     private List<ItemDTO> _itemList = new();
     private List<ItemDTO> _canonicalAndUnclusteredItems = new();
+    private List<ItemDTO> _cannonicalItems = new();
+    
 
     protected override void OnInitialized()
     {
@@ -55,7 +60,7 @@
     {
         _items = CatalogService.GetCatalogItems(Catalog.Title);
         _canonicalAndUnclusteredItems = CatalogService.GetCanonicalAndUnclusteredItems(Catalog.Title);
-
+        _cannonicalItems = CatalogService.GetCanonicalItems(Catalog.Title);
         _itemList = _items;
 
         if (_sessionUser != null)

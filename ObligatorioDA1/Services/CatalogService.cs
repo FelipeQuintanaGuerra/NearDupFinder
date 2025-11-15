@@ -303,4 +303,15 @@ public class CatalogService
 
         return itemList;
     }
+    public Cluster? GetClusterByCanonicalItemId(string catalogTitle, string canonicalItemId)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+
+        if (catalog == null)
+            throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
+
+        return catalog._clusters
+            .FirstOrDefault(c => c.CanonicalItem.Id == canonicalItemId);
+    }
+    
 }
