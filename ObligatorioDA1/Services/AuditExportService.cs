@@ -67,9 +67,35 @@ public class AuditExportService : IAuditExportService
     {
         return logs.Select(ParseLogToDTO).ToList();
     }
-    
-    
+    private AuditExportRowDTO ParseLogToDTO(string log)
+    {
+        int start = log.IndexOf('[') + 1;
+        int end   = log.IndexOf(']');
+        string ts = log.Substring(start, end - start);
+        DateTime fecha = DateTime.Parse(ts, null, System.Globalization.DateTimeStyles.RoundtripKind);
 
+        string usuario = ExtraerCampo(log, "Usuario: ", " |");
+
+        string accion = ExtraerCampo(log, "Operacion: ", " |");
+
+        int lastPipe = log.LastIndexOf("| ");
+        string detalle = log.Substring(lastPipe + 2);
+
+        return new AuditExportRowDTO
+        {
+            Fecha = fecha,
+            Usuario = usuario,
+            Accion = accion,
+            Detalle = detalle
+        };
+    }
+
+    private string ExtraerCampo(string texto, string inicio, string fin)
+    {
+        int i = texto.IndexOf(inicio) + inicio.Length;
+        int j = texto.IndexOf(fin, i);
+        return texto.Substring(i, j - i).Trim();
+    }
 }
 
 
