@@ -1,8 +1,11 @@
 @using DTOs
 @using Frontend.Components.Common
+@using Repositories
 @using Services
 
 @inject CatalogService CatalogService
+@inject SessionRepository SessionRepository
+@inject UserRepository UserRepository
 
 <Modal IsVisible="@IsVisible"
        Title="Configuración de producto canónico"
@@ -63,7 +66,13 @@
     private decimal _price;
     private int _minStockThreshold;
     private string? _errorMessage;
+    private GetUserDTO? _sessionUser;
 
+
+    protected override void OnInitialized()
+    {
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
+    }
     private async Task Save()
     {
         try
@@ -72,7 +81,8 @@
                 CatalogTitle,
                 _selectedItemId,
                 _price,
-                _minStockThreshold);
+                _minStockThreshold, 
+                UserRepository.GetUserByMail(_sessionUser.Mail));
 
 
             if (OnSaved.HasDelegate)

@@ -93,7 +93,7 @@ namespace DomainTests
             var i2 = new Item("B", "B", "brand", "model", "desc", "cat", 200, 5, "imgB", catalog, _user);
             var cluster = new Cluster(new List<Item> { i1, i2 });
 
-            cluster.ConfigureCanonical("imgB", 199.90m, 2);
+            cluster.ConfigureCanonical("imgB", 199.90m, 2, _user);
 
             Assert.AreEqual("imgB", cluster.CanonicalImageBase64);
             Assert.AreEqual(199.90m, cluster.CanonicalPrice);
@@ -108,7 +108,7 @@ namespace DomainTests
             var i1 = new Item("A", "A", "brand", "model", "desc", "cat", 100, 3, "imgA", catalog, _user);
             var cluster = new Cluster(new List<Item> { i1 });
 
-            cluster.ConfigureCanonical(null, 10m, 0);
+            cluster.ConfigureCanonical(null, 10m, 0, _user);
 
             Assert.IsNull(cluster.CanonicalImageBase64);
             Assert.AreEqual(10m, cluster.CanonicalPrice);
@@ -123,7 +123,7 @@ namespace DomainTests
             var i1 = new Item("A","A","brand","model","desc","cat",100,3,null,catalog, _user);
             var cluster = new Cluster(new List<Item> { i1 });
 
-            cluster.ConfigureCanonical("imgA", 0m, 0);
+            cluster.ConfigureCanonical("imgA", 0m, 0, _user);
         }
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
@@ -133,7 +133,7 @@ namespace DomainTests
             var i1 = new Item("A","A","brand","model","desc","cat",100,3,null,catalog, _user);
             var cluster = new Cluster(new List<Item> { i1 });
 
-            cluster.ConfigureCanonical("imgA", 10m, -1);
+            cluster.ConfigureCanonical("imgA", 10m, -1, _user);
         }
         [TestMethod]
         public void RestarStock_Deberia_RestarStock_correctamente_ordenado_por_stock()
