@@ -1,5 +1,6 @@
 @page "/items"
 @page "/items/{catalogTitle?}"
+@using Domain
 @using DTOs
 @using Frontend.Components.Common
 @using Repositories
@@ -7,6 +8,7 @@
 @inject NavigationManager NavigationManager
 @inject UserService UserService
 @inject SessionRepository SessionRepository
+@inject UserRepository UserRepository
 @inject CatalogService CatalogService
 @inject ItemService ItemService
 
@@ -115,6 +117,7 @@ else
     private IBrowserFile? selectedFile;
     private string? _selectedFileName;
     private GetUserDTO _user = new();
+    private Domain.User _creator;
 
     private async Task HandleFileSelected(InputFileChangeEventArgs e)
     {
@@ -125,9 +128,8 @@ else
         using var reader = new StreamReader(stream);
         var content = await reader.ReadToEndAsync();
 
-        ItemService.ImportCsvFromContent(content);
+        ItemService.ImportCsvFromContent(content, _creator);
 
-        // 🔄 Refrescar datasets y lista visible
         _allItems = ItemService.GetAllItems();
         _catalogs = CatalogService.GetAllCatalogs();
         UpdateItemsByCatalog();
@@ -177,6 +179,7 @@ else
             else
             {
                 _user = UserService.GetUserByMail(sessionUser.Mail);
+                _creator = UserRepository.GetUserByMail(sessionUser.Mail);
             }
         }
         try

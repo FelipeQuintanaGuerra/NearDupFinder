@@ -30,7 +30,7 @@ namespace Domain
                 .ThenByDescending(i => i.Title.Length)
                 .First();
         }
-        public void ConfigureCanonical(string? imageBase64OrNull, decimal price, int minStockThreshold)
+        public void ConfigureCanonical(string? imageBase64OrNull, decimal price, int minStockThreshold, User creator)
         {   
             if (price <= 0) throw new ArgumentException(nameof(price));
             if (minStockThreshold < 0) throw new ArgumentException(nameof(minStockThreshold));
@@ -38,6 +38,7 @@ namespace Domain
             CanonicalImageBase64 = imageBase64OrNull;
             CanonicalPrice = price;
             MinStockThreshold = minStockThreshold;
+            Creator = creator;
         }
         
         public void TakeStock(int amount)
@@ -65,13 +66,15 @@ namespace Domain
                     break;
 
                 int takeFromThis = Math.Min(item.Stock, remaining);
-                item.TakeStock(takeFromThis);
+                item.TakeStock(takeFromThis, true);
                 remaining -= takeFromThis;
             }
 
-            if ((CanonicalStock <= MinStockThreshold) & !notified)
+            if ((CanonicalStock <= MinStockThreshold) && !notified)
             {
-                
+                Notification notification =
+                    new Notification(Creator, "El stock del cluster " + CanonicalItem.Title + ", id: (" + CanonicalItem.Id + ") es menor que el umbral: " + MinStockThreshold);
+                Creator.AddNotification(notification);
             }
         }
     }

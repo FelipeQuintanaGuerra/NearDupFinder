@@ -574,6 +574,7 @@ public class CatalogServiceTests
     [TestMethod]
     public void ConfigureCanonicalForCluster_SetsImagePriceAndThresholdCorrectly()
     {
+        
         var catalog = new Catalog("Electrónica", "TVs y Audio");
         var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores", 100, 3, "imgA", catalog, _user);
         var item2 = new Item("2", "Monitor", "LG", "UltraGear", "Gaming", "Monitores", 200, 5, "imgB", catalog, _user);
@@ -585,7 +586,8 @@ public class CatalogServiceTests
             catalogTitle: catalog.Title,
             selectedItemIdOrNull: item2.Id,
             price: 199.90m,
-            minStockThreshold: 2);
+            minStockThreshold: 2, 
+            creator: _user);
 
         Assert.AreEqual("imgB", cluster.CanonicalImageBase64);
         Assert.AreEqual(199.90m, cluster.CanonicalPrice);
@@ -604,7 +606,8 @@ public class CatalogServiceTests
             catalogTitle: catalog.Title,
             selectedItemIdOrNull: item1.Id,
             price: 150.0m,
-            minStockThreshold: 1);
+            minStockThreshold: 1, 
+            creator: _user);
 
         var logs = _auditLogger.GetLogs();
         Assert.AreEqual(1, logs.Count);

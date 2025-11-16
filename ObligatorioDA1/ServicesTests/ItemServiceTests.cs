@@ -203,7 +203,7 @@ public class ItemServiceTests
         _itemRepository.Clear();
         string csvPath = "../../../CSVTest.csv";
         string csvContent = File.ReadAllText(csvPath);
-        _itemService.ImportCsvFromContent(csvContent);
+        _itemService.ImportCsvFromContent(csvContent, _user);
         
         var items = _itemRepository.GetAll();
         Assert.AreEqual(3, items.Count);
