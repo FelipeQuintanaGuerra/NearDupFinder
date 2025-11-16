@@ -245,7 +245,7 @@ public class ItemService
         _itemRepository.RemoveById(id);
     }
     
-    public void ImportCsvFromContent(string csvContent)
+    public void ImportCsvFromContent(string csvContent, User creator)
     {
         using var reader = new StringReader(csvContent);
         using var csv = new CsvReader(reader, new CsvConfiguration(CultureInfo.InvariantCulture)
@@ -293,7 +293,8 @@ public class ItemService
                 Price = dtoMap.precio,
                 Stock = dtoMap.stock,
                 ImageBase64 = dtoMap.imagen,
-                Catalog = catalog
+                Catalog = catalog,
+                Creator = creator
             };
 
             CreateItem(dto);
