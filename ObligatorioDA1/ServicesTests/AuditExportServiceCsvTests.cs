@@ -183,7 +183,7 @@ public class AuditExportServiceCsvTests
         string log = 
             "[2025-02-20T21:03:44.8180134Z] Usuario: Juan | Roles: Revisor de Catálogo | Operacion: Alta de catalogo | Detalle de prueba";
 
-        var rows = service.ConvertLogsForTest(new List<string> { log });
+        var rows = service.BuildRowsFromLogs(new List<string> { log });
         var dto = rows[0];
 
         Assert.AreEqual(2025, dto.Fecha.Year);

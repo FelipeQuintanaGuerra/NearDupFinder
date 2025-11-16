@@ -63,7 +63,7 @@ public class AuditExportService : IAuditExportService
 
         return Task.CompletedTask;
     }
-    public List<AuditExportRowDTO> ConvertLogsForTest(List<string> logs)
+    public List<AuditExportRowDTO> BuildRowsFromLogs(List<string> logs)
     {
         return logs.Select(ParseLogToDTO).ToList();
     }
