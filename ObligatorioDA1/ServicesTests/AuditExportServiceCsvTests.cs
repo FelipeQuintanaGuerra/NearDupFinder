@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using DTOs;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Services;
+using ClosedXML.Excel;
+
 
 namespace ServicesTests;
 
@@ -124,5 +126,53 @@ public class AuditExportServiceCsvTests
         await service.WriteXlsx(ms, DateTime.MinValue, DateTime.MaxValue, rows);
 
         Assert.IsTrue(ms.Length > 0, "El archivo XLSX generado no debería estar vacío.");
+    }
+    [TestMethod]
+    public async Task WriteXlsx_ShouldWriteHeaderAndRowsCorrectly()
+    {
+        var service = new AuditExportService();
+        using var ms = new MemoryStream();
+
+        var fecha1 = new DateTime(2025, 1, 20, 10, 30, 0);
+        var fecha2 = new DateTime(2025, 1, 21, 11, 0, 0);
+
+        var rows = new List<AuditExportRowDTO>
+        {
+            new AuditExportRowDTO
+            {
+                Fecha = fecha1,
+                Usuario = "juan@test.com",
+                Accion = "Crear",
+                Detalle = "Se creó item A"
+            },
+            new AuditExportRowDTO
+            {
+                Fecha = fecha2,
+                Usuario = "maria@test.com",
+                Accion = "Actualizar",
+                Detalle = "Se actualizó item B"
+            }
+        };
+        
+        await service.WriteXlsx(ms, DateTime.MinValue, DateTime.MaxValue, rows);
+        ms.Position = 0;
+
+        using var workbook = new XLWorkbook(ms);
+        var ws = workbook.Worksheet(1);
+
+        Assert.AreEqual("Fecha",   ws.Cell(1, 1).GetString());
+        Assert.AreEqual("Usuario", ws.Cell(1, 2).GetString());
+        Assert.AreEqual("Accion",  ws.Cell(1, 3).GetString());
+        Assert.AreEqual("Detalle", ws.Cell(1, 4).GetString());
+
+        Assert.AreEqual(fecha1,   ws.Cell(2, 1).GetDateTime());
+        Assert.AreEqual("juan@test.com", ws.Cell(2, 2).GetString());
+        Assert.AreEqual("Crear",  ws.Cell(2, 3).GetString());
+        Assert.AreEqual("Se creó item A", ws.Cell(2, 4).GetString());
+
+        Assert.AreEqual(fecha2,   ws.Cell(3, 1).GetDateTime());
+        Assert.AreEqual("maria@test.com", ws.Cell(3, 2).GetString());
+        Assert.AreEqual("Actualizar",  ws.Cell(3, 3).GetString());
+        Assert.AreEqual("Se actualizó item B", ws.Cell(3, 4).GetString());
     }
 }
