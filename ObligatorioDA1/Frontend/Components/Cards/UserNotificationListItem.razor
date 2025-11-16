@@ -1,0 +1,46 @@
+@page "/UserNotificationListItem"
+@using Domain
+
+<div class="d-flex justify-content-between align-items-center border rounded p-3 mb-2 bg-light">
+    <div class="flex-grow-1">
+        <span class="fw-semibold">@Notification.Message</span>
+    </div>
+
+    <button class="btn btn-outline-dark btn-sm ms-3"
+            @onclick="MarkAsRead"
+            disabled="@(Notification.IsRead)">
+        <i class="bi bi-check2-circle me-1"></i>
+        @if (!Notification.IsRead)
+        {
+            <span>Marcar como leída</span>
+        }
+        else
+        {
+            <span>Leída</span>
+        }
+    </button>
+</div>
+
+@code {
+    [Parameter] public required Notification Notification { get; set; }
+    [Parameter] public EventCallback OnRead { get; set; }
+
+    private async Task MarkAsRead()
+    {
+        try
+        {
+            Notification.MarkAsRead();
+
+            if (OnRead.HasDelegate)
+            {
+                await OnRead.InvokeAsync();
+            }
+
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+}

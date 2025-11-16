@@ -73,7 +73,7 @@ namespace Domain
             if ((CanonicalStock <= MinStockThreshold) && !notified)
             {
                 Notification notification =
-                    new Notification(Creator, "El stock del item" + CanonicalItem.Title + ", id: (" + CanonicalItem.Id + ") es menor que 5");
+                    new Notification(Creator, "El stock del cluster " + CanonicalItem.Title + ", id: (" + CanonicalItem.Id + ") es menor que el umbral: " + MinStockThreshold);
                 Creator.AddNotification(notification);
             }
         }
