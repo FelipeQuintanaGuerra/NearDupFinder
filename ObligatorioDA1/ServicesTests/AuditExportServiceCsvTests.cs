@@ -175,4 +175,25 @@ public class AuditExportServiceCsvTests
         Assert.AreEqual("Actualizar",  ws.Cell(3, 3).GetString());
         Assert.AreEqual("Se actualizó item B", ws.Cell(3, 4).GetString());
     }
+    [TestMethod]
+    public void ParseLog_ShouldConvertLogStringToDTO()
+    {
+        var service = new AuditExportService();
+
+        string log = 
+            "[2025-02-20T21:03:44.8180134Z] Usuario: Juan | Roles: Revisor de Catálogo | Operacion: Alta de catalogo | Detalle de prueba";
+
+        var rows = service.ConvertLogsForTest(new List<string> { log });
+        var dto = rows[0];
+
+        Assert.AreEqual(2025, dto.Fecha.Year);
+        Assert.AreEqual(2,    dto.Fecha.Month);
+        Assert.AreEqual(20,   dto.Fecha.Day);
+        Assert.AreEqual(21,   dto.Fecha.Hour);
+        Assert.AreEqual(3,    dto.Fecha.Minute);
+        Assert.AreEqual(44,   dto.Fecha.Second);    
+        Assert.AreEqual("Juan", dto.Usuario);
+        Assert.AreEqual("Alta de catalogo", dto.Accion);
+        Assert.AreEqual("Detalle de prueba", dto.Detalle);
+    }
 }
