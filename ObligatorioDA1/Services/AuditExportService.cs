@@ -39,8 +39,29 @@ public class AuditExportService : IAuditExportService
         DateTime hasta,
         List<AuditExportRowDTO> rows)
     {
-        var bytes = Encoding.UTF8.GetBytes("XLSX");
-        return destination.WriteAsync(bytes, 0, bytes.Length);
+        using var workbook = new XLWorkbook();
+        var ws = workbook.AddWorksheet("Auditorias");
+
+        ws.Cell(1, 1).Value = "Fecha";
+        ws.Cell(1, 2).Value = "Usuario";
+        ws.Cell(1, 3).Value = "Accion";
+        ws.Cell(1, 4).Value = "Detalle";
+
+        var rowIndex = 2;
+        foreach (var r in rows)
+        {
+            ws.Cell(rowIndex, 1).Value = r.Fecha;
+            ws.Cell(rowIndex, 2).Value = r.Usuario;
+            ws.Cell(rowIndex, 3).Value = r.Accion;
+            ws.Cell(rowIndex, 4).Value = r.Detalle;
+            rowIndex++;
+        }
+
+        ws.Columns().AdjustToContents();
+
+        workbook.SaveAs(destination);
+
+        return Task.CompletedTask;
     }
 }
 
