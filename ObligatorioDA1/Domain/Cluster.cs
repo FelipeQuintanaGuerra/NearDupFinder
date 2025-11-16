@@ -65,13 +65,15 @@ namespace Domain
                     break;
 
                 int takeFromThis = Math.Min(item.Stock, remaining);
-                item.TakeStock(takeFromThis);
+                item.TakeStock(takeFromThis, true);
                 remaining -= takeFromThis;
             }
 
-            if ((CanonicalStock <= MinStockThreshold) & !notified)
+            if ((CanonicalStock <= MinStockThreshold) && !notified)
             {
-                
+                Notification notification =
+                    new Notification(Creator, "El stock del item" + CanonicalItem.Title + ", id: (" + CanonicalItem.Id + ") es menor que 5");
+                Creator.AddNotification(notification);
             }
         }
     }

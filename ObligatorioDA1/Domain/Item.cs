@@ -171,10 +171,20 @@ public class Item
         ImageBase64 = updated.ImageBase64;
         Catalog = updated.Catalog;
     }
-    public void TakeStock(int amount)
+
+    public void TakeStock(int amount, bool clustered)
     {
+        bool notified = false;
+        if (Stock <= 5)
+            notified = true;
         if (amount > Stock)
             throw new ArgumentException("No se puede reservar mas que el stock del item");
         Stock -= amount;
+        if ((Stock <= 5) && !notified && !clustered)
+        {
+            Notification notification =
+                new Notification(Creator, "El stock del item" + Title + ", id: (" + Id + ") es menor que 5");
+            Creator.AddNotification(notification);
+        }
     }
 }

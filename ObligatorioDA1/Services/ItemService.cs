@@ -334,7 +334,7 @@ public class ItemService
             throw new ArgumentException("El item no tiene un catalogo asociado");
 
         Item item = catalog.Items.FirstOrDefault(i => i.Id == itemDto.Id);
-        item.TakeStock(amount);
+        item.TakeStock(amount, false);
         itemDto.Stock -= amount;
     }
 }
