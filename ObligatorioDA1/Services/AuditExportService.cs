@@ -97,6 +97,21 @@ public class AuditExportService : IAuditExportService
         int j = texto.IndexOf(fin, i);
         return texto.Substring(i, j - i).Trim();
     }
+    public async Task<byte[]> BuildCsvFileAsync(
+        IEnumerable<string> logs,
+        DateTime desde,
+        DateTime hasta)
+    {
+        var allRows = BuildRowsFromLogs(logs.ToList());
+
+        var rowsInRange = allRows
+            .Where(r => r.Fecha >= desde && r.Fecha <= hasta)
+            .ToList();
+
+        using var ms = new MemoryStream();
+        await WriteCsv(ms, desde, hasta, rowsInRange);
+        return ms.ToArray();
+    }
 }
 
 
