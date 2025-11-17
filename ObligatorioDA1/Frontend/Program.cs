@@ -17,6 +17,7 @@ builder.Services.AddSingleton<UserProvider>();
 builder.Services.AddSingleton<AuditLogger>();
 builder.Services.AddSingleton<ItemRepository>();
 builder.Services.AddScoped<ItemService>();
+builder.Services.AddScoped<IAuditExportService, AuditExportService>();
 
 
 var app = builder.Build();

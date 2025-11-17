@@ -5,6 +5,10 @@
 @using Frontend.Components.Common
 @using Repositories
 @using Services
+@using Logging
+@inject AuditLogger AuditLogger
+@inject IAuditExportService AuditExportService
+@inject IJSRuntime JS
 @inject NavigationManager NavigationManager
 @inject UserService UserService
 @inject SessionRepository SessionRepository
@@ -103,6 +107,43 @@ else
         <InputFile OnChange="HandleFileSelected" accept=".csv" style="display:none" />
     </label>
 </div>
+<h3 class="mt-4">Exportar auditorías</h3>
+
+<div class="card mt-2">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Desde</label>
+                <InputDate @bind-Value="DesdeAudits" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Hasta</label>
+                <InputDate @bind-Value="HastaAudits" class="form-control" />
+            </div>
+
+            <div class="col-md-4 d-flex align-items-end gap-2">
+                <button class="btn btn-outline-primary"
+                        @onclick="ExportAuditsCsv"
+                        disabled="@(!RangoAuditsOk)">
+                    Exportar CSV
+                </button>
+
+                <button class="btn btn-outline-success"
+                        @onclick="ExportAuditsXlsx"
+                        disabled="@(!RangoAuditsOk)">
+                    Exportar XLSX
+                </button>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(ExportError))
+        {
+            <div class="text-danger mt-2">@ExportError</div>
+        }
+    </div>
+</div>
+
 
 @if (!string.IsNullOrEmpty(_selectedFileName))
 {
@@ -229,4 +270,65 @@ else
         => stock == 0 ? "badge bg-danger"
             : stock <= 5 ? "badge bg-warning text-dark"
             : "badge bg-success";
+    
+    DateTime? DesdeAudits { get; set; }
+    DateTime? HastaAudits { get; set; }
+    string? ExportError { get; set; }
+
+    bool RangoAuditsOk =>
+        DesdeAudits.HasValue &&
+        HastaAudits.HasValue &&
+        DesdeAudits.Value.Date <= HastaAudits.Value.Date;
+
+    async Task ExportAuditsCsv()
+    {
+        if (!RangoAuditsOk)
+        {
+            ExportError = "Rango inválido.";
+            return;
+        }
+
+        ExportError = null;
+
+        var logs = AuditLogger.GetLogs();
+
+        var bytes = await AuditExportService.BuildCsvFileAsync(
+            logs,
+            DesdeAudits!.Value,
+            HastaAudits!.Value);
+
+        var base64 = Convert.ToBase64String(bytes);
+
+        await JS.InvokeVoidAsync(
+            "downloadFileFromBytes",
+            $"auditorias_{DateTime.Now:yyyyMMdd_HHmm}.csv",
+            "text/csv; charset=utf-8",
+            base64);
+    }
+
+    async Task ExportAuditsXlsx()
+    {
+        if (!RangoAuditsOk)
+        {
+            ExportError = "Rango inválido.";
+            return;
+        }
+
+        ExportError = null;
+
+        var logs = AuditLogger.GetLogs();
+
+        var bytes = await AuditExportService.BuildXlsxFileAsync(
+            logs,
+            DesdeAudits!.Value,
+            HastaAudits!.Value);
+
+        var base64 = Convert.ToBase64String(bytes);
+
+        await JS.InvokeVoidAsync(
+            "downloadFileFromBytes",
+            $"auditorias_{DateTime.Now:yyyyMMdd_HHmm}.xlsx",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            base64);
+    }
 }
