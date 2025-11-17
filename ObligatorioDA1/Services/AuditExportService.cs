@@ -112,6 +112,21 @@ public class AuditExportService : IAuditExportService
         await WriteCsv(ms, desde, hasta, rowsInRange);
         return ms.ToArray();
     }
+    public async Task<byte[]> BuildXlsxFileAsync(
+        IEnumerable<string> logs,
+        DateTime desde,
+        DateTime hasta)
+    {
+        var allRows = BuildRowsFromLogs(logs.ToList());
+
+        var rowsInRange = allRows
+            .Where(r => r.Fecha >= desde && r.Fecha <= hasta)
+            .ToList();
+
+        using var ms = new MemoryStream();
+        await WriteXlsx(ms, desde, hasta, rowsInRange);
+        return ms.ToArray();
+    }
 }
 
 
