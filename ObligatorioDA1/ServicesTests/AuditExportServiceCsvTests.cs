@@ -225,4 +225,42 @@ public class AuditExportServiceCsvTests
         Assert.IsTrue(row.Contains("Alta de catalogo"), "La fila debería contener la acción.");
         Assert.IsTrue(row.Contains("Detalle de prueba"), "La fila debería contener el detalle.");
     }
+    
+  [TestMethod]
+    public async Task BuildXlsxFileAsync_ShouldGenerateXlsxWithHeaderAndRow()
+    {
+        var service = new AuditExportService();
+
+        string log =
+            "[2025-02-20T21:03:44.0000000Z] Usuario: Felipe | Roles: Revisor de Catálogo | Operacion: Alta de catalogo | Detalle de prueba";
+
+        var logs = new List<string> { log };
+
+        var desde = new DateTime(2025, 2, 20, 0, 0, 0, DateTimeKind.Utc);
+        var hasta = new DateTime(2025, 2, 20, 23, 59, 59, DateTimeKind.Utc);
+
+        byte[] bytes = await service.BuildXlsxFileAsync(logs, desde, hasta);
+
+        Assert.IsTrue(bytes.Length > 0, "El XLSX generado no debería estar vacío.");
+
+        using var ms = new MemoryStream(bytes);
+        using var workbook = new XLWorkbook(ms);
+        var ws = workbook.Worksheet(1);
+
+        Assert.AreEqual("Fecha",   ws.Cell(1, 1).GetString());
+        Assert.AreEqual("Usuario", ws.Cell(1, 2).GetString());
+        Assert.AreEqual("Accion",  ws.Cell(1, 3).GetString());
+        Assert.AreEqual("Detalle", ws.Cell(1, 4).GetString());
+
+        var fechaCell = ws.Cell(2, 1).GetDateTime();
+        Assert.AreEqual(2025, fechaCell.Year);
+        Assert.AreEqual(2,    fechaCell.Month);
+        Assert.AreEqual(20,   fechaCell.Day);
+        Assert.AreEqual(21,   fechaCell.Hour);
+        Assert.AreEqual(3,    fechaCell.Minute);
+
+        Assert.AreEqual("Felipe",            ws.Cell(2, 2).GetString());
+        Assert.AreEqual("Alta de catalogo",  ws.Cell(2, 3).GetString());
+        Assert.AreEqual("Detalle de prueba", ws.Cell(2, 4).GetString());
+    }
 }
