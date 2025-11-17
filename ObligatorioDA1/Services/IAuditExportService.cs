@@ -19,4 +19,17 @@ public interface IAuditExportService
         DateTime desde,
         DateTime hasta,
         List<AuditExportRowDTO> rows);
+    List<AuditExportRowDTO> BuildRowsFromLogs(List<string> logs);
+    
+    Task<byte[]> BuildCsvFileAsync(
+        IEnumerable<string> logs,
+        DateTime desde,
+        DateTime hasta);
+
+    Task<byte[]> BuildXlsxFileAsync(
+        IEnumerable<string> logs,
+        DateTime desde,
+        DateTime hasta);
+
+
 }
