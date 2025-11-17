@@ -196,4 +196,33 @@ public class AuditExportServiceCsvTests
         Assert.AreEqual("Alta de catalogo", dto.Accion);
         Assert.AreEqual("Detalle de prueba", dto.Detalle);
     }
+  [TestMethod]
+    public async Task BuildCsvFileAsync_ShouldGenerateCsvWithHeaderAndRow()
+    {
+        var service = new AuditExportService();
+        
+        string log =
+            "[2025-02-20T21:03:44.0000000Z] Usuario: Felipe | Roles: Revisor de Catálogo | Operacion: Alta de catalogo | Detalle de prueba";
+
+        var logs = new List<string> { log };
+
+        var desde = new DateTime(2025, 2, 20, 0, 0, 0, DateTimeKind.Utc);
+        var hasta = new DateTime(2025, 2, 20, 23, 59, 59, DateTimeKind.Utc);
+
+        byte[] bytes = await service.BuildCsvFileAsync(logs, desde, hasta);
+        string csv = Encoding.UTF8.GetString(bytes);
+        string[] lines = csv.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+
+        Assert.IsTrue(bytes.Length > 0, "El CSV generado no debería estar vacío.");
+        Assert.IsTrue(lines.Length >= 2, "El CSV debería tener al menos header + 1 fila.");
+
+        string header = lines[0].TrimEnd('\r');
+        Assert.AreEqual("Fecha;Usuario;Accion;Detalle", header);
+
+        string row = lines[1].TrimEnd('\r');
+        Assert.IsTrue(row.Contains("2025-02-20T21:03:44"), "La fila debería contener la fecha formateada.");
+        Assert.IsTrue(row.Contains("Felipe"), "La fila debería contener el usuario.");
+        Assert.IsTrue(row.Contains("Alta de catalogo"), "La fila debería contener la acción.");
+        Assert.IsTrue(row.Contains("Detalle de prueba"), "La fila debería contener el detalle.");
+    }
 }
