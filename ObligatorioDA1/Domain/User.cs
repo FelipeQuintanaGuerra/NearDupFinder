@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Utils;
@@ -9,6 +10,7 @@ public class User
 {
     public string Name { get; set; }
     public string Surname { get; set; }
+    [Key]
     public string Mail { get; set; }
     public DateTime  BirthDate { get; set;}
     public string Password { get; set;}
