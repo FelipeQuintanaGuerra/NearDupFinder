@@ -21,6 +21,8 @@ public class User
     public bool IsOperator { get; set; }
     public List<Notification> Notifications = new();
   
+    public User() { } //Constructor para que ejecute EF, sino sobreescribe el Salt.
+
     public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
     {
         ValidateName(name);
