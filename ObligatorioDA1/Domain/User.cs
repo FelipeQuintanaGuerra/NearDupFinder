@@ -16,9 +16,9 @@ public class User
     public string Password { get; set;}
     public string Salt { get;  set; }
     public UserRoles Role { get; set;} = UserRoles.Admin;
-    public bool IsAdmin { get; }
-    public bool IsReviewer { get; }
-    public bool IsOperator { get; }
+    public bool IsAdmin { get; set; }
+    public bool IsReviewer { get; set; }
+    public bool IsOperator { get; set; }
     public List<Notification> Notifications = new();
   
     public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
