@@ -1,4 +1,5 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repositories.Tests
 {
@@ -7,23 +8,27 @@ namespace Repositories.Tests
     {
         private NotificationRepository _repo;
         private User _user;
+        private SqlContext _context;
 
         [TestInitialize]
         public void Setup()
         {
+            var options = new DbContextOptionsBuilder<SqlContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString()) 
+                .Options;
+
+            _context = new SqlContext(options);
+
             _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
-            _repo = new NotificationRepository();
-            _repo.Clear(); // Limpia el estado estático antes de cada test
+            _repo = new NotificationRepository(_context);
+            _repo.Clear();
         }
 
         [TestMethod]
         public void GetAll_ShouldReturnEmptyList_WhenNoNotificationsAdded()
         {
-            // Act
             var result = _repo.GetAll();
-
-            // Assert
-            Assert.AreEqual(0, result.Count);
+           Assert.AreEqual(0, result.Count);
         }
 
         [TestMethod]
@@ -65,8 +70,8 @@ namespace Repositories.Tests
         [TestMethod]
         public void Repository_ShouldShareStaticListBetweenInstances()
         {
-            var repo1 = new NotificationRepository();
-            var repo2 = new NotificationRepository();
+            var repo1 = new NotificationRepository(_context);
+            var repo2 = new NotificationRepository(_context);
 
             repo1.Clear();
             repo1.Add(new Notification (_user, "Shared"));

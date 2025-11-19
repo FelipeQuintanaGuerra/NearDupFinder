@@ -17,7 +17,7 @@ public class ItemRepositoryTests
     public void OnInitialize()
     {
         var options = new DbContextOptionsBuilder<SqlContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())  // ← FIX
+            .UseInMemoryDatabase(Guid.NewGuid().ToString()) 
             .Options;
 
         _context = new SqlContext(options);

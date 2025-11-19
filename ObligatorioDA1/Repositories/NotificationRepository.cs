@@ -3,19 +3,28 @@ using Domain;
 
 public class NotificationRepository
 {
-    private static List<Notification> _notifications = new();
-    
+    private SqlContext _context;
+
+    public NotificationRepository(SqlContext context)
+    {
+        _context = context;
+    }
     public void Clear()
     {
-        _notifications.Clear();
+        _context.Notifications.RemoveRange(_context.Notifications);
+        Save();
     }
     public void Add(Notification notification)
     {
-        _notifications.Add(notification);
+        _context.Notifications.Add(notification);
+        Save();
     }
-
     public List<Notification> GetAll()
     {
-        return _notifications;
+        return _context.Notifications.ToList();
+    }
+    public void Save()
+    {
+        _context.SaveChanges();
     }
 }
