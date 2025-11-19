@@ -1,4 +1,5 @@
-﻿﻿using System.Security.Cryptography;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Utils;
@@ -7,22 +8,20 @@ namespace Domain;
 
 public class User
 {
-    public int Id { get; private set; }
     public string Name { get; set; }
     public string Surname { get; set; }
+    [Key]
     public string Mail { get; set; }
     public DateTime  BirthDate { get; set;}
     public string Password { get; set;}
-    public string Salt { get;}
+    public string Salt { get;  set; }
     public UserRoles Role { get; set;} = UserRoles.Admin;
-    public bool IsAdmin { get; }
-    public bool IsReviewer { get; }
-    public bool IsOperator { get; }
+    public bool IsAdmin { get; set; }
+    public bool IsReviewer { get; set; }
+    public bool IsOperator { get; set; }
     public List<Notification> Notifications = new();
-
-    public User()
-    {
-    }
+  
+    public User() { } //Constructor para que ejecute EF, sino sobreescribe el Salt.
 
     public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
     {
@@ -48,6 +47,15 @@ public class User
     public void AddNotification(Notification notification)
     {
         Notifications.Add(notification);
+    }
+
+    public List<Notification> GetUserNotifications()
+    {
+        {
+            return Notifications
+                .Where(n => !n.IsRead)
+                .ToList();
+        }
     }
 
     public static void ValidatePassword(string password)

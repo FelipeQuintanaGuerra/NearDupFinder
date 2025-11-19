@@ -228,7 +228,7 @@ public class CatalogService
         return created.Members.Select(ItemDTO.FromEntity).ToList();
     }
     
-    public void ConfigureCanonicalForCluster(string catalogTitle, string? selectedItemIdOrNull, decimal price, int minStockThreshold)
+    public void ConfigureCanonicalForCluster(string catalogTitle, string? selectedItemIdOrNull, decimal price, int minStockThreshold, User creator)
     {
         var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
         if (catalog == null)
@@ -246,7 +246,7 @@ public class CatalogService
 
             var selectedItem = cluster.Members.First(i => i.Id == selectedItemIdOrNull);
             string? imageBase64 = selectedItem.ImageBase64;
-            cluster.ConfigureCanonical(imageBase64, price, minStockThreshold);
+            cluster.ConfigureCanonical(imageBase64, price, minStockThreshold, creator);
         }
         else
         {
@@ -254,8 +254,10 @@ public class CatalogService
             if (cluster == null)
                 throw new InvalidOperationException("No hay clústeres para configurar.");
 
-            cluster.ConfigureCanonical(null, price, minStockThreshold);
+            cluster.ConfigureCanonical(null, price, minStockThreshold, creator);
         }
+        
+        
 
         _auditLogger.Log("Configuración de canónico",
             "Catálogo: " + catalog.Title +
@@ -289,4 +291,41 @@ public class CatalogService
         
         return itemList.Concat(unclusteredItems).ToList();
     }
+    public List<ItemDTO> GetCanonicalItems(string catalogTitle)
+    {
+        List<Cluster> clusters = GetCatalogClusters(catalogTitle);
+        List<ItemDTO> itemList = new List<ItemDTO>();
+        foreach (var cluster in clusters)
+        {
+            int totalStock = cluster.Members.Sum(i => i.Stock);
+            ItemDTO canonicalDTO = ItemDTO.FromEntity(cluster.CanonicalItem);
+            canonicalDTO.Stock = totalStock;
+            itemList.Add(canonicalDTO);
+        }
+
+        return itemList;
+    }
+    public Cluster? GetClusterByCanonicalItemId(string catalogTitle, string canonicalItemId)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
+
+        if (catalog == null)
+            throw new ArgumentException($"No existe un catálogo con el título '{catalogTitle}'.");
+
+        return catalog._clusters
+            .FirstOrDefault(c => c.CanonicalItem.Id == canonicalItemId);
+    }
+    
+    public void TakeStockCluster(ItemDTO canonicalDto, int amount)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(canonicalDto.Catalog.Title);
+        if (catalog == null)
+            throw new ArgumentException("El item no tiene un catalogo asociado");
+
+        Cluster cluster  = GetClusterByCanonicalItemId(catalog.Title, canonicalDto.Id);
+        cluster.TakeStock(amount);
+    }
+    
+    
+    
 }

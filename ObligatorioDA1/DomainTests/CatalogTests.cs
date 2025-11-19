@@ -5,6 +5,13 @@ namespace DomainTests
     [TestClass]
     public class CatalogTests
     {
+        private User _user;
+        [TestInitialize]
+        public void OnInitialize()
+        {
+            _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
+        }
+
         [TestMethod]
         public void CatalogStoresAndReturnsTitle()
         {
@@ -41,7 +48,7 @@ namespace DomainTests
         public void AddItem_ShouldStoreItemInCatalog()
         {
             var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-            var item = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog);
+            var item = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog, _user);
 
             catalog.AddItem(item);
 
@@ -53,7 +60,7 @@ namespace DomainTests
         public void RemoveItem_ShouldDeleteItemFromCatalog()
         {
             var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-            var item = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5,null, catalog);
+            var item = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5,null, catalog, _user);
 
             catalog.AddItem(item);
             catalog.RemoveItem(item);
@@ -66,7 +73,7 @@ namespace DomainTests
         {
             var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
             var otroCatalogo = new Catalog("Electro Hogar", "Otro catálogo distinto");
-            var foreignItem = new Item("1", "Plancha", "Philips", "3000", "Plancha a vapor", "Electro",100,5, null,otroCatalogo);
+            var foreignItem = new Item("1", "Plancha", "Philips", "3000", "Plancha a vapor", "Electro",100,5, null,otroCatalogo, _user);
 
             Assert.ThrowsException<ArgumentException>(() => catalog.RemoveItem(foreignItem));
         }
@@ -82,7 +89,7 @@ namespace DomainTests
         public void Update_ShouldChangeTitleAndDescriptionCorrectly()
         {
             var catalog = new Catalog("OldTitle", "OldDescription");
-            var item = new Item("1", "Laptop", "Dell", "XPS13", "Ultrabook", "Computadoras",100,5, null,catalog);
+            var item = new Item("1", "Laptop", "Dell", "XPS13", "Ultrabook", "Computadoras",100,5, null,catalog, _user);
             catalog.AddItem(item);
 
             catalog.Update("NewTitle", "NewDescription");
@@ -115,8 +122,8 @@ namespace DomainTests
         public void AddDuplicateStoresDuplicateInCatalog()
         {
             var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-            var item1 = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog);
-            var item2 = new Item("2", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog);
+            var item1 = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog, _user);
+            var item2 = new Item("2", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog, _user);
             var duplicate = new Duplicate(item1, item2);
 
             catalog.AddDuplicate(duplicate);
@@ -128,8 +135,8 @@ namespace DomainTests
         public void AddDuplicateAlreadyInCatalogThrowsArgumentException()
         {
             var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-            var item1 = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog);
-            var item2 = new Item("2", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog);
+            var item1 = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog, _user);
+            var item2 = new Item("2", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog, _user);
             var duplicate = new Duplicate(item1, item2);
 
             catalog.AddDuplicate(duplicate);
@@ -147,8 +154,8 @@ namespace DomainTests
         public void RemoveDuplicateDeletesDuplicateFromCatalog()
         {
             var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-            var item1 = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog);
-            var item2 = new Item("2", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog);
+            var item1 = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog, _user);
+            var item2 = new Item("2", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog, _user);
             var duplicate = new Duplicate(item1, item2);
 
             catalog.AddDuplicate(duplicate);
@@ -161,8 +168,8 @@ namespace DomainTests
         public void RemoveDuplicateNotInCatalogThrowsArgumentException()
         {
             var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
-            var item1 = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog);
-            var item2 = new Item("2", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog);
+            var item1 = new Item("1", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog, _user);
+            var item2 = new Item("2", "Televisor", "Samsung", "QLED", "Smart TV", "Electro",100,5, null,catalog, _user);
             var duplicate = new Duplicate(item1, item2);
 
             Assert.ThrowsException<ArgumentException>(() => catalog.RemoveDuplicate(duplicate));
@@ -179,8 +186,8 @@ namespace DomainTests
         public void AddCluster_DeberiaAgregarClusterCorrectamente()
         {
             var catalogo = new Catalog("Catálogo A", "Descripción");
-            var item1 = new Item("1", "Item 1", "Marca", "Modelo", "Desc", "Cat",100,5, null,catalogo);
-            var item2 = new Item("2", "Item 2", "Marca", "Modelo", "Desc", "Cat",100,5, null,catalogo);
+            var item1 = new Item("1", "Item 1", "Marca", "Modelo", "Desc", "Cat",100,5, null,catalogo, _user);
+            var item2 = new Item("2", "Item 2", "Marca", "Modelo", "Desc", "Cat",100,5, null,catalogo, _user);
             var cluster = new Cluster(new List<Item> { item1, item2 });
             catalogo.AddCluster(cluster);
 

@@ -1,7 +1,10 @@
 @using Domain
 @using DTOs
+@using Repositories
 @using Services
 @inject CatalogService CatalogService
+@inject SessionRepository SessionRepository
+
 
 <div class="card shadow-sm border border-secondary-subtle d-flex flex-column flex-grow-1"
      style="height: 373px; overflow-y: auto">
@@ -30,7 +33,13 @@
 
     private List<Duplicate> duplicates = new();
     private List<Duplicate> visibleDuplicates = new();
+    private GetUserDTO? _sessionUser;
 
+
+    protected override void OnInitialized()
+    {
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
+    }
     protected override void OnParametersSet()
     {
         duplicates = CatalogService.GetCatalogDuplicates(Catalog.Title);

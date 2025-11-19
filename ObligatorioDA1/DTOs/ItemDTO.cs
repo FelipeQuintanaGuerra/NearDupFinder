@@ -14,6 +14,7 @@ public class ItemDTO
     public int Stock { get; set; }
     public string? ImageBase64 { get; set; }
     public Catalog Catalog { get; set; }
+    public User Creator { get; set; }
     
     public static ItemDTO FromEntity(Item item)
     {
@@ -28,7 +29,8 @@ public class ItemDTO
             Price = item.Price,
             Stock = item.Stock,
             ImageBase64 = item.ImageBase64,
-            Catalog = item.Catalog
+            Catalog = item.Catalog,
+            Creator = item.Creator
         };
     }
 }

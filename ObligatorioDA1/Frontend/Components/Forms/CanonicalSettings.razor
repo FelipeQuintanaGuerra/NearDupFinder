@@ -1,8 +1,11 @@
 @using DTOs
 @using Frontend.Components.Common
+@using Repositories
 @using Services
 
 @inject CatalogService CatalogService
+@inject SessionRepository SessionRepository
+@inject UserRepository UserRepository
 
 <Modal IsVisible="@IsVisible"
        Title="Configuración de producto canónico"
@@ -47,8 +50,8 @@
     <ErrorMessage Message="@_errorMessage" />
 
     <div class="d-flex justify-content-end gap-2">
-        <button class="btn btn-secondary" @onclick="Cancel">Cancelar</button>
-        <button class="btn btn-primary" @onclick="Save">Guardar</button>
+        <button class="btn btn-danger" @onclick="Cancel">Cancelar</button>
+        <button class="btn btn-dark" @onclick="Save">Guardar</button>
     </div>
 </Modal>
 
@@ -63,7 +66,13 @@
     private decimal _price;
     private int _minStockThreshold;
     private string? _errorMessage;
+    private GetUserDTO? _sessionUser;
 
+
+    protected override void OnInitialized()
+    {
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
+    }
     private async Task Save()
     {
         try
@@ -72,9 +81,9 @@
                 CatalogTitle,
                 _selectedItemId,
                 _price,
-                _minStockThreshold);
+                _minStockThreshold, 
+                UserRepository.GetUserByMail(_sessionUser.Mail));
 
-            _errorMessage = null;
 
             if (OnSaved.HasDelegate)
                 await OnSaved.InvokeAsync();
@@ -90,7 +99,6 @@
 
     private async Task Cancel()
     {
-        _errorMessage = null;
 
         if (OnClose.HasDelegate)
             await OnClose.InvokeAsync();

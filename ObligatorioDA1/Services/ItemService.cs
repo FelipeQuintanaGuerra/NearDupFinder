@@ -178,8 +178,8 @@ public class ItemService
             dto.Price,
             dto.Stock,
             dto.ImageBase64,
-            catalog
-        );
+            catalog, 
+            dto.Creator);
 
         catalog.AddItem(newItem);
         
@@ -245,7 +245,7 @@ public class ItemService
         _itemRepository.RemoveById(id);
     }
     
-    public void ImportCsvFromContent(string csvContent)
+    public void ImportCsvFromContent(string csvContent, User creator)
     {
         using var reader = new StringReader(csvContent);
         using var csv = new CsvReader(reader, new CsvConfiguration(CultureInfo.InvariantCulture)
@@ -281,9 +281,10 @@ public class ItemService
                 _catalogRepository.Add(catalog);
             }
 
+            var uniqueId = GenerateUniqueId(dtoMap.id, catalog);
             var dto = new ItemDTO
             {
-                Id = dtoMap.id,
+                Id = uniqueId,
                 Title = dtoMap.titulo,
                 Brand = dtoMap.marca,
                 Model = dtoMap.modelo,
@@ -292,16 +293,49 @@ public class ItemService
                 Price = dtoMap.precio,
                 Stock = dtoMap.stock,
                 ImageBase64 = dtoMap.imagen,
-                Catalog = catalog
+                Catalog = catalog,
+                Creator = creator
             };
 
             CreateItem(dto);
         }
     }
+    
+    private string GenerateUniqueId(string id, Catalog catalog)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            int aux = 0;
+            while (catalog.Items.Any(i => i.Id == aux.ToString()))
+                aux++;
 
+            return aux.ToString();
+        }
+        string newId = id;
+        int counter = 0;
+        while (catalog.Items.Any(i => i.Id == newId))
+        {
+            newId = $"{id}_{counter}";
+            counter++;
+        }
+
+        return newId;
+    }
+    
     private void ItemExists(string id)
     {
         if(_itemRepository.Exists(id))
             throw new ArgumentException("Ya existe un item con ese ID");
+    }
+
+    public void TakeStockItem(ItemDTO itemDto, int amount)
+    {
+        var catalog = _catalogRepository.GetCatalogByTitle(itemDto.Catalog.Title);
+        if (catalog == null)
+            throw new ArgumentException("El item no tiene un catalogo asociado");
+
+        Item item = catalog.Items.FirstOrDefault(i => i.Id == itemDto.Id);
+        item.TakeStock(amount, false);
+        itemDto.Stock -= amount;
     }
 }

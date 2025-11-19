@@ -257,4 +257,42 @@ public class UserTests
 
         Assert.AreEqual(1, user.Notifications.Count);
     }
+    [TestMethod]
+    public void GetUserNotifications_ShouldReturnOnlyUnreadNotificationsOfUser()
+    {
+        var user1 = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+        var user2 = new User("Juan", "Perez", "juan@mail.com", new DateTime(1990, 5, 1), "Password1.", 0);
+
+        var n1 = new Notification(user1, "Msg1");
+        var n2 = new Notification(user1, "Msg2");
+        var n3 = new Notification(user1, "Msg3");
+        var n4 = new Notification(user2, "Otro usuario");
+
+        n2.MarkAsRead();
+
+        user1.AddNotification(n1);
+        user1.AddNotification(n2);
+        user1.AddNotification(n3);
+        user2.AddNotification(n4);
+
+        var result1 = user1.GetUserNotifications();
+        var result2 = user2.GetUserNotifications();
+
+        Assert.AreEqual(2, result1.Count);
+        CollectionAssert.Contains(result1, n1);
+        CollectionAssert.Contains(result1, n3);
+        CollectionAssert.DoesNotContain(result1, n2);
+        CollectionAssert.DoesNotContain(result1, n4);
+        Assert.AreEqual(1, result2.Count);
+        CollectionAssert.Contains(result2, n4);
+    }
+    
+    [TestMethod]
+    public void GetUserNotifications_IfNoNotifications_ShouldReturnEmptyList()
+    {
+
+        var user = new User("Felipe", "Quintana", "mail@mail.com", new DateTime(2000, 1, 1), "Password1.", 0);
+        var result = user.GetUserNotifications();
+        Assert.AreEqual(0, result.Count);
+    }
 }

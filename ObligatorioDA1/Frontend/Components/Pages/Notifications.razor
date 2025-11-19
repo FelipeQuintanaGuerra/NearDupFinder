@@ -1,0 +1,53 @@
+@page "/notifications"
+@using DTOs
+@using Repositories
+@using Services
+@using Frontend.Components.Cards
+@inject NavigationManager NavigationManager
+@inject UserService UserService
+@inject SessionRepository SessionRepository
+
+<div class="container ">
+    <h2 class="text-left my-3 fw-bold">
+        Notificaciones
+    </h2>
+    <div class="mx-3 mb-2">
+        <div class="row">
+            <div class="w-100">
+                <UserNotificationList/>
+            </div>
+        </div>
+    </div>
+</div>
+@code {
+    
+    private GetUserDTO _user = new();
+
+
+    protected override void OnInitialized()
+    {
+        if (!UserService.UserLoggedIn())
+        {
+            NavigationManager.NavigateTo("/login");
+        }
+        else
+        {
+            var sessionUser = SessionRepository.GetCurrentSessionUser();
+
+            if (sessionUser == null || string.IsNullOrEmpty(sessionUser.Mail))
+            {
+                NavigationManager.NavigateTo("/login");
+            }
+            else
+            {
+                _user = UserService.GetUserByMail(sessionUser.Mail);
+            }
+
+            if (!(_user.IsReviewer || _user.IsAdmin))
+            {
+                NavigationManager.NavigateTo("/catalog");
+            }
+        }
+    }
+
+}

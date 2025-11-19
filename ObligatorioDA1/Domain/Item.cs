@@ -14,12 +14,13 @@ public class Item
     public int Stock { get; set; }
     public Catalog Catalog { get; set; }
     public string? ImageBase64 { get; set; }
+    public User Creator { get; set; }
 
     private Item()
     {
     }
 
-    public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog)
+    public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog, User creator)
     {
             
         ValidateTitle(title);
@@ -33,14 +34,23 @@ public class Item
 
         if(string.IsNullOrEmpty(id))
         {
+            while (catalog.Items.Any(item => item.Id == _counter.ToString()))
+                _counter++;
+            
             Id = _counter.ToString();
             _counter++;
         }
         else
         {
+            while (catalog.Items.Any(item => item.Id == id)) 
+            {
+                id = _counter.ToString();
+                _counter++; 
+            }
             Id = id;
         }
         string? base64 = FromBase64OrPath(imagePath);
+        
 
 
         Title = title;
@@ -52,6 +62,7 @@ public class Item
         Stock = stock;
         Catalog = catalog;
         ImageBase64 = base64;
+        Creator = creator;
     }
 
     private static string? FromBase64OrPath(string? value)
@@ -162,5 +173,21 @@ public class Item
         Stock = updated.Stock;
         ImageBase64 = updated.ImageBase64;
         Catalog = updated.Catalog;
+    }
+
+    public void TakeStock(int amount, bool clustered)
+    {
+        bool notified = false;
+        if (Stock <= 5)
+            notified = true;
+        if (amount > Stock)
+            throw new ArgumentException("No se puede reservar mas que el stock del item");
+        Stock -= amount;
+        if ((Stock <= 5) && !notified && !clustered)
+        {
+            Notification notification =
+                new Notification(Creator, "El stock del item" + Title + ", id: (" + Id + ") es menor que 5");
+            Creator.AddNotification(notification);
+        }
     }
 }
