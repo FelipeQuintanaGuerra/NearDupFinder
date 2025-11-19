@@ -23,12 +23,9 @@ public class CatalogRepository
         }
         else
         {
-            if (!_context.Catalogs.Contains(catalog))
-            {
+            if (!_context.Catalogs.Any(c => c.Title == catalog.Title)) {
                 return true;
-            }
-            else
-            {
+            } else {
                 throw new ArgumentException(nameof(catalog),"El catalogo ya existe");
             }
         }
@@ -65,6 +62,17 @@ public class CatalogRepository
     public void Clear()
     {
         _context.Catalogs.RemoveRange(_context.Catalogs);
+        _context.SaveChanges();
+    }
+    
+    public void Update(Catalog catalog, string newTitle, string newDescription)
+    {
+        catalog.Update(newTitle, newDescription);
+        _context.SaveChanges();
+    }
+    
+    public void Save()
+    {
         _context.SaveChanges();
     }
 }

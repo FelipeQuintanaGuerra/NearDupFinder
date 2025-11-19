@@ -109,6 +109,7 @@ public class CatalogService
         if (catalog != null)
         {
             catalog.Update(catalogDTO.Title, catalogDTO.Description);
+            _catalogRepository.Save();
             _auditLogger.Log("Actualizacion de catalogo","Titulo Anterior: " + title + " | Nuevo Titulo: " + catalogDTO.Title + " | Descripcion Anterior: " + catalog.Description + " | Nueva Descripcion: " + catalogDTO.Description);
         }
         else

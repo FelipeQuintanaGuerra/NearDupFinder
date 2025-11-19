@@ -1,27 +1,29 @@
-    namespace Repositories;
     using Domain;
+    namespace Repositories;
 
 
     public class ItemRepository
     {
-        private static List<Item> _items = new();
-        public void Clear()
+        private SqlContext _context;
+
+        public ItemRepository(SqlContext context)
         {
-            _items.Clear();
+            _context = context;
         }
         public void Add(Item item)
         {
-            _items.Add(item);
+            _context.Items.Add(item);
+            Save();
         }
 
         public List<Item> GetAll()
         {
-            return _items;
+            return _context.Items.ToList();
         }
 
         public Item? GetById(string id)
         {
-           return _items.Find(x => x.Id == id);
+            return _context.Items.FirstOrDefault(i => i.Id.Equals(id));
         }
         public void RemoveById(string id)
         {
@@ -29,16 +31,16 @@
             if (item == null)
                 throw new ArgumentException("El item no existe");
             
-            _items.Remove(item);
-        }
+            _context.Items.Remove(item);
+            Save();        }
 
         public bool Exists(string id)
         {
-            return _items.Any(x => x.Id == id);
+            return _context.Items.Any(x => x.Id == id);
         }
         public List<Item> GetItemsByCatalogTitle(string catalogTitle)
         {
-            return _items.Where(x => x.Catalog.Title == catalogTitle).ToList();
+            return _context.Items.Where(x => x.Catalog.Title == catalogTitle).ToList();
         }
 
         public void Update(Item updatedItem)
@@ -51,5 +53,14 @@
             
             existingItem.UpdateWith(updatedItem);
 
+        }
+        public void Save()
+        {
+            _context.SaveChanges();
+        }
+        public void Clear()
+        {
+            _context.Catalogs.RemoveRange(_context.Catalogs);
+            _context.SaveChanges();
         }
     }

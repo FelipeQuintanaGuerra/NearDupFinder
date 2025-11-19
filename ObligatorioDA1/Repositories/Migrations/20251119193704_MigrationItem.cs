@@ -1,11 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 namespace Repositories.Migrations
 {
     /// <inheritdoc />
-    public partial class PrimerMigracion : Migration
+    public partial class MigrationItem : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -25,15 +26,36 @@ namespace Repositories.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Users",
+                columns: table => new
+                {
+                    Mail = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Surname = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    BirthDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Salt = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Role = table.Column<int>(type: "int", nullable: false),
+                    IsAdmin = table.Column<bool>(type: "bit", nullable: false),
+                    IsReviewer = table.Column<bool>(type: "bit", nullable: false),
+                    IsOperator = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Users", x => x.Mail);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Cluster",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    CanonicalItemId = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    CanonicalItemId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     CanonicalImageBase64 = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CanonicalPrice = table.Column<decimal>(type: "decimal(18,2)", nullable: true),
                     MinStockThreshold = table.Column<int>(type: "int", nullable: true),
+                    CreatorMail = table.Column<string>(type: "nvarchar(450)", nullable: true),
                     CatalogId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
@@ -44,10 +66,15 @@ namespace Repositories.Migrations
                         column: x => x.CatalogId,
                         principalTable: "Catalogs",
                         principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Cluster_Users_CreatorMail",
+                        column: x => x.CreatorMail,
+                        principalTable: "Users",
+                        principalColumn: "Mail");
                 });
 
             migrationBuilder.CreateTable(
-                name: "Item",
+                name: "Items",
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
@@ -60,22 +87,29 @@ namespace Repositories.Migrations
                     Stock = table.Column<int>(type: "int", nullable: false),
                     CatalogId = table.Column<int>(type: "int", nullable: false),
                     ImageBase64 = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatorMail = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     ClusterId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Item", x => x.Id);
+                    table.PrimaryKey("PK_Items", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Item_Catalogs_CatalogId",
+                        name: "FK_Items_Catalogs_CatalogId",
                         column: x => x.CatalogId,
                         principalTable: "Catalogs",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Item_Cluster_ClusterId",
+                        name: "FK_Items_Cluster_ClusterId",
                         column: x => x.ClusterId,
                         principalTable: "Cluster",
                         principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Items_Users_CreatorMail",
+                        column: x => x.CreatorMail,
+                        principalTable: "Users",
+                        principalColumn: "Mail",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
@@ -89,21 +123,32 @@ namespace Repositories.Migrations
                 column: "CatalogId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Item_CatalogId",
-                table: "Item",
+                name: "IX_Cluster_CreatorMail",
+                table: "Cluster",
+                column: "CreatorMail");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Items_CatalogId",
+                table: "Items",
                 column: "CatalogId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Item_ClusterId",
-                table: "Item",
+                name: "IX_Items_ClusterId",
+                table: "Items",
                 column: "ClusterId");
 
+            migrationBuilder.CreateIndex(
+                name: "IX_Items_CreatorMail",
+                table: "Items",
+                column: "CreatorMail");
+
             migrationBuilder.AddForeignKey(
-                name: "FK_Cluster_Item_CanonicalItemId",
+                name: "FK_Cluster_Items_CanonicalItemId",
                 table: "Cluster",
                 column: "CanonicalItemId",
-                principalTable: "Item",
-                principalColumn: "Id");
+                principalTable: "Items",
+                principalColumn: "Id",
+                onDelete: ReferentialAction.Cascade);
         }
 
         /// <inheritdoc />
@@ -114,21 +159,24 @@ namespace Repositories.Migrations
                 table: "Cluster");
 
             migrationBuilder.DropForeignKey(
-                name: "FK_Item_Catalogs_CatalogId",
-                table: "Item");
+                name: "FK_Items_Catalogs_CatalogId",
+                table: "Items");
 
             migrationBuilder.DropForeignKey(
-                name: "FK_Cluster_Item_CanonicalItemId",
+                name: "FK_Cluster_Items_CanonicalItemId",
                 table: "Cluster");
 
             migrationBuilder.DropTable(
                 name: "Catalogs");
 
             migrationBuilder.DropTable(
-                name: "Item");
+                name: "Items");
 
             migrationBuilder.DropTable(
                 name: "Cluster");
+
+            migrationBuilder.DropTable(
+                name: "Users");
         }
     }
 }
