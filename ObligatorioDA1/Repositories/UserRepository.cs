@@ -6,11 +6,12 @@ namespace Repositories;
 
 public class UserRepository
 {
-    private static Dictionary<string, User> _users = new();
+    private SqlContext _context;
 
-    public UserRepository()
+    public UserRepository(SqlContext context)
     {
-        if (!_users.ContainsKey("admin@mail.com"))
+        _context = context;
+        /*if (_context.Users.FirstOrDefault(u => u.Mail.Equals("admin@mail.com")) == null)
         {
             var defaultUser = new User(
                 "Admin",
@@ -21,13 +22,14 @@ public class UserRepository
                 UserRoles.Admin | UserRoles.Revisor | UserRoles.Operario
             );
 
-            _users.Add(defaultUser.Mail, defaultUser);
-        }
+            _context.Users.Add(defaultUser);
+            _context.SaveChanges();
+        }*/
     }
 
     public List<User> GetAll()
     {
-        return _users.Values.ToList();
+        return _context.Users.ToList();
     }
 
     public void Add(User user)
@@ -35,32 +37,31 @@ public class UserRepository
         ValidateMail(user.Mail);
         if(GetUserByMail(user.Mail) != null)
             throw new ArgumentException($"Ya existe un usuario con ese mail.");
-        _users.Add(user.Mail, user);
+        _context.Users.Add(user);
+        _context.SaveChanges();
+        //_users.Add(user.Mail, user);
     }
     
     public User? GetUserByMail(string mail)
     {
-        _users.TryGetValue(mail, out var user);
-        return user;
-    }
-    public void Clear()
-    {
-        _users.Clear();
+        return _context.Users.FirstOrDefault(u => u.Mail.Equals(mail));
     }
     
     public void DeleteUserByMail(string mail)
     {
-        if (!_users.TryGetValue(mail, out var userToDelete))
+        User? userToDelete = GetUserByMail(mail);
+        if (userToDelete == null)
             throw new KeyNotFoundException($"No se encontró un usuario con ese mail.");
 
         if (userToDelete.IsAdmin)
         {
-            bool hasOtherAdmins = _users.Values.Any(u => u.IsAdmin && u.Mail != mail);
+            bool hasOtherAdmins = _context.Users.Any(u => u.IsAdmin && u.Mail != mail);
 
             if (!hasOtherAdmins)
                 throw new InvalidOperationException("No se puede eliminar el último admin del sistema.");
         }
-        _users.Remove(mail);
+        _context.Users.Remove(userToDelete);
+        _context.SaveChanges();
     }
     private static void ValidateMail(string mail)
     {

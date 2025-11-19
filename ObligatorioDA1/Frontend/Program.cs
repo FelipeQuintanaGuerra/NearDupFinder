@@ -13,7 +13,7 @@ builder.Services.AddDbContext<SqlContext>(options => options.UseSqlServer(builde
     ,providerOptions => providerOptions.EnableRetryOnFailure()));
 builder.Services.AddSingleton<CatalogRepository>();
 builder.Services.AddScoped<CatalogService>();
-builder.Services.AddSingleton<UserRepository>();
+builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddSingleton<SessionRepository>();
 builder.Services.AddSingleton<UserProvider>();
