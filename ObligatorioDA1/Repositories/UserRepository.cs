@@ -11,7 +11,8 @@ public class UserRepository
     public UserRepository(SqlContext context)
     {
         _context = context;
-        /*if (_context.Users.FirstOrDefault(u => u.Mail.Equals("admin@mail.com")) == null)
+
+        if (_context.Users.FirstOrDefault(u => u.Mail.Equals("admin@mail.com")) == null)
         {
             var defaultUser = new User(
                 "Admin",
@@ -23,8 +24,8 @@ public class UserRepository
             );
 
             _context.Users.Add(defaultUser);
-            _context.SaveChanges();
-        }*/
+            Save();
+        }
     }
 
     public List<User> GetAll()
@@ -32,14 +33,17 @@ public class UserRepository
         return _context.Users.ToList();
     }
 
+    public void Save()
+    {
+        _context.SaveChanges();
+    }
     public void Add(User user)
     {
         ValidateMail(user.Mail);
         if(GetUserByMail(user.Mail) != null)
             throw new ArgumentException($"Ya existe un usuario con ese mail.");
         _context.Users.Add(user);
-        _context.SaveChanges();
-        //_users.Add(user.Mail, user);
+        Save();
     }
     
     public User? GetUserByMail(string mail)
@@ -61,7 +65,7 @@ public class UserRepository
                 throw new InvalidOperationException("No se puede eliminar el último admin del sistema.");
         }
         _context.Users.Remove(userToDelete);
-        _context.SaveChanges();
+        Save();
     }
     private static void ValidateMail(string mail)
     {

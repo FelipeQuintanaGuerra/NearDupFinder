@@ -14,7 +14,7 @@ public class User
     public string Mail { get; set; }
     public DateTime  BirthDate { get; set;}
     public string Password { get; set;}
-    public string Salt { get;}
+    public string Salt { get;  set; }
     public UserRoles Role { get; set;} = UserRoles.Admin;
     public bool IsAdmin { get; }
     public bool IsReviewer { get; }
