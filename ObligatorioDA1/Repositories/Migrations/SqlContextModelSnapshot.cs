@@ -17,7 +17,7 @@ namespace Repositories.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.0")
+                .HasAnnotation("ProductVersion", "8.0.22")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -63,6 +63,9 @@ namespace Repositories.Migrations
                     b.Property<int?>("CatalogId")
                         .HasColumnType("int");
 
+                    b.Property<string>("CreatorMail")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<int?>("MinStockThreshold")
                         .HasColumnType("int");
 
@@ -71,6 +74,8 @@ namespace Repositories.Migrations
                     b.HasIndex("CanonicalItemId");
 
                     b.HasIndex("CatalogId");
+
+                    b.HasIndex("CreatorMail");
 
                     b.ToTable("Cluster");
                 });
@@ -93,6 +98,9 @@ namespace Repositories.Migrations
 
                     b.Property<int?>("ClusterId")
                         .HasColumnType("int");
+
+                    b.Property<string>("CreatorMail")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -121,7 +129,50 @@ namespace Repositories.Migrations
 
                     b.HasIndex("ClusterId");
 
+                    b.HasIndex("CreatorMail");
+
                     b.ToTable("Item");
+                });
+
+            modelBuilder.Entity("Domain.User", b =>
+                {
+                    b.Property<string>("Mail")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("BirthDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsAdmin")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsOperator")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsReviewer")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Salt")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Surname")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Mail");
+
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("Domain.Cluster", b =>
@@ -134,7 +185,13 @@ namespace Repositories.Migrations
                         .WithMany("Clusters")
                         .HasForeignKey("CatalogId");
 
+                    b.HasOne("Domain.User", "Creator")
+                        .WithMany()
+                        .HasForeignKey("CreatorMail");
+
                     b.Navigation("CanonicalItem");
+
+                    b.Navigation("Creator");
                 });
 
             modelBuilder.Entity("Domain.Item", b =>
@@ -149,7 +206,13 @@ namespace Repositories.Migrations
                         .WithMany("Members")
                         .HasForeignKey("ClusterId");
 
+                    b.HasOne("Domain.User", "Creator")
+                        .WithMany()
+                        .HasForeignKey("CreatorMail");
+
                     b.Navigation("Catalog");
+
+                    b.Navigation("Creator");
                 });
 
             modelBuilder.Entity("Domain.Catalog", b =>
