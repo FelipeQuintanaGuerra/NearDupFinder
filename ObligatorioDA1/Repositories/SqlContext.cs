@@ -8,6 +8,7 @@ public class SqlContext : DbContext
     public DbSet<Catalog> Catalogs { get; set; }
     public DbSet<User> Users { get; set; }
     public DbSet<Item> Items { get; set; }
+    public DbSet<Notification> Notifications { get; set; }
 
     
     public SqlContext(DbContextOptions<SqlContext> options) : base(options)
