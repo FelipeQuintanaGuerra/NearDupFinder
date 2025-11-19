@@ -55,6 +55,7 @@ namespace Repositories.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CanonicalItemId")
+                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<decimal?>("CanonicalPrice")
@@ -100,6 +101,7 @@ namespace Repositories.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("CreatorMail")
+                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Description")
@@ -131,7 +133,7 @@ namespace Repositories.Migrations
 
                     b.HasIndex("CreatorMail");
 
-                    b.ToTable("Item");
+                    b.ToTable("Items");
                 });
 
             modelBuilder.Entity("Domain.User", b =>
@@ -179,7 +181,9 @@ namespace Repositories.Migrations
                 {
                     b.HasOne("Domain.Item", "CanonicalItem")
                         .WithMany()
-                        .HasForeignKey("CanonicalItemId");
+                        .HasForeignKey("CanonicalItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Domain.Catalog", null)
                         .WithMany("Clusters")
@@ -208,7 +212,9 @@ namespace Repositories.Migrations
 
                     b.HasOne("Domain.User", "Creator")
                         .WithMany()
-                        .HasForeignKey("CreatorMail");
+                        .HasForeignKey("CreatorMail")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Catalog");
 

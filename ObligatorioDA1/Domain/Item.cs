@@ -1,9 +1,11 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Domain;
 
 public class Item
 {
     private static int _counter = 0;
-    
+    [Key]
     public string Id { get; set; }
     public string Title { get; set; }
     public string Brand { get; set; }
