@@ -3,28 +3,33 @@ using Domain;
 namespace Repositories;
 public class CatalogRepository
 {
-    private readonly List<Catalog> _catalogs = new List<Catalog>();
+    private SqlContext _context;
+
+    public CatalogRepository(SqlContext context)
+    {
+        _context = context;
+    }
     
     public List<Catalog> GetAll()
     {
-        return _catalogs.ToList();
+        return _context.Catalogs.ToList();
     }
 
     private bool ValidateCatalog(Catalog catalog)
     {
         if (catalog == null)
         {
-            throw new ArgumentNullException(nameof(catalog),"Catalog must not be null");
+            throw new ArgumentNullException(nameof(catalog),"El catalogo no puedo ser nulo");
         }
         else
         {
-            if (!_catalogs.Contains(catalog))
+            if (!_context.Catalogs.Contains(catalog))
             {
                 return true;
             }
             else
             {
-                throw new ArgumentException(nameof(catalog),"Catalog already exists");
+                throw new ArgumentException(nameof(catalog),"El catalogo ya existe");
             }
         }
     }
@@ -33,31 +38,33 @@ public class CatalogRepository
     {
         if (ValidateCatalog(catalog))
         {
-            _catalogs.Add(catalog);
+            _context.Catalogs.Add(catalog);
+            _context.SaveChanges();
         }
     }
     
     public Catalog GetCatalogByTitle(string title)
     {
-        return _catalogs.FirstOrDefault(c => c.Title == title);
+        return _context.Catalogs.FirstOrDefault(c => c.Title == title);
     }
     public bool Exists(string title)
     {
-        return _catalogs.Any(x => x.Title == title);
+        return _context.Catalogs.Any(x => x.Title == title);
     }
     
     public void DeleteCatalogByTitle(string title)
     { 
-        int catalogIndex = _catalogs.FindIndex(c => c.Title == title);
-        const int _notFoundNumber = -1;
-        if (catalogIndex != _notFoundNumber)
+        Catalog catalog = _context.Catalogs.FirstOrDefault(c => c.Title == title);
+        if (catalog != null)
         {
-            _catalogs.RemoveAt(catalogIndex);
+            _context.Catalogs.Remove(catalog);
+            _context.SaveChanges();
         }
     }
 
     public void Clear()
     {
-        _catalogs.Clear();
+        _context.Catalogs.RemoveRange(_context.Catalogs);
+        _context.SaveChanges();
     }
 }

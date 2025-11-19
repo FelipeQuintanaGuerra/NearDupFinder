@@ -3,7 +3,7 @@
     image: mcr.microsoft.com/azure-sql-edge
     container_name: sqlserver2025DA1
     user: root
-    environment:
+    environment: 
       SA_PASSWORD: "Passw1rd"
       ACCEPT_EULA: "Y"
     ports:

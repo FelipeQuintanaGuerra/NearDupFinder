@@ -5,6 +5,7 @@ namespace Repositories;
 
 public class SqlContext : DbContext
 {
+    public DbSet<Catalog> Catalogs { get; set; }
     public DbSet<User> Users { get; set; }
     
     public SqlContext(DbContextOptions<SqlContext> options) : base(options)

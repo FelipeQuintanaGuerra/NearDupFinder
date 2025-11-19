@@ -1,6 +1,7 @@
 using Domain;
 using DTOs;
 using Logging;
+using Microsoft.EntityFrameworkCore;
 using Repositories;
 using Services;
 
@@ -9,6 +10,7 @@ namespace ServicesTests;
 [TestClass]
 public class ItemServiceTests
 {
+    private SqlContext _context;
     private ItemRepository _itemRepository;
     private CatalogRepository _catalogRepository;
     private ItemService _itemService;
@@ -34,7 +36,12 @@ public class ItemServiceTests
         _userProvider = new UserProvider(_sessionRepository);
         _auditLogger = new AuditLogger(_userProvider);
         _itemRepository = new ItemRepository();
-        _catalogRepository = new CatalogRepository();
+        var optionBuilder = new DbContextOptionsBuilder<SqlContext>();
+        optionBuilder.UseInMemoryDatabase("TestDB");
+        _context = new SqlContext(optionBuilder.Options);
+        _context.Catalogs.RemoveRange(_context.Catalogs);
+        _context.SaveChanges();
+        _catalogRepository = new CatalogRepository(_context);
         _itemService = new ItemService(_itemRepository, _catalogRepository,_auditLogger);
         _catalog = new Catalog("Titulo", "Descripcion");
         _itemRepository.Clear();

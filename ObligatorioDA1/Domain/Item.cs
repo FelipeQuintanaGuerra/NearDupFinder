@@ -16,6 +16,9 @@ public class Item
     public string? ImageBase64 { get; set; }
     public User Creator { get; set; }
 
+    private Item()
+    {
+    }
 
     public Item(string id, string title, string brand, string model, string description, string category,int price,int stock,string? imagePath, Catalog catalog, User creator)
     {

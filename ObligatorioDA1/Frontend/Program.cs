@@ -11,7 +11,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddDbContext<SqlContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")
     ,providerOptions => providerOptions.EnableRetryOnFailure()));
-builder.Services.AddSingleton<CatalogRepository>();
+builder.Services.AddScoped<CatalogRepository>();
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<UserService>();

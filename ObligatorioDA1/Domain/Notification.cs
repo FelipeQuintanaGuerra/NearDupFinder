@@ -2,9 +2,14 @@ namespace Domain;
 
 public class Notification
 {
+    public int Id { get; private set; }
     public User User { get; set; }
     public String Message { get; set; }
     public Boolean IsRead { get; set; } = false;
+
+    private Notification()
+    {
+    }
 
     public Notification(User user, String message)
     {

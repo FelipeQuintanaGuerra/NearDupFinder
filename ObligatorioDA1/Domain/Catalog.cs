@@ -2,6 +2,7 @@ namespace Domain;
 
 public class Catalog
 {
+    public int Id { get; private set; }
     public string Title { get; private set; }
     public string Description { get; private set; }
     
@@ -11,7 +12,11 @@ public class Catalog
     private readonly List<Item> _items = new();
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
     public List<Duplicate> Duplicates = new();
-    
+
+    private Catalog()
+    {
+    }
+
     public Catalog(string title, string description)
     {
         ValidateTitle(title);

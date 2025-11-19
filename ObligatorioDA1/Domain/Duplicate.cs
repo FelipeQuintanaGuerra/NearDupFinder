@@ -2,6 +2,7 @@ namespace Domain;
 
 public class Duplicate
 {
+    public int Id { get; private set; }
     public Item Item1 { get; set;}
     public Item Item2 { get; set;}
     public double Score { get; set;}
@@ -13,6 +14,10 @@ public class Duplicate
     public IEnumerable<string> TokensDescriptionIntersection { get; set;}
     public string Level { get; set;}
     public bool IsDuplicate = true;
+
+    private Duplicate()
+    {
+    }
 
     public Duplicate(Item item1, Item item2)
     {

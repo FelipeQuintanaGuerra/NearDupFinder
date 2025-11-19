@@ -2,6 +2,7 @@ namespace Domain
 {
     public class Cluster
     {
+        public int Id { get; private set; }
         public Item CanonicalItem { get; private set; }
         public List<Item> Members { get; private set; }
         
@@ -12,6 +13,10 @@ namespace Domain
         public int? MinStockThreshold { get; private set; }
         public int CanonicalStock => Members.Sum(m => m.Stock);
         public User? Creator {get; set;}
+
+        private Cluster()
+        {
+        }
 
         public Cluster(List<Item> items)
         {
