@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace RepositoriesTests;
 using Domain;
 using Repositories;
@@ -9,14 +11,21 @@ public class ItemRepositoryTests
     private Catalog _catalog;
     private Item _item;
     private User _user;
+    private SqlContext _context;
    
     [TestInitialize]
     public void OnInitialize()
     {
+        var options = new DbContextOptionsBuilder<SqlContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())  // ← FIX
+            .Options;
+
+        _context = new SqlContext(options);
+
         _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
-        _repo = new ItemRepository();
-        _repo.Clear();
         _catalog = new Catalog("Electro", "Catálogo de prueba");
+        _repo = new ItemRepository(_context);
+
         _item = new Item(null, "TV", "Samsung", "QLED", "Smart TV", "Electro",100,5,null, _catalog, _user);
     }
 
@@ -110,12 +119,17 @@ public class ItemRepositoryTests
     {
         _repo.Add(_item);
 
-        var updatedItem = new Item(_item.Id, "Heladera", "LG", "Cool", "Doble puerta", "Hogar",100,5, null,_catalog, _user);
+        var itemToUpdate = _repo.GetById(_item.Id);
 
-        _repo.Update(updatedItem);
+        itemToUpdate.Title = "Heladera";
+        itemToUpdate.Brand = "LG";
+        itemToUpdate.Model = "Cool";
+        itemToUpdate.Description = "Doble puerta";
+        itemToUpdate.Category = "Hogar";
+
+        _repo.Update(itemToUpdate);
 
         var result = _repo.GetById(_item.Id);
-
         Assert.AreEqual("Heladera", result.Title);
         Assert.AreEqual("LG", result.Brand);
         Assert.AreEqual("Cool", result.Model);

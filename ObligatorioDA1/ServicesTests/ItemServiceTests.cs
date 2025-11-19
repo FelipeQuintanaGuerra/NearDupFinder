@@ -35,13 +35,16 @@ public class ItemServiceTests
         _sessionRepository.SetCurrentUser(_userDto);
         _userProvider = new UserProvider(_sessionRepository);
         _auditLogger = new AuditLogger(_userProvider);
-        _itemRepository = new ItemRepository();
-        var optionBuilder = new DbContextOptionsBuilder<SqlContext>();
-        optionBuilder.UseInMemoryDatabase("TestDB");
-        _context = new SqlContext(optionBuilder.Options);
+
+        var options = new DbContextOptionsBuilder<SqlContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        _context = new SqlContext(options);
         _context.Catalogs.RemoveRange(_context.Catalogs);
         _context.SaveChanges();
         _catalogRepository = new CatalogRepository(_context);
+        _itemRepository = new ItemRepository(_context);
         _itemService = new ItemService(_itemRepository, _catalogRepository,_auditLogger);
         _catalog = new Catalog("Titulo", "Descripcion");
         _itemRepository.Clear();

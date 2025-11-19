@@ -58,4 +58,9 @@
         {
             _context.SaveChanges();
         }
+        public void Clear()
+        {
+            _context.Catalogs.RemoveRange(_context.Catalogs);
+            _context.SaveChanges();
+        }
     }

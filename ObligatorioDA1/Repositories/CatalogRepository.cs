@@ -67,4 +67,15 @@ public class CatalogRepository
         _context.Catalogs.RemoveRange(_context.Catalogs);
         _context.SaveChanges();
     }
+    
+    public void Update(Catalog catalog, string newTitle, string newDescription)
+    {
+        catalog.Update(newTitle, newDescription);
+        _context.SaveChanges();
+    }
+    
+    public void Save()
+    {
+        _context.SaveChanges();
+    }
 }
