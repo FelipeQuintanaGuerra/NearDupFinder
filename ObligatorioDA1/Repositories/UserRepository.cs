@@ -72,4 +72,11 @@ public class UserRepository
         if (!Regex.IsMatch(mail, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.com$", RegexOptions.IgnoreCase))
             throw new ArgumentException("El mail tiene que ser del formato _@_.com.");
     }
+
+    public void Clear()
+    {
+        _context.Users.RemoveRange(_context.Users);
+        Save();
+        
+    }
 }
