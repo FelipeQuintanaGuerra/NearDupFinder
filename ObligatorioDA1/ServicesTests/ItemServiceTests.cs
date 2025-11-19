@@ -143,7 +143,6 @@ public class ItemServiceTests
     [TestMethod]
     public void CreateItemWithValidDataAddsItemToRepository()
     {
-        _catalogRepository.Add(_catalog);
         
         var dto = new ItemDTO
         {
@@ -156,7 +155,8 @@ public class ItemServiceTests
             Price = 100,
             Stock = 7,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
 
         _itemService.CreateItem(dto);
@@ -197,7 +197,6 @@ public class ItemServiceTests
     public void DeleteItemDeletesItemCorrectly()
     {
         _catalog.AddItem(_item);
-        _catalogRepository.Add(_catalog);
         _itemService.DeleteItem(_item.Id);
         var allItems = _itemService.GetAllItems();
         Assert.IsFalse(allItems.Any(u => u.Id == _item.Id));
@@ -224,7 +223,6 @@ public class ItemServiceTests
     [TestMethod]
     public void ItemService_CreateItem_AddsItemToCatalog()
     {
-        _catalogRepository.Add(_catalog);
         ItemDTO item = new ItemDTO(){
             Id = "10000",
             Title="Titulo de item",
@@ -235,21 +233,22 @@ public class ItemServiceTests
             Price = 100,
             Stock = 6,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user            
         };
         _itemService.CreateItem(item);
         
         Catalog catalogFromRepo = _catalogRepository.GetCatalogByTitle(_catalog.Title);
-        Assert.AreEqual(1, catalogFromRepo.Items.Count);
-        Assert.AreEqual(item.Id, catalogFromRepo.Items.First().Id);
-        Assert.AreEqual(item.Title, catalogFromRepo.Items.First().Title);
-        Assert.AreSame(catalogFromRepo, catalogFromRepo.Items.First().Catalog);
+        Assert.AreEqual(2, catalogFromRepo.Items.Count);
+        Assert.AreEqual(item.Id, catalogFromRepo.Items.Last().Id);
+        Assert.AreEqual(item.Title, catalogFromRepo.Items.Last().Title);
+        Assert.AreSame(catalogFromRepo, catalogFromRepo.Items.Last().Catalog);
     }
     
     [TestMethod]
     public void ItemService_DeleteItem_RemovesItemFromCatalog()
     {
-        _catalogRepository.Add(_catalog);
+        
         ItemDTO item = new ItemDTO(){
             Id = "1000",
             Title="Titulo de item",
@@ -260,19 +259,18 @@ public class ItemServiceTests
             Price = 100,
             Stock = 6,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
         _itemService.CreateItem(item);
         _itemService.DeleteItem(item.Id);
         Catalog catalogFromRepo = _catalogRepository.GetCatalogByTitle(_catalog.Title);
-        Assert.AreEqual(0, catalogFromRepo.Items.Count);
+        Assert.AreEqual(1, catalogFromRepo.Items.Count);
     }
     
     [TestMethod]
     public void UpdateItem_ShouldAddDuplicate_WhenSimilarityIsHigh()
     {
-        _catalogRepository.Add(_catalog);
-
         var existingItem = new Item("EX100", "TV Samsung", "Samsung", "QLED", "Smart TV 55", "Televisores",100,5, null,_catalog, _user);
         _catalog.AddItem(existingItem);
         _itemRepository.Add(existingItem);
@@ -288,7 +286,8 @@ public class ItemServiceTests
             Price = 30,
             Stock = 7,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
 
         _itemService.UpdateItem(dto, _item.Id);
@@ -301,8 +300,6 @@ public class ItemServiceTests
     [TestMethod]
     public void UpdateItem_ShouldNotAddDuplicate_WhenSimilarityIsLow()
     {
-        _catalogRepository.Add(_catalog);
-
         var existingItem = new Item("EX200", "Microondas LG", "LG", "HeatX", "Microondas rápido", "Cocina",100,5,null, _catalog, _user);
         _catalog.AddItem(existingItem);
         _itemRepository.Add(existingItem);
@@ -318,7 +315,8 @@ public class ItemServiceTests
             Price = 200,
             Stock = 7,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
 
         _itemService.UpdateItem(dto, _item.Id);
@@ -330,7 +328,6 @@ public class ItemServiceTests
     [TestMethod]
     public void UpdateItem_ShouldHandleSelfInCatalogWithoutError()
     {
-        _catalogRepository.Add(_catalog);
         _catalog.AddItem(_item);
 
         var dto = new ItemDTO
@@ -344,7 +341,8 @@ public class ItemServiceTests
             Price = 100,
             Stock = 7,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
 
         _itemService.UpdateItem(dto, _item.Id);
@@ -374,7 +372,6 @@ public class ItemServiceTests
     [TestMethod]
     public void ItemService_DeleteItem_LogsCorrectly()
     {
-        _catalogRepository.Add(_catalog);
         ItemDTO _itemDTO = new ItemDTO(){
             Id = "500",
             Title="TituloItem",
@@ -385,7 +382,8 @@ public class ItemServiceTests
             Price = 100,
             Stock = 3,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
         _itemService.CreateItem(_itemDTO);
         _itemService.DeleteItem(_itemDTO.Id);
@@ -401,7 +399,6 @@ public class ItemServiceTests
     [TestMethod]
     public void ItemService_CreateItem_LogsCorrectly()
     {
-        _catalogRepository.Add(_catalog);
         ItemDTO _itemDTO = new ItemDTO(){
             Id = "500",
             Title="TituloItem",
@@ -412,7 +409,8 @@ public class ItemServiceTests
             Price = 100,
             Stock = 3,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
         _itemService.CreateItem(_itemDTO);
 
@@ -434,7 +432,6 @@ public class ItemServiceTests
     [TestMethod]
     public void ItemService_CreateItem_LogsDuplicateDetectionCorrectly()
     {
-        _catalogRepository.Add(_catalog);
         ItemDTO _itemDTO = new ItemDTO(){
             Id = "500",
             Title="TituloItem",
@@ -445,7 +442,8 @@ public class ItemServiceTests
             Price = 100,
             Stock = 2,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
         _itemService.CreateItem(_itemDTO);
 
@@ -463,7 +461,6 @@ public class ItemServiceTests
     [TestMethod]
     public void ItemService_UpdateItem_LogsCorrectly()
     {
-        _catalogRepository.Add(_catalog);
         ItemDTO _itemDTO = new ItemDTO(){
             Id = "500",
             Title="TituloItem",
@@ -474,7 +471,8 @@ public class ItemServiceTests
             Price = 200,
             Stock = 9,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
         _itemService.UpdateItem(_itemDTO,_item.Id);
 
@@ -502,7 +500,6 @@ public class ItemServiceTests
     [TestMethod]
     public void ItemService_UpdateItem_LogsDuplicateDetectionCorrectly()
     {
-        _catalogRepository.Add(_catalog);
         ItemDTO _itemDTO = new ItemDTO(){
             Id = "500",
             Title="TituloItem",
@@ -513,7 +510,8 @@ public class ItemServiceTests
             Price = 200,
             Stock = 9,
             ImageBase64 = null,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
         _itemService.UpdateItem(_itemDTO,_item.Id);
 
@@ -534,7 +532,6 @@ public class ItemServiceTests
         string testImagePath = "../../../testImage.txt";
         File.WriteAllText(testImagePath, "image data");
         
-        _catalogRepository.Add(_catalog);
         ItemDTO _itemDTO = new ItemDTO(){
             Id = "500",
             Title="TituloItem",
@@ -545,7 +542,8 @@ public class ItemServiceTests
             Price = 100,
             Stock = 3,
             ImageBase64 = testImagePath,
-            Catalog = _catalog
+            Catalog = _catalog,
+            Creator = _user
         };
         _itemService.CreateItem(_itemDTO);
 

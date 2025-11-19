@@ -23,12 +23,9 @@ public class CatalogRepository
         }
         else
         {
-            if (!_context.Catalogs.Contains(catalog))
-            {
+            if (!_context.Catalogs.Any(c => c.Title == catalog.Title)) {
                 return true;
-            }
-            else
-            {
+            } else {
                 throw new ArgumentException(nameof(catalog),"El catalogo ya existe");
             }
         }
