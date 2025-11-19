@@ -1,4 +1,5 @@
-﻿﻿using System.Security.Cryptography;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Utils;
@@ -9,16 +10,19 @@ public class User
 {
     public string Name { get; set; }
     public string Surname { get; set; }
+    [Key]
     public string Mail { get; set; }
     public DateTime  BirthDate { get; set;}
     public string Password { get; set;}
-    public string Salt { get;}
+    public string Salt { get;  set; }
     public UserRoles Role { get; set;} = UserRoles.Admin;
-    public bool IsAdmin { get; }
-    public bool IsReviewer { get; }
-    public bool IsOperator { get; }
+    public bool IsAdmin { get; set; }
+    public bool IsReviewer { get; set; }
+    public bool IsOperator { get; set; }
     public List<Notification> Notifications = new();
   
+    public User() { } //Constructor para que ejecute EF, sino sobreescribe el Salt.
+
     public User(string name, string surname, string mail, DateTime birthDate, string password,UserRoles role)
     {
         ValidateName(name);

@@ -1,6 +1,7 @@
 using Domain;
 using DTOs;
 using Logging;
+using Microsoft.EntityFrameworkCore;
 using Repositories;
 using Services;
 using Utils;
@@ -10,6 +11,7 @@ namespace ServicesTests;
 [TestClass]
 public class UserServiceTests
 {
+    private SqlContext _context;
     private UserRepository _userRepository;
     private UserService _userService;
     private SessionRepository _sessionRepository;
@@ -28,7 +30,11 @@ public class UserServiceTests
             IsAdmin = true,
             IsReviewer = true
         };
-        _userRepository = new UserRepository();
+        
+        var optionBuilder = new DbContextOptionsBuilder<SqlContext>(); 
+        optionBuilder.UseInMemoryDatabase("TestDB");
+        _context = new SqlContext(optionBuilder.Options);
+        _userRepository = new UserRepository(_context);
         _sessionRepository = new SessionRepository();
         _sessionRepository.SetCurrentUser(_userDTO);
         _userProvider = new UserProvider(_sessionRepository);
