@@ -50,6 +50,11 @@ namespace Repositories.Tests
             Assert.AreEqual(1, result.Count);
             Assert.AreEqual(duplicate, result[0]);
         }
+        [TestMethod]
+        public void Add_ShouldThrow_WhenDuplicateIsNull()
+        {
+            Assert.ThrowsException<ArgumentNullException>(() => _repo.Add(null));
+        }
 
     }
 }
