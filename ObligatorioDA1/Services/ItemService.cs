@@ -14,16 +14,19 @@ public class ItemService
 {
     private readonly ItemRepository _itemRepository;
     private readonly CatalogRepository _catalogRepository;
+    private readonly DuplicateRepository _duplicateRepository;
     private readonly AuditLogger _auditLogger;
     
-    public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository,AuditLogger auditLogger)
+    public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository,AuditLogger auditLogger, DuplicateRepository duplicateRepository)
     {
         ValidateItemRepository(itemRepository);
         ValidateCatalogRepository(catalogRepository);
         ValidateAuditLogger(auditLogger);
+        ValidateDuplicateRepository(duplicateRepository);
         _auditLogger = auditLogger;
         _itemRepository = itemRepository;
         _catalogRepository = catalogRepository;
+        _duplicateRepository = duplicateRepository;
     }
 
     private static void ValidateAuditLogger(AuditLogger auditLogger)
@@ -31,6 +34,13 @@ public class ItemService
         if (auditLogger == null)
         {
             throw new ArgumentNullException(nameof(auditLogger), "Audit logger cannot be null");
+        }
+    }
+    private static void ValidateDuplicateRepository(DuplicateRepository duplicateRepository)
+    {
+        if (duplicateRepository == null)
+        {
+            throw new ArgumentNullException(nameof(duplicateRepository), "Duplicate repository cannot be null");
         }
     }
 
@@ -103,6 +113,7 @@ public class ItemService
             {
                 var duplicate = new Duplicate(item, existingItem);
                 catalog.AddDuplicate(duplicate);
+                _duplicateRepository.Add(duplicate);
                 detected++;
             }
         }
@@ -198,6 +209,7 @@ public class ItemService
             {
                 var duplicate = new Duplicate(newItem, existingItem);
                 catalog.AddDuplicate(duplicate);
+                _duplicateRepository.Add(duplicate);
                 detected++;
             }
         }

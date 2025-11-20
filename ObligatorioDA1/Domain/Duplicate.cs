@@ -14,6 +14,7 @@ public class Duplicate
     public int ModelEq { get; set;}
     [NotMapped]
     public IEnumerable<string> TokensTitleIntersection { get; set;}
+    public Catalog Catalog { get; set; }
     
     [NotMapped]
     public IEnumerable<string> TokensDescriptionIntersection { get; set;}
@@ -37,5 +38,6 @@ public class Duplicate
         TokensTitleIntersection = detectionResult.TokensTitleIntersection;
         TokensDescriptionIntersection = detectionResult.TokensDescriptionIntersection;
         Level = detectionResult.Level;
+        Catalog = item1.Catalog;
     }
 }
