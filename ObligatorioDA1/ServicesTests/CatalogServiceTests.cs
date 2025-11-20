@@ -20,6 +20,7 @@ public class CatalogServiceTests
     private AuditLogger _auditLogger;
     private SessionRepository _sessionRepository;
     private ClusterRepository _clusterRepository;
+    private NotificationRepository _notificationRepository;
     private GetUserDTO _userDto;
     private UserProvider _userProvider;
     private User _user;
@@ -38,14 +39,15 @@ public class CatalogServiceTests
         _userProvider = new UserProvider(_sessionRepository);
         _auditLogger = new AuditLogger(_userProvider);
         var options = new DbContextOptionsBuilder<SqlContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())  // ← FIX
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options;
 
         _context = new SqlContext(options);
         _context.Catalogs.RemoveRange(_context.Catalogs);
         _context.SaveChanges();
         _catalogRepository = new CatalogRepository(_context);
-        catalogService = new CatalogService(_catalogRepository,_auditLogger, _clusterRepository);
+        _notificationRepository = new NotificationRepository(_context);
+        catalogService = new CatalogService(_catalogRepository,_auditLogger, _clusterRepository, _notificationRepository);
 
         catalogDTO = new CatalogDTO { Title = "CatalogoTitle", Description = "Desc" };
         _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
@@ -67,7 +69,7 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_NullRepositoryThrowsException()
     {
-        catalogService = new CatalogService(null,_auditLogger, _clusterRepository);
+        catalogService = new CatalogService(null,_auditLogger, _clusterRepository, _notificationRepository);
     }
 
     [TestMethod]
@@ -344,7 +346,7 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_NullAuditLoggerThrowsException()
     {
-        catalogService = new CatalogService(_catalogRepository,null, _clusterRepository);
+        catalogService = new CatalogService(_catalogRepository,null, _clusterRepository, _notificationRepository);
     }
     
     [TestMethod]
