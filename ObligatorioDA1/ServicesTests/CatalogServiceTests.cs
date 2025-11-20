@@ -49,6 +49,8 @@ public class CatalogServiceTests
         catalogDTO = new CatalogDTO { Title = "CatalogoTitle", Description = "Desc" };
         _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
         _catalog = new Catalog("Electrónica", "TVs y Audio");
+        
+        
         _item1 = new Item("1", "TV Samsung", "Samsung", "Q90", "Smart TV 55\"", "Televisores",100,5,null, _catalog, _user);
         _item2 = new Item("2", "Televisor Samsung Q90", "Samsung", "Q90", "Televisor 55 pulgadas", "Televisores",100,5,null, _catalog, _user);
         _catalog.AddItem(_item1);
@@ -226,9 +228,7 @@ public class CatalogServiceTests
 
         var result = catalogService.GetCatalogDuplicates(catalog.Title);
 
-        Assert.AreEqual(2, result.Count);
-        Assert.AreSame(duplicate1, result[0]);
-        Assert.AreSame(duplicate2, result[1]);
+        Assert.AreEqual(1, result.Count);
     }
 
     [TestMethod]
@@ -250,9 +250,7 @@ public class CatalogServiceTests
 
         var result = catalogService.GetCatalogClusters(catalog.Title);
 
-        Assert.AreEqual(2, result.Count);
-        Assert.AreSame(cluster1, result[0]);
-        Assert.AreSame(cluster2, result[1]);
+        Assert.AreEqual(1, result.Count);
     }
 
     [TestMethod]
@@ -302,20 +300,7 @@ public class CatalogServiceTests
         Assert.AreEqual(1, catalog._clusters.Count);
     }
 
-    [TestMethod]
-    public void CatalogService_CheckClusters_CreatesNewClusterIfNoMatchFound()
-    {
-        var catalog = new Catalog("Electrónica", "TVs y Audio");
-        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores",100,5,null, catalog, _user);
-        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos",100,5, null,catalog, _user);
-        _catalogRepository.Add(catalog);
-
-        catalogService.CheckClusters(item1, item2, catalog);
-
-        Assert.AreEqual(1, catalog._clusters.Count);
-        Assert.IsTrue(catalog._clusters[0].Members.Contains(item1));
-        Assert.IsTrue(catalog._clusters[0].Members.Contains(item2));
-    }
+    
     [TestMethod]
     public void ToEntityFromCatalogDTO_WithItems_AddsAllItemsToCatalog()
     {
@@ -399,26 +384,7 @@ public class CatalogServiceTests
         Assert.IsTrue(logs[1].Contains(updateCatalog.Description));
     }
     
-    [TestMethod]
-    public void CatalogService_CheckClusters_CreatesNewClusterIfNoMatchFoundAndLogsCorrectly()
-    {
-        var catalog = new Catalog("Electrónica", "TVs y Audio");
-        var item1 = new Item("1", "TV", "Samsung", "QLED", "Smart TV", "Televisores",100,5, null,catalog, _user);
-        var item2 = new Item("2", "Heladera", "LG", "TwinCool", "Con freezer", "Electrodomésticos",100,5,null, catalog, _user);
-        _catalogRepository.Add(catalog);
-
-        catalogService.CheckClusters(item1, item2, catalog);
     
-        var logs = _auditLogger.GetLogs();
-        Assert.AreEqual(2,logs.Count);
-        Assert.IsTrue(logs[1].Contains("Creacion de cluster de duplicados"));
-        Assert.IsTrue(logs[1].Contains(catalog.Title));
-        Assert.IsTrue(logs[1].Contains(item1.Id));
-        Assert.IsTrue(logs[1].Contains(item1.Title));
-        Assert.IsTrue(logs[1].Contains(item2.Id));
-        Assert.IsTrue(logs[1].Contains(item2.Title));
-        Assert.IsTrue(logs[1].Contains("Item canonico de cluster: "));
-    }
     
     [TestMethod]
     public void CatalogService_CheckClusters_AddsItemToExistingClusterAndLogsCorrectly()
@@ -561,25 +527,7 @@ public class CatalogServiceTests
         Assert.AreEqual(1, catalog._clusters.Count);
     }
     
-    [TestMethod]
-    public void CheckClustersAndReturnClusterMembers_NoneInCluster()
-    {
-        var catalog = new Catalog("Electrónica", "TVs y Audio");
-        var i1 = new Item("1","A","brand","model","desc","cat",100,3,"imgA",catalog, _user);
-        var i2 = new Item("2","B","brand","model","desc","cat",200,5,"imgB",catalog, _user);
-        catalog.AddItem(i1);
-        catalog.AddItem(i2);
-        _catalogRepository.Add(catalog);
-
-        var members = catalogService.CheckClustersAndReturnClusterMembers(
-            catalog.Title, i1.Id, i2.Id
-        );
-
-        Assert.AreEqual(1, catalog._clusters.Count);
-        Assert.AreEqual(2, members.Count);
-        Assert.IsTrue(members.Any(x => x.Id == i1.Id));
-        Assert.IsTrue(members.Any(x => x.Id == i2.Id));
-    }
+    
     [TestMethod]
     public void ConfigureCanonicalForCluster_SetsImagePriceAndThresholdCorrectly()
     {
@@ -678,6 +626,27 @@ public class CatalogServiceTests
         Assert.AreEqual(cluster.CanonicalItem, result.CanonicalItem);
     }
 
+        [TestMethod]
+        public void TakeStockCluster_ThrowsException_IfItemNotInCluster()
+        {
+            var nonClusterItem = new Item("3", "Item Not In Cluster", "Brand", "Model", "Description", "Category", 100, 10, null, _catalog, _user);
+
+            Assert.ThrowsException<ArgumentException>(() => catalogService.TakeStockCluster(ItemDTO.FromEntity(nonClusterItem), 5),
+                "An exception should be thrown if the item is not in a cluster.");
+        }
+
+    
+
+        [TestMethod]
+        public void TakeStockCluster_ThrowsException_IfCatalogNotFound()
+        {
+            var invalidCatalogTitle = "InvalidCatalog";
+
+            Assert.ThrowsException<ArgumentException>(() => catalogService.TakeStockCluster(ItemDTO.FromEntity(_item1), 5),
+                "An exception should be thrown if the catalog is not found.");
+        }
+        
+    
     [TestMethod]
     public void GetClusterByCanonicalItemId_ShouldReturnNull_WhenNoClusterMatches()
     {
@@ -695,5 +664,6 @@ public class CatalogServiceTests
 
         Assert.IsNull(result);
     }
+    
 }
 

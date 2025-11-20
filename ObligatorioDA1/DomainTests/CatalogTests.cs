@@ -209,5 +209,27 @@ namespace DomainTests
         {
             Catalog catalog = new Catalog(" ","");
         }
+        [TestMethod]
+        public void AddCluster_ShouldThrow_WhenClusterAlreadyExists()
+        {
+            var catalog = new Catalog("Catálogo A", "Descripción");
+            var item1 = new Item("1", "Item 1", "Marca", "Modelo", "Desc", "Cat", 100, 5, null, catalog, _user);
+            var item2 = new Item("2", "Item 2", "Marca", "Modelo", "Desc", "Cat", 100, 5, null, catalog, _user);
+
+            var cluster = new Cluster(new List<Item> { item1, item2 });
+
+            catalog.AddCluster(cluster);
+
+            Assert.ThrowsException<ArgumentException>(() => catalog.AddCluster(cluster));
+        }
+        [TestMethod]
+        public void AddItem_ShouldThrow_WhenItemIsNull()
+        {
+            var catalog = new Catalog("Electrónica", "Catálogo de electrodomésticos");
+
+            Assert.ThrowsException<ArgumentNullException>(() =>
+                catalog.AddItem(null!)
+            );
+        }
     }
 }

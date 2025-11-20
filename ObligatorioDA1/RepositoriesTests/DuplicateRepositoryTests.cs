@@ -79,5 +79,36 @@ namespace Repositories.Tests
             Assert.AreEqual(_item1, result[0].Item1);
             Assert.AreEqual(_item2, result[0].Item2);
         }
+        [TestMethod]
+        public void Remove_ShouldDeleteDuplicate_WhenDuplicateExists()
+        {
+            var duplicate = new Duplicate(_item1, _item2);
+            _repo.Add(duplicate);
+
+            _repo.Remove(duplicate);
+            var result = _repo.GetAll();
+            Assert.AreEqual(0, result.Count);
+        }
+        [TestMethod]
+        public void Remove_ShouldThrow_WhenDuplicateIsNull()
+        {
+            Assert.ThrowsException<ArgumentException>(() => _repo.Remove(null));
+        }
+        [TestMethod]
+        public void GetAll_ShouldReturnAllStoredDuplicates()
+        {
+            var dup1 = new Duplicate(_item1, _item2);
+            var dup2 = new Duplicate(_item2, _item1);
+
+            _repo.Add(dup1);
+            _repo.Add(dup2);
+
+            var result = _repo.GetAll();
+
+            Assert.AreEqual(2, result.Count);
+            CollectionAssert.Contains(result, dup1);
+            CollectionAssert.Contains(result, dup2);
+        }
     }
+    
 }

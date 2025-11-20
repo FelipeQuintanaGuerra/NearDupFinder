@@ -71,4 +71,31 @@ public class CatalogRepositoryTests
         catalogRepository.Add(catalog);
         catalogRepository.Add(catalog);
     }
+    [TestMethod]
+    public void CatalogRepository_Clear_RemovesAllCatalogs()
+    {
+        var catalog2 = new Catalog("Tech", "Tecnología");
+        catalogRepository.Add(catalog);
+        catalogRepository.Add(catalog2);
+
+        catalogRepository.Clear();
+        Assert.AreEqual(0, catalogRepository.GetAll().Count);
+    }
+    [TestMethod]
+    public void CatalogRepository_Update_UpdatesCatalogCorrectly()
+    {
+        catalogRepository.Add(catalog);
+
+        string newTitle = "NewTitle";
+        string newDescription = "NewDescription";
+
+        catalogRepository.Update(catalog, newTitle, newDescription);
+
+        var updatedCatalog = catalogRepository.GetCatalogByTitle(newTitle);
+
+        Assert.IsNotNull(updatedCatalog);
+        Assert.AreEqual(newTitle, updatedCatalog.Title);
+        Assert.AreEqual(newDescription, updatedCatalog.Description);
+    }
+
 }

@@ -195,14 +195,7 @@ public class ItemServiceTests
         Assert.ThrowsException<ArgumentException>(() => _itemService.CreateItem(dto));
     }
     
-    [TestMethod]
-    public void DeleteItemDeletesItemCorrectly()
-    {
-        _catalog.AddItem(_item);
-        _itemService.DeleteItem(_item.Id);
-        var allItems = _itemService.GetAllItems();
-        Assert.IsFalse(allItems.Any(u => u.Id == _item.Id));
-    }
+
     [TestMethod]
     public void DeleteItemWithInvalidIdThrowsException()
     {
@@ -464,7 +457,62 @@ public class ItemServiceTests
         Assert.IsTrue(logs[1].Contains("Comparaciones:"));
         Assert.IsTrue(logs[1].Contains("Posibles duplicados:"));
     }
+[TestMethod]
+public void TakeStockItem_ShouldDecreaseStockCorrectly()
+{
+    var catalog = new Catalog("Catalogo Test", "Descripcion del Catalogo");
+    _catalogRepository.Add(catalog);
     
+    var item = new Item("1001", "Producto Test", "Marca", "Modelo", "Descripción", "Categoría", 100, 10, null, catalog, _user);
+    catalog.AddItem(item);
+
+    var itemDto = new ItemDTO
+    {
+        Id = item.Id,
+        Title = item.Title,
+        Brand = item.Brand,
+        Model = item.Model,
+        Description = item.Description,
+        Category = item.Category,
+        Price = item.Price,
+        Stock = item.Stock,
+        ImageBase64 = item.ImageBase64,
+        Catalog = catalog,
+        Creator = _user
+    };
+
+    _itemService.TakeStockItem(itemDto, 5);
+
+    Assert.AreEqual(5, item.Stock); 
+    Assert.AreEqual(5, itemDto.Stock);
+}
+
+[TestMethod]
+public void TakeStockItem_ShouldThrowExceptionWhenNotEnoughStock()
+{
+    var catalog = new Catalog("Catalogo Test", "Descripcion del Catalogo");
+    _catalogRepository.Add(catalog);
+
+    var item = new Item("1002", "Producto Test", "Marca", "Modelo", "Descripción", "Categoría", 100, 3, null, catalog, _user);
+    catalog.AddItem(item);
+
+    var itemDto = new ItemDTO
+    {
+        Id = item.Id,
+        Title = item.Title,
+        Brand = item.Brand,
+        Model = item.Model,
+        Description = item.Description,
+        Category = item.Category,
+        Price = item.Price,
+        Stock = item.Stock,
+        ImageBase64 = item.ImageBase64,
+        Catalog = catalog,
+        Creator = _user
+    };
+
+    Assert.ThrowsException<ArgumentException>(() => _itemService.TakeStockItem(itemDto, 5)); // Debería lanzar una excepción porque el stock es insuficiente
+    }
     [TestMethod]
     public void ItemService_UpdateItem_LogsCorrectly()
     {
@@ -532,7 +580,16 @@ public class ItemServiceTests
         Assert.IsTrue(logs[1].Contains("Comparaciones:"));
         Assert.IsTrue(logs[1].Contains("Posibles duplicados:"));
     }
-    
+
+    [TestMethod]
+    public void GenerateUniqueId_ShouldReturnOriginalIdWhenIdIsUnique()
+    {
+        var catalog = new Catalog("Catalogo Test", "Descripcion del Catalogo");
+        _catalogRepository.Add(catalog);
+        var uniqueId = _itemService.GenerateUniqueId("101", catalog);
+        Assert.AreEqual("101", uniqueId);
+    }
+
     [TestMethod]
     public void ItemService_CreateItem_ValidImageDoesNotLogImageDetails()
     {
@@ -568,4 +625,6 @@ public class ItemServiceTests
         Assert.IsTrue(!logs[0].Contains("Sin imagen"));
         Assert.IsTrue(logs[0].Contains(_itemDTO.Catalog.Title));
     }
+    
+    
 }

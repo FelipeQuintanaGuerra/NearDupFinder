@@ -246,6 +246,10 @@ public class ItemService
 
     public void DeleteItem(String id)
     {
+        if (string.IsNullOrEmpty(id))
+        {
+            throw new ArgumentException("El ID del item no puede ser nulo o vacío");
+        }
         Item itemFromRepo = _itemRepository.GetById(id);
         if (itemFromRepo != null)
         {
@@ -323,7 +327,7 @@ public class ItemService
         }
     }
     
-    private string GenerateUniqueId(string id, Catalog catalog)
+    public string GenerateUniqueId(string id, Catalog catalog)
     {
         if (string.IsNullOrWhiteSpace(id))
         {
