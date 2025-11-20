@@ -55,6 +55,16 @@ namespace Repositories.Tests
         {
             Assert.ThrowsException<ArgumentNullException>(() => _repo.Add(null));
         }
+        [TestMethod]
+        public void Clear_ShouldRemoveAllDuplicates()
+        {
+            _repo.Add(new Duplicate(_item1, _item2));
+            _repo.Add(new Duplicate(_item2, _item1));
+
+            _repo.Clear();
+
+            Assert.AreEqual(0, _repo.GetAll().Count);
+        }
 
     }
 }
