@@ -1,4 +1,5 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repositories;
 
@@ -17,12 +18,19 @@ public class ClusterRepository
     }
     public List<Cluster> GetAll()
     {
-        return _context.Clusters.ToList();
+        return _context.Clusters.AsNoTracking().ToList();
     }
     public void Add(Cluster cluster)
     {
         if (cluster == null)
             throw new ArgumentNullException(nameof(cluster));
+
+        _context.Entry(cluster.Catalog).State = EntityState.Unchanged;
+
+        foreach (var item in cluster.Members)
+        {
+            _context.Attach(item);
+        }
 
         _context.Clusters.Add(cluster);
         Save();

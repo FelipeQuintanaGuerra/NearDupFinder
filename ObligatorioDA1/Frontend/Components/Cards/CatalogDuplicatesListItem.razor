@@ -7,13 +7,28 @@
 @inject AuditLogger AuditLogger
 
 
-@if (Duplicate.IsDuplicate) 
+@if (Duplicate?.Item1 == null || Duplicate?.Item2 == null)
+{
+    <div class="text-danger">Duplicate inválido o incompleto</div>
+}
+@if (Duplicate?.Item1?.Catalog == null)
+{
+    <div class="text-danger">Catálogo no cargado para Item1.</div>
+    return;
+}
+
+@if (Duplicate?.Item2?.Catalog == null)
+{
+    <div class="text-danger">Catálogo no cargado para Item2.</div>
+    return;
+}
+else if (Duplicate.IsDuplicate)
 {
     <div class="d-flex justify-content-between align-items-center p-2 mb-2 border rounded bg-light"
          style="cursor:pointer;"
          @onclick="() => _showModal = true">
         <div>
-            <span class="fw-semibold">@Duplicate.Item1.Title</span> / 
+            <span class="fw-semibold">@Duplicate.Item1.Title</span> /
             <span class="fw-semibold">@Duplicate.Item2.Title</span>
         </div>
         <div class="text-bold">

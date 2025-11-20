@@ -44,8 +44,12 @@ public class CatalogRepository
     public Catalog GetCatalogByTitle(string title)
     {
         return _context.Catalogs.AsNoTracking()
-            .Include(c => c.Duplicates).ThenInclude(d => d.Item1)
-            .Include(c => c.Duplicates).ThenInclude(d => d.Item2)
+            .Include(c => c.Duplicates)
+                .ThenInclude(d => d.Item1)
+                    .ThenInclude(i => i.Catalog)
+            .Include(c => c.Duplicates)
+                .ThenInclude(d => d.Item2)
+                    .ThenInclude(i => i.Catalog)
             .Include(c => c.Items)
             .FirstOrDefault(c => c.Title == title);
     }
