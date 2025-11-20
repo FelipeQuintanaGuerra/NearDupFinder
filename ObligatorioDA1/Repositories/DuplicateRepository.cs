@@ -12,10 +12,15 @@ public class DuplicateRepository
     }
     public void Clear()
     {
-        _context.Duplicates.RemoveRange(_context.Duplicates);_context.SaveChanges();
+        _context.Duplicates.RemoveRange(_context.Duplicates);
+        Save();
     }
     public List<Duplicate> GetAll()
     {
         return _context.Duplicates.ToList();
+    }
+    public void Save()
+    {
+        _context.SaveChanges();
     }
 }

@@ -39,5 +39,17 @@ namespace Repositories.Tests
             var result = _repo.GetAll();
             Assert.AreEqual(0, result.Count);
         }
+        [TestMethod]
+        public void Add_ShouldStoreDuplicate()
+        {
+            var duplicate = new Duplicate(_item1, _item2);
+
+            _repo.Add(duplicate);
+
+            var result = _repo.GetAll();
+            Assert.AreEqual(1, result.Count);
+            Assert.AreEqual(duplicate, result[0]);
+        }
+
     }
 }
