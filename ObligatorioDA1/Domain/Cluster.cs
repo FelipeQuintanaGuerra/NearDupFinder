@@ -49,7 +49,7 @@ namespace Domain
             Creator = creator;
         }
         
-        public void TakeStock(int amount)
+        /*public void TakeStock(int amount)
         {
             Boolean notified = false;
                 
@@ -84,6 +84,6 @@ namespace Domain
                     new Notification(Creator, "El stock del cluster " + CanonicalItem.Title + ", id: (" + CanonicalItem.Id + ") es menor que el umbral: " + MinStockThreshold);
                 Creator.AddNotification(notification);
             }
-        }
+        }*/
     }
 }

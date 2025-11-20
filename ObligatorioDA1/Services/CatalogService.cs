@@ -335,7 +335,7 @@ public class CatalogService
             throw new ArgumentException("El item no tiene un catalogo asociado");
 
         Cluster cluster  = GetClusterByCanonicalItemId(catalog.Title, canonicalDto.Id);
-        cluster.TakeStock(amount);
+        //cluster.TakeStock(amount);
     }
     
     

@@ -19,6 +19,7 @@ public class ItemServiceTests
     private AuditLogger _auditLogger;
     private SessionRepository _sessionRepository;
     private DuplicateRepository _duplicateRepository;
+    private NotificationRepository _notificationRepository;
     private GetUserDTO _userDto;
     private UserProvider _userProvider;
     private User _user;
@@ -47,7 +48,8 @@ public class ItemServiceTests
         _catalogRepository = new CatalogRepository(_context);
         _itemRepository = new ItemRepository(_context);
         _duplicateRepository = new DuplicateRepository(_context);
-        _itemService = new ItemService(_itemRepository, _catalogRepository,_auditLogger, _duplicateRepository);
+        _notificationRepository = new NotificationRepository(_context);
+        _itemService = new ItemService(_itemRepository, _catalogRepository,_auditLogger, _duplicateRepository, _notificationRepository);
         _catalog = new Catalog("Titulo", "Descripcion");
         _itemRepository.Clear();
         _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
@@ -353,27 +355,27 @@ public class ItemServiceTests
     [TestMethod]
     public void ItemService_NullItemRepositoryThrowsException()
     {
-        _itemService = new ItemService(null,_catalogRepository,_auditLogger, _duplicateRepository);
+        _itemService = new ItemService(null,_catalogRepository,_auditLogger, _duplicateRepository, _notificationRepository);
     }
     
     [ExpectedException(typeof(ArgumentNullException))]
     [TestMethod]
     public void ItemService_NullCatalogRepositoryThrowsException()
     {
-        _itemService = new ItemService(_itemRepository,null,_auditLogger, _duplicateRepository);
+        _itemService = new ItemService(_itemRepository,null,_auditLogger, _duplicateRepository, _notificationRepository);
     }
     
     [ExpectedException(typeof(ArgumentNullException))]
     [TestMethod]
     public void ItemService_NullAuditLoggerThrowsException()
     {
-        _itemService = new ItemService(_itemRepository,_catalogRepository,null, _duplicateRepository);
+        _itemService = new ItemService(_itemRepository,_catalogRepository,null, _duplicateRepository, _notificationRepository);
     }
     [ExpectedException(typeof(ArgumentNullException))]
     [TestMethod]
     public void ItemService_NullDuplicateRepositoryThrowsException()
     {
-        _itemService = new ItemService(_itemRepository, _catalogRepository, _auditLogger, null);
+        _itemService = new ItemService(_itemRepository, _catalogRepository, _auditLogger, null, _notificationRepository);
     }
     
     [TestMethod]

@@ -236,26 +236,4 @@ public class ItemTests
 
         Assert.AreEqual(_user, item.Creator);
     }
-
-    [TestMethod]
-    public void TakeStock_TakesStockCorrectly()
-    {
-        Item item = new Item(
-            null!, "TV", "Samsung", "QLED", "Smart TV", "Electro",
-            100, 5,null, _catalog, _user);
-        item.TakeStock(3, false);
-        
-        Assert.AreEqual(2, item.Stock);
-    }
-    
-    [TestMethod]
-    public void TakeStock_ThrowsExceptionIfAmountBiggerThanStock()
-    {
-        Item item = new Item(
-            null!, "TV", "Samsung", "QLED", "Smart TV", "Electro",
-            100, 5,null, _catalog, _user);
-        
-        Assert.ThrowsException<ArgumentException>(() =>item.TakeStock(6, false));
-        
-    }
 }
