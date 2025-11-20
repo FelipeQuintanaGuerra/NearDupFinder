@@ -16,6 +16,8 @@ builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddSingleton<SessionRepository>();
+builder.Services.AddScoped<DuplicateRepository>();
+builder.Services.AddScoped<NotificationRepository>();
 builder.Services.AddSingleton<UserProvider>();
 builder.Services.AddSingleton<AuditLogger>();
 builder.Services.AddScoped<ItemRepository>();

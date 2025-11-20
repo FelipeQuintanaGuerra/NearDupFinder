@@ -81,6 +81,53 @@ namespace Repositories.Migrations
                     b.ToTable("Cluster");
                 });
 
+            modelBuilder.Entity("Domain.Duplicate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BrandEq")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CatalogId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Item1Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Item2Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<double>("JaccardDescription")
+                        .HasColumnType("float");
+
+                    b.Property<double>("JaccardTitle")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Level")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ModelEq")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Score")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CatalogId");
+
+                    b.HasIndex("Item1Id");
+
+                    b.HasIndex("Item2Id");
+
+                    b.ToTable("Duplicates");
+                });
+
             modelBuilder.Entity("Domain.Item", b =>
                 {
                     b.Property<string>("Id")
@@ -222,6 +269,29 @@ namespace Repositories.Migrations
                     b.Navigation("CanonicalItem");
 
                     b.Navigation("Creator");
+                });
+
+            modelBuilder.Entity("Domain.Duplicate", b =>
+                {
+                    b.HasOne("Domain.Catalog", "Catalog")
+                        .WithMany()
+                        .HasForeignKey("CatalogId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Item", "Item1")
+                        .WithMany()
+                        .HasForeignKey("Item1Id");
+
+                    b.HasOne("Domain.Item", "Item2")
+                        .WithMany()
+                        .HasForeignKey("Item2Id");
+
+                    b.Navigation("Catalog");
+
+                    b.Navigation("Item1");
+
+                    b.Navigation("Item2");
                 });
 
             modelBuilder.Entity("Domain.Item", b =>
