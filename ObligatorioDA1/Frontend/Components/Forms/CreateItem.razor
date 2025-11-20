@@ -1,7 +1,10 @@
 @using DTOs
 @using Frontend.Components.Common
+@using Repositories
 @using Services
 @inject CatalogService CatalogService
+@inject SessionRepository SessionRepository
+@inject UserRepository UserRepository
 
 <div class="p-3">
     <EditForm Model="@_newItem" OnValidSubmit="@ManageSave">
@@ -68,18 +71,22 @@
 @code {
     [Parameter] public EventCallback<ItemDTO> OnSubmit { get; set; }
     [Parameter] public required CatalogDTO Catalog { get; set; }
+    private GetUserDTO? _sessionUser;
+
 
     private string? _errorMessage;
     private ItemDTO _newItem;
 
     protected override void OnInitialized()
     {
+        _sessionUser = SessionRepository.GetCurrentSessionUser();
         _newItem = new ItemDTO
         {
             Price = 0,
             Stock = 0,
             ImageBase64 = null,
-            Catalog = CatalogService.ToEntityFromCatalogDTO(Catalog)
+            Catalog = CatalogService.ToEntityFromCatalogDTO(Catalog), 
+            Creator = UserRepository.GetUserByMail(_sessionUser.Mail)
         };
     }
 
