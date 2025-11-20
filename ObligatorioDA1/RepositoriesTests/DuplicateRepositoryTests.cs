@@ -65,6 +65,19 @@ namespace Repositories.Tests
 
             Assert.AreEqual(0, _repo.GetAll().Count);
         }
+        [TestMethod]
+        public void Repository_ShouldShareContextBetweenInstances()
+        {
+            var repo1 = new DuplicateRepository(_context);
+            var repo2 = new DuplicateRepository(_context);
 
+            repo1.Clear();
+            repo1.Add(new Duplicate(_item1, _item2));
+
+            var result = repo2.GetAll();
+            Assert.AreEqual(1, result.Count);
+            Assert.AreEqual(_item1, result[0].Item1);
+            Assert.AreEqual(_item2, result[0].Item2);
+        }
     }
 }
