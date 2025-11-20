@@ -14,4 +14,8 @@ public class DuplicateRepository
     {
         _context.Duplicates.RemoveRange(_context.Duplicates);_context.SaveChanges();
     }
+    public List<Duplicate> GetAll()
+    {
+        return _context.Duplicates.ToList();
+    }
 }
