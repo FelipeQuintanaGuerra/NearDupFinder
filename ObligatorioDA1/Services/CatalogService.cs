@@ -17,15 +17,23 @@ public class CatalogService
             throw new ArgumentNullException(nameof(repository), "CatalogRepository must not be null");
         return true;
     }
+    private static bool ValidateClusterRepository(ClusterRepository repository)
+    {
+        if (repository == null)
+            throw new ArgumentNullException(nameof(repository), "CatalogRepository must not be null");
+        return true;
+    }
 
-    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger)
+    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger, ClusterRepository clusterRepository)
     {
         ValidateRepository(catalogRepository);
+        ValidateClusterRepository(clusterRepository);
         ValidateAuditLogger(auditLogger);
         _catalogRepository = catalogRepository;
         _auditLogger = auditLogger;
+        _clusterRepository = clusterRepository;
     }
-
+    
     private static void ValidateAuditLogger(AuditLogger _auditLogger)
     {
         if (_auditLogger == null)

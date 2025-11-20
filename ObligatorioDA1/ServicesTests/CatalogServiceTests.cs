@@ -19,6 +19,7 @@ public class CatalogServiceTests
     private Item _item2;
     private AuditLogger _auditLogger;
     private SessionRepository _sessionRepository;
+    private ClusterRepository _clusterRepository;
     private GetUserDTO _userDto;
     private UserProvider _userProvider;
     private User _user;
@@ -44,7 +45,7 @@ public class CatalogServiceTests
         _context.Catalogs.RemoveRange(_context.Catalogs);
         _context.SaveChanges();
         _catalogRepository = new CatalogRepository(_context);
-        catalogService = new CatalogService(_catalogRepository,_auditLogger);
+        catalogService = new CatalogService(_catalogRepository,_auditLogger, _clusterRepository);
 
         catalogDTO = new CatalogDTO { Title = "CatalogoTitle", Description = "Desc" };
         _user = new User("Felipe", "Quintana", "felipe@mail.com", new DateTime(2000,1,1), "Password123@", 0);
@@ -66,7 +67,7 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_NullRepositoryThrowsException()
     {
-        catalogService = new CatalogService(null,_auditLogger);
+        catalogService = new CatalogService(null,_auditLogger, _clusterRepository);
     }
 
     [TestMethod]
@@ -343,7 +344,7 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_NullAuditLoggerThrowsException()
     {
-        catalogService = new CatalogService(_catalogRepository,null);
+        catalogService = new CatalogService(_catalogRepository,null, _clusterRepository);
     }
     
     [TestMethod]
