@@ -39,7 +39,6 @@ public class UserRepository
     }
     public void Add(User user)
     {
-        ValidateMail(user.Mail);
         if(GetUserByMail(user.Mail) != null)
             throw new ArgumentException($"Ya existe un usuario con ese mail.");
         _context.Users.Add(user);
@@ -66,11 +65,6 @@ public class UserRepository
         }
         _context.Users.Remove(userToDelete);
         Save();
-    }
-    private static void ValidateMail(string mail)
-    {
-        if (!Regex.IsMatch(mail, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.com$", RegexOptions.IgnoreCase))
-            throw new ArgumentException("El mail tiene que ser del formato _@_.com.");
     }
 
     public void Clear()

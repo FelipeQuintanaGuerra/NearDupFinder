@@ -105,4 +105,13 @@ public class UserRepositoryTests
         _userRepository = new UserRepository(_context);
         Assert.ThrowsException<InvalidOperationException>(() => _userRepository.DeleteUserByMail("admin@mail.com"));
     }
+    [TestMethod]
+    public void DeleteUserByMail_ThrowsKeyNotFound_WhenUserDoesNotExist()
+    {
+        _userRepository = new UserRepository(_context);
+
+        Assert.ThrowsException<KeyNotFoundException>(() => 
+            _userRepository.DeleteUserByMail("no_existe@mail.com")
+        );
+    }
 }
