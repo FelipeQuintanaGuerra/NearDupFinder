@@ -19,6 +19,11 @@ public class DuplicateRepository
     {
         return _context.Duplicates.ToList();
     }
+    public void Add(Duplicate duplicate)
+    {
+        _context.Duplicates.Add(duplicate); 
+        Save();
+    }
     public void Save()
     {
         _context.SaveChanges();
