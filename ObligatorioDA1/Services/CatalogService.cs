@@ -200,6 +200,7 @@ public class CatalogService
             var newCluster = new Cluster(new List<Item> {item1, item2});
             catalog.AddCluster(newCluster);
             _clusterRepository.Add(newCluster);
+            _clusterRepository.Save();
             _auditLogger.Log("Creacion de cluster de duplicados","Catalogo afectado: " + catalog.Title + 
                                                                  " | ID Item 1: " + item1.Id + " | Titulo Item 1: " + item1.Title + 
                                                                  " | ID Item 2: " + item2.Id + " | Titulo Item 2: " + item2.Title + 
