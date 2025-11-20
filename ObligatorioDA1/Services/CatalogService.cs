@@ -158,6 +158,10 @@ public class CatalogService
 
     public void CheckClusters(Item item1, Item item2, Catalog catalog)
     {
+        if (catalog._clusters == null)
+        {
+            throw new InvalidOperationException("Clusters list is not initialized.");
+        }
         bool anyAdded = false;
         List<Cluster> Clusters = GetCatalogClusters(catalog.Title);
         _auditLogger.Log("Confirmacion de duplicado","Catalogo afectado: " + catalog.Title + 
