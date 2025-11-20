@@ -55,13 +55,12 @@ namespace Repositories.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CanonicalItemId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<decimal?>("CanonicalPrice")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int?>("CatalogId")
+                    b.Property<int>("CatalogId")
                         .HasColumnType("int");
 
                     b.Property<string>("CreatorMail")
@@ -78,7 +77,7 @@ namespace Repositories.Migrations
 
                     b.HasIndex("CreatorMail");
 
-                    b.ToTable("Cluster");
+                    b.ToTable("Clusters");
                 });
 
             modelBuilder.Entity("Domain.Duplicate", b =>
@@ -254,19 +253,21 @@ namespace Repositories.Migrations
                 {
                     b.HasOne("Domain.Item", "CanonicalItem")
                         .WithMany()
-                        .HasForeignKey("CanonicalItemId")
+                        .HasForeignKey("CanonicalItemId");
+
+                    b.HasOne("Domain.Catalog", "Catalog")
+                        .WithMany("Clusters")
+                        .HasForeignKey("CatalogId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("Domain.Catalog", null)
-                        .WithMany("Clusters")
-                        .HasForeignKey("CatalogId");
 
                     b.HasOne("Domain.User", "Creator")
                         .WithMany()
                         .HasForeignKey("CreatorMail");
 
                     b.Navigation("CanonicalItem");
+
+                    b.Navigation("Catalog");
 
                     b.Navigation("Creator");
                 });

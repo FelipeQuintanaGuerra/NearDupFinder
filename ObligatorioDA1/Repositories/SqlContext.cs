@@ -10,6 +10,8 @@ public class SqlContext : DbContext
     public DbSet<Item> Items { get; set; }
     public DbSet<Notification> Notifications { get; set; }
     public DbSet<Duplicate> Duplicates { get; set; }
+    public DbSet<Cluster> Clusters { get; set; }
+
     
 
     

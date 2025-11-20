@@ -241,7 +241,7 @@ public class CatalogServiceTests
     [TestMethod]
     public void CatalogService_GetCatalogClusters_ReturnsClustersCorrectly()
     {
-        var cluster1 = new Cluster(new List<Item>(){_item1, _item2});
+        var cluster1 = new Cluster(new List<Item>(){_item2, _item2});
         var cluster2 = new Cluster(new List<Item>(){_item1, _item1});
         var catalog = new Catalog("Electrónica", "TVs y Audio");
         catalog._clusters.Add(cluster1);
