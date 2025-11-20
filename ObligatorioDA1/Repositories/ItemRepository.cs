@@ -1,4 +1,6 @@
     using Domain;
+    using Microsoft.EntityFrameworkCore;
+
     namespace Repositories;
 
 
@@ -18,7 +20,7 @@
 
         public List<Item> GetAll()
         {
-            return _context.Items.ToList();
+            return _context.Items.Include(i => i.Catalog).ToList();
         }
 
         public Item? GetById(string id)

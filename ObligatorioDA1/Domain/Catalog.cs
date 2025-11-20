@@ -11,7 +11,7 @@ public class Catalog
     
     private readonly List<Item> _items = new();
     public IReadOnlyCollection<Item> Items => _items.AsReadOnly();
-    public List<Duplicate> Duplicates = new();
+    public List<Duplicate> Duplicates { get; private set; } = new();
 
     private Catalog()
     {

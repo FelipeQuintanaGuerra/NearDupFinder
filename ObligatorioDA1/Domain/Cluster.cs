@@ -13,6 +13,8 @@ namespace Domain
         public int? MinStockThreshold { get; private set; }
         public int CanonicalStock => Members.Sum(m => m.Stock);
         public User? Creator {get; set;}
+        
+        public Catalog Catalog { get; set; }
 
         private Cluster()
         {
@@ -26,6 +28,7 @@ namespace Domain
             Members = new List<Item>(items);
 
             CanonicalItem = SelectCanonicalItem();
+            Catalog = Members[0].Catalog;
         }
 
         private Item SelectCanonicalItem()
