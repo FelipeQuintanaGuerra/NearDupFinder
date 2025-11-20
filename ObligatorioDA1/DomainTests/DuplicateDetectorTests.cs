@@ -205,4 +205,21 @@ public class DuplicateDetectorTests
         var result = DuplicateDetector.Tokenize("");
         Assert.AreEqual(0, result.Count);
     }
+    [TestMethod]
+    public void RemoveAccents_EmptyString_ReturnsEmpty()
+    {
+        var input = "";
+        var result = DuplicateDetector.RemoveAccents(input);
+        Assert.AreEqual("", result);
+    }
+    [TestMethod]
+    public void AreEqual_IgnoresAccents()
+    {
+        Assert.IsTrue(DuplicateDetector.AreEqual("canción", "cancion"));
+    }
+    [TestMethod]
+    public void AreEqual_IgnoresCase()
+    {
+        Assert.IsTrue(DuplicateDetector.AreEqual("PeRrO", "perro"));
+    }
 }

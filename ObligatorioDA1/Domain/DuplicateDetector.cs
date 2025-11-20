@@ -8,7 +8,12 @@ namespace Domain;
 public class DuplicateDetector
 {
     private static readonly SpanishStemmer Stemmer = new SpanishStemmer();
-    
+    private static List<string> Stopwords = new List<string>()
+    {
+        "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "en", "y",
+        "a", "por", "para", "con", "sin", "al", "su", "sus", "este", "esta", "estos",
+        "estas", "ese", "esa", "esos", "esas", "lo", "que", "se", "o", "u", "es"
+    };
     public static string Stem(string word)
     {
         Stemmer.SetCurrent(word);
@@ -80,7 +85,6 @@ public class DuplicateDetector
             if (unicodeCategory != UnicodeCategory.NonSpacingMark)
                 stringBuilder.Append(c);
         }
-
         return stringBuilder.ToString().Normalize(NormalizationForm.FormC);
     }
     public static string Normalize(string input)
@@ -96,7 +100,7 @@ public class DuplicateDetector
         }
         return text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
             .Select(t => Normalize(t))
-            .Where(t => t.Length > 1 && !SystemConstants.Stopwords.Contains(t))
+            .Where(t => t.Length > 1 && !Stopwords.Contains(t))
             .Select(t => Stem(t)) 
             .ToList();;
     }
