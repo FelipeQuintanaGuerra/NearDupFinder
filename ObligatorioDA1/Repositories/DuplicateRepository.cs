@@ -21,9 +21,13 @@ public class DuplicateRepository
     }
     public void Add(Duplicate duplicate)
     {
-        _context.Duplicates.Add(duplicate); 
-        Save();
+        if (duplicate == null)
+            throw new ArgumentNullException(nameof(duplicate));
+
+        _context.Duplicates.Add(duplicate);
+        _context.SaveChanges();
     }
+
     public void Save()
     {
         _context.SaveChanges();
