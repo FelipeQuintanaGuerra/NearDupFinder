@@ -9,6 +9,7 @@ public class CatalogService
 {
     private readonly CatalogRepository _catalogRepository;
     private readonly ClusterRepository _clusterRepository;
+    private readonly NotificationRepository _notificationRepository;
     private readonly AuditLogger _auditLogger;
 
     private static bool ValidateRepository(CatalogRepository repository)
@@ -24,7 +25,7 @@ public class CatalogService
         return true;
     }
 
-    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger, ClusterRepository clusterRepository)
+    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger, ClusterRepository clusterRepository, NotificationRepository notificationRepository)
     {
         ValidateRepository(catalogRepository);
         ValidateClusterRepository(clusterRepository);
@@ -32,6 +33,7 @@ public class CatalogService
         _catalogRepository = catalogRepository;
         _auditLogger = auditLogger;
         _clusterRepository = clusterRepository;
+        _notificationRepository = notificationRepository;
     }
     
     private static void ValidateAuditLogger(AuditLogger _auditLogger)
@@ -335,9 +337,45 @@ public class CatalogService
             throw new ArgumentException("El item no tiene un catalogo asociado");
 
         Cluster cluster  = GetClusterByCanonicalItemId(catalog.Title, canonicalDto.Id);
-        cluster.TakeStock(amount);
+        TakeStock(cluster, amount);
     }
+    public void TakeStock(Cluster cluster, int amount)
+    {
+        Boolean notified = false;
+                
+        if (cluster.CanonicalStock <= cluster.MinStockThreshold)
+            notified = true;
+                
+        if (amount <= 0)
+            throw new ArgumentException("La cantidad debe ser mayor a 0.");
+            
+        if (amount > cluster.CanonicalStock)
+            throw new InvalidOperationException(
+                $"El clúster no tiene suficiente stock. Disponible: {cluster.CanonicalStock}."
+            );
+
+        var ordered = cluster.Members.OrderBy(m => m.Stock).ToList();
     
+        int remaining = amount;
+
+        foreach (var item in ordered)
+        {
+            if (remaining == 0)
+                break;
+
+            int takeFromThis = Math.Min(item.Stock, remaining);
+            item.Stock -= takeFromThis;
+            remaining -= takeFromThis;
+        }
+
+        if ((cluster.CanonicalStock <= cluster.MinStockThreshold) && !notified)
+        {
+            Notification notification =
+                new Notification(cluster.Creator, "En el catalogo " + cluster.Members[0].Catalog + " el stock del cluster " + cluster.CanonicalItem.Title + ", id: (" + cluster.CanonicalItem.Id + ") es menor que el umbral: " + cluster.MinStockThreshold);
+            cluster.Creator.AddNotification(notification);
+            _notificationRepository.Add(notification);
+        }
+    }
     
     
 }

@@ -20,12 +20,12 @@
 
         public List<Item> GetAll()
         {
-            return _context.Items.Include(i => i.Catalog).ToList();
+            return _context.Items.AsNoTracking().Include(i => i.Catalog).ToList();
         }
 
         public Item? GetById(string id)
         {
-            return _context.Items.FirstOrDefault(i => i.Id.Equals(id));
+            return _context.Items.AsNoTracking().FirstOrDefault(i => i.Id.Equals(id));
         }
         public void RemoveById(string id)
         {
@@ -38,11 +38,11 @@
 
         public bool Exists(string id)
         {
-            return _context.Items.Any(x => x.Id == id);
+            return _context.Items.AsNoTracking().Any(x => x.Id == id);
         }
         public List<Item> GetItemsByCatalogTitle(string catalogTitle)
         {
-            return _context.Items.Where(x => x.Catalog.Title == catalogTitle).ToList();
+            return _context.Items.AsNoTracking().Where(x => x.Catalog.Title == catalogTitle).ToList();
         }
 
         public void Update(Item updatedItem)

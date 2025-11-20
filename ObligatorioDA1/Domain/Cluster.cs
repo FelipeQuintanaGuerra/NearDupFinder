@@ -48,42 +48,5 @@ namespace Domain
             MinStockThreshold = minStockThreshold;
             Creator = creator;
         }
-        
-        public void TakeStock(int amount)
-        {
-            Boolean notified = false;
-                
-            if (CanonicalStock <= MinStockThreshold)
-                notified = true;
-                
-            if (amount <= 0)
-                throw new ArgumentException("La cantidad debe ser mayor a 0.");
-            
-            if (amount > CanonicalStock)
-                throw new InvalidOperationException(
-                    $"El clúster no tiene suficiente stock. Disponible: {CanonicalStock}."
-                );
-
-            var ordered = Members.OrderBy(m => m.Stock).ToList();
-    
-            int remaining = amount;
-
-            foreach (var item in ordered)
-            {
-                if (remaining == 0)
-                    break;
-
-                int takeFromThis = Math.Min(item.Stock, remaining);
-                item.TakeStock(takeFromThis, true);
-                remaining -= takeFromThis;
-            }
-
-            if ((CanonicalStock <= MinStockThreshold) && !notified)
-            {
-                Notification notification =
-                    new Notification(Creator, "El stock del cluster " + CanonicalItem.Title + ", id: (" + CanonicalItem.Id + ") es menor que el umbral: " + MinStockThreshold);
-                Creator.AddNotification(notification);
-            }
-        }
     }
 }

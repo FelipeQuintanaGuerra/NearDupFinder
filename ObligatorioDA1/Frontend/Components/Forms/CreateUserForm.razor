@@ -76,8 +76,8 @@
         bool isChecked = (bool?)checkedValue ?? false;
 
         if (isChecked)
-            _user.Role |= role; // agrega el flag
+            _user.Role |= role; 
         else
-            _user.Role &= ~role; // lo quita
+            _user.Role &= ~role;
     }
 }

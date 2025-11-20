@@ -1,5 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 using Utils;
 
 namespace Repositories;
@@ -30,7 +31,7 @@ public class UserRepository
 
     public List<User> GetAll()
     {
-        return _context.Users.ToList();
+        return _context.Users.AsNoTracking().ToList();
     }
 
     public void Save()
@@ -48,7 +49,7 @@ public class UserRepository
     
     public User? GetUserByMail(string mail)
     {
-        return _context.Users.FirstOrDefault(u => u.Mail.Equals(mail));
+        return _context.Users.AsNoTracking().FirstOrDefault(u => u.Mail == mail);
     }
     
     public void DeleteUserByMail(string mail)

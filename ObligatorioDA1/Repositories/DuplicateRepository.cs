@@ -1,4 +1,5 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repositories;
 
@@ -17,7 +18,11 @@ public class DuplicateRepository
     }
     public List<Duplicate> GetAll()
     {
-        return _context.Duplicates.ToList();
+        return _context.Duplicates
+            .Include(d => d.Item1).ThenInclude(i => i.Catalog)
+            .Include(d => d.Item2).ThenInclude(i => i.Catalog)
+            .Include(d => d.Catalog)
+            .ToList();
     }
     public void Add(Duplicate duplicate)
     {
