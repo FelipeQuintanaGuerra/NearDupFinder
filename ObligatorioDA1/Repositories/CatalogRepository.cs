@@ -1,4 +1,5 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repositories;
 public class CatalogRepository
@@ -42,7 +43,10 @@ public class CatalogRepository
     
     public Catalog GetCatalogByTitle(string title)
     {
-        return _context.Catalogs.FirstOrDefault(c => c.Title == title);
+        return _context.Catalogs.Include(c => c.Duplicates).ThenInclude(d => d.Item1)
+            .Include(c => c.Duplicates).ThenInclude(d => d.Item2)
+            .Include(c => c.Items)
+            .FirstOrDefault(c => c.Title == title);
     }
     public bool Exists(string title)
     {

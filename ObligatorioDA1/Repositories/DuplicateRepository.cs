@@ -32,4 +32,13 @@ public class DuplicateRepository
     {
         _context.SaveChanges();
     }
+
+    public void Remove(Duplicate duplicate)
+    {
+        if (duplicate == null)
+            throw new ArgumentException("El item no existe");
+            
+        _context.Duplicates.Remove(duplicate);
+        Save();
+    }
 }

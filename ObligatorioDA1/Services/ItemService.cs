@@ -252,9 +252,19 @@ public class ItemService
             string catalogTitle = itemFromRepo.Catalog.Title;
             Catalog catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
             catalog.RemoveItem(itemFromRepo);
+            
+            List<Duplicate> duplicates = new List<Duplicate>();
+            duplicates = catalog.Duplicates.Where(d => d.Item1.Id.Equals(id) || d.Item2.Id.Equals(id)).ToList();
+            foreach (var duplicate in duplicates)
+            {
+                catalog.RemoveDuplicate(duplicate);
+                _duplicateRepository.Remove(duplicate);
+            }
+            
+
             _auditLogger.Log("Eliminacion de item","Id: " + id + " | Titulo: " + itemFromRepo.Title + " | Catalogo: " + catalog.Title);
         }
-        _itemRepository.RemoveById(id);
+        //_itemRepository.RemoveById(id);
     }
     
     public void ImportCsvFromContent(string csvContent, User creator)
