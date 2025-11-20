@@ -209,7 +209,7 @@ public class ItemService
             {
                 var duplicate = new Duplicate(newItem, existingItem);
                 catalog.AddDuplicate(duplicate);
-                _duplicateRepository.Add(duplicate);
+                //_duplicateRepository.Add(duplicate);
                 detected++;
             }
         }

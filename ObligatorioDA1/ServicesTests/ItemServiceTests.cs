@@ -208,7 +208,6 @@ public class ItemServiceTests
     {
         Assert.ThrowsException<ArgumentException>(() => _itemService.DeleteItem(null));
     }
-    /*  Test no cumple
     [TestMethod]
     public void ImportCsvAddsItemsToRepository()
     {
@@ -222,7 +221,6 @@ public class ItemServiceTests
         Assert.AreEqual("TV", items[0].Title);
         Assert.AreEqual("Heladera", items[1].Title);
     }
-    */
     [TestMethod]
     public void ItemService_CreateItem_AddsItemToCatalog()
     {
