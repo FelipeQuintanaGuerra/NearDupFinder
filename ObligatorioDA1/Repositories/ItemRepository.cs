@@ -25,16 +25,23 @@
 
         public Item? GetById(string id)
         {
-            return _context.Items.AsNoTracking().FirstOrDefault(i => i.Id.Equals(id));
+            return _context.Items
+                .Include(i => i.Catalog)
+                .FirstOrDefault(i => i.Id == id);
         }
         public void RemoveById(string id)
         {
-            var item = GetById(id);
+            var item = _context.Items
+                .FirstOrDefault(i => i.Id == id);
+
             if (item == null)
-                throw new ArgumentException("El item no existe");
+                throw new ArgumentException("El ítem no existe");
+
             
             _context.Items.Remove(item);
-            Save();        }
+
+            Save();
+        }
 
         public bool Exists(string id)
         {

@@ -277,7 +277,7 @@ public class ItemService
             _auditLogger.Log("Eliminacion de item",
                 "Id: " + id + " | Titulo: " + itemFromRepo.Title + " | Catalogo: " + catalog.Title);
         }
-        //_itemRepository.RemoveById(id);
+        _itemRepository.RemoveById(id);
     }
 
     public void ImportCsvFromContent(string csvContent, User creator)

@@ -13,7 +13,13 @@ public class CatalogRepository
     
     public List<Catalog> GetAll()
     {
-        return _context.Catalogs.ToList();
+        return _context.Catalogs
+            .Include(c => c.Items)
+            .Include(c => c.Duplicates)
+            .ThenInclude(d => d.Item1)
+            .Include(c => c.Duplicates)
+            .ThenInclude(d => d.Item2)
+            .ToList();
     }
 
     private bool ValidateCatalog(Catalog catalog)
@@ -43,7 +49,7 @@ public class CatalogRepository
     
     public Catalog GetCatalogByTitle(string title)
     {
-        return _context.Catalogs.AsNoTracking()
+        return _context.Catalogs
             .Include(c => c.Duplicates)
                 .ThenInclude(d => d.Item1)
                     .ThenInclude(i => i.Catalog)
@@ -60,8 +66,10 @@ public class CatalogRepository
     
     public void DeleteCatalogByTitle(string title)
     { 
-        Catalog catalog = _context.Catalogs.FirstOrDefault(c => c.Title == title);
-        if (catalog != null)
+        Catalog catalog = _context.Catalogs
+            .Include(c => c.Items)
+            .Include(c => c.Duplicates)
+            .FirstOrDefault(c => c.Title == title);        if (catalog != null)
         {
             _context.Catalogs.Remove(catalog);
             _context.SaveChanges();
