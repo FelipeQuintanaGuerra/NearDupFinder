@@ -1,6 +1,9 @@
 @page "/UserNotificationListItem"
 @using Domain
+@using Services
 @inject NavigationManager NavigationManager
+@inject UserService UserService
+
 
 <div class="d-flex justify-content-between align-items-center border rounded p-3 mb-2 bg-light">
     <div class="flex-grow-1">
@@ -30,7 +33,7 @@
     {
         try
         {
-            Notification.MarkAsRead();
+            UserService.MarkNotificationAsRead(Notification.Id);
             NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
 
             if (OnRead.HasDelegate)

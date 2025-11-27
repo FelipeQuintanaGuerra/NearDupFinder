@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace Repositories;
 using Domain;
 
@@ -25,6 +27,23 @@ public class NotificationRepository
     }
     public void Save()
     {
+        _context.SaveChanges();
+    }
+    public List<Notification> GetNotificationsByUserMail(String mail)
+    {
+        return _context.Notifications
+            .Include(n => n.User)
+            .Where(n => n.User.Mail == mail && !n.IsRead)
+            .ToList();
+    }
+    public void MarkAsRead(int notificationId)
+    {
+        var notification = _context.Notifications.FirstOrDefault(n => n.Id == notificationId);
+        if (notification == null)
+            throw new ArgumentException("La notificación no existe");
+
+        notification.MarkAsRead();
+
         _context.SaveChanges();
     }
 }

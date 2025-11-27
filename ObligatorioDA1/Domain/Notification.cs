@@ -1,5 +1,6 @@
 namespace Domain;
 
+
 public class Notification
 {
     public int Id { get; private set; }

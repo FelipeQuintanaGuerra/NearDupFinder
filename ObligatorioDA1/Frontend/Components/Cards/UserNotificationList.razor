@@ -6,6 +6,7 @@
 @inject UserService UserService
 @inject SessionRepository SessionRepository
 @inject UserRepository UserRepository
+@inject NotificationRepository NotificationRepository
 
 <div class="card shadow-sm border border-secondary-subtle d-flex flex-column flex-grow-1"
      style="height: 373px; overflow-y: auto">
@@ -32,6 +33,6 @@
     {
         _sessionUser = SessionRepository.GetCurrentSessionUser();
         _user = UserRepository.GetUserByMail((_sessionUser.Mail));
-        _notifications = _user.GetUserNotifications();
+        _notifications = NotificationRepository.GetNotificationsByUserMail(_sessionUser.Mail);
     }
 }

@@ -11,8 +11,9 @@ public class UserService
     private readonly UserRepository _userRepository;
     private readonly SessionRepository _sessionRepository;
     private readonly AuditLogger _auditLogger;
+    private readonly NotificationRepository _notificationRepository;
     
-    public UserService(UserRepository userRepository, SessionRepository sessionRepository,AuditLogger auditLogger)
+    public UserService(UserRepository userRepository, SessionRepository sessionRepository,AuditLogger auditLogger, NotificationRepository notificationRepository)
     {
         ValidateUserRepository(userRepository);
         ValidateSessionRepository(sessionRepository);
@@ -20,6 +21,7 @@ public class UserService
         _userRepository = userRepository;
         _sessionRepository = sessionRepository;
         _auditLogger = auditLogger;
+        _notificationRepository = notificationRepository;
     }
 
     private static void ValidateAuditLogger(AuditLogger auditLogger)
@@ -245,5 +247,8 @@ public class UserService
         if(birthDate < oldestDate)
             throw new ArgumentException("La fecha no puede ser menor al 1/1/1900.");
     }
-
+    public void MarkNotificationAsRead(int id)
+    {
+        _notificationRepository.MarkAsRead(id);
+    }
 }
