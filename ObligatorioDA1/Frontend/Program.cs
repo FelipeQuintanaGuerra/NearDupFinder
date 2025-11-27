@@ -21,6 +21,7 @@ builder.Services.AddScoped<NotificationRepository>();
 builder.Services.AddSingleton<UserProvider>();
 builder.Services.AddSingleton<AuditLogger>();
 builder.Services.AddScoped<ItemRepository>();
+builder.Services.AddScoped<ClusterRepository>();
 builder.Services.AddScoped<ItemService>();
 builder.Services.AddScoped<IAuditExportService, AuditExportService>();
 

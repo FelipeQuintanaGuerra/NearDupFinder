@@ -8,7 +8,7 @@ namespace Domain
         
         public string? CanonicalImageBase64 { get; private set; }
         
-        public decimal? CanonicalPrice { get; private set; }
+        public int? CanonicalPrice { get; private set; }
         
         public int? MinStockThreshold { get; private set; }
         public int CanonicalStock => Members.Sum(m => m.Stock);
@@ -38,7 +38,7 @@ namespace Domain
                 .ThenByDescending(i => i.Title.Length)
                 .First();
         }
-        public void ConfigureCanonical(string? imageBase64OrNull, decimal price, int minStockThreshold, User creator)
+        public void ConfigureCanonical(string? imageBase64OrNull, int price, int minStockThreshold, User creator)
         {   
             if (price <= 0) throw new ArgumentException(nameof(price));
             if (minStockThreshold < 0) throw new ArgumentException(nameof(minStockThreshold));

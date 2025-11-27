@@ -1,7 +1,9 @@
 @using Domain
 @using DTOs
+@using Repositories
 @using Services
 @inject CatalogService CatalogService
+@inject CatalogRepository CatalogRepository
 
 <div class="card shadow-sm border border-secondary-subtle d-flex flex-column flex-grow-1"
      style="height: 373px; overflow-y: auto">
@@ -27,11 +29,12 @@
 
 @code {
     [Parameter] public required CatalogDTO Catalog { get; set; }
-
+    private Catalog cat;
     private List<Cluster> clusters = new();
 
     protected override void OnParametersSet()
     {
-        clusters = CatalogService.GetCatalogClusters(Catalog.Title);
+        cat = CatalogRepository.GetCatalogByTitle(Catalog.Title);
+        clusters = CatalogService.GetClustersByCatalog(cat.Id);
     }
-}
+}F

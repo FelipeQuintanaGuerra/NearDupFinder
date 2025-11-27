@@ -18,12 +18,13 @@ public class CatalogService
         return true;
     }
 
-    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger)
+    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger,  ClusterRepository clusterRepository)
     {
         ValidateRepository(catalogRepository);
         ValidateAuditLogger(auditLogger);
         _catalogRepository = catalogRepository;
         _auditLogger = auditLogger;
+        _clusterRepository = clusterRepository;
     }
 
     private static void ValidateAuditLogger(AuditLogger _auditLogger)
@@ -155,6 +156,12 @@ public class CatalogService
         return catalog._clusters;
     }
 
+    public List<Cluster> GetClustersByCatalog(int catalogId)
+    {
+        return _clusterRepository.GetAll()
+            .Where(c => c.Catalog.Id == catalogId)
+            .ToList();
+    }
 
     public void CheckClusters(Item item1, Item item2, Catalog catalog)
     {
@@ -236,7 +243,7 @@ public class CatalogService
         return created.Members.Select(ItemDTO.FromEntity).ToList();
     }
     
-    public void ConfigureCanonicalForCluster(string catalogTitle, string? selectedItemIdOrNull, decimal price, int minStockThreshold, User creator)
+    public void ConfigureCanonicalForCluster(string catalogTitle, string? selectedItemIdOrNull, int price, int minStockThreshold, User creator)
     {
         var catalog = _catalogRepository.GetCatalogByTitle(catalogTitle);
         if (catalog == null)
