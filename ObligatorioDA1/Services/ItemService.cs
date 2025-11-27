@@ -16,8 +16,10 @@ public class ItemService
     private readonly CatalogRepository _catalogRepository;
     private readonly DuplicateRepository _duplicateRepository;
     private readonly AuditLogger _auditLogger;
+    private readonly NotificationRepository _notificationRepository;
+
     
-    public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository,AuditLogger auditLogger, DuplicateRepository duplicateRepository)
+    public ItemService(ItemRepository itemRepository, CatalogRepository catalogRepository,AuditLogger auditLogger, DuplicateRepository duplicateRepository, NotificationRepository notificationRepository)
     {
         ValidateItemRepository(itemRepository);
         ValidateCatalogRepository(catalogRepository);
@@ -27,6 +29,7 @@ public class ItemService
         _itemRepository = itemRepository;
         _catalogRepository = catalogRepository;
         _duplicateRepository = duplicateRepository;
+        _notificationRepository = notificationRepository;
     }
 
     private static void ValidateAuditLogger(AuditLogger auditLogger)
@@ -361,7 +364,30 @@ public class ItemService
             throw new ArgumentException("El item no tiene un catalogo asociado");
 
         Item item = catalog.Items.FirstOrDefault(i => i.Id == itemDto.Id);
-        item.TakeStock(amount, false);
+        TakeStock(item.Id, amount);
         itemDto.Stock -= amount;
+    }
+    public void TakeStock(string itemId, int amount)
+    {
+        Item item = _itemRepository.GetById(itemId)
+                    ?? throw new ArgumentException("El item no existe");
+
+        bool shouldNotify = item.Stock <= 5;
+        item.ReduceStock(amount);
+
+        bool nowLow = item.Stock <= 5 && !shouldNotify;
+
+        if (nowLow)
+        {
+            var notification = new Notification(
+                item.Creator,
+                $"En el catalogo: {item.Catalog.Id} ({item.Catalog.Title}), el stock del item: {item.Title}, id: ({item.Id}) es menor que 5"
+            );
+
+            item.Creator.AddNotification(notification);
+            _notificationRepository.Add(notification);
+        }
+
+        _itemRepository.Update(item);
     }
 }
