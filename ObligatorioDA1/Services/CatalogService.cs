@@ -10,6 +10,7 @@ public class CatalogService
     private readonly CatalogRepository _catalogRepository;
     private readonly ClusterRepository _clusterRepository;
     private readonly AuditLogger _auditLogger;
+    private readonly NotificationRepository _notificationRepository;
 
     private static bool ValidateRepository(CatalogRepository repository)
     {
@@ -18,13 +19,14 @@ public class CatalogService
         return true;
     }
 
-    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger,  ClusterRepository clusterRepository)
+    public CatalogService(CatalogRepository catalogRepository,AuditLogger auditLogger,  ClusterRepository clusterRepository, NotificationRepository notificationRepository)
     {
         ValidateRepository(catalogRepository);
         ValidateAuditLogger(auditLogger);
         _catalogRepository = catalogRepository;
         _auditLogger = auditLogger;
         _clusterRepository = clusterRepository;
+        _notificationRepository = notificationRepository;
     }
 
     private static void ValidateAuditLogger(AuditLogger _auditLogger)
@@ -337,10 +339,25 @@ public class CatalogService
         if (catalog == null)
             throw new ArgumentException("El item no tiene un catalogo asociado");
 
-        Cluster cluster  = GetClusterByCanonicalItemId(catalog.Title, canonicalDto.Id);
+        Cluster cluster = GetClusterByCanonicalItemId(catalog.Title, canonicalDto.Id);
+
+        var wasBelow = cluster.CanonicalStock <= cluster.MinStockThreshold;
         cluster.TakeStock(amount);
+
+        var isBelow = cluster.CanonicalStock <= cluster.MinStockThreshold;
+
+        if (!wasBelow && isBelow)
+        {
+            var notification = new Notification(
+                cluster.Creator,
+                $"En el catalogo {cluster.Members[0].Catalog.Id}, ({cluster.Members[0].Catalog.Title}), el stock del cluster {cluster.CanonicalItem.Title} (id {cluster.CanonicalItem.Id}) " +
+                $"cayó por debajo del umbral {cluster.MinStockThreshold}."
+            );
+
+            cluster.Creator.AddNotification(notification);
+            _notificationRepository.Add(notification);
+
+        }
+        _clusterRepository.Save();
     }
-    
-    
-    
 }
